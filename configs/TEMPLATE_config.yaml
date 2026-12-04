@@ -1,0 +1,49 @@
+# Config template. Copy, rename, never edit this file.
+# One config per run. CLI flags used once are not acceptable: the brief's Section 7
+# requires a config file per run.
+#
+# Naming: <algorithm>_<task>_<condition>_<seed>.yaml
+#   e.g. a2c_albuterol_default_s101.yaml
+#        a2c_albuterol_tuned_s101.yaml
+
+run_id: ""              # unique, matches the folder in results/raw/ and the index row
+condition: ""           # default | tuned
+algorithm: ""           # reinforce | a2c | ppo
+task: ""                # MolOpt:Albuterol_similarity | MolOpt:<JNK3 name>
+
+# --- ACEGEN passthrough -----------------------------------------------------
+# Values below are handed to the ACEGEN script. Start from its shipped de novo
+# config for the algorithm, then override only what this experiment changes.
+acegen:
+  seed: 101
+  total_smiles: 10_000
+  model: gru
+  molscore_mode: single
+  molscore_task: ""
+  num_envs:
+  lr:
+  eps:
+  weight_decay:
+  # algorithm-specific keys go here: entropy_coef, kl_coef, gamma, lmbda,
+  # critic_coef, max_grad_norm, ppo_epochs, ppo_clip
+
+# --- matched budget declaration ---------------------------------------------
+# These must be identical across every condition in a comparison. verify.py
+# checks they are. If one differs, say so here and in the paper. Section 7
+# allows a difference that is reported, never one that is hidden.
+budget:
+  total_smiles: 10_000
+  tuning_trials:          # identical per algorithm
+  tuned_hyperparameters:  # identical count per algorithm
+  per_trial_budget:
+  sampler: ""             # identical sampler
+  sampler_seed:           # identical sampler seed
+
+# --- provenance -------------------------------------------------------------
+provenance:
+  acegen_commit: ""       # mandatory, Criterion 2
+  repo_commit: ""
+  hardware: ""
+  torch: ""
+  torchrl: ""
+  tensordict: ""

@@ -1,0 +1,67 @@
+# Generative AI use log
+
+Required by the coursework brief, Section 14, in both the paper's Acknowledgements and
+the README. Append entries as they happen. Do not reconstruct at the end.
+
+The brief's required statement form:
+"I used [tool name and version] ([publisher], [URL]) to [purpose]. I confirm that the
+submitted work is my own and that every reported result comes from my own logged runs."
+
+Agents, plugins and MCP servers are each disclosed separately by name, who built them,
+where obtained, and which part of the work they did.
+
+## Tools
+
+- Claude <version> (Anthropic, https://claude.ai)
+  Used for: <purpose>
+  First used: <date>
+
+- Claude Code <version> (Anthropic, https://claude.com/claude-code)
+  Used for: <purpose>
+  First used: <date>
+
+## Connectors (MCP servers)
+
+Fill in version or access date, and the specific part of the work each did.
+
+- OpenAlex (OpenAlex, https://openalex.org)
+  Used for: finding papers citing ACEGEN, locating a documented limitation,
+  verifying bibliographic records.
+  First used: <date>
+
+- alphaXiv (alphaXiv, https://www.alphaxiv.org)
+  Used for: full text of arXiv papers; reading the ACEGEN repository's configuration
+  files to record published hyperparameters.
+  First used: <date>
+
+- SciSpace (SciSpace, https://typeset.io)
+  Used for: literature search and building a comparison table across papers for
+  Related Work.
+  First used: <date>
+
+- Lacuna Research (Tiptree Systems)
+  Used for: machine learning literature search on policy gradient tuning sensitivity.
+  First used: <date>
+
+## Plugins and skills
+
+- Research Desk (community plugin, obtained from the Claude plugin directory)
+  Skills used: citation-check, paper-critique, related-work, research-litnote,
+  paper-compare.
+  Used for: <which part of the work>
+  First used: <date>
+
+- Claude Science (Anthropic, obtained from the Claude plugin directory)
+  Skills used: sci-core-figure-style, sci-core-figure-review, sci-core-pdf-explore.
+  Used for: <which part of the work>
+  First used: <date>
+
+## Collaboration statement
+
+<Who I worked with, what was shared, what each of us did independently.
+If none, state "No collaboration.">
+
+## Confirmation
+
+I confirm that the submitted work is my own and that every reported result comes from
+my own logged runs, including any run launched by an agent on my behalf.

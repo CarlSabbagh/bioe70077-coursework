@@ -1,0 +1,7 @@
+# Pin exact versions before submitting. Generate with: pip freeze > requirements.txt
+# Minimum set for this project:
+# acegen (from source, see README)
+# molscore
+# rdkit
+# rliable
+# optuna

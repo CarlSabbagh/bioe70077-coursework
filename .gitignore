@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+# Keep raw results. They are evidence, not build output.
+!results/raw/
+# Do not commit the paper PDF to the public repo until after marking.
+paper/*.pdf
