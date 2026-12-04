@@ -49,10 +49,14 @@ Version built from: <RECORD HASH HERE>
 - No bitmap figures, and every figure has a generating script
 
 It exits non-zero until two things are done: the ACEGEN commit hash replaces the
-placeholder everywhere it appears, and requirements.txt carries exact pins. Both
-failures are intentional markers of work outstanding. The commit is a mandatory item
-under Criterion 2, and exact package versions are item 4 of the eleven the brief
-requires in the README (see docs/readme_checklist.md).
+placeholder everywhere it appears, and requirements.txt carries at least one exact
+pin. Both failures are intentional markers of work outstanding. The commit is a
+mandatory item under Criterion 2.
+
+The pin check is a floor, not a guarantee. It fails only when nothing is pinned, so a
+single pinned line clears it while bare names remain unpinned. Item 4 of the eleven
+the brief requires in the README asks for exact versions throughout, so a green
+verifier does not mean that item is met. See docs/readme_checklist.md.
 
 ## Not in this repo
 

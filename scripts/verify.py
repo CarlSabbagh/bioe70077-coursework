@@ -158,6 +158,7 @@ def tracked_text_files():
     Uses git when this is a checkout. The supplementary zip ships the files
     without .git, so fall back to walking the tree rather than passing silently.
     """
+    rels = []
     try:
         out = subprocess.run(
             ["git", "-C", str(ROOT), "ls-files", "-z"],
@@ -165,8 +166,13 @@ def tracked_text_files():
         ).stdout
         rels = [p for p in out.decode("utf-8", "replace").split("\0") if p]
     except (OSError, subprocess.SubprocessError):
-        note("git unavailable; walked the directory tree instead of git ls-files")
-        rels = []
+        pass
+
+    if not rels:
+        # Either git is absent, or git ran but tracks nothing here, which happens
+        # when the zip is unpacked inside somebody else's checkout. An empty list
+        # would scan no files and pass silently, so walk the tree instead.
+        note("git listed no tracked files; walked the directory tree instead")
         for path in ROOT.rglob("*"):
             if not path.is_file():
                 continue

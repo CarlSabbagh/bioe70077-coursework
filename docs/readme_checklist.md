@@ -55,6 +55,9 @@ per the division of labour in CLAUDE.md.
   - Where from: requirements.txt is currently comments only, no pins. CLAUDE.md says
     ACEGEN ships a uv.lock and to use it, and lists torch, torchrl, tensordict, rdkit,
     Python and acegen as the versions to record.
+  - Caution: scripts/verify.py fails only when nothing at all is pinned, so one pinned
+    line clears it while bare names remain. It lists unpinned entries as a note.
+    Clearing the verifier is not the same as satisfying this item.
 
 - [ ] **5. Data or environment setup** — TODO
   - [ ] the setup steps
