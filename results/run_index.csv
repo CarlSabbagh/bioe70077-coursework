@@ -1,1 +1,1 @@
-run_id,date,algorithm,task,config_path,seed,budget,status,wall_clock_s,hardware,torch,torchrl,tensordict,acegen_commit,repo_commit,notes
+run_id,date,algorithm,task,config_path,seed,budget,status,wall_clock_s,hardware,torch,torchrl,tensordict,rdkit,python,acegen_version,acegen_commit,repo_commit,notes

@@ -31,6 +31,16 @@ ALGOS = set()
 # Dropping either destroys the control that satisfies Criterion 4.
 EXPECTED_TASK_HINTS = ("albuterol", "jnk3")
 
+# Every run records these. The version stack is the one CLAUDE.md takes from
+# ACEGEN's pinned environment (torch, torchrl, tensordict, rdkit, Python,
+# acegen), plus acegen_commit, which is mandatory under Criterion 2.
+# acegen_version is the package version and is not the same thing as the commit.
+REQUIRED_FIELDS = (
+    "seed", "algorithm", "task", "budget", "hardware", "wall_clock_s",
+    "torch", "torchrl", "tensordict", "rdkit", "python", "acegen_version",
+    "acegen_commit", "status",
+)
+
 # Built from two pieces on purpose, so this file does not contain the literal
 # token and therefore cannot flag itself when it scans the tracked files.
 PLACEHOLDER = "<RECORD HASH " + "HERE>"
@@ -66,6 +76,21 @@ def check_index_exists():
     return rows
 
 
+def check_index_header():
+    """A column absent from the header fails every row once runs exist, but
+    silently passes while the index is empty. Check the header itself too."""
+    if not INDEX.exists():
+        return
+    with INDEX.open() as f:
+        header = next(csv.reader(f), [])
+    missing = [c for c in REQUIRED_FIELDS if c not in header]
+    if missing:
+        fail(
+            f"results/run_index.csv has no column for: {', '.join(missing)}. "
+            "CLAUDE.md requires the software versions recorded per run."
+        )
+
+
 def check_rows(rows):
     seen = set()
     for i, row in enumerate(rows, start=2):
@@ -86,11 +111,7 @@ def check_rows(rows):
         elif not (ROOT / cfg).exists():
             fail(f"{rid}: config_path {cfg!r} does not exist")
 
-        required = (
-            "seed", "algorithm", "task", "budget", "hardware", "wall_clock_s",
-            "torch", "torchrl", "tensordict", "acegen_commit", "status",
-        )
-        for field in required:
+        for field in REQUIRED_FIELDS:
             if not (row.get(field) or "").strip():
                 fail(f"{rid}: {field} not recorded")
 
@@ -280,6 +301,7 @@ def check_figures():
 
 def main():
     rows = check_index_exists()
+    check_index_header()
     check_rows(rows)
     check_design_integrity(rows)
     check_matched_budgets(rows)

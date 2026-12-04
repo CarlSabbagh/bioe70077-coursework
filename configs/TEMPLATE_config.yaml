@@ -47,3 +47,6 @@ provenance:
   torch: ""
   torchrl: ""
   tensordict: ""
+  rdkit: ""
+  python: ""
+  acegen_version: ""   # the package version, distinct from acegen_commit above

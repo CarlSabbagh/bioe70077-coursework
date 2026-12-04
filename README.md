@@ -37,7 +37,9 @@ Version built from: <RECORD HASH HERE>
 - The run index parses and has no duplicate run_ids
 - Every run has a raw output directory and an existing config file
 - Every run records seed, algorithm, task, budget, status, hardware, wall clock,
-  torch, torchrl, tensordict and the ACEGEN commit
+  the software stack CLAUDE.md names (torch, torchrl, tensordict, rdkit, python,
+  acegen_version) and the ACEGEN commit. The index header is checked for those
+  columns too, so a missing column is caught before any run is logged
 - Both sides of the task pair have runs. Albuterol is the test, JNK3 the control
 - Only one budget value appears, or the difference is declared
 - The experimental design was written before runs were logged
