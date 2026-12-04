@@ -36,10 +36,16 @@ EXPECTED_TASK_HINTS = ("albuterol", "jnk3")
 # acegen), plus acegen_commit, which is mandatory under Criterion 2.
 # acegen_version is the package version and is not the same thing as the commit.
 REQUIRED_FIELDS = (
-    "seed", "algorithm", "task", "budget", "hardware", "wall_clock_s",
+    "seed", "algorithm", "task", "condition", "budget", "hardware",
+    "wall_clock_s", "metric_name", "metric_value",
     "torch", "torchrl", "tensordict", "rdkit", "python", "acegen_version",
     "acegen_commit", "status",
 )
+
+# Recorded but not required of every row. trial_id is blank for main runs, and
+# budget_difference is blank whenever the budgets match, which is the normal
+# case: Section 7 asks for a difference to be declared, not invented.
+OPTIONAL_FIELDS = ("trial_id", "budget_difference")
 
 # Built from two pieces on purpose, so this file does not contain the literal
 # token and therefore cannot flag itself when it scans the tracked files.
@@ -83,11 +89,12 @@ def check_index_header():
         return
     with INDEX.open() as f:
         header = next(csv.reader(f), [])
-    missing = [c for c in REQUIRED_FIELDS if c not in header]
+    missing = [c for c in REQUIRED_FIELDS + OPTIONAL_FIELDS if c not in header]
     if missing:
         fail(
             f"results/run_index.csv has no column for: {', '.join(missing)}. "
-            "CLAUDE.md requires the software versions recorded per run."
+            "The column exists even where a row leaves it blank; only the "
+            "required fields must also carry a value."
         )
 
 

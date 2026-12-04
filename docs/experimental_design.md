@@ -17,9 +17,11 @@ MISSING
 
 ## 2. The hypothesis
 
-Named quantity, threshold, matching condition.
+Named quantity, threshold, matching condition. THIS SECTION IS THE SINGLE SOURCE.
+CLAUDE.md points here instead of restating it, and the paper cites this section.
+Change it here or not at all.
 
-Draft: under matched tuning budgets, the Top-10 AUC gap between A2C and REINFORCE on
+Under matched tuning budgets, the Top-10 AUC gap between A2C and REINFORCE on
 Albuterol_similarity narrows by at least half relative to the published 0.14, while
 the gap on JNK3 stays within 0.03 of zero.
 
@@ -75,8 +77,9 @@ paper. Section 7 permits a reported difference, never a hidden one.
 
 ## 7. Evaluation protocol
 
-- Metric: Top-10 AUC. CONFIRM against the paper's Table 1 caption; the repository
-  README calls it Top-100 and the two disagree.
+- Metric: Top-10 AUC. Settled: the paper's Table 1 caption states Top 10. The
+  repository README calls it Top-100; where the two disagree the paper governs.
+  Published figures quoted in this study are therefore Top-10 AUC.
 - Budget: 10,000 generated molecules, MolOpt's oracle budget.
 - Uncertainty: stratified bootstrap confidence intervals PER TASK, via rliable.
 - NOT aggregating the two tasks into an IQM. Reason: IQM is built for large task

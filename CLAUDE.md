@@ -40,9 +40,13 @@ TASKS: Albuterol_similarity and JNK3. A contrasting pair, not two of a kind.
 SEEDS: 5 per condition. The 70% band for Criterion 3 asks for five or more seeds OR
 interval estimates. We do both.
 
-HYPOTHESIS: under matched tuning budgets, the Top-10 AUC gap between A2C and REINFORCE
-on Albuterol_similarity narrows by at least half relative to the published 0.14, while
-the gap on JNK3 stays within 0.03 of zero.
+METRIC: Top-10 AUC, the MolOpt score ACEGEN's Table 1 reports. Settled against that
+table's caption, which states Top 10. The repository README says Top-100; where the two
+disagree the paper governs. Every reported number uses Top-10 AUC.
+
+HYPOTHESIS: stated once, in docs/experimental_design.md section 2. It is not restated
+here. A hypothesis kept in two files drifts, and the version in the design document is
+the one the paper cites.
 
 ## Experiment logging (non-negotiable)
 
@@ -55,6 +59,10 @@ The brief's Section 7 specifies this. Every item below is assessed.
 - Append one row per run to results/run_index.csv.
 - Keep a short note per experiment in docs/lab_notebook.md: what was run, why, what
   happened, INCLUDING ANYTHING THAT DID NOT WORK.
+- Any harness that appends a row to results/run_index.csv appends a dated stub to
+  docs/lab_notebook.md in the same operation, keyed by the same run_id. The brief
+  wants the note written on the day. A habit that depends on remembering will not
+  survive December, so the code writes the stub and I fill in what happened.
 - Report every run executed, including failed and inconclusive ones. This is the
   support site's Stage 4 instruction and it is stricter than the brief's wording.
 
