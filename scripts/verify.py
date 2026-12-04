@@ -12,6 +12,7 @@ Exit code 0 = all checks pass. 1 = at least one failure.
 import csv
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +47,18 @@ REQUIRED_FIELDS = (
 # budget_difference is blank whenever the budgets match, which is the normal
 # case: Section 7 asks for a difference to be declared, not invented.
 OPTIONAL_FIELDS = ("trial_id", "budget_difference")
+
+# A run that finished and therefore has a score.
+COMPLETED_STATUSES = {"ok", "complete", "completed", "success", "done"}
+
+# A run that produced no score. CLAUDE.md requires every run reported, failed
+# and inconclusive ones included, so these rows may leave metric_value blank
+# instead of carrying an invented number. metric_name is still required: the
+# metric the run was measuring is known even when the run never reached it.
+NO_METRIC_STATUSES = {
+    "failed", "fail", "error", "crashed", "crash", "killed", "oom",
+    "timeout", "aborted", "inconclusive",
+}
 
 # Built from two pieces on purpose, so this file does not contain the literal
 # token and therefore cannot flag itself when it scans the tracked files.
@@ -118,7 +131,22 @@ def check_rows(rows):
         elif not (ROOT / cfg).exists():
             fail(f"{rid}: config_path {cfg!r} does not exist")
 
+        status = (row.get("status") or "").strip().lower()
+        if status and status not in COMPLETED_STATUSES | NO_METRIC_STATUSES:
+            fail(
+                f"{rid}: status {status!r} is not recognised. Use one of "
+                f"{', '.join(sorted(COMPLETED_STATUSES))} for a run that scored, "
+                f"or {', '.join(sorted(NO_METRIC_STATUSES))} for one that did not. "
+                "An unrecognised status is treated as a scoring run, so a typo "
+                "cannot quietly excuse a missing metric_value."
+            )
+
         for field in REQUIRED_FIELDS:
+            # A failed run has no score to record. Requiring one would push
+            # towards inventing a number or dropping the row, and CLAUDE.md
+            # requires every run reported, failed ones included.
+            if field == "metric_value" and status in NO_METRIC_STATUSES:
+                continue
             if not (row.get(field) or "").strip():
                 fail(f"{rid}: {field} not recorded")
 
@@ -147,17 +175,56 @@ def check_design_integrity(rows):
 
 
 def check_matched_budgets(rows):
-    """Every condition in a comparison must share one budget, or the difference
-    must be declared. Flags more than one budget value in the index."""
-    budgets = {(r.get("budget") or "").strip() for r in rows}
-    budgets.discard("")
-    if len(budgets) > 1:
-        fail(
-            f"more than one budget value in the run index: {sorted(budgets)}. "
-            "Comparing under unequal budgets is on the brief's list of things that "
-            "do not count as a contribution. Either re-run, or declare the "
-            "difference in docs/experimental_design.md and in the paper."
-        )
+    """One budget per comparison, or a difference declared in budget_difference.
+
+    Main runs and tuning trials are checked apart. CLAUDE.md matches the
+    training budget across main runs and the per-trial budget across tuning
+    trials; the two are different quantities, so a tuning trial costing less
+    than a main run is not a mismatch. A row is a tuning trial when it carries
+    a trial_id.
+
+    Inside a group, the most common budget is the group's own. A row that
+    departs from it survives only by declaring the difference: Section 7 allows
+    a reported difference, never a hidden one.
+    """
+    groups = {"main runs": [], "tuning trials": []}
+    for row in rows:
+        key = "tuning trials" if (row.get("trial_id") or "").strip() else "main runs"
+        groups[key].append(row)
+
+    for label, group in groups.items():
+        budgets = [b for b in ((r.get("budget") or "").strip() for r in group) if b]
+        if len(set(budgets)) <= 1:
+            continue
+        # Ties broken by value, so the baseline does not depend on row order.
+        counts = Counter(budgets)
+        baseline = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+
+        undeclared, declared = [], []
+        for row in group:
+            budget = (row.get("budget") or "").strip()
+            if not budget or budget == baseline:
+                continue
+            rid = (row.get("run_id") or "?").strip()
+            if (row.get("budget_difference") or "").strip():
+                declared.append(f"{rid} ({budget})")
+            else:
+                undeclared.append(f"{rid} ({budget})")
+
+        if undeclared:
+            fail(
+                f"{label}: budget differs from this group's {baseline} with nothing "
+                f"in budget_difference: {', '.join(undeclared)}. Comparing under "
+                "unequal budgets is on the brief's list of things that do not count "
+                "as a contribution. Either re-run, or declare the difference here, "
+                "in docs/experimental_design.md and in the paper."
+            )
+        if declared:
+            note(
+                f"{label}: declared budget difference against this group's "
+                f"{baseline}: {', '.join(declared)}. A declared difference survives, "
+                "but it has to reach the paper."
+            )
 
 
 def check_design_written(rows):

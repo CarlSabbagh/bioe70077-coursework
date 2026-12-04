@@ -41,10 +41,19 @@ Version built from: <RECORD HASH HERE>
   (torch, torchrl, tensordict, rdkit, python, acegen_version) and the ACEGEN
   commit. trial_id and budget_difference are columns but may be blank: trial_id
   is empty for main runs, and budget_difference is empty whenever budgets match
+- metric_value is required only of a run that scored. A run whose status says it
+  did not finish (failed, error, crashed, killed, oom, timeout, aborted,
+  inconclusive) may leave it blank, so a failed run can be logged honestly
+  rather than carrying an invented number. status itself must be one of those
+  or one of ok, complete, completed, success, done: an unrecognised status is
+  treated as a scoring run, so a typo cannot excuse a missing metric_value
 - The index header carries every column, optional ones included, so a dropped
   column is caught before any run is logged
 - Both sides of the task pair have runs. Albuterol is the test, JNK3 the control
-- Only one budget value appears, or the difference is declared
+- Budgets match within a group, or the difference is declared in
+  budget_difference. Main runs and tuning trials are checked apart, since the
+  training budget and the per-trial budget are different quantities. A declared
+  difference passes with a note reminding you it has to reach the paper
 - The experimental design was written before runs were logged
 - The ACEGEN commit hash is recorded: every tracked text file is scanned for the
   placeholder, and each file still carrying it is named. Outside a git checkout, as
