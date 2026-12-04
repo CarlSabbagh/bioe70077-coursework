@@ -29,6 +29,7 @@ Version built from: <RECORD HASH HERE>
     docs/
       experimental_design.md   written before the experiments
       lab_notebook.md          dated entries, including what did not work
+      readme_checklist.md      the eleven items the brief requires in the README
     AI_USE.md       disclosure log, appended as tools are used
 
 ## What verify.py checks
@@ -40,11 +41,18 @@ Version built from: <RECORD HASH HERE>
 - Both sides of the task pair have runs. Albuterol is the test, JNK3 the control
 - Only one budget value appears, or the difference is declared
 - The experimental design was written before runs were logged
-- The ACEGEN commit hash is recorded
+- The ACEGEN commit hash is recorded: every tracked text file is scanned for the
+  placeholder, and each file still carrying it is named. Outside a git checkout, as
+  in the supplementary zip, it walks the tree instead and says so
+- requirements.txt pins at least one exact version. Unpinned entries are listed as a
+  note, since the brief asks the submission README for exact package versions
 - No bitmap figures, and every figure has a generating script
 
-It exits non-zero until the ACEGEN commit hash is filled in. That is intentional:
-it is a mandatory item under Criterion 2.
+It exits non-zero until two things are done: the ACEGEN commit hash replaces the
+placeholder everywhere it appears, and requirements.txt carries exact pins. Both
+failures are intentional markers of work outstanding. The commit is a mandatory item
+under Criterion 2, and exact package versions are item 4 of the eleven the brief
+requires in the README (see docs/readme_checklist.md).
 
 ## Not in this repo
 

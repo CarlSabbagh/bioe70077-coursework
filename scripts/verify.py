@@ -10,6 +10,7 @@ Exit code 0 = all checks pass. 1 = at least one failure.
 """
 
 import csv
+import subprocess
 import sys
 from pathlib import Path
 
@@ -19,6 +20,7 @@ RAW = ROOT / "results" / "raw"
 CONFIGS = ROOT / "configs"
 FIGURES = ROOT / "figures"
 SCRIPTS = ROOT / "scripts"
+REQUIREMENTS = ROOT / "requirements.txt"
 
 failures = []
 notes = []
@@ -28,6 +30,21 @@ ALGOS = set()
 # The design pairs one task with a published A2C advantage against one without.
 # Dropping either destroys the control that satisfies Criterion 4.
 EXPECTED_TASK_HINTS = ("albuterol", "jnk3")
+
+# Built from two pieces on purpose, so this file does not contain the literal
+# token and therefore cannot flag itself when it scans the tracked files.
+PLACEHOLDER = "<RECORD HASH " + "HERE>"
+
+# Directories never worth scanning for the placeholder. __pycache__ matters:
+# a compiled verify.pyc holds the constant-folded token and would self-flag.
+SKIP_DIRS = {".git", ".venv", "venv", "__pycache__", ".mypy_cache", ".pytest_cache"}
+
+# Suffixes read as bytes, not text. Decoding failures are skipped anyway; this
+# just avoids reading large binaries in the first place.
+BINARY_SUFFIXES = {
+    ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".zip", ".gz", ".tar", ".pyc",
+    ".pkl", ".pt", ".ckpt", ".npy", ".npz", ".so", ".dylib",
+}
 
 
 def fail(msg):
@@ -135,12 +152,108 @@ def check_design_written(rows):
         )
 
 
+def tracked_text_files():
+    """Every tracked text file, as repo-relative paths.
+
+    Uses git when this is a checkout. The supplementary zip ships the files
+    without .git, so fall back to walking the tree rather than passing silently.
+    """
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(ROOT), "ls-files", "-z"],
+            capture_output=True, check=True, timeout=30,
+        ).stdout
+        rels = [p for p in out.decode("utf-8", "replace").split("\0") if p]
+    except (OSError, subprocess.SubprocessError):
+        note("git unavailable; walked the directory tree instead of git ls-files")
+        rels = []
+        for path in ROOT.rglob("*"):
+            if not path.is_file():
+                continue
+            if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+                continue
+            rels.append(str(path.relative_to(ROOT)))
+
+    files = []
+    for rel in sorted(rels):
+        path = ROOT / rel
+        if not path.is_file():
+            continue  # tracked but deleted in the working tree
+        if path.suffix.lower() in BINARY_SUFFIXES:
+            continue
+        try:
+            files.append((rel, path.read_text(encoding="utf-8")))
+        except (UnicodeDecodeError, OSError):
+            continue  # binary or unreadable; nothing to match
+    return files
+
+
 def check_commit_hash():
-    claude_md = ROOT / "CLAUDE.md"
-    if claude_md.exists() and "<RECORD HASH HERE>" in claude_md.read_text(errors="ignore"):
+    """The ACEGEN commit is mandatory under Criterion 2.
+
+    Scans every tracked text file, not just CLAUDE.md: the placeholder also sits
+    in README.md, and the brief's README list asks for the version built from.
+    """
+    carriers = [rel for rel, text in tracked_text_files() if PLACEHOLDER in text]
+    if carriers:
         fail(
-            "CLAUDE.md still has the placeholder <RECORD HASH HERE>. The ACEGEN "
-            "commit is a mandatory item under Criterion 2."
+            f"the placeholder {PLACEHOLDER} is still in: {', '.join(carriers)}. "
+            "The ACEGEN commit is a mandatory item under Criterion 2, and the "
+            "brief's README list asks for the commit, tag or release built from."
+        )
+
+
+def pinned_requirements(text):
+    """Split requirements.txt text into (pinned, unpinned) requirement names.
+
+    Pinned means == or ===, which is what `pip freeze` emits. A direct
+    reference (pkg @ url) is not counted: @main is a branch, not a version,
+    and telling the refs apart is not worth the code.
+    """
+    pinned, unpinned = [], []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        # pip strips a comment at line start or after whitespace, so "#egg="
+        # fragments inside a URL survive.
+        for sep in (" #", "\t#"):
+            if sep in line:
+                line = line.split(sep, 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("-") or line.endswith("\\"):
+            continue  # option lines (-r, -e, --hash=...) and continuations
+        if "==" in line:
+            pinned.append(line)
+        else:
+            unpinned.append(line)
+    return pinned, unpinned
+
+
+def check_requirements_pinned():
+    """Brief Section 10 asks the README for exact package versions, and
+    CLAUDE.md names the stack to record from ACEGEN's uv.lock."""
+    if not REQUIREMENTS.exists():
+        fail("requirements.txt is missing")
+        return
+    try:
+        text = REQUIREMENTS.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError) as exc:
+        fail(f"requirements.txt could not be read: {exc}")
+        return
+    pinned, unpinned = pinned_requirements(text)
+    if not pinned:
+        fail(
+            "requirements.txt has no pinned package: no line with ==. The brief "
+            "asks the README for exact package versions, and CLAUDE.md says to "
+            "pin from ACEGEN's uv.lock (torch, torchrl, tensordict, rdkit, "
+            "Python, acegen)."
+        )
+    if unpinned:
+        note(
+            f"requirements.txt has {len(unpinned)} unpinned entr"
+            f"{'y' if len(unpinned) == 1 else 'ies'}: {', '.join(unpinned)}"
         )
 
 
@@ -166,6 +279,7 @@ def main():
     check_matched_budgets(rows)
     check_design_written(rows)
     check_commit_hash()
+    check_requirements_pinned()
     check_figures()
 
     print(f"checked {len(rows)} logged run(s)")
