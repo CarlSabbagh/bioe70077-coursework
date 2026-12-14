@@ -28,6 +28,8 @@ where obtained, and which part of the work they did.
     seed, and wrote src/mine/seeded_acegen.py to apply it without editing ACEGEN.
   - 14 December 2026: tested these scripts with runs of up to 1,280 molecules saved
     outside this repository. These are not results.
+  - 14 December 2026: drafted the lab notebook entry for reinforce_albuterol_pilot_s900
+    from the run's log and our conversation, including its interpretation.
 
 ## Connectors (MCP servers)
 
