@@ -4,7 +4,7 @@ Equal-tuning comparison of REINFORCE and A2C on the MolOpt benchmark, built on A
 
 Source paper: Bou et al., ACEGEN, J. Chem. Inf. Model. 2024.
 Upstream repository: https://github.com/Acellera/acegen-open (MIT)
-Version built from: <RECORD HASH HERE>
+Version built from: 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
 
 ## Start here
 
