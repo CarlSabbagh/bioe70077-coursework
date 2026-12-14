@@ -10,7 +10,7 @@ the lowest band.
 Source paper: Bou et al., "ACEGEN: Reinforcement Learning of Generative Chemical
 Agents for Drug Discovery", Journal of Chemical Information and Modeling, 2024.
 Repository: https://github.com/Acellera/acegen-open  (MIT licence)
-Commit built from: <RECORD HASH HERE>
+Commit built from: 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
 
 RECORDING THAT HASH IS MANDATORY. Criterion 2's mandatory item is the source paper and
 repository cited with the version started from. "main as of a date" is not a version.
