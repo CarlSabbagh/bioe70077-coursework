@@ -16,9 +16,18 @@ where obtained, and which part of the work they did.
   Used for: <purpose>
   First used: <date>
 
-- Claude Code <version> (Anthropic, https://claude.com/claude-code)
-  Used for: <purpose>
+- Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code)
+  Used for: the entries below, one per piece of work.
   First used: <date>
+  - 14 December 2026: installed ACEGEN on my Mac and checked it with two 256-molecule
+    test runs (REINFORCE and A2C on Albuterol_similarity). These are not results.
+  - 14 December 2026: recorded the ACEGEN commit in CLAUDE.md and README.md.
+  - 14 December 2026: wrote src/mine/run_experiment.py, which runs ACEGEN and logs each
+    run, and configs/reinforce_albuterol_pilot_s900.yaml, the pilot's settings.
+  - 14 December 2026: found that ACEGEN's REINFORCE script never applies its random
+    seed, and wrote src/mine/seeded_acegen.py to apply it without editing ACEGEN.
+  - 14 December 2026: tested these scripts with runs of up to 1,280 molecules saved
+    outside this repository. These are not results.
 
 ## Connectors (MCP servers)
 
