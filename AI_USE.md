@@ -30,6 +30,9 @@ where obtained, and which part of the work they did.
     outside this repository. These are not results.
   - 14 December 2026: drafted the lab notebook entry for reinforce_albuterol_pilot_s900
     from the run's log and our conversation, including its interpretation.
+  - 14 December 2026: found that A2C runs with the same seed also differed, because
+    ACEGEN draws its mini-batches in background threads. Changed seeded_acegen.py to
+    stop that, and wrote configs/a2c_albuterol_pilot_s900.yaml.
 
 ## Connectors (MCP servers)
 

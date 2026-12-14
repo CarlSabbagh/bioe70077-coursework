@@ -5,8 +5,8 @@ Written by Claude Code (Anthropic) at my request. See AI_USE.md.
 
 ACEGEN is called as a separate program and never edited. For each run this script:
   1. checks the ACEGEN commit and package versions against the config,
-  2. sets the random seed, which ACEGEN's REINFORCE script does not do,
-     and runs ACEGEN, saving everything to results/raw/<run_id>/,
+  2. runs ACEGEN through seeded_acegen.py, so the same seed gives the same run,
+     saving everything to results/raw/<run_id>/,
   3. computes Top-10 AUC with MolScore's own function,
   4. appends one row to results/run_index.csv and one stub to docs/lab_notebook.md.
 
