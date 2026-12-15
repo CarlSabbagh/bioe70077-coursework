@@ -39,6 +39,15 @@ where obtained, and which part of the work they did.
     those decisions, and wrote this entry and the lab notebook entry design_settled.
     The four decisions themselves are mine. No experimental number in either document
     comes from anywhere but my own logged runs.
+  - 15 December 2026: wrote scripts/make_configs.py, which generates the 91 committed
+    config files from the protocol in the experimental design, scripts/run_sweep.py,
+    which runs a block of them through run_experiment.py and skips any already logged,
+    and scripts/select_tuned_config.py, which applies the pre-declared selection rule to
+    the logged trials and writes the tuned configs. Also changed run_experiment.py to
+    record trial_id in the run index. I run every experiment myself; these scripts only
+    start runs and never produce a number.
+  - 15 December 2026: fixed run_experiment.py, which refused any config in a subfolder of
+    configs/. Found by my own smoke run, not by the assistant.
 
 ## Connectors (MCP servers)
 
