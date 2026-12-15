@@ -36,8 +36,9 @@ Top-100, and continues "Each algorithm was run 5 times with different seeds, and
 were averaged". The published total row gives REINFORCE 13.67, A2C 14.27, PPO 14.65 and
 PPOD 15.80.
 
-No number here comes from any assistant's memory of the table. CS still signs off the
-table by eye before any of these figures is quoted in the paper.
+CONFIRMED BY CS, 15 December 2026, with the table in front of him: the four cells, the
+total row (13.67, 14.27, 14.65, 15.80) and the standard-deviation convention all match
+what is written here. No number here comes from any assistant's memory of the table.
 
 ## 2. Which runs constitute the reproduction
 
