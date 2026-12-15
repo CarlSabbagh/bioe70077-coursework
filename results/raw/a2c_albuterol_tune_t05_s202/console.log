@@ -1,0 +1,558 @@
+SKLearnModel: currently unavailable due to the following: No module named 'joblib'
+OpenEye functions: currently unavailable due to the following: No module named 'openeye'
+PoseCheck metrics: currently unavailable due to the following: No module named 'prolif'
+  0%|          | 0/10000 [00:00<?, ?it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+  1%|▏         | 128/10000 [00:00<00:37, 261.64it/s][92m2026-12-15 16:48:13,427 [torchrl][INFO][0m    Initialized LazyTensorStorage with torch.Size([128, 200]) shape[92m [END][0m
+/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+  3%|▎         | 256/10000 [00:06<04:58, 32.67it/s] /Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+  4%|▍         | 384/10000 [00:13<06:34, 24.38it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+  5%|▌         | 512/10000 [00:20<07:12, 21.92it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+  6%|▋         | 640/10000 [00:27<07:38, 20.41it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+  8%|▊         | 768/10000 [00:34<07:48, 19.70it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+  9%|▉         | 896/10000 [00:41<07:53, 19.24it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 10%|█         | 1024/10000 [00:48<07:48, 19.17it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 12%|█▏        | 1152/10000 [00:54<07:42, 19.12it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 13%|█▎        | 1280/10000 [01:01<07:36, 19.11it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 14%|█▍        | 1408/10000 [01:10<08:09, 17.57it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 15%|█▌        | 1536/10000 [01:16<07:49, 18.03it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 17%|█▋        | 1664/10000 [01:23<07:38, 18.20it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 18%|█▊        | 1792/10000 [01:31<07:46, 17.61it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 19%|█▉        | 1920/10000 [01:38<07:37, 17.66it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 20%|██        | 2048/10000 [01:45<07:28, 17.75it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 22%|██▏       | 2176/10000 [01:53<07:25, 17.56it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 23%|██▎       | 2304/10000 [02:00<07:10, 17.87it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 24%|██▍       | 2432/10000 [02:07<06:58, 18.07it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 26%|██▌       | 2560/10000 [02:14<06:57, 17.82it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 27%|██▋       | 2688/10000 [02:21<06:53, 17.70it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 28%|██▊       | 2816/10000 [02:28<06:44, 17.74it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 29%|██▉       | 2944/10000 [02:35<06:29, 18.11it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 31%|███       | 3072/10000 [02:42<06:18, 18.32it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 32%|███▏      | 3200/10000 [02:49<06:12, 18.27it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 33%|███▎      | 3328/10000 [02:56<06:04, 18.28it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 35%|███▍      | 3456/10000 [03:03<06:01, 18.12it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 36%|███▌      | 3584/10000 [03:11<05:56, 17.98it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 37%|███▋      | 3712/10000 [03:18<05:54, 17.75it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 38%|███▊      | 3840/10000 [03:25<05:46, 17.78it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 40%|███▉      | 3968/10000 [03:32<05:31, 18.21it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 41%|████      | 4096/10000 [03:39<05:26, 18.10it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 42%|████▏     | 4224/10000 [03:47<05:26, 17.68it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 44%|████▎     | 4352/10000 [03:54<05:27, 17.26it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 45%|████▍     | 4480/10000 [04:02<05:18, 17.33it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 46%|████▌     | 4608/10000 [04:09<05:09, 17.43it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 47%|████▋     | 4736/10000 [04:16<04:53, 17.91it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 49%|████▊     | 4864/10000 [04:22<04:43, 18.13it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 50%|████▉     | 4992/10000 [04:31<04:51, 17.18it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 51%|█████     | 5120/10000 [04:37<04:30, 18.05it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 52%|█████▏    | 5248/10000 [04:44<04:21, 18.20it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 54%|█████▍    | 5376/10000 [04:51<04:10, 18.45it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 55%|█████▌    | 5504/10000 [04:58<04:02, 18.52it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 56%|█████▋    | 5632/10000 [05:04<03:55, 18.58it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 58%|█████▊    | 5760/10000 [05:11<03:47, 18.63it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 59%|█████▉    | 5888/10000 [05:18<03:37, 18.88it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 60%|██████    | 6016/10000 [05:25<03:32, 18.73it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 61%|██████▏   | 6144/10000 [05:32<03:26, 18.71it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 63%|██████▎   | 6272/10000 [05:39<03:21, 18.51it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 64%|██████▍   | 6400/10000 [05:45<03:11, 18.79it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 65%|██████▌   | 6528/10000 [05:52<03:07, 18.55it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 67%|██████▋   | 6656/10000 [05:59<02:58, 18.76it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 68%|██████▊   | 6784/10000 [06:06<02:51, 18.72it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 69%|██████▉   | 6912/10000 [06:13<02:44, 18.80it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 70%|███████   | 7040/10000 [06:19<02:36, 18.95it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 72%|███████▏  | 7168/10000 [06:26<02:31, 18.75it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 73%|███████▎  | 7296/10000 [06:33<02:23, 18.84it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 74%|███████▍  | 7424/10000 [06:40<02:15, 18.97it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 76%|███████▌  | 7552/10000 [06:46<02:08, 19.01it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 77%|███████▋  | 7680/10000 [06:54<02:06, 18.40it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 78%|███████▊  | 7808/10000 [07:01<02:01, 18.08it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 79%|███████▉  | 7936/10000 [07:09<01:55, 17.85it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 81%|████████  | 8064/10000 [07:16<01:48, 17.82it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 82%|████████▏ | 8192/10000 [07:23<01:42, 17.71it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 83%|████████▎ | 8320/10000 [07:30<01:34, 17.74it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 84%|████████▍ | 8448/10000 [07:37<01:26, 17.84it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 86%|████████▌ | 8576/10000 [07:44<01:18, 18.10it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 87%|████████▋ | 8704/10000 [07:51<01:09, 18.59it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 88%|████████▊ | 8832/10000 [07:59<01:06, 17.52it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 90%|████████▉ | 8960/10000 [08:08<01:02, 16.57it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 91%|█████████ | 9088/10000 [08:15<00:54, 16.87it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 92%|█████████▏| 9216/10000 [08:22<00:45, 17.10it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 93%|█████████▎| 9344/10000 [08:29<00:37, 17.50it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 95%|█████████▍| 9472/10000 [08:35<00:29, 18.16it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 96%|█████████▌| 9600/10000 [08:42<00:21, 18.31it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 97%|█████████▋| 9728/10000 [08:49<00:14, 18.61it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+ 99%|█████████▊| 9856/10000 [08:56<00:07, 18.82it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+100%|█████████▉| 9984/10000 [09:02<00:00, 18.74it/s]/Users/carlsabbagh/Desktop/acegen-open/.venv/lib/python3.11/site-packages/molscore/manager.py:600: ChainedAssignmentError: A value is being set on a copy of a DataFrame or Series through chained assignment using an inplace method.
+Such inplace method never works to update the original DataFrame or Series, because the intermediate object on which we are setting values always behaves as a copy (due to Copy-on-Write).
+
+For example, when doing 'df[col].method(value, inplace=True)', try using 'df.method({col: value}, inplace=True)' instead, to perform the operation inplace on the original object, or try to avoid an inplace operation using 'df[col] = df[col].method(value)'.
+
+See the documentation for a more detailed explanation: https://pandas.pydata.org/pandas-docs/stable/user_guide/copy_on_write.html
+  df.loc[:, mpo_columns["names"]].fillna(1e-6, inplace=True)
+10112it [09:10, 18.42it/s]                          10112it [09:16, 18.16it/s]

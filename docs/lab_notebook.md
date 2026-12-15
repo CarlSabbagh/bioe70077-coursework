@@ -228,3 +228,115 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Config: configs/tuning/reinforce_albuterol_tune_t08_s202.yaml
 - Result: complete. Top-10 AUC: 0.519695. Wall clock: 160.1 s. <what you noticed>
 - Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t01_s201 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t01_s201.yaml
+- Result: complete. Top-10 AUC: 0.584929. Wall clock: 855.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t01_s202 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t01_s202.yaml
+- Result: complete. Top-10 AUC: 0.543242. Wall clock: 830.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t02_s201 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t02_s201.yaml
+- Result: complete. Top-10 AUC: 0.547618. Wall clock: 537.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t02_s202 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t02_s202.yaml
+- Result: complete. Top-10 AUC: 0.602716. Wall clock: 531.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t03_s201 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t03_s201.yaml
+- Result: complete. Top-10 AUC: 0.718977. Wall clock: 714.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t03_s202 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t03_s202.yaml
+- Result: complete. Top-10 AUC: 0.691744. Wall clock: 610.2 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t04_s201 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t04_s201.yaml
+- Result: complete. Top-10 AUC: 0.712883. Wall clock: 546.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t04_s202 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t04_s202.yaml
+- Result: complete. Top-10 AUC: 0.820903. Wall clock: 584.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t05_s201 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t05_s201.yaml
+- Result: complete. Top-10 AUC: 0.704989. Wall clock: 557.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t05_s202 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t05_s202.yaml
+- Result: complete. Top-10 AUC: 0.596024. Wall clock: 560.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t06_s201 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t06_s201.yaml
+- Result: complete. Top-10 AUC: 0.659881. Wall clock: 903.2 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t06_s202 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t06_s202.yaml
+- Result: complete. Top-10 AUC: 0.663353. Wall clock: 843.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t07_s201 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t07_s201.yaml
+- Result: complete. Top-10 AUC: 0.717316. Wall clock: 652.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t07_s202 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t07_s202.yaml
+- Result: complete. Top-10 AUC: 0.649955. Wall clock: 630.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t08_s201 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t08_s201.yaml
+- Result: complete. Top-10 AUC: 0.524003. Wall clock: 542.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tune_t08_s202 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_albuterol_tune_t08_s202.yaml
+- Result: complete. Top-10 AUC: 0.514538. Wall clock: 525.3 s. <what you noticed>
+- Problems / what did not work: <fill in>
