@@ -46,6 +46,8 @@ where obtained, and which part of the work they did.
     the logged trials and writes the tuned configs. Also changed run_experiment.py to
     record trial_id in the run index. I run every experiment myself; these scripts only
     start runs and never produce a number.
+  - 15 December 2026: fixed run_experiment.py, which refused any config in a subfolder of
+    configs/. Found by my own smoke run, not by the assistant.
 
 ## Connectors (MCP servers)
 
