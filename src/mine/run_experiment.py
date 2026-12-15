@@ -218,7 +218,10 @@ def main():
     args = parser.parse_args()
 
     config_path = args.config.resolve()
-    if config_path.parent != ROOT / "configs":
+    # configs/ or any folder inside it, so the 64 tuning configs can live in
+    # configs/tuning/ without 64 files crowding the top level. The point of the check
+    # is to refuse a config from outside the repo, which this still does.
+    if (ROOT / "configs") not in config_path.parents:
         sys.exit("the config must be a file in this repo's configs/ folder")
     cfg = load_config(config_path)
     measured = measured_versions()
