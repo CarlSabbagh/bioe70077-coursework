@@ -27,6 +27,8 @@ ARMS: REINFORCE and A2C. PPO third only if measured run time allows.
   Before using PPO, check whether ACEGEN's PPO config is actually PPOD. Its
   experience_replay flag carries the comment "If True, the algorithm is PPO+D", and
   PPO and PPOD are separate published rows (14.65 and 15.80). Record what you find.
+  ANSWERED 15 Dec 2026: the flag is True in the shipped config, so that arm is PPOD.
+  Recorded in docs/experimental_design.md section 12.3. PPO is excluded as a third arm.
 
 TASKS: Albuterol_similarity and JNK3. A contrasting pair, not two of a kind.
   Published A2C minus REINFORCE: Albuterol +0.14, JNK3 -0.01.
@@ -47,6 +49,9 @@ disagree the paper governs. Every reported number uses Top-10 AUC.
 HYPOTHESIS: stated once, in docs/experimental_design.md section 2. It is not restated
 here. A hypothesis kept in two files drifts, and the version in the design document is
 the one the paper cites.
+
+REPRODUCTION TARGET: named once, in docs/reproduction_target.md, with the rule for what
+counts as a match. Criterion 3's mandatory item. Not restated here, for the same reason.
 
 ## Experiment logging (non-negotiable)
 

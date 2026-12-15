@@ -4,16 +4,17 @@ WRITE THIS BEFORE THE MAIN EXPERIMENTS. The support site's Stage 3 lists "the
 experimental design written down before the major experiments" as a done-when item,
 and Criterion 3 is where it is marked. Filling it in afterwards defeats the point.
 
-Status: NOT YET WRITTEN. Fill each section. Leave MISSING where a value is unknown
-rather than guessing.
+Status: SETTLED 15 December 2026, before any main run. Sections that remain MISSING
+are measurements not yet taken, named with the run that will supply them.
 
 ---
 
 ## 1. The coursework task
 
-One sentence, falsifiable.
-
-MISSING
+We test whether the Top-10 AUC advantage that ACEGEN reports for A2C over REINFORCE
+survives equal hyperparameter tuning effort, by tuning both algorithms under identical
+budgets on two contrasting MolOpt tasks and measuring whether the Albuterol_similarity
+gap falls to 0.07 or less while the JNK3 gap stays inside 0.07 of zero.
 
 ## 2. The hypothesis
 
@@ -22,10 +23,37 @@ CLAUDE.md points here instead of restating it, and the paper cites this section.
 Change it here or not at all.
 
 Under matched tuning budgets, the Top-10 AUC gap between A2C and REINFORCE on
-Albuterol_similarity narrows by at least half relative to the published 0.14, while
-the gap on JNK3 stays within 0.03 of zero.
+Albuterol_similarity narrows by at least half relative to the published 0.14, that is
+to 0.07 or less, while the gap on JNK3 stays within 0.07 of zero.
+
+### 2.1 Why the JNK3 band is 0.07 and not 0.03
+
+The band must exceed the resolution of the instrument, or it reports noise. From the
+published JNK3 figures, REINFORCE 0.75 +- 0.03 and A2C 0.74 +- 0.06 at five runs each,
+the standard error of the gap is
+
+    SE_gap = sqrt( (0.06^2 + 0.03^2) / 5 ) = sqrt( 0.0045 / 5 ) = 0.030
+
+and the half-width of a 95 per cent interval on the gap is
+
+    t(0.975, 8) * SE_gap = 2.306 * 0.030 = 0.069,  rounded to 0.07.
+
+A band of 0.03 is narrower than that half-width, so it could not be met at five seeds
+even if the true gap were exactly zero. The band is therefore set to 0.07, derived
+from the PUBLISHED standard deviations, fixed before any JNK3 run, and never revised
+from our own measured spread. Setting it from our own spread would be circular: a
+noisier experiment would widen its own band and guarantee a pass.
+
+### 2.2 How the control claim is tested
+
+"Stays within 0.07 of zero" is an equivalence claim. An interval that contains zero is
+absence of evidence, not evidence of absence. The JNK3 claim is therefore tested as an
+equivalence test at a declared margin of 0.07: the claim holds when the whole 95 per
+cent interval on the gap lies inside -0.07 to +0.07. The stratified bootstrap interval
+is reported alongside it.
 
 ## 3. Motivation: the documented limitation
+
 
 Criterion 1's top band needs a limitation documented in the literature or shown in own
 results. Candidates:
@@ -42,11 +70,24 @@ results. Candidates:
 
 ## 4. Independent variable, dependent variable, control
 
-- Independent variable: MISSING
-- Dependent variable: MISSING
-- Control condition: MISSING
+- Independent variables, two factors crossed:
+    (a) algorithm: REINFORCE or A2C, both as implemented in ACEGEN;
+    (b) tuning condition: ACEGEN's shipped defaults, or tuned under the matched
+        protocol of section 6.
+- Dependent variable: Top-10 AUC over a budget of 10,000 generated molecules, as
+  defined by MolOpt and reported in ACEGEN Table 1.
+- Control condition: the default condition, which is ACEGEN as shipped and is also the
+  reproduction of the published numbers (see docs/reproduction_target.md).
+- Control task: JNK3, where the published A2C minus REINFORCE gap is -0.01, so no gap
+  exists for tuning to close. If matched tuning opens a gap there, the protocol
+  manufactures differences and that is reported as a finding against the method, not
+  hidden.
+- Held constant across every condition: the pretrained GRU prior, the vocabulary, the
+  oracle budget of 10,000 molecules, the metric, the number of seeds, the scoring
+  task definitions, and the software versions recorded per run.
 
 ## 5. Conditions
+
 
 | Algorithm | Task | Condition | Seeds | Runs |
 |---|---|---|---|---|
@@ -60,22 +101,58 @@ results. Candidates:
 | A2C | JNK3 | tuned | 5 | 5 |
 
 Main experiment total: 40 runs. Plus tuning trials. Plus baseline reproduction.
+The default rows ARE the baseline reproduction; they are not run twice.
+
+Declared ablation, outside the headline comparison:
+
+| Algorithm | Task | Condition | Seeds | Runs |
+|---|---|---|---|---|
+| REINFORCE | Albuterol_similarity | default, experience_replay False | 5 | 5 |
+
+Its purpose is section 12.1. It never enters the headline table and does not alter the
+matched budgets of the eight main conditions.
 
 ## 6. The matched tuning protocol
 
 Every condition gets identical:
-- trial count:              MISSING
-- number of hyperparameters tuned: MISSING
-- per-trial budget:         MISSING
-- sampler and sampler seed: MISSING
+- trial count:                      8 configurations
+- number of hyperparameters tuned:  4
+- per-trial budget:                 10,000 molecules, 2 seeds per trial (201, 202),
+                                    selection on the mean of the two
+- sampler and sampler seed:         uniform random search over the declared ranges,
+                                    drawn once with sampler seed 7, and the SAME 8
+                                    configurations applied to both algorithms
 
-Shared tuning space: lr, eps, weight_decay, num_envs.
-Per-algorithm additions: MISSING
+Shared tuning space, the only four keys present in BOTH shipped configs:
+
+| Key | Range | REINFORCE default | A2C default |
+|---|---|---|---|
+| lr | log-uniform 1e-5 to 1e-3 | 1e-4 | 1e-4 |
+| eps | log-uniform 1e-8 to 1e-6 | 1e-8 | 1e-6 |
+| weight_decay | 0 or log-uniform 1e-7 to 1e-4 | 0 | 0 |
+| num_envs | {16, 32, 64, 128} | 128 | 16 |
+
+Per-algorithm additions: NONE. A2C's own parameters (entropy_coef, kl_coef, gamma,
+lmbda, critic_coef, max_grad_norm) stay at their shipped values. Tuning them would
+give A2C ten adjustable parameters against REINFORCE's four and break the requirement
+that the number of hyperparameters tuned is identical. This is a deliberate choice,
+and its consequence is stated as a limitation: the experiment tests parity over the
+parameters the two implementations share, not over every parameter each exposes.
+
+Tuning seeds 201 and 202 are DISJOINT from the five reported seeds 101 to 105.
+Selecting a configuration on the same seeds that are then reported would be a
+selection confound and would cost nothing to avoid.
+
+Tuning is performed per task. A configuration selected on Albuterol_similarity is not
+carried over to JNK3.
+
+Tuning runs: 2 algorithms x 2 tasks x 8 trials x 2 seeds = 64 runs.
 
 If any of these cannot be matched, record the difference here and report it in the
-paper. Section 7 permits a reported difference, never a hidden one.
+paper. Section 7 of the brief permits a reported difference, never a hidden one.
 
 ## 7. Evaluation protocol
+
 
 - Metric: Top-10 AUC. Settled: the paper's Table 1 caption states Top 10. The
   repository README calls it Top-100; where the two disagree the paper governs.
@@ -88,26 +165,97 @@ paper. Section 7 permits a reported difference, never a hidden one.
 
 ## 8. Compute estimate
 
-- Measured wall clock for one run: MISSING
-- Main experiment runs: 40
-- Tuning runs: MISSING
-- Reproduction runs: MISSING
-- Total estimated hours: MISSING
-- Scaled-down fallback if it does not fit: MISSING
+Measured wall clock, Albuterol_similarity, 10,000 molecules, Apple M4 CPU, seed 900,
+logged pilots of 14 and 15 December:
 
-Stage 3 requires compute judged realistic with a scaled-down fallback. A fallback
-applies the same reduced budget to baseline and contribution alike.
+| Arm | Wall clock | Rate |
+|---|---|---|
+| REINFORCE | 175 s | about 61 molecules/s |
+| A2C | 822 s | about 12 molecules/s |
+
+A2C is 4.7 times slower for the same 10,000 molecules because ACEGEN ships it at 16
+molecules per batch against REINFORCE's 128. An equal molecule budget is therefore NOT
+an equal wall clock, and that is stated in the paper rather than smoothed over.
+
+Albuterol_similarity, on the local machine:
+
+| Block | Runs | Estimate |
+|---|---|---|
+| Main, REINFORCE default + tuned | 10 | 0.5 h |
+| Main, A2C default + tuned | 10 | 2.3 h |
+| Tuning, REINFORCE, 8 trials x 2 seeds | 16 | 0.8 h |
+| Tuning, A2C, 8 trials x 2 seeds | 16 | 3.7 h |
+| Declared ablation, replay off | 5 | 0.25 h |
+| Albuterol total | 57 | about 7.5 h |
+
+JNK3:
+- Measured wall clock for one run: MISSING. Supplied by one timed REINFORCE run and
+  one timed A2C run on the HPC, logged as condition=pilot, before the JNK3 block is
+  scheduled. JNK3 adds oracle scoring time that Albuterol does not, so the Albuterol
+  rates must not be assumed to transfer.
+- JNK3 runs required: 20 main + 32 tuning = 52.
+- JNK3 total estimated hours: MISSING until the two timing runs exist.
+
+Total runs across the study: 57 on Albuterol plus 52 on JNK3 plus the JNK3 timing
+runs, giving 111 logged runs.
+
+Scaled-down fallback, if the JNK3 timing shows the block does not fit:
+1. First reduce the tuning trial count from 8 to 4, applied identically to both
+   algorithms and both tasks. This halves 64 tuning runs to 32 and changes nothing
+   about the comparison's fairness, because the trial count stays matched.
+2. If that is not enough, reduce seeds from 5 to 3 on JNK3 ONLY, applied to all four
+   JNK3 cells alike, and report JNK3 as a reduced-scale result with interval estimates
+   still given. Criterion 3's 70 per cent band accepts "five or more seeds OR interval
+   estimates".
+3. The oracle budget of 10,000 molecules is never reduced, because it defines the
+   published metric and a reduced budget would break the reproduction.
+4. Never mix budgets inside one table.
 
 ## 9. Second layer: behavioural comparison
 
-At matched score, do the methods find the same molecules or different ones?
-Metrics: MISSING
+At matched score, do the methods find the same molecules or different ones? All of
+these are computed from the molecules already saved under results/raw, so they add no
+runs.
+
+Metrics, per task, per condition, computed on the molecules that determine the score:
+1. Top-10 overlap between arms: the size of the intersection of the two arms' top-10
+   molecule sets, by canonical SMILES, as a Jaccard index, pooled across seeds.
+2. Top-100 overlap, the same measure on the top 100, which is less sensitive to a
+   single lucky molecule.
+3. Scaffold count: the number of distinct Bemis-Murcko scaffolds among the top 100.
+4. Internal diversity: the mean pairwise Tanimoto distance on ECFP4 fingerprints
+   within the top 100.
+5. Unique-generation rate across the run, reported per quarter of the budget. The
+   pilot showed unrepeated new molecules falling from 100 per cent in the first
+   quarter to 78 per cent in the last, so the trajectory matters, not only the total.
+
+Reported with uncertainty across seeds, like every other quantity in the paper.
 
 ## 10. What would falsify the hypothesis
 
-MISSING
+The hypothesis has two halves and each is refutable on its own.
+
+Albuterol half, "the gap narrows to 0.07 or less". FALSIFIED if, after matched tuning,
+the 95 per cent interval on the A2C minus REINFORCE gap lies entirely above 0.07.
+NOT falsified, and not confirmed either, if the interval straddles 0.07; that outcome
+is reported as inconclusive at five seeds, with the interval given.
+
+JNK3 half, "the gap stays within 0.07 of zero". FALSIFIED if the 95 per cent interval
+on the tuned JNK3 gap is not contained in -0.07 to +0.07. A gap that opens on the
+control task after matched tuning is evidence that the tuning protocol manufactures
+differences, and it is reported as such even though it damages the study's own premise.
+
+Additional outcomes that count against the study rather than for it, and will be
+reported:
+- the default condition fails to reproduce the published cells under the rule in
+  docs/reproduction_target.md, and no declared difference accounts for it;
+- tuning makes one or both arms worse than their shipped defaults, which would
+  indicate the tuning budget is too small to be called tuning;
+- the two arms' tuned configurations converge on the same values, which would make the
+  tuning-parity question degenerate.
 
 ## 11. Distinction from the brief's Section 11 example
+
 
 The brief contains a policy-gradient sensitivity example: starting from PPO, sweeping
 the clipping parameter against the paper's default. It states that an example
@@ -116,3 +264,84 @@ submitted unchanged with no independent question is marked as having no contribu
 This study differs: a cross-method tuning-parity question on a molecular benchmark,
 not a single-parameter sweep on one method. SAY THIS IN THE INTRODUCTION. A marker
 will see the resemblance before the difference.
+
+## 12. Declared differences and recorded checks
+
+### 12.1 Experience replay, declared and partly measured
+
+ACEGEN's shipped REINFORCE uses experience replay (experience_replay True, buffer 100,
+replay batch 10) and its shipped A2C has no replay at all. Both arms are run AS
+SHIPPED, and the difference is declared here and in the Methodology.
+
+What the replay is, verified from scripts/reinforce/reinforce.py: the store is written
+by a maximum-value writer with priority equal to the molecule's reward, so it holds
+the 100 highest-scoring distinct molecules seen so far, not the most recent ones, and
+the sampler draws from it with probability proportional to score. Ten replayed
+molecules are added to each update's 128 fresh ones and the losses are averaged. No
+importance-ratio correction is applied. In effect each update is partly a weighted
+maximum-likelihood step towards the best molecules found so far.
+
+Why it is not matched:
+- Turning it off for REINFORCE is one configuration line, but the REINFORCE arm would
+  then no longer be ACEGEN's published REINFORCE, and the reproduction of the
+  published value is Criterion 3's mandatory item.
+- Turning it on for A2C is not a configuration change. scripts/a2c/a2c.py has no
+  experience_replay branch and no such key, and its buffer is a mini-batch shuffler
+  over the current batch of 16. Adding replay would require new code and a decision on
+  how replayed molecules receive advantages from the critic off-policy, which is a new
+  algorithm rather than a setting, and CLAUDE.md forbids editing ACEGEN in place.
+
+Instead of speculating about the size of the effect, it is measured once: the declared
+ablation in section 5, REINFORCE at default settings with experience_replay False,
+Albuterol_similarity, 5 seeds. It changes exactly one thing against default REINFORCE.
+Direction to state plainly: replay favours REINFORCE, and REINFORCE still loses by
+0.14 in the published table.
+
+### 12.2 The arms differ by more than a learned baseline
+
+Verified from the two shipped configs and scripts. A2C only: the critic, GAE with
+gamma 0.999 and lmbda 0.99, an entropy bonus of 0.05, a KL penalty of 0.001 towards
+the pretrained prior, gradient clipping at 0.5, and mini-batching. REINFORCE only:
+experience replay, an undiscounted reward summed over the sequence, and no gradient
+clipping.
+
+Consequence, stated in the Methodology and in the Limitations: the published 0.14 gap
+cannot be attributed to the learned state-dependent baseline alone, and neither can
+any narrowing of it that this study measures. The study tests whether the gap survives
+equal tuning, not what causes the gap.
+
+### 12.3 PPO is excluded, and the PPO versus PPOD check CLAUDE.md asks for
+
+Checked in scripts/ppo/config_denovo.yaml. The flag reads, verbatim:
+
+    experience_replay: True # If True, the algorithm is PPO+D
+
+with replay_batch_size 24 and replay_buffer_size 100. Running the shipped PPO
+configuration therefore corresponds to the published PPOD row, not the PPO row. Which
+configuration produced the paper's PPO row is not established from the repository, so
+any statement beyond this is an inference and is labelled as one.
+
+Also recorded: the shipped ppo_clip is 0.5, where Lecture 9 Section 2.2 gives 0.2 as
+the PPO paper's own example and the Stable-Baselines3 default.
+
+PPO is excluded as a third arm for two reasons: its wall clock on this hardware has
+never been measured, and a third arm would add roughly 20 main runs plus 32 matched
+tuning runs; and the shipped configuration is labelled PPO+D by its own author, so the
+arm would not compare against the published PPO row without a change that matches no
+verified published configuration. The exclusion and both reasons are stated in the
+paper.
+
+### 12.4 Reproducibility fixes, both arms
+
+1. ACEGEN's reinforce.py does not apply its configured seed at the commit used here, so
+   a REINFORCE run could not be repeated exactly from its recorded seed. A wrapper in
+   src/mine/ applies it without editing ACEGEN. The missing call arrived in a July 2025
+   commit and so does not affect the 2024 published results, and it does not explain
+   the A2C minus REINFORCE gap.
+2. ACEGEN prepares A2C mini-batches in background threads, so same-seed A2C runs
+   differed. With that disabled, repeats match exactly. Side effect that must be
+   declared: ACEGEN's version trains twice on the very first batch and ours trains on
+   it once.
+
+Neither is reported as a score comparison. Repeatability is reported as a check: same
+seed, same molecules.

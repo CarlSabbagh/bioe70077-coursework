@@ -52,3 +52,41 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Problems / what did not work: nothing failed. Note for the compute estimate: A2C's
   shipped num_envs is 16 against REINFORCE's 128, so equal molecule budgets do not mean
   equal wall clock.
+
+### design_settled - 2026-12-15
+- What: no runs. The experimental design was settled and written down, before any main
+  or tuning run. docs/experimental_design.md filled in (sections 1, 2.1, 2.2, 4, 6, 8,
+  9, 10, 12) and docs/reproduction_target.md added.
+- Why: Stage 3's done-when list requires the experimental design written down before
+  the major experiments, and Criterion 3's mandatory item is a reproduction of a
+  published result, which no file in docs/ named until now.
+- The four decisions, with the reasoning kept where it can be checked:
+  1. Experience replay stays AS SHIPPED in both arms: on for REINFORCE (buffer 100,
+     replay batch 10), absent for A2C. Turning it off in REINFORCE would mean the arm
+     is no longer ACEGEN's published REINFORCE, so the reproduction would be lost.
+     Turning it on for A2C is not a setting: a2c.py has no experience_replay branch and
+     its buffer is a mini-batch shuffler, so it would mean writing a new algorithm.
+     Instead, one declared ablation measures the size of the confound: REINFORCE at
+     default settings with experience_replay False, Albuterol only, 5 seeds.
+  2. The JNK3 band moved from 0.03 to 0.07. Reason, and the date matters: with the
+     published SDs of 0.03 and 0.06 at five seeds, the 95% half-width on the gap is
+     2.306 * sqrt((0.06^2 + 0.03^2)/5) = 0.069. A 0.03 band is narrower than the
+     instrument and could not be met even if the true gap were zero. The band is fixed
+     NOW, before any JNK3 run, from the PUBLISHED spread, and is never to be reset from
+     my own measured spread. The control is reported as an equivalence test at that
+     margin, because an interval containing zero is absence of evidence.
+  3. PPO is excluded. The shipped config sets experience_replay True and its own
+     comment says that makes it PPO+D, a separate published row, and a third arm would
+     add about 52 runs on an arm whose wall clock has never been measured.
+  4. Reproduction target named: REINFORCE on Albuterol_similarity, Top-10 AUC
+     0.68 +- 0.03, ACEGEN Table 1, with the other three cells reported alongside. A cell
+     counts as reproduced when the published mean falls inside my 95% bootstrap
+     interval, and the signed difference is reported either way. The default condition
+     is the reproduction, so this costs no extra runs.
+- Problems / what did not work: nothing was run, so nothing failed. Two values in
+  section 8 remain MISSING on purpose, the JNK3 wall clock for REINFORCE and for A2C.
+  Two timed HPC runs logged as condition=pilot are the gate on the rest of the compute
+  estimate, and the Albuterol rates must not be assumed to transfer, because JNK3 adds
+  oracle scoring time.
+- Still mine to do before the sweeps: sign off section 6's tuning protocol, and confirm
+  the four published Table 1 cells against the paper myself.
