@@ -38,6 +38,14 @@ and the half-width of a 95 per cent interval on the gap is
 
     t(0.975, 8) * SE_gap = 2.306 * 0.030 = 0.069,  rounded to 0.07.
 
+The dispersion used above is a standard deviation. Table 1's own caption states only
+that each algorithm was run five times and the results were averaged; the convention is
+fixed by Table 6's caption in the same paper, "the average value and standard deviation
+is reported". This matters: were the published figures standard errors instead, the
+implied standard deviations would be larger by sqrt(5) and the half-width would be 0.154
+rather than 0.069, so the band would have to be wider again. The reading is recorded
+here so that the arithmetic can be checked rather than trusted.
+
 A band of 0.03 is narrower than that half-width, so it could not be met at five seeds
 even if the true gap were exactly zero. The band is therefore set to 0.07, derived
 from the PUBLISHED standard deviations, fixed before any JNK3 run, and never revised
@@ -230,6 +238,14 @@ Metrics, per task, per condition, computed on the molecules that determine the s
    quarter to 78 per cent in the last, so the trajectory matters, not only the total.
 
 Reported with uncertainty across seeds, like every other quantity in the paper.
+
+Comparison with the published behavioural evidence, which Criterion 4 asks for: ACEGEN's
+Table 2 reports a "Unique" column, the proportion of unique molecules generated, summed
+over the 23 MolOpt tasks, at 22.28 +- 0.10 for REINFORCE against 18.38 +- 0.50 for A2C,
+with PPO at 9.47 +- 0.33. So the published results already show REINFORCE generating more
+unique molecules than A2C while scoring 0.60 lower in total Top-10 AUC. Our per-task
+behavioural metrics are set against that, and the pilot's falling unique-generation rate
+is consistent with it.
 
 ## 10. What would falsify the hypothesis
 

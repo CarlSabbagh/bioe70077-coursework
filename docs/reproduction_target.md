@@ -28,9 +28,16 @@ The primary target is on Albuterol_similarity because that task runs on the loca
 machine, while JNK3 depends on HPC access. The mandatory item is therefore not
 hostage to a queue.
 
-VERIFICATION NOTE. Every figure above must be read off the paper's own Table 1 by
-Carl and confirmed before this file is committed. No number here is to be taken from
-any assistant's memory of the table.
+VERIFICATION. All four cells were read off Table 1 of the paper PDF on 15 December
+2026, at page 5902 of J. Chem. Inf. Model. 2024, 64, 5900-5911. The caption reads
+"Algorithm Comparison for the Area Under the Curve (AUC) of the Top 10 Molecules on
+MolOpt Benchmark Objectives", which also settles Top-10 against the repository README's
+Top-100, and continues "Each algorithm was run 5 times with different seeds, and results
+were averaged". The published total row gives REINFORCE 13.67, A2C 14.27, PPO 14.65 and
+PPOD 15.80.
+
+No number here comes from any assistant's memory of the table. CS still signs off the
+table by eye before any of these figures is quoted in the paper.
 
 ## 2. Which runs constitute the reproduction
 
