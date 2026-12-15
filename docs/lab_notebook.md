@@ -37,3 +37,18 @@ Required by the brief. Write the entry on the day, not afterwards.
   - Variety may be falling as the score rises. New (unique) molecules dropped from 100%
     in the first quarter to 78% in the last. Worth checking in the main runs, because it
     bears on whether the methods find the same molecules.
+
+### a2c_albuterol_pilot_s900 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition pilot, seed 900, 10000 molecules
+- Why: to measure how long one full A2C run takes on my Mac, the second half of the
+  compute estimate, and to check the repeatability fix for A2C on a full run.
+- Config: configs/a2c_albuterol_pilot_s900.yaml
+- Result: complete. Top-10 AUC: 0.681428. Wall clock: 822.0 s, 4.7 times
+  the REINFORCE pilot's 174.6 s at the same budget. The run used 625 batches of 16
+  molecules against REINFORCE's 79 of 128, so the gap is the number of updates, not the
+  work per molecule. The ten best molecules averaged 0.902 at the end and never reached
+  1.0, where REINFORCE reached it by about 9,300 molecules. Both are one run each, at a
+  seed outside the main set, so neither is a result and the pair is not a comparison.
+- Problems / what did not work: nothing failed. Note for the compute estimate: A2C's
+  shipped num_envs is 16 against REINFORCE's 128, so equal molecule budgets do not mean
+  equal wall clock.
