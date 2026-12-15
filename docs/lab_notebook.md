@@ -11,3 +11,87 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Config: 
 - Result: 
 - Problems / what did not work: 
+
+### reinforce_albuterol_pilot_s900 - 2026-12-14
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition pilot, seed 900, 10000 molecules
+- Why: to measure how long one full 10,000-molecule run takes on my Mac, and to check
+  that the score and run details are logged correctly, before starting the main runs.
+- Config: configs/reinforce_albuterol_pilot_s900.yaml
+- Result: complete. Top-10 AUC: 0.730701. Wall clock: 174.6 s. The average molecule
+  score rose from 0.25 in the first quarter of the run to 0.58 in the last, and the ten
+  best molecules all ended on the maximum score of 1.0. This is one run, so it is not
+  compared with the published 0.68.
+- Problems / what did not work: the Mac had only 0.7 GB free, so space was cleared
+  first. Before the pilot, tests showed that ACEGEN's REINFORCE script never applies its
+  random seed; src/mine/seeded_acegen.py now sets it. MolScore printed the same pandas
+  warning after every batch; no scores were missing.
+- What I make of it (drafted by Claude Code from this run's data, one run only):
+  - The pilot did its job. A three-minute run makes the REINFORCE runs on Albuterol
+    practical on this Mac. A2C and JNK3 still need timing before the full plan is.
+  - Top-10 AUC may mostly reward speed on this task. The ten best molecules averaged
+    the maximum 1.0 only after about 9,300 molecules, so the score depends on how fast
+    a method climbs. Two methods could end equal and still differ in AUC.
+  - REINFORCE was still improving at the end. The average score per 1,000 molecules rose
+    throughout, from 0.23 to 0.67, so 10,000 molecules is a limit on the run and not the
+    point where learning stopped.
+  - Variety may be falling as the score rises. New (unique) molecules dropped from 100%
+    in the first quarter to 78% in the last. Worth checking in the main runs, because it
+    bears on whether the methods find the same molecules.
+
+### a2c_albuterol_pilot_s900 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition pilot, seed 900, 10000 molecules
+- Why: to measure how long one full A2C run takes on my Mac, the second half of the
+  compute estimate, and to check the repeatability fix for A2C on a full run.
+- Config: configs/a2c_albuterol_pilot_s900.yaml
+- Result: complete. Top-10 AUC: 0.681428. Wall clock: 822.0 s, 4.7 times
+  the REINFORCE pilot's 174.6 s at the same budget. The run used 625 batches of 16
+  molecules against REINFORCE's 79 of 128, so the gap is the number of updates, not the
+  work per molecule. The ten best molecules averaged 0.902 at the end and never reached
+  1.0, where REINFORCE reached it by about 9,300 molecules. Both are one run each, at a
+  seed outside the main set, so neither is a result and the pair is not a comparison.
+- Problems / what did not work: nothing failed. Note for the compute estimate: A2C's
+  shipped num_envs is 16 against REINFORCE's 128, so equal molecule budgets do not mean
+  equal wall clock.
+
+### design_settled - 2026-12-15
+- What: no runs. The experimental design was settled and written down, before any main
+  or tuning run. docs/experimental_design.md filled in (sections 1, 2.1, 2.2, 4, 6, 8,
+  9, 10, 12) and docs/reproduction_target.md added.
+- Why: Stage 3's done-when list requires the experimental design written down before
+  the major experiments, and Criterion 3's mandatory item is a reproduction of a
+  published result, which no file in docs/ named until now.
+- The four decisions, with the reasoning kept where it can be checked:
+  1. Experience replay stays AS SHIPPED in both arms: on for REINFORCE (buffer 100,
+     replay batch 10), absent for A2C. Turning it off in REINFORCE would mean the arm
+     is no longer ACEGEN's published REINFORCE, so the reproduction would be lost.
+     Turning it on for A2C is not a setting: a2c.py has no experience_replay branch and
+     its buffer is a mini-batch shuffler, so it would mean writing a new algorithm.
+     Instead, one declared ablation measures the size of the confound: REINFORCE at
+     default settings with experience_replay False, Albuterol only, 5 seeds.
+  2. The JNK3 band moved from 0.03 to 0.07. Reason, and the date matters: with the
+     published SDs of 0.03 and 0.06 at five seeds, the 95% half-width on the gap is
+     2.306 * sqrt((0.06^2 + 0.03^2)/5) = 0.069. A 0.03 band is narrower than the
+     instrument and could not be met even if the true gap were zero. The band is fixed
+     NOW, before any JNK3 run, from the PUBLISHED spread, and is never to be reset from
+     my own measured spread. The control is reported as an equivalence test at that
+     margin, because an interval containing zero is absence of evidence.
+  3. PPO is excluded. The shipped config sets experience_replay True and its own
+     comment says that makes it PPO+D, a separate published row, and a third arm would
+     add about 52 runs on an arm whose wall clock has never been measured.
+  4. Reproduction target named: REINFORCE on Albuterol_similarity, Top-10 AUC
+     0.68 +- 0.03, ACEGEN Table 1, with the other three cells reported alongside. A cell
+     counts as reproduced when the published mean falls inside my 95% bootstrap
+     interval, and the signed difference is reported either way. The default condition
+     is the reproduction, so this costs no extra runs.
+- Problems / what did not work: nothing was run, so nothing failed. Two values in
+  section 8 remain MISSING on purpose, the JNK3 wall clock for REINFORCE and for A2C.
+  Two timed HPC runs logged as condition=pilot are the gate on the rest of the compute
+  estimate, and the Albuterol rates must not be assumed to transfer, because JNK3 adds
+  oracle scoring time.
+- Still mine to do before the sweeps: sign off section 6's tuning protocol, and confirm
+  the four published Table 1 cells against the paper myself.
+- Addendum, same day: section 6 approved as written, four shared hyperparameters, with
+  one addition. The sweep must report the spread across the eight configurations per arm
+  and which parameter it tracks, because eps and weight_decay may prove inert and that
+  has to be reported rather than left looking like superficial tuning. The wording for
+  the paper and the rejected six-parameter alternative are recorded in section 6.

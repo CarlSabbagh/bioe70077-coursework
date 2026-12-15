@@ -1,0 +1,51 @@
+# Pilot: one REINFORCE run at ACEGEN's shipped settings, to measure wall-clock time
+# and prove the logging works. NOT a main result and NOT a tuning trial.
+#
+# Seed 900 is deliberate. It stays outside the seeds kept for the main runs (101 to
+# 105), so the pilot cannot be mistaken for, or reused as, one of them.
+
+run_id: reinforce_albuterol_pilot_s900
+condition: pilot
+algorithm: reinforce
+task: MolOpt:Albuterol_similarity
+
+# --- ACEGEN passthrough -----------------------------------------------------
+# Every value except the seed equals scripts/reinforce/config_denovo.yaml at the
+# commit below. run_experiment.py records any difference in the run's folder.
+acegen:
+  seed: 900
+  num_envs: 128
+  total_smiles: 10_000
+  molscore_mode: single
+  molscore_task: MolOpt:Albuterol_similarity
+  model: gru
+  lr: 0.0001
+  eps: 1.0e-08
+  weight_decay: 0.0
+  experience_replay: True
+  replay_buffer_size: 100
+  replay_batch_size: 10
+
+# --- matched budget declaration ---------------------------------------------
+# The tuning fields are blank because a pilot is not tuned.
+budget:
+  total_smiles: 10_000
+  tuning_trials:
+  tuned_hyperparameters:
+  per_trial_budget:
+  sampler: ""
+  sampler_seed:
+
+# --- provenance -------------------------------------------------------------
+# Expected versions. The run refuses to start if the installed ones differ.
+# repo_commit and hardware are measured at run time and written to the index row.
+provenance:
+  acegen_commit: 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
+  repo_commit: ""
+  hardware: ""
+  torch: 2.11.0
+  torchrl: 0.11.1
+  tensordict: 0.11.0
+  rdkit: 2026.9.1
+  python: 3.11.15
+  acegen_version: "1.1"

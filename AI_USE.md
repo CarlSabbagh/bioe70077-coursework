@@ -16,9 +16,29 @@ where obtained, and which part of the work they did.
   Used for: <purpose>
   First used: <date>
 
-- Claude Code <version> (Anthropic, https://claude.com/claude-code)
-  Used for: <purpose>
+- Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code)
+  Used for: the entries below, one per piece of work.
   First used: <date>
+  - 14 December 2026: installed ACEGEN on my Mac and checked it with two 256-molecule
+    test runs (REINFORCE and A2C on Albuterol_similarity). These are not results.
+  - 14 December 2026: recorded the ACEGEN commit in CLAUDE.md and README.md.
+  - 14 December 2026: wrote src/mine/run_experiment.py, which runs ACEGEN and logs each
+    run, and configs/reinforce_albuterol_pilot_s900.yaml, the pilot's settings.
+  - 14 December 2026: found that ACEGEN's REINFORCE script never applies its random
+    seed, and wrote src/mine/seeded_acegen.py to apply it without editing ACEGEN.
+  - 14 December 2026: tested these scripts with runs of up to 1,280 molecules saved
+    outside this repository. These are not results.
+  - 14 December 2026: drafted the lab notebook entry for reinforce_albuterol_pilot_s900
+    from the run's log and our conversation, including its interpretation.
+  - 14 December 2026: found that A2C runs with the same seed also differed, because
+    ACEGEN draws its mini-batches in background threads. Changed seeded_acegen.py to
+    stop that, and wrote configs/a2c_albuterol_pilot_s900.yaml.
+  - 15 December 2026: taught me experience replay, the resolution problem in the JNK3
+    band, and the reproduction-target question; drafted docs/experimental_design.md
+    sections 1, 2.1, 2.2, 4, 6, 8, 9, 10 and 12 and docs/reproduction_target.md from
+    those decisions, and wrote this entry and the lab notebook entry design_settled.
+    The four decisions themselves are mine. No experimental number in either document
+    comes from anywhere but my own logged runs.
 
 ## Connectors (MCP servers)
 
@@ -31,8 +51,12 @@ Fill in version or access date, and the specific part of the work each did.
 
 - alphaXiv (alphaXiv, https://www.alphaxiv.org)
   Used for: full text of arXiv papers; reading the ACEGEN repository's configuration
-  files to record published hyperparameters.
-  First used: <date>
+  files to record published hyperparameters. On 15 December 2026 it read
+  scripts/reinforce/reinforce.py, scripts/a2c/a2c.py and the three config_denovo.yaml
+  files, which established what ACEGEN's experience replay actually does, that A2C has
+  no replay branch, and that the shipped PPO config is labelled PPO+D. Those readings
+  were of the repository's default branch, not of commit 1d3fb41.
+  First used: 15 December 2026
 
 - SciSpace (SciSpace, https://typeset.io)
   Used for: literature search and building a comparison table across papers for
