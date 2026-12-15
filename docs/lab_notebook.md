@@ -90,3 +90,8 @@ Required by the brief. Write the entry on the day, not afterwards.
   oracle scoring time.
 - Still mine to do before the sweeps: sign off section 6's tuning protocol, and confirm
   the four published Table 1 cells against the paper myself.
+- Addendum, same day: section 6 approved as written, four shared hyperparameters, with
+  one addition. The sweep must report the spread across the eight configurations per arm
+  and which parameter it tracks, because eps and weight_decay may prove inert and that
+  has to be reported rather than left looking like superficial tuning. The wording for
+  the paper and the rejected six-parameter alternative are recorded in section 6.

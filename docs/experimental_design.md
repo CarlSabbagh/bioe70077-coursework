@@ -140,6 +140,41 @@ Shared tuning space, the only four keys present in BOTH shipped configs:
 | weight_decay | 0 or log-uniform 1e-7 to 1e-4 | 0 | 0 |
 | num_envs | {16, 32, 64, 128} | 128 | 16 |
 
+APPROVED by CS, 15 December 2026, before any sweep.
+
+Reporting requirement that comes with this choice: the sweep must report the spread of
+Top-10 AUC across the eight configurations for each arm, and which parameter the
+variation tracks. Of the four, only lr and num_envs are expected to move the score;
+eps is Adam's numerical stabiliser and weight_decay is 0 in both shipped configs, so
+either may turn out inert on this benchmark. If they are inert, that is a reported
+finding about the benchmark rather than a hole in the protocol, and it is evidence the
+reader needs in order to judge why the gap did or did not close.
+
+Wording agreed for the paper's Experimental Design, to be confirmed at drafting:
+
+  "We tuned the four hyperparameters present in both shipped configurations: learning
+  rate, Adam epsilon, weight decay and the number of parallel environments. This set is
+  not chosen but forced: no other parameter appears in both implementations, so no
+  larger set can be matched across arms. A2C's remaining parameters, including the
+  entropy and KL coefficients and the GAE discount parameters, were left at their
+  shipped values, since tuning them would give A2C ten adjustable parameters against
+  REINFORCE's four and break the parity the comparison depends on."
+
+And for the Limitations:
+
+  "The comparison establishes parity of tuning effort over the parameters the two
+  implementations share, not over the full parameter space each exposes; an A2C
+  configuration tuned over its own parameters as well might narrow or widen the gap we
+  report."
+
+The rejected alternative is recorded here and NOT in the paper, which states the
+decision and its reason once: a symmetric six against six, adding REINFORCE's
+replay_buffer_size and replay_batch_size against A2C's entropy_coef and kl_coef. It was
+rejected because eight configurations spread over six dimensions searches each dimension
+more thinly than over four, which confounds the comparison with search density, and
+because it gives up the stronger property that the same eight configurations are applied
+to both arms.
+
 Per-algorithm additions: NONE. A2C's own parameters (entropy_coef, kl_coef, gamma,
 lmbda, critic_coef, max_grad_norm) stay at their shipped values. Tuning them would
 give A2C ten adjustable parameters against REINFORCE's four and break the requirement
