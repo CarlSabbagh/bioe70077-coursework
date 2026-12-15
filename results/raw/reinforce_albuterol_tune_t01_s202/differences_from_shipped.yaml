@@ -1,0 +1,12 @@
+eps:
+  shipped: 1.0e-08
+  this_run: 2.49e-07
+lr:
+  shipped: 0.0001
+  this_run: 1.94e-05
+num_envs:
+  shipped: 128
+  this_run: 16
+seed:
+  shipped: 101
+  this_run: 202

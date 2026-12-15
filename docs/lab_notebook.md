@@ -116,3 +116,115 @@ Required by the brief. Write the entry on the day, not afterwards.
   completed, which is the first evidence that ACEGEN accepts a num_envs other than its
   shipped value, that A2C accepts mini_batch_size tracking num_envs, and that the
   scientific-notation values survive the wrapper and Hydra.
+
+### reinforce_albuterol_tune_t01_s201 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t01_s201.yaml
+- Result: complete. Top-10 AUC: 0.813032. Wall clock: 458.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t01_s202 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t01_s202.yaml
+- Result: complete. Top-10 AUC: 0.763803. Wall clock: 434.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t02_s201 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t02_s201.yaml
+- Result: complete. Top-10 AUC: 0.656131. Wall clock: 192.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t02_s202 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t02_s202.yaml
+- Result: complete. Top-10 AUC: 0.697839. Wall clock: 203.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t03_s201 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t03_s201.yaml
+- Result: complete. Top-10 AUC: 0.840016. Wall clock: 277.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t03_s202 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t03_s202.yaml
+- Result: complete. Top-10 AUC: 0.895502. Wall clock: 271.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t04_s201 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t04_s201.yaml
+- Result: complete. Top-10 AUC: 0.875992. Wall clock: 189.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t04_s202 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t04_s202.yaml
+- Result: complete. Top-10 AUC: 0.908182. Wall clock: 187.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t05_s201 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t05_s201.yaml
+- Result: complete. Top-10 AUC: 0.758112. Wall clock: 1083.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t05_s202 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t05_s202.yaml
+- Result: complete. Top-10 AUC: 0.737676. Wall clock: 158.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t06_s201 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t06_s201.yaml
+- Result: complete. Top-10 AUC: 0.876075. Wall clock: 429.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t06_s202 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t06_s202.yaml
+- Result: complete. Top-10 AUC: 0.861614. Wall clock: 438.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t07_s201 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t07_s201.yaml
+- Result: complete. Top-10 AUC: 0.926044. Wall clock: 290.2 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t07_s202 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t07_s202.yaml
+- Result: complete. Top-10 AUC: 0.901850. Wall clock: 289.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t08_s201 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t08_s201.yaml
+- Result: complete. Top-10 AUC: 0.504940. Wall clock: 162.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tune_t08_s202 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_albuterol_tune_t08_s202.yaml
+- Result: complete. Top-10 AUC: 0.519695. Wall clock: 160.1 s. <what you noticed>
+- Problems / what did not work: <fill in>

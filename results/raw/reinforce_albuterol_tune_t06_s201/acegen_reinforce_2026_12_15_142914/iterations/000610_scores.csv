@@ -1,0 +1,15 @@
+,model,task,step,batch_idx,absolute_time,smiles,valid,valid_score,unique,occurrences,Albuterol_Sim,Albuterol_Cmpd1_Sim,lin_thresh_Albuterol_Sim,single,filter,score_time
+9469,reinforce,Albuterol_similarity,610,0,404.6668918132782,CC(C)(C)NCC(O)c1ccc(O)c(CO)c1,true,1,false,408,1.0,1.0,1.0,1.0,1.0,0.005950927734375
+9470,reinforce,Albuterol_similarity,610,1,404.6668918132782,CC(O)c1cc(Cl)c(C(O)CNC(C)(C)C)cc1O,true,1,false,1,0.6491228070175439,0.6491228070175439,0.8654970760233919,0.8654970760233919,1.0,0.005950927734375
+9471,reinforce,Albuterol_similarity,610,2,404.6668918132782,CC(C)(C)NCC(O)c1ccc(CO)c(O)c1,true,1,false,7,0.9148936170212766,0.9148936170212766,1.0,1.0,1.0,0.005950927734375
+9472,reinforce,Albuterol_similarity,610,3,404.6668918132782,Cc1cc(C(O)C(C)(C)C)ccc1O,true,1,false,17,0.62,0.62,0.8266666666666667,0.8266666666666667,1.0,0.005950927734375
+9473,reinforce,Albuterol_similarity,610,4,404.6668918132782,CC(C)(C)NCC(O)c1ccc(O)c(C#N)c1,true,1,false,25,0.8,0.8,1.0,1.0,1.0,0.005950927734375
+9474,reinforce,Albuterol_similarity,610,5,404.6668918132782,CC(C)(C)NCC(O)c1cc(C(C)(C)O)ccc1O,true,1,false,174,0.7735849056603774,0.7735849056603774,1.0,1.0,1.0,0.005950927734375
+9475,reinforce,Albuterol_similarity,610,6,404.6668918132782,CC(O)c1cc(C(O)CNC(C)(C)C)ccc1O,true,1,false,238,0.84,0.84,1.0,1.0,1.0,0.005950927734375
+9476,reinforce,Albuterol_similarity,610,7,404.6668918132782,Cc1cc(C(O)CNC(C)(C)C)ccc1O,true,1,false,476,0.851063829787234,0.851063829787234,1.0,1.0,1.0,0.005950927734375
+9477,reinforce,Albuterol_similarity,610,8,404.6668918132782,Cc1cc(C(O)CNC(C)(C)C)ccc1O,true,1,false,477,0.851063829787234,0.851063829787234,1.0,1.0,1.0,0.005950927734375
+9478,reinforce,Albuterol_similarity,610,9,404.6668918132782,CC(O)c1cc(C(O)CNC(C)(C)C)c(O)cc1O,true,1,false,12,0.6785714285714286,0.6785714285714286,0.9047619047619048,0.9047619047619048,1.0,0.005950927734375
+9479,reinforce,Albuterol_similarity,610,10,404.6668918132782,CC(O)c1cc(C(O)CNC(C)(C)C)ccc1O,true,1,false,239,0.84,0.84,1.0,1.0,1.0,0.005950927734375
+9480,reinforce,Albuterol_similarity,610,11,404.6668918132782,CCc1cc(C(O)CNC(C)(C)C)ccc1O,true,1,false,202,0.8,0.8,1.0,1.0,1.0,0.005950927734375
+9481,reinforce,Albuterol_similarity,610,12,404.6668918132782,CC(C)(C)NCC(O)c1ccc(O)c(CO)c1,true,1,false,409,1.0,1.0,1.0,1.0,1.0,0.005950927734375
+9482,reinforce,Albuterol_similarity,610,13,404.6668918132782,Cc1cc(C(O)CNC(C)(C)C)ccc1O,true,1,false,478,0.851063829787234,0.851063829787234,1.0,1.0,1.0,0.005950927734375
