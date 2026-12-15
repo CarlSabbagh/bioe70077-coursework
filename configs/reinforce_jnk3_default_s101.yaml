@@ -1,0 +1,49 @@
+# Main condition: reinforce on MolOpt:JNK3 at ACEGEN's shipped settings.
+#
+# Every value except the seed equals ACEGEN's own config_denovo.yaml at the
+# commit below; run_experiment.py records any difference in the run's folder.
+#
+# These twenty default runs are also the reproduction of ACEGEN Table 1. A cell
+# counts as reproduced when the published mean falls inside the 95 per cent
+# bootstrap interval of the five seeds. See docs/reproduction_target.md.
+
+run_id: reinforce_jnk3_default_s101
+condition: default
+algorithm: reinforce
+task: MolOpt:JNK3
+
+# --- ACEGEN passthrough ---
+acegen:
+  seed: 101
+  total_smiles: 10000
+  molscore_mode: single
+  molscore_task: MolOpt:JNK3
+  model: gru
+  num_envs: 128
+  lr: 0.0001
+  eps: 1.0e-08
+  weight_decay: 0.0
+  experience_replay: true
+  replay_buffer_size: 100
+  replay_batch_size: 10
+
+# --- matched budget declaration ---
+budget:
+  total_smiles: 10000
+  tuning_trials: null
+  tuned_hyperparameters: null
+  per_trial_budget: null
+  sampler: ''
+  sampler_seed: null
+
+# --- provenance ---
+provenance:
+  acegen_commit: 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
+  repo_commit: ''
+  hardware: ''
+  torch: 2.11.0
+  torchrl: 0.11.1
+  tensordict: 0.11.0
+  rdkit: 2026.9.1
+  python: 3.11.15
+  acegen_version: '1.1'

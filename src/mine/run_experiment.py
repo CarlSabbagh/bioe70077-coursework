@@ -278,7 +278,8 @@ def main():
 
     row = {
         "run_id": cfg["run_id"], "date": date, "algorithm": cfg["algorithm"],
-        "task": cfg["task"], "condition": cfg["condition"], "trial_id": "",
+        "task": cfg["task"], "condition": cfg["condition"],
+        "trial_id": cfg.get("trial_id", ""),
         "config_path": os.path.relpath(config_path, ROOT),
         "seed": cfg["acegen"]["seed"], "budget": budget, "budget_difference": "",
         "status": status, "metric_name": METRIC_NAME, "metric_value": value,

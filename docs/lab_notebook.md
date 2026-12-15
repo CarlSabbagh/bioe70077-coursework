@@ -95,3 +95,14 @@ Required by the brief. Write the entry on the day, not afterwards.
   and which parameter it tracks, because eps and weight_decay may prove inert and that
   has to be reported rather than left looking like superficial tuning. The wording for
   the paper and the rejected six-parameter alternative are recorded in section 6.
+- Addendum, same day, no runs: the configs and the sweep harness were generated.
+  91 config files in configs/ from scripts/make_configs.py, covering the 64 tuning runs,
+  the 20 default runs that are also the reproduction, the 5 replay-off ablation runs and
+  the 2 JNK3 timing pilots. Two changes to section 6 came out of writing them, both
+  recorded there. First, the sampler is now a stratified Latin hypercube rather than
+  plain random search: the first draw put six of its eight learning rates below 7e-5 and
+  clustered weight_decay around 1.5e-7, which would have left the sweep unable to say
+  anything about either parameter. Second, A2C's mini_batch_size now tracks num_envs,
+  because ACEGEN ships them equal and leaving mini_batch_size at 16 while num_envs rose
+  would have changed the number of updates per batch as well as the batch size.
+  Nothing has been run against these configs yet, so both changes are still pre-data.

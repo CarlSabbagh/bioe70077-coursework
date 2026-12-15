@@ -1,0 +1,53 @@
+# The eight configurations of the shared tuning space, drawn once with
+# sampler seed 7 by scripts/make_configs.py. The SAME eight are applied
+# to both algorithms and both tasks. Read, never redrawn: this file is the
+# record of the draw. Do not edit or delete it once a trial has been run.
+
+sampler: stratified random search (Latin hypercube)
+sampler_seed: 7
+tuned:
+- lr
+- eps
+- weight_decay
+- num_envs
+configurations:
+- trial_id: t01
+  lr: 1.94e-05
+  eps: 2.49e-07
+  weight_decay: 0.0
+  num_envs: 16
+- trial_id: t02
+  lr: 4.6e-05
+  eps: 4.38e-08
+  weight_decay: 0.0
+  num_envs: 64
+- trial_id: t03
+  lr: 0.000136
+  eps: 9.7e-08
+  weight_decay: 0.0
+  num_envs: 32
+- trial_id: t04
+  lr: 0.000327
+  eps: 3.28e-07
+  weight_decay: 6.89e-07
+  num_envs: 64
+- trial_id: t05
+  lr: 0.000219
+  eps: 1.44e-07
+  weight_decay: 1.28e-07
+  num_envs: 128
+- trial_id: t06
+  lr: 5.86e-05
+  eps: 7.88e-07
+  weight_decay: 7.28e-05
+  num_envs: 16
+- trial_id: t07
+  lr: 0.000753
+  eps: 1.84e-08
+  weight_decay: 0.0
+  num_envs: 32
+- trial_id: t08
+  lr: 1.2e-05
+  eps: 1.37e-08
+  weight_decay: 5.39e-06
+  num_envs: 128
