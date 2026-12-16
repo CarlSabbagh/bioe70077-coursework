@@ -515,3 +515,33 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Config: configs/reinforce_albuterol_ablation_noreplay_s105.yaml
 - Result: complete. Top-10 AUC: 0.634132. Wall clock: 127.7 s. <what you noticed>
 - Problems / what did not work: <fill in>
+
+### albuterol_main_block - 2026-12-16 (block-level note, written after the 25 runs above)
+- What: the three Albuterol main conditions, 25 logged runs, all `complete`: default
+  (10 runs, which are the reproduction of ACEGEN Table 1), tuned (10 runs, configurations
+  t07 for REINFORCE and t04 for A2C as selected from the tuning sweep), and
+  ablation_noreplay (5 REINFORCE runs with experience_replay false at default settings).
+- Why: these are the runs the hypothesis in docs/experimental_design.md section 2 is
+  tested on. Seeds 101 to 105 throughout, disjoint from the tuning seeds 201 and 202.
+- Result, five-seed means with 95% stratified bootstrap intervals over seeds
+  (10,000 resamples, computed from results/run_index.csv):
+  - default REINFORCE 0.6903 [0.6629, 0.7133]
+  - default A2C 0.6863 [0.6616, 0.7162]
+  - tuned REINFORCE 0.9187 [0.9057, 0.9323]
+  - tuned A2C 0.7139 [0.6645, 0.7634]
+  - ablation_noreplay REINFORCE 0.6151 [0.5966, 0.6324]
+- Reproduction, under the match rule in docs/reproduction_target.md: the published
+  REINFORCE cell 0.68 falls inside our interval, difference +0.0103, so that cell is
+  reproduced. The published A2C cell 0.82 does NOT fall inside our interval, difference
+  -0.1337. The published Albuterol gap of +0.14 in A2C's favour is not present here: the
+  default-condition gap is -0.0039 [-0.0384, +0.0354]. This is a failed reproduction of
+  one cell and it must be reported as such, with the candidate explanations, not buried.
+- Problems / what did not work: WALL CLOCK IN THIS BLOCK IS NOT TRUSTWORTHY.
+  reinforce_albuterol_tuned runs took a median of 5740.8 s for configuration t07, where
+  the same configuration took 290.2 s and 289.4 s in the tuning sweep, a factor of about
+  20 on identical settings. Within the block, reinforce_albuterol_tuned_s105 took 1034.5 s
+  against about 5300 to 5960 s for its four siblings, and a2c_albuterol_tuned_s104 took
+  15198.7 s and _s105 9821.6 s against about 510 s for the other three. Scores are
+  consistent with the tuning seeds, so the computation appears unaffected. Until the cause
+  is established, no timing claim in the paper may use the `tuned` rows of this block.
+  The default and ablation rows are internally consistent and may be used.
