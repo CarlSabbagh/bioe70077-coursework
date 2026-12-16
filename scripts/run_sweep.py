@@ -34,10 +34,21 @@ RUNNER = ROOT / "src" / "mine" / "run_experiment.py"
 
 
 def already_run():
+    """run_ids in the index, and those whose row is not a completed run.
+
+    A run_id is skipped once it is in the index, so the index stays append-only and
+    every run_id in it is unique. But a row that failed or was aborted is a hole, not
+    a result, and a silent skip would hide it. Those run_ids are returned separately
+    so the sweep can name them.
+    """
     if not INDEX.exists():
-        return set()
+        return set(), {}
     with INDEX.open(newline="") as f:
-        return {row["run_id"] for row in csv.DictReader(f)}
+        rows = list(csv.DictReader(f))
+    return (
+        {row["run_id"] for row in rows},
+        {row["run_id"]: row["status"] for row in rows if row["status"] != "complete"},
+    )
 
 
 def matching_configs(condition, algorithm, task):
@@ -68,11 +79,16 @@ def main():
     chosen = matching_configs(args.condition, args.algorithm, args.task)
     if not chosen:
         sys.exit("no config matches those filters")
-    done = already_run()
+    done, not_complete = already_run()
     todo = [(p, c) for p, c in chosen if c["run_id"] not in done]
 
     print(f"{len(chosen)} configs match, {len(chosen) - len(todo)} already logged, "
           f"{len(todo)} to run")
+    skipped_holes = [(c["run_id"], not_complete[c["run_id"]])
+                     for _, c in chosen if c["run_id"] in not_complete]
+    for run_id, status in skipped_holes:
+        print(f"  !!! {run_id} is in the index with status {status} and is NOT rerun. "
+              f"Remove its row by hand if it is to be run again.")
     for path, cfg in todo:
         print(f"  {cfg['run_id']:<42} {path.relative_to(ROOT)}")
     if args.list or not todo:
@@ -87,13 +103,17 @@ def main():
         result = subprocess.run([sys.executable, str(RUNNER), str(path)])
         if result.returncode:
             failures.append(cfg["run_id"])
-            print(f"!!! {cfg['run_id']} did not complete. It is logged with its status.")
+            print(f"!!! {cfg['run_id']} did not complete. If it reached the logging "
+                  f"step it is in results/run_index.csv with its status; a crash "
+                  f"before that step leaves no row. Check the index either way.")
             if not args.keep_going:
                 print("Stopping. Use --keep-going to run the rest anyway.")
                 break
 
-    print(f"\n{len(todo) - len(failures)} of {len(todo)} completed in "
-          f"{(time.time() - started) / 60:.0f} minutes")
+    attempted = number if todo else 0
+    print(f"\n{attempted - len(failures)} of {len(todo)} completed in "
+          f"{(time.time() - started) / 60:.0f} minutes "
+          f"({attempted} attempted, {len(todo) - attempted} never started)")
     if failures:
         print("did not complete: " + ", ".join(failures))
         print("Every one of them is in results/run_index.csv and needs a notebook entry.")

@@ -46,6 +46,20 @@ SMOKE_BUDGET = 256
 METRIC_NAME = "Top-10 AUC"
 
 
+def require_acegen():
+    """Fail with one readable line, not a traceback, when ACEGEN is not where we look.
+
+    The path is a default and a laptop's folders move. The version checks below are the
+    whole point of this script, so a wrong path must stop the run and say what to set.
+    """
+    if not (ACEGEN / ".git").is_dir():
+        sys.exit(
+            f"no ACEGEN git repository at {ACEGEN}\n"
+            f"Set ACEGEN_DIR to the folder it was cloned into, for example:\n"
+            f'  export ACEGEN_DIR="$HOME/acegen-open"'
+        )
+
+
 def git(folder, *args):
     return subprocess.run(
         ["git", "-C", str(folder), *args], capture_output=True, text=True, check=True
@@ -231,6 +245,7 @@ def main():
     if (ROOT / "configs") not in config_path.parents:
         sys.exit("the config must be a file in this repo's configs/ folder")
     cfg = load_config(config_path)
+    require_acegen()
     measured = measured_versions()
     check_provenance(cfg, measured)
     differences = differences_from_shipped(cfg)

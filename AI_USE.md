@@ -136,3 +136,12 @@ my own logged runs, including any run launched by an agent on my behalf.
 - Rewrote README.md against the brief's eleven-item reproduction checklist, moved the
   verifier detail into docs/verify.md, and pinned requirements.txt to the library versions
   that results/run_index.csv records for every logged run.
+- Fixed three reporting faults in scripts/run_sweep.py and one in
+  src/mine/run_experiment.py, after a run failed on my machine and the sweep reported
+  "5 of 6 completed" when only one run had been attempted. The sweep now reports how many
+  runs it attempted and how many never started, no longer asserts that a crashed run was
+  logged (a crash before the logging step leaves no row), and names any run_id it skips
+  whose index row is not `complete`, so a failed run cannot be silently treated as done.
+  run_experiment.py now fails with one readable line when ACEGEN is not at ACEGEN_DIR
+  instead of raising a traceback. I found the fault by reading the output; Claude wrote
+  the fixes.
