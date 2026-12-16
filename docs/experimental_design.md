@@ -541,6 +541,30 @@ and the unidentified ACEGEN commit behind the 2024 numbers, none of which can be
 on this machine. Either outcome is reportable; only the second leaves the shortfall
 unexplained, and it would then be reported as unexplained.
 
+**How repeatability is evidenced (added 16 December 2026).** The sentence above, that
+repeatability is reported as a check rather than as a score comparison, was asserted and
+not evidenced: the setup work that established it in December produced no run_id, and
+under CLAUDE.md a number or a claim that does not trace to the index cannot be reported.
+Condition `repeat_check` supplies the evidence. It is six runs at seed 901, outside every
+other reserved seed, in three pairs, each pair being the same seed run twice under two
+run_ids:
+
+1. REINFORCE with the seeding fix, expected to produce identical molecules.
+2. A2C with prefetching off, as every main run was made, expected to produce identical
+   molecules.
+3. A2C with ACEGEN's prefetching on, the negative control, expected to produce DIFFERENT
+   molecules.
+
+The third pair is what makes the first two informative. Without it, two identical runs
+show only that this particular pair agreed; with it, the check shows that the comparison
+is capable of detecting a difference and that it detects one exactly where the mechanism
+predicts. The pairs are compared molecule by molecule, in generation order, by
+scripts/check_repeatability.py, which reports the number of agreeing positions and the
+position of the first difference. Scores are not compared: two runs at the same seed that
+diverge are two draws from one distribution, so a score difference between them would be
+chance and would evidence nothing. These six runs are a check and never appear in any
+score table.
+
 ### 12.5 The A2C shortfall: what remains, and why none of it is testable here
 
 Added 16 December 2026, after the `diag_prefetch` diagnostic closed section 12.4's

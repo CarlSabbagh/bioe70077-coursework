@@ -320,7 +320,49 @@ def main():
         )
         written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
 
-    total = 64 + 20 + 2 * len(REPORTED_SEEDS) + 2
+    # 6. The repeatability check. Section 12.4 says repeatability is reported as a
+    #    check, same seed and same molecules, and nothing in the run index evidences it.
+    #    Each pair is the SAME seed run twice under two run_ids.
+    REPEAT_SEED = 901  # outside the reported (101-105), tuning (201-202) and pilot (900)
+    repeat_pairs = [
+        ("reinforce", "off", "the seed is applied at all, which ACEGEN's reinforce.py "
+                             "does not do"),
+        ("a2c", "off", "prefetching is off, which is how every main run was made"),
+        ("a2c", "shipped", "prefetching is on, the negative control: these two runs are "
+                           "expected to DIFFER"),
+    ]
+    for algorithm, prefetch, what in repeat_pairs:
+        for repeat in (1, 2):
+            tag = "repeat" if prefetch == "off" else "repeatprefetch"
+            run_id = f"{algorithm}_albuterol_{tag}{repeat}_s{REPEAT_SEED}"
+            text = config_text(
+                comment=[
+                    "Repeatability CHECK, not a result and never in any score table.",
+                    "",
+                    f"One of a pair of {algorithm} runs at the same seed ({REPEAT_SEED}), run",
+                    f"under two run_ids. The pair demonstrates that {what}.",
+                    "",
+                    "The two runs of a pair are compared molecule by molecule with",
+                    "scripts/check_repeatability.py. A score difference between them is NOT",
+                    "the measurement: identical molecule sequences are. Comparing scores",
+                    "would be comparing two draws from the same distribution and would buy",
+                    "nothing. See docs/experimental_design.md section 12.4.",
+                    "",
+                    f"Seed {REPEAT_SEED} is outside the reported seeds (101 to 105), the",
+                    "tuning seeds (201 and 202) and the pilot seed (900), so a check run",
+                    "cannot be mistaken for, or reused as, any of them.",
+                ],
+                run_id=run_id, condition="repeat_check", algorithm=algorithm,
+                task="albuterol",
+                acegen=acegen_block(algorithm, "albuterol", REPEAT_SEED),
+                budget={"total_smiles": BUDGET, "tuning_trials": None,
+                        "tuned_hyperparameters": None, "per_trial_budget": None,
+                        "sampler": "", "sampler_seed": None},
+                extra={"prefetch": prefetch} if algorithm == "a2c" else None,
+            )
+            written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
+
+    total = 64 + 20 + 2 * len(REPORTED_SEEDS) + 2 + 6
     print(f"{written} config files written, {total - written} already present and left alone")
     return 0
 
