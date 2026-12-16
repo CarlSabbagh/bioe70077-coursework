@@ -340,3 +340,178 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Config: configs/tuning/a2c_albuterol_tune_t08_s202.yaml
 - Result: complete. Top-10 AUC: 0.514538. Wall clock: 525.3 s. <what you noticed>
 - Problems / what did not work: <fill in>
+
+### a2c_albuterol_default_s101 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_default_s101.yaml
+- Result: complete. Top-10 AUC: 0.654971. Wall clock: 823.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_default_s102 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_default_s102.yaml
+- Result: complete. Top-10 AUC: 0.742010. Wall clock: 821.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_default_s103 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_default_s103.yaml
+- Result: complete. Top-10 AUC: 0.660223. Wall clock: 857.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_default_s104 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_default_s104.yaml
+- Result: complete. Top-10 AUC: 0.697036. Wall clock: 866.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_default_s105 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_default_s105.yaml
+- Result: complete. Top-10 AUC: 0.677442. Wall clock: 855.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_default_s101 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_default_s101.yaml
+- Result: complete. Top-10 AUC: 0.642540. Wall clock: 167.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_default_s102 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_default_s102.yaml
+- Result: complete. Top-10 AUC: 0.713861. Wall clock: 157.3 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_default_s103 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_default_s103.yaml
+- Result: complete. Top-10 AUC: 0.704742. Wall clock: 158.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_default_s104 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_default_s104.yaml
+- Result: complete. Top-10 AUC: 0.717093. Wall clock: 154.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_default_s105 - 2026-12-15
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_default_s105.yaml
+- Result: complete. Top-10 AUC: 0.673121. Wall clock: 158.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tuned_s101 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_tuned_s101.yaml
+- Result: complete. Top-10 AUC: 0.714207. Wall clock: 508.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tuned_s102 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_tuned_s102.yaml
+- Result: complete. Top-10 AUC: 0.643647. Wall clock: 513.3 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tuned_s103 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_tuned_s103.yaml
+- Result: complete. Top-10 AUC: 0.793299. Wall clock: 513.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tuned_s104 - 2026-12-15
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_tuned_s104.yaml
+- Result: complete. Top-10 AUC: 0.660390. Wall clock: 15198.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_tuned_s105 - 2026-12-16
+- What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_tuned_s105.yaml
+- Result: complete. Top-10 AUC: 0.758025. Wall clock: 9821.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tuned_s101 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_tuned_s101.yaml
+- Result: complete. Top-10 AUC: 0.942997. Wall clock: 5740.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tuned_s102 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_tuned_s102.yaml
+- Result: complete. Top-10 AUC: 0.913419. Wall clock: 5962.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tuned_s103 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_tuned_s103.yaml
+- Result: complete. Top-10 AUC: 0.906567. Wall clock: 5293.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tuned_s104 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_tuned_s104.yaml
+- Result: complete. Top-10 AUC: 0.901033. Wall clock: 5835.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_tuned_s105 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_tuned_s105.yaml
+- Result: complete. Top-10 AUC: 0.929593. Wall clock: 1034.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_ablation_noreplay_s101 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_s101.yaml
+- Result: complete. Top-10 AUC: 0.607228. Wall clock: 130.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_ablation_noreplay_s102 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_s102.yaml
+- Result: complete. Top-10 AUC: 0.639825. Wall clock: 125.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_ablation_noreplay_s103 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_s103.yaml
+- Result: complete. Top-10 AUC: 0.580567. Wall clock: 125.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_ablation_noreplay_s104 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_s104.yaml
+- Result: complete. Top-10 AUC: 0.613838. Wall clock: 125.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_ablation_noreplay_s105 - 2026-12-16
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_s105.yaml
+- Result: complete. Top-10 AUC: 0.634132. Wall clock: 127.7 s. <what you noticed>
+- Problems / what did not work: <fill in>

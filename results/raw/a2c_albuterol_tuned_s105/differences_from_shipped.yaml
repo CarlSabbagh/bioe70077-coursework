@@ -1,0 +1,18 @@
+eps:
+  shipped: 1.0e-06
+  this_run: 3.28e-07
+lr:
+  shipped: 0.0001
+  this_run: 0.000327
+mini_batch_size:
+  shipped: 16
+  this_run: 64
+num_envs:
+  shipped: 16
+  this_run: 64
+seed:
+  shipped: 101
+  this_run: 105
+weight_decay:
+  shipped: 0.0
+  this_run: 6.89e-07
