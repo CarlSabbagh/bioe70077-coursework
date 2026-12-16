@@ -126,3 +126,13 @@ my own logged runs, including any run launched by an agent on my behalf.
   comparison script was tested on synthetic pairs before it ran on any of my data; the
   runs themselves are mine.
 
+- Drafted paper/paper.md: the fifteen required elements in the brief's order. Every number
+  in it was read from results/run_index.csv and traces to a run_id. The sections that
+  require my own judgement or my own retrieved citations (Related Work, the Methodology
+  problem formulation, the Discussion, the Conclusion, the References) are deliberately
+  left empty and marked with what blocks them, because drafting them from a model's memory
+  would breach the AI-use terms I set for this project. The Abstract is a placeholder and
+  will be rewritten last, from the final numbers.
+- Rewrote README.md against the brief's eleven-item reproduction checklist, moved the
+  verifier detail into docs/verify.md, and pinned requirements.txt to the library versions
+  that results/run_index.csv records for every logged run.

@@ -1,7 +1,28 @@
-# Pin exact versions before submitting. Generate with: pip freeze > requirements.txt
-# Minimum set for this project:
-# acegen (from source, see README)
-# molscore
-# rdkit
-# rliable
-# optuna
+# BIOE70077 coursework: software environment
+#
+# These are the versions recorded in results/run_index.csv for every one of the
+# 64 logged Albuterol runs. They are the versions the reported numbers were
+# produced with, not a wish list.
+#
+# Python 3.11.15
+#
+# ACEGEN is installed from source, not from this file. See README.md.
+#   acegen 1.1, commit 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
+#   https://github.com/Acellera/acegen-open
+#
+torch==2.11.0
+torchrl==0.11.1
+tensordict==0.11.0
+rdkit==2026.9.1
+#
+# Also required, versions not recorded per run because they do not enter the
+# training loop. Pin these from the submission machine before submitting:
+#   molscore   (sets the Albuterol reference molecule and the scoring threshold)
+#   rliable    (stratified bootstrap confidence intervals)
+#   pyyaml     (config loading in src/mine/run_experiment.py)
+#   pandas     (run index and analysis)
+#
+# A complete freeze must be generated on the machine the runs were performed on:
+#   ~/Desktop/acegen-open/.venv/bin/python -m pip freeze > requirements-frozen.txt
+# This file records the versions that the run index attests to; the freeze
+# records everything else in the environment.

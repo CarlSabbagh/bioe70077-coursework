@@ -1,84 +1,269 @@
-# BIOE70077 Coursework
+# Matched hyperparameter tuning of REINFORCE and A2C on the MolOpt benchmark
 
-Equal-tuning comparison of REINFORCE and A2C on the MolOpt benchmark, built on ACEGEN.
+Supplementary code and data for the BIOE70077 research paper. Carl Sabbagh, Imperial
+College London.
 
-Source paper: Bou et al., ACEGEN, J. Chem. Inf. Model. 2024.
-Upstream repository: https://github.com/Acellera/acegen-open (MIT)
-Version built from: 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
+This README is written for someone reproducing the work. Developer rules for this
+repository are in `CLAUDE.md`; what the verifier checks is in `docs/verify.md`.
 
-## Start here
+## 1. The coursework task
 
-1. Read CLAUDE.md. It holds the standing rules and Claude Code follows it automatically.
-2. Clone ACEGEN somewhere OUTSIDE this repo. Record its commit hash in CLAUDE.md and
-   in README.md above.
-3. Fill in docs/experimental_design.md BEFORE running main experiments. The support
-   site's Stage 3 lists this as a done-when item and verify.py enforces it.
-4. Copy configs/TEMPLATE_config.yaml for each run. Never use one-off CLI flags.
-5. Run `python scripts/verify.py` before every commit.
+ACEGEN's published MolOpt results rank reinforcement learning algorithms for generative
+molecular design, with each algorithm run at its own shipped configuration. Those
+configurations are not matched. At the commit this work builds from, REINFORCE collects
+128 molecules per batch and A2C 16, and the two differ further in Adam's epsilon, in
+weight decay, and in whether experience replay is used at all.
 
-## Layout
+The task is to ask whether the published Top-10 area under the curve advantage of A2C
+over REINFORCE survives when both algorithms receive an identical tuning budget over the
+four hyperparameters their implementations share. The hypothesis is stated once, in
+`docs/experimental_design.md` section 2, and is not restated anywhere else in this
+repository.
 
-    configs/        one YAML per run. TEMPLATE_config.yaml is the pattern.
-    src/mine/       code I wrote. ACEGEN is never edited in place.
-    scripts/        figure generation and verify.py
+## 2. Source paper, repository and version
+
+- Source paper: Bou et al., "ACEGEN: Reinforcement Learning of Generative Chemical
+  Agents for Drug Discovery", *Journal of Chemical Information and Modeling*, 2024.
+- Upstream repository: https://github.com/Acellera/acegen-open, MIT licence.
+- **Version built from: commit `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`.** Every run
+  records this hash in `results/run_index.csv`, and `src/mine/run_experiment.py` refuses
+  to start if the installed ACEGEN tree does not match it or has been edited.
+
+The benchmark objectives are provided by MolScore, and the Top-10 AUC metric is computed
+by `moleval`, both of which ACEGEN installs as dependencies.
+
+## 3. What is ours and what is inherited
+
+**Inherited, and never edited in place.** ACEGEN's `reinforce.py`, `a2c.py`, their
+shipped configuration files, the pretrained GRU prior, MolScore's objectives and
+`moleval`'s metric. ACEGEN is installed outside this repository and is not redistributed
+here.
+
+**Ours, confined to `src/mine/` and `scripts/`.**
+
+| File | What it does |
+|---|---|
+| `src/mine/run_experiment.py` | Runs one experiment from one committed config, checks the installed ACEGEN tree and the recorded versions, computes Top-10 AUC, appends one row to the run index and one dated stub to the lab notebook |
+| `src/mine/seeded_acegen.py` | Starts an ACEGEN script with the seed applied and, by default, without buffer prefetching, so a run repeats from its seed. Patches nothing on disk |
+| `scripts/make_configs.py` | Generates all 102 committed configuration files from the protocol, including the single recorded tuning draw |
+| `scripts/run_sweep.py` | Feeds configs to `run_experiment.py`, skips anything already logged, resumable |
+| `scripts/select_tuned_config.py` | Applies the selection rule to logged tuning trials, prints the spread, writes the selected configs, refuses on a partial sweep |
+| `scripts/check_repeatability.py` | Compares each same-seed pair molecule by molecule and reports the first disagreement |
+| `scripts/verify.py` | Checks the run index, the configs, the budgets and the figures before a commit |
+
+The two modifications to ACEGEN's behaviour, both applied through the wrapper rather
+than by editing ACEGEN, are declared in `docs/experimental_design.md` section 12.4 and in
+the paper's Methodology: the seed is applied for REINFORCE, which ACEGEN's script does
+not do at this commit, and A2C's buffer is built without prefetching, which makes
+same-seed runs repeat. The second has a declared consequence: with prefetching, A2C
+trains twice on the first batch; without it, every batch is used once.
+
+## 4. Installation and exact package versions
+
+ACEGEN is installed outside this repository and this repository is run with ACEGEN's own
+interpreter.
+
+```
+git clone https://github.com/Acellera/acegen-open ~/acegen-open
+cd ~/acegen-open
+git checkout 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
+uv sync                      # ACEGEN commits a uv.lock; use it
+```
+
+Then clone this repository anywhere and run everything with that interpreter:
+
+```
+git clone https://github.com/CarlSabbagh/bioe70077-coursework
+cd bioe70077-coursework
+~/acegen-open/.venv/bin/python scripts/verify.py
+```
+
+The exact versions recorded for every run reported in the paper are in
+`requirements.txt` and in every row of `results/run_index.csv`:
+
+| Package | Version |
+|---|---|
+| Python | 3.11.15 |
+| torch | 2.11.0 |
+| torchrl | 0.11.1 |
+| tensordict | 0.11.0 |
+| rdkit | 2026.9.1 |
+| acegen | 1.1 at commit `1d3fb419...` |
+
+`run_experiment.py` compares the installed versions with the versions written in the
+config and refuses to run if they differ, so a run cannot silently be made with a
+different stack from the one it claims.
+
+On macOS there is no bare `python` on the path. Every command in this README therefore
+names the interpreter explicitly.
+
+## 5. Data and environment setup
+
+No dataset is downloaded or stored. The generator starts from the pretrained GRU prior
+that ships with ACEGEN, and every molecule evaluated is generated during the run and
+scored by MolScore. Nothing external needs to be fetched and no link to external storage
+is required.
+
+Two objectives are used, both from the MolOpt benchmark: `MolOpt:Albuterol_similarity`
+and `MolOpt:JNK3`. **JNK3 cannot be run on Apple silicon**, because its scoring model
+requires packages with no build for that platform; it requires a Linux machine. The
+Albuterol objective runs on either.
+
+## 6. Commands to run the baseline and the experiment
+
+Every run is defined by a committed configuration file in `configs/`, one file per run,
+each naming its seed and every hyperparameter. No experiment is ever run from one-off
+command-line flags. Let `PY=~/acegen-open/.venv/bin/python`.
+
+**The baseline, which is also the reproduction of the published result.** Five seeds,
+101 to 105, per algorithm, at ACEGEN's shipped settings:
+
+```
+$PY scripts/run_sweep.py --condition default --task albuterol
+```
+
+**The tuning sweep.** Eight configurations per arm, drawn once under sampler seed 7 and
+recorded in `configs/tuning/draw_seed7.yaml`, each at tuning seeds 201 and 202, which are
+disjoint from the reported seeds:
+
+```
+$PY scripts/run_sweep.py --condition tuning --algorithm reinforce --task albuterol
+$PY scripts/run_sweep.py --condition tuning --algorithm a2c       --task albuterol
+$PY scripts/select_tuned_config.py --algorithm reinforce --task albuterol --write
+$PY scripts/select_tuned_config.py --algorithm a2c       --task albuterol --write
+```
+
+**The tuned condition**, five seeds per arm at the selected configurations:
+
+```
+$PY scripts/run_sweep.py --condition tuned --task albuterol
+```
+
+**The declared ablation and diagnostic**, each changing exactly one thing from its
+reference condition:
+
+```
+$PY scripts/run_sweep.py --condition ablation_noreplay --task albuterol
+$PY scripts/run_sweep.py --condition diag_prefetch --algorithm a2c --task albuterol
+```
+
+**The repeatability check**, three same-seed pairs at seed 901, the third being a
+negative control that is expected to differ:
+
+```
+$PY scripts/run_sweep.py --condition repeat_check --task albuterol
+$PY scripts/check_repeatability.py
+```
+
+Add `--list` to any `run_sweep.py` command to see what it would run without running it.
+Every command is resumable: a run already in the index is skipped.
+
+## 7. Expected runtime and the hardware it was measured on
+
+Measured on an Apple M4 with 16 GB of memory under macOS 15.6, trained on the CPU, from
+the wall-clock column of `results/run_index.csv`.
+
+| Block | Runs | Median per run | Block total |
+|---|---|---|---|
+| REINFORCE default | 5 | 158 s | 0.22 h |
+| A2C default | 5 | 855 s | 1.17 h |
+| REINFORCE tuning | 16 | 275 s | 1.45 h |
+| A2C tuning | 16 | 598 s | 2.90 h |
+| REINFORCE ablation | 5 | 126 s | 0.18 h |
+| A2C diagnostic | 5 | 830 s | 1.15 h |
+| REINFORCE tuned | 5 | 5741 s | 6.63 h |
+| A2C tuned | 5 | 514 s | 7.38 h |
+| Albuterol total, 64 logged runs | | | 21.35 h |
+
+A2C takes longer than REINFORCE for the same molecule budget because ACEGEN ships it at
+16 molecules per batch against REINFORCE's 128, so an equal molecule budget is not an
+equal wall clock.
+
+The tuned block is anomalous and is excluded from per-run timing claims: the same
+configuration took 290 s per run in the tuning sweep and a median of 5741 s per run in
+the tuned block. The scores in that block agree with the same configurations at the
+tuning seeds. The cause is not established and is recorded as unknown in
+`docs/experimental_design.md` section 8 and in `docs/lab_notebook.md`.
+
+## 8. Regenerating every figure and table
+
+<!-- OUTSTANDING. figures/ currently holds only a .gitkeep and no figure script exists.
+This item cannot be written honestly until the figure scripts are in scripts/ and have
+been run. The brief treats a step the README does not explain as not reproducible, so
+this section is a submission blocker, not a nicety. -->
+
+Not yet written. The figure and table scripts do not exist. Until they do, every number
+in the paper can be recomputed from `results/run_index.csv`, and every run's raw output
+is under `results/raw/<run_id>/`.
+
+## 9. Known limitations
+
+- The comparison establishes parity over the four hyperparameters both implementations
+  share, not over the full space each exposes. Six of A2C's hyperparameters have no
+  counterpart in REINFORCE's implementation and stay at their shipped values.
+- The two algorithms differ as shipped by more than a learned baseline, including
+  REINFORCE's experience replay, for which A2C's implementation has no branch at all.
+  The replay ablation measures the size of that confound rather than leaving it
+  unquantified.
+- One of the two published Albuterol cells did not reproduce on this hardware and the
+  reason is not established. The candidates are bounded in
+  `docs/experimental_design.md` section 12.5 and none of the remaining ones can be
+  tested on the hardware available.
+- Eight configurations over four dimensions is a thin search, and every configuration
+  varies all four at once, so no claim about any single hyperparameter can be made from
+  it.
+- All runs were executed on one machine in one software environment.
+- At the time of writing, no JNK3 run exists, so the control half of the study is not
+  present.
+
+## 10. Generative AI and collaboration
+
+Generative AI was used throughout this work and is disclosed in full in `AI_USE.md`,
+which records for each tool its name and version, its publisher, its URL and the part of
+the work it contributed to, and which is appended to as tools are used rather than
+written at the end.
+
+Every experimental result reported in the paper comes from a run performed by the author
+and is traceable to a raw result and a run identifier in `results/run_index.csv`.
+
+This is individual coursework and there is no collaboration to declare.
+
+## 11. Citation and licence for reused material
+
+- ACEGEN, Acellera, https://github.com/Acellera/acegen-open, MIT licence. Used unchanged
+  at commit `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`, obtained separately and not
+  redistributed here. Cited as Bou et al., *J. Chem. Inf. Model.*, 2024.
+- MolScore and `moleval`, installed as ACEGEN dependencies, used for the benchmark
+  objectives and the Top-10 AUC metric.
+- The confidence-interval methodology follows Agarwal et al. and the `rliable` library,
+  https://github.com/google-research/rliable.
+- The pretrained GRU prior ships with ACEGEN and is used unchanged.
+
+<!-- OUTSTANDING FOR CS: this repository has no LICENCE file of its own. One is needed
+for the "note of licence and attribution" the supplementary folder requires, and the
+choice of licence for your own code is yours. -->
+
+## Repository layout
+
+    configs/        one YAML per run, 102 files. TEMPLATE_config.yaml is the pattern
+    src/mine/       our code. ACEGEN is never edited in place
+    scripts/        sweeps, selection, repeatability, verification, figures
     results/
       run_index.csv one row per run, including failed ones
-      raw/<run_id>/ raw outputs and logs
+      raw/<run_id>/ raw outputs and full logs
     figures/        vector only, PDF or SVG, each generated by a script
     paper/          the manuscript
     docs/
-      experimental_design.md   written before the experiments
-      lab_notebook.md          dated entries, including what did not work
-      readme_checklist.md      the eleven items the brief requires in the README
+      experimental_design.md  written and committed before the experiments
+      reproduction_target.md  the reproduction claim and its match rule
+      lab_notebook.md         dated entries, including what did not work
+      readme_checklist.md     the eleven items the brief requires here
+      verify.md               what scripts/verify.py checks
     AI_USE.md       disclosure log, appended as tools are used
-
-## What verify.py checks
-
-- The run index parses and has no duplicate run_ids
-- Every run has a raw output directory and an existing config file
-- Every run records seed, algorithm, task, condition, budget, status, hardware,
-  wall clock, metric_name and metric_value, the software stack CLAUDE.md names
-  (torch, torchrl, tensordict, rdkit, python, acegen_version) and the ACEGEN
-  commit. trial_id and budget_difference are columns but may be blank: trial_id
-  is empty for main runs, and budget_difference is empty whenever budgets match
-- metric_value is required only of a run that scored. A run whose status says it
-  did not finish (failed, error, crashed, killed, oom, timeout, aborted,
-  inconclusive) may leave it blank, so a failed run can be logged honestly
-  rather than carrying an invented number. status itself must be one of those
-  or one of ok, complete, completed, success, done: an unrecognised status is
-  treated as a scoring run, so a typo cannot excuse a missing metric_value
-- The index header carries every column, optional ones included, so a dropped
-  column is caught before any run is logged
-- Both sides of the task pair have runs. Albuterol is the test, JNK3 the control
-- Budgets match within a group, or the difference is declared in
-  budget_difference. Main runs and tuning trials are checked apart, since the
-  training budget and the per-trial budget are different quantities. A declared
-  difference passes with a note reminding you it has to reach the paper
-- The experimental design was written before runs were logged
-- The ACEGEN commit hash is recorded: every tracked text file is scanned for the
-  placeholder, and each file still carrying it is named. Outside a git checkout, as
-  in the supplementary zip, it walks the tree instead and says so
-- requirements.txt pins at least one exact version. Unpinned entries are listed as a
-  note, since the brief asks the submission README for exact package versions
-- No bitmap figures, and every figure has a generating script
-
-It exits non-zero until two things are done: the ACEGEN commit hash replaces the
-placeholder everywhere it appears, and requirements.txt carries at least one exact
-pin. Both failures are intentional markers of work outstanding. The commit is a
-mandatory item under Criterion 2.
-
-The pin check is a floor, not a guarantee. It fails only when nothing is pinned, so a
-single pinned line clears it while bare names remain unpinned. Item 4 of the eleven
-the brief requires in the README asks for exact versions throughout, so a green
-verifier does not mean that item is met. See docs/readme_checklist.md.
-
-## Not in this repo
-
-The paper's prose, Related Work, citations and criteria audits live in the Claude
-Project. If a task produces or changes a sentence, it belongs there, not here.
+    CLAUDE.md       standing rules for this repository
 
 ## Submission
 
-Repository linked on the paper's first page, accessible without login from the
-deadline until marks return. The paper itself stays out of the public repository until
-marked. The submitted commit, tag or release is named in the paper.
+The repository is linked on the paper's first page and must be accessible without a
+login from the deadline until marks return. The paper itself stays out of the public
+repository until marked. The submitted commit, tag or release is named in the paper.
