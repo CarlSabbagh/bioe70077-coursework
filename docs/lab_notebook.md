@@ -545,3 +545,38 @@ Required by the brief. Write the entry on the day, not afterwards.
   consistent with the tuning seeds, so the computation appears unaffected. Until the cause
   is established, no timing claim in the paper may use the `tuned` rows of this block.
   The default and ablation rows are internally consistent and may be used.
+
+### a2c_albuterol_diag_prefetch_s101 - 2026-12-16
+- What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_diag_prefetch_s101.yaml
+- Result: complete. Top-10 AUC: 0.756778. Wall clock: 849.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_diag_prefetch_s102 - 2026-12-16
+- What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_diag_prefetch_s102.yaml
+- Result: complete. Top-10 AUC: 0.668012. Wall clock: 820.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_diag_prefetch_s103 - 2026-12-16
+- What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_diag_prefetch_s103.yaml
+- Result: complete. Top-10 AUC: 0.788168. Wall clock: 854.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_diag_prefetch_s104 - 2026-12-16
+- What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_diag_prefetch_s104.yaml
+- Result: complete. Top-10 AUC: 0.651199. Wall clock: 829.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_diag_prefetch_s105 - 2026-12-16
+- What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_diag_prefetch_s105.yaml
+- Result: complete. Top-10 AUC: 0.713147. Wall clock: 780.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
