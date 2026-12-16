@@ -580,3 +580,39 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Config: configs/a2c_albuterol_diag_prefetch_s105.yaml
 - Result: complete. Top-10 AUC: 0.713147. Wall clock: 780.0 s. <what you noticed>
 - Problems / what did not work: <fill in>
+
+### a2c_albuterol_diag_prefetch - 2026-12-16 (block-level note for the five diagnostic runs)
+- What: five A2C runs on Albuterol at default settings with ACEGEN's own prefetching left
+  on (`prefetch: shipped`), seeds 101 to 105. Condition `diag_prefetch`. Declared in
+  docs/experimental_design.md section 12.4 before any of it was run.
+- Why: our default A2C five-seed mean is 0.6863 against the published 0.82, a shortfall of
+  0.1337 that the seed-900 pilot's 0.6814 shows to be systematic. Our reproducibility fix,
+  which turns prefetching off, is the one deliberate departure from ACEGEN's own A2C
+  training loop and therefore the only candidate testable on this hardware. Everything
+  else in these runs equals default A2C, so exactly one thing changes.
+- Result, five-seed means with 95% stratified bootstrap intervals over seeds (10,000
+  resamples, computed from results/run_index.csv):
+  - diag_prefetch 0.7155 [0.6703, 0.7606], sd 0.0578, range 0.6512 to 0.7882
+  - default A2C   0.6863 [0.6616, 0.7162], sd 0.0352, range 0.6550 to 0.7420
+  - difference diag_prefetch minus default = +0.0291, 95% CI -0.0235 to +0.0816, which
+    does not exclude zero.
+  - Against the published cell: ours 0.7155, difference -0.1045, published mean still
+    outside our interval. Taking the point estimate at face value, restoring prefetching
+    closes 21.8% of the 0.1337 shortfall.
+- Reading, fixed in section 12.4 before the runs: the diagnostic mean did not rise into
+  the published interval, so our reproducibility fix is not the explanation. It moved the
+  mean 0.029 in the predicted direction with an interval that includes zero, and even its
+  point estimate accounts for about a fifth of the shortfall. The remaining candidates are
+  the hardware (CPU rather than GPU), the MolScore and library versions, and the
+  unidentified ACEGEN commit behind the 2024 numbers, none of which can be tested on this
+  machine. The shortfall is therefore reported as not explained by anything testable here.
+- Consistency check that supports the mechanism being real but small: the spread rises
+  from sd 0.0352 to sd 0.0578 when prefetching is restored, which is what removing
+  repeatability should do. These five runs are not repeatable from their seeds, by
+  construction, as section 12.4 states.
+- Also: with ACEGEN's own A2C loop restored, A2C minus REINFORCE at default settings is
+  +0.0252, 95% CI -0.0258 to +0.0767, against the published +0.14. The published gap is
+  absent whichever way the prefetching is set.
+- Problems / what did not work: none. Wall clock in this block is clean and usable,
+  median 829.5 s, range 780.0 to 854.9 s, comparable with the 855.4 s median of the
+  default A2C block, so the two conditions cost the same.
