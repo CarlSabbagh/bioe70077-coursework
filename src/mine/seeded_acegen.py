@@ -15,7 +15,12 @@ config are untouched. One side effect for A2C at its shipped settings: prefetchi
 trained twice on the first batch of molecules, and without it every batch is used once.
 REINFORCE does not prefetch, so only the seed changes there.
 
-Usage: python seeded_acegen.py <seed> <ACEGEN script> [arguments for that script]
+With --keep-prefetch the buffer is left exactly as ACEGEN builds it, prefetch=4 and
+all, and only the seed is set. Runs are then NOT repeatable from the seed, which is the
+point: it is how ACEGEN's own published version behaves, and the diag_prefetch condition
+uses it to measure what the prefetching change is worth. Never use it for a main run.
+
+Usage: python seeded_acegen.py [--keep-prefetch] <seed> <ACEGEN script> [script args]
 """
 
 import runpy
@@ -31,8 +36,13 @@ class RepeatableReplayBuffer(torchrl.data.TensorDictReplayBuffer):
 
 
 if __name__ == "__main__":
-    seed, script = int(sys.argv[1]), sys.argv[2]
-    sys.argv = sys.argv[2:]
-    torchrl.data.TensorDictReplayBuffer = RepeatableReplayBuffer
+    argv = sys.argv[1:]
+    keep_prefetch = argv and argv[0] == "--keep-prefetch"
+    if keep_prefetch:
+        argv = argv[1:]
+    seed, script = int(argv[0]), argv[1]
+    sys.argv = argv[1:]
+    if not keep_prefetch:
+        torchrl.data.TensorDictReplayBuffer = RepeatableReplayBuffer
     set_seed(seed)
     runpy.run_path(script, run_name="__main__")

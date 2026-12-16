@@ -96,6 +96,8 @@ def load_config(path):
         sys.exit("task and acegen.molscore_task differ")
     if cfg["budget"]["total_smiles"] != cfg["acegen"]["total_smiles"]:
         sys.exit("budget.total_smiles and acegen.total_smiles differ")
+    if cfg.get("prefetch", "off") not in ("off", "shipped"):
+        sys.exit("prefetch must be off (repeatable) or shipped (ACEGEN's own prefetch=4)")
     blank = [k for k, v in cfg["acegen"].items() if v is None or v == ""]
     if blank:
         sys.exit(f"acegen settings left blank: {', '.join(blank)}")
@@ -130,9 +132,14 @@ def differences_from_shipped(cfg):
 
 def run_acegen(cfg, run_dir):
     """Run ACEGEN's own script. Returns (status, wall-clock seconds)."""
+    wrapper = [str(ROOT / "src/mine/seeded_acegen.py")]
+    if cfg.get("prefetch", "off") == "shipped":
+        # Leave ACEGEN's replay buffer exactly as it builds it. Not repeatable from the
+        # seed, and never for a main run: see docs/experimental_design.md section 12.4.
+        wrapper.append("--keep-prefetch")
     command = [
         sys.executable,
-        str(ROOT / "src/mine/seeded_acegen.py"), str(cfg["acegen"]["seed"]),
+        *wrapper, str(cfg["acegen"]["seed"]),
         str(ACEGEN / "scripts" / cfg["algorithm"] / f"{cfg['algorithm']}.py"),
         "--config-name", "config_denovo",
         *(f"{key}={value}" for key, value in cfg["acegen"].items()),

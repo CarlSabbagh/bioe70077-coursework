@@ -98,3 +98,18 @@ If none, state "No collaboration.">
 
 I confirm that the submitted work is my own and that every reported result comes from
 my own logged runs, including any run launched by an agent on my behalf.
+
+## 16 December 2026, Claude (Anthropic), via Claude Code in the project thread
+
+- Computed the five-seed means and the 95% stratified bootstrap intervals (10,000
+  resamples over seeds) for the three Albuterol main conditions from
+  results/run_index.csv, and the reproduction check against ACEGEN Table 1. The runs
+  themselves are mine and the index is mine; the arithmetic over them was Claude's, in
+  the Claude Science compute tools, and is reproducible from scripts in this repository.
+- Drafted the block-level lab notebook entry for those 25 runs. The per-run notes are
+  mine.
+- Added the --keep-prefetch switch to src/mine/seeded_acegen.py, the matching `prefetch`
+  key to src/mine/run_experiment.py, the diag_prefetch section to scripts/make_configs.py
+  and the five configs it generates, and the section 12.4 addendum that declares the
+  diagnostic and fixes how its outcome is read before the runs. I asked for this work and
+  I run the experiments.

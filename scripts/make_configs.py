@@ -140,11 +140,13 @@ def header(lines):
     return "".join(f"# {line}\n" if line else "#\n" for line in lines)
 
 
-def config_text(comment, run_id, condition, algorithm, task, acegen, budget, trial_id=None):
+def config_text(comment, run_id, condition, algorithm, task, acegen, budget,
+                trial_id=None, extra=None):
     body = {"run_id": run_id, "condition": condition, "algorithm": algorithm,
             "task": TASKS[task]}
     if trial_id:
         body["trial_id"] = trial_id
+    body.update(extra or {})
     return (
         header(comment)
         + "\n"
@@ -288,7 +290,37 @@ def main():
         )
         written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
 
-    total = 64 + 20 + len(REPORTED_SEEDS) + 2
+    # 5. The declared diagnostic: A2C at default settings with ACEGEN's own prefetching
+    #    left on. Tests whether the first-batch deviation explains the A2C shortfall.
+    for seed in REPORTED_SEEDS:
+        run_id = f"a2c_albuterol_diag_prefetch_s{seed}"
+        text = config_text(
+            comment=[
+                "Declared DIAGNOSTIC, not a main condition and never in the headline table.",
+                "",
+                "Our A2C default five-seed mean is 0.6863 against ACEGEN's published 0.82, a",
+                "shortfall of 0.134 that is systematic rather than noisy. The leading candidate",
+                "is our own reproducibility fix: ACEGEN builds A2C's buffer with prefetch=4, so",
+                "its published version trains TWICE on the first batch of molecules, and ours,",
+                "with prefetching off, trains on it once. This condition changes exactly that",
+                "one thing back and measures what it is worth.",
+                "",
+                "These runs are NOT repeatable from their seed. Prefetching is the reason the",
+                "seed does not fix the run, which is why it is off everywhere else. That is a",
+                "property of the thing being measured, not a fault in the measurement, and it",
+                "is why this condition is reported as a diagnostic with its own spread.",
+                "See docs/experimental_design.md section 12.4.",
+            ],
+            run_id=run_id, condition="diag_prefetch", algorithm="a2c", task="albuterol",
+            acegen=acegen_block("a2c", "albuterol", seed),
+            budget={"total_smiles": BUDGET, "tuning_trials": None,
+                    "tuned_hyperparameters": None, "per_trial_budget": None,
+                    "sampler": "", "sampler_seed": None},
+            extra={"prefetch": "shipped"},
+        )
+        written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
+
+    total = 64 + 20 + 2 * len(REPORTED_SEEDS) + 2
     print(f"{written} config files written, {total - written} already present and left alone")
     return 0
 

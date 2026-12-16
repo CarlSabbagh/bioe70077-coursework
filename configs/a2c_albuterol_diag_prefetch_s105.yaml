@@ -1,0 +1,61 @@
+# Declared DIAGNOSTIC, not a main condition and never in the headline table.
+#
+# Our A2C default five-seed mean is 0.6863 against ACEGEN's published 0.82, a
+# shortfall of 0.134 that is systematic rather than noisy. The leading candidate
+# is our own reproducibility fix: ACEGEN builds A2C's buffer with prefetch=4, so
+# its published version trains TWICE on the first batch of molecules, and ours,
+# with prefetching off, trains on it once. This condition changes exactly that
+# one thing back and measures what it is worth.
+#
+# These runs are NOT repeatable from their seed. Prefetching is the reason the
+# seed does not fix the run, which is why it is off everywhere else. That is a
+# property of the thing being measured, not a fault in the measurement, and it
+# is why this condition is reported as a diagnostic with its own spread.
+# See docs/experimental_design.md section 12.4.
+
+run_id: a2c_albuterol_diag_prefetch_s105
+condition: diag_prefetch
+algorithm: a2c
+task: MolOpt:Albuterol_similarity
+prefetch: shipped
+
+# --- ACEGEN passthrough ---
+acegen:
+  seed: 105
+  total_smiles: 10000
+  molscore_mode: single
+  molscore_task: MolOpt:Albuterol_similarity
+  model: gru
+  num_envs: 16
+  lr: 0.0001
+  eps: 1.0e-06
+  weight_decay: 0.0
+  shared_nets: false
+  gamma: 0.999
+  lmbda: 0.99
+  critic_coef: 0.5
+  entropy_coef: 0.05
+  kl_coef: 0.001
+  mini_batch_size: 16
+  max_grad_norm: 0.5
+
+# --- matched budget declaration ---
+budget:
+  total_smiles: 10000
+  tuning_trials: null
+  tuned_hyperparameters: null
+  per_trial_budget: null
+  sampler: ''
+  sampler_seed: null
+
+# --- provenance ---
+provenance:
+  acegen_commit: 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
+  repo_commit: ''
+  hardware: ''
+  torch: 2.11.0
+  torchrl: 0.11.1
+  tensordict: 0.11.0
+  rdkit: 2026.9.1
+  python: 3.11.15
+  acegen_version: '1.1'

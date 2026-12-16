@@ -424,3 +424,35 @@ paper.
 
 Neither is reported as a score comparison. Repeatability is reported as a check: same
 seed, same molecules.
+
+**The second fix is now measured, not only declared (added 16 December 2026, after the
+default condition).** The default A2C five-seed mean is 0.6863 (95% stratified bootstrap
+interval 0.6616 to 0.7162) against the published 0.82, a shortfall of 0.1337 that is
+systematic rather than noisy: the seed-900 pilot gave 0.6814. Item 2 above is the
+leading candidate, because it is the one deliberate departure from ACEGEN's own A2C
+training loop. Speculating about it would satisfy "considers alternative explanations";
+measuring it is what "tests" them requires.
+
+Condition `diag_prefetch` therefore runs A2C at default settings with ACEGEN's own
+prefetching left on, five seeds, changing exactly that one thing back. It is a declared
+diagnostic. It never enters the headline table, and it is not a second A2C arm.
+
+Two properties of this condition must be stated wherever it is reported:
+
+1. Its runs are **not repeatable from their seed**. Prefetching is the reason the seed
+   does not fix the run, so a condition that restores prefetching cannot be repeatable.
+   The seeds still label five independent runs, and the interval is still a bootstrap
+   over those five, so the comparison with the default condition is sound. What is lost
+   is the ability to reproduce one run exactly, and that loss is the thing being
+   measured.
+2. The budget is unchanged at 10,000 molecules, and every other setting equals default
+   A2C, so the comparison changes one thing.
+
+The outcome is read as follows, and the reading is fixed here, before the runs, so that
+it cannot be chosen afterwards. If the diagnostic mean rises to within the published
+interval, the shortfall is attributable to our fix and the paper says so. If it does
+not move materially, our fix is eliminated as the explanation and the remaining
+candidates are the hardware (CPU rather than GPU), the MolScore and library versions,
+and the unidentified ACEGEN commit behind the 2024 numbers, none of which can be tested
+on this machine. Either outcome is reportable; only the second leaves the shortfall
+unexplained, and it would then be reported as unexplained.
