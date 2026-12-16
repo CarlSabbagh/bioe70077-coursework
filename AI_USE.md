@@ -113,3 +113,10 @@ my own logged runs, including any run launched by an agent on my behalf.
   and the five configs it generates, and the section 12.4 addendum that declares the
   diagnostic and fixes how its outcome is read before the runs. I asked for this work and
   I run the experiments.
+- Drafted sections 2.3, 2.4 and 12.5 of docs/experimental_design.md and the dated note at
+  the end of section 10, at my request and from my own logged results. The decision not to
+  revise the hypothesis itself was mine, taken on the argument that editing a threshold
+  after seeing the data makes it unfalsifiable. Every number in those sections traces to a
+  run_id in results/run_index.csv. The JNK3 predictions in 2.4 are predictions and are
+  labelled as such; no JNK3 run exists.
+
