@@ -60,6 +60,81 @@ equivalence test at a declared margin of 0.07: the claim holds when the whole 95
 cent interval on the gap lies inside -0.07 to +0.07. The stratified bootstrap interval
 is reported alongside it.
 
+### 2.3 The premise of the hypothesis did not reproduce
+
+Added 16 December 2026, after the Albuterol default condition and before any JNK3 run.
+The hypothesis in section 2 above is NOT revised. It stands as written, with the
+threshold it was given before any main run. This subsection records that its premise
+failed and states what is claimed instead, so that the two are never confused.
+
+The hypothesis is conditional on the published Albuterol gap of 0.14 being present in
+our runs. It is not. At ACEGEN's own shipped settings, over five seeds each, the gap is
+
+    A2C minus REINFORCE = -0.0039,  95% CI -0.0384 to +0.0354
+
+because our REINFORCE reproduces the published cell and our A2C does not. Under the
+match rule in docs/reproduction_target.md, our REINFORCE mean of 0.6903 (95% CI 0.6629
+to 0.7133) contains the published 0.68 and that cell is reproduced, while our A2C mean of
+0.6863 (95% CI 0.6616 to 0.7162) sits 0.1337 below the published 0.82 and that cell is
+not. The shortfall is systematic rather than incidental: the seed-900 pilot gave 0.6814.
+
+The hypothesis therefore cannot be evaluated as written. There is no published-sized gap
+on which "narrows by at least half" has a meaning. The threshold is deliberately not
+restated to fit the data, because a threshold chosen after the data is not falsifiable
+and its satisfaction would carry no information.
+
+What the Albuterol runs do establish is reported in the Results without interpretation
+and discussed as a POST HOC finding, labelled as post hoc wherever it appears. Equal
+tuning over the four shared parameters raised REINFORCE by 0.2285 (95% CI 0.2015 to
+0.2584) and A2C by 0.0276 (95% CI -0.0291 to 0.0844), so after matched tuning REINFORCE
+leads A2C by 0.2048 (95% CI 0.1526 to 0.2548) on this task. That is consistent with the
+study's motivation, that published comparisons at unmatched settings are sensitive to the
+settings, but it is not a confirmation of the hypothesis above and must not be written as
+one.
+
+The A2C shortfall is not attributable to anything we changed. The one deliberate
+departure from ACEGEN's A2C training loop, our prefetching fix, was tested as condition
+`diag_prefetch` under the reading fixed in section 12.4 before those runs: restoring
+ACEGEN's prefetching moved the mean to 0.7155 (95% CI 0.6703 to 0.7606), a change of
++0.0291 (95% CI -0.0235 to +0.0816) that does not exclude zero and that accounts for
+about a fifth of the shortfall at its point estimate. With ACEGEN's own loop restored,
+A2C minus REINFORCE is +0.0252 (95% CI -0.0258 to +0.0767), still far from the published
++0.14. The shortfall is therefore reported as not explained by anything testable on this
+hardware, with the remaining candidates named in section 12.5.
+
+### 2.4 What JNK3 is expected to show, declared before any JNK3 run
+
+Added 16 December 2026. No JNK3 run of any condition has been executed at the time of
+writing: JNK3 requires the HPC, and HPC access is pending an Imperial Unified Access VPN
+request. This subsection is therefore a prediction, not a report, and it is committed with
+a timestamp so that it cannot be written after the fact.
+
+JNK3 was selected as a control, because the published A2C minus REINFORCE gap there is
+-0.01 and a gap opened by matched tuning would indicate that the protocol manufactures
+differences. The failed A2C reproduction on Albuterol gives it a second and more
+informative role. The two surviving explanations of that shortfall make opposite
+predictions on JNK3, so the control run distinguishes them at no extra compute.
+
+1. If the shortfall is specific to Albuterol_similarity or to its scoring function, then
+   our JNK3 A2C mean at default settings should contain the published 0.74 under the same
+   match rule, and the JNK3 equivalence test at the declared margin of 0.07 should pass.
+2. If the shortfall is environmental, that is the hardware, the library and MolScore
+   versions, or the unidentified ACEGEN commit behind the published numbers, then it
+   should appear on JNK3 as well, and our JNK3 A2C mean should fall short of 0.74 by a
+   comparable amount while our JNK3 REINFORCE mean contains the published 0.75.
+
+An outcome in which both A2C cells fall short and both REINFORCE cells reproduce is
+evidence for the second explanation and against the first, and the reverse pattern is
+evidence for the first. An outcome in which the JNK3 REINFORCE cell also fails to
+reproduce would place the whole comparison on this hardware in question, and would be
+reported as such.
+
+Limitation, stated with the prediction rather than after it: this test is contingent on
+HPC access that is not yet granted, so if the VPN request does not clear in time, section
+2.4 is a pre-registered test that was not executed, and the A2C shortfall remains
+explained by neither candidate. In that case the Albuterol half of the study stands on
+its own and the absence of the control is reported as a limitation, not absorbed.
+
 ## 3. Motivation: the documented limitation
 
 
@@ -333,6 +408,15 @@ reported:
 - the two arms' tuned configurations converge on the same values, which would make the
   tuning-parity question degenerate.
 
+Noted 16 December 2026, after the Albuterol default condition. The first of those three
+outcomes occurred: the A2C default cell does not reproduce and no declared difference
+accounts for it. It is recorded in section 2.3, its candidate causes are bounded in
+section 12.5, and the one candidate that could be tested on this hardware was tested and
+eliminated in section 12.4. This list was written before any main run, so the outcome was
+anticipated rather than accommodated, and the Albuterol half of the hypothesis is reported
+as not evaluable rather than as falsified: a threshold relative to a gap that is absent
+can be neither met nor missed.
+
 ## 11. Distinction from the brief's Section 11 example
 
 
@@ -456,3 +540,36 @@ candidates are the hardware (CPU rather than GPU), the MolScore and library vers
 and the unidentified ACEGEN commit behind the 2024 numbers, none of which can be tested
 on this machine. Either outcome is reportable; only the second leaves the shortfall
 unexplained, and it would then be reported as unexplained.
+
+### 12.5 The A2C shortfall: what remains, and why none of it is testable here
+
+Added 16 December 2026, after the `diag_prefetch` diagnostic closed section 12.4's
+prefetching candidate. Our A2C default mean on Albuterol is 0.6863 (95% CI 0.6616 to
+0.7162) against the published 0.82, a shortfall of 0.1337. Four candidates remain, and
+each is named with the reason it cannot be settled on this machine, so that the paper
+reports a bounded set rather than an open shrug.
+
+1. Hardware. Every run here was trained on an Apple M4 CPU. ACEGEN uses a GPU where one
+   is found and a CPU otherwise, so the arithmetic differs in precision and in the order
+   of accumulation. We cannot test this without a GPU run at the same settings, and the
+   HPC that would provide one is pending access.
+2. Library versions. torch 2.11.0, torchrl 0.11.1, tensordict 0.11.0 and rdkit 2026.9.1
+   are recorded for every run. The published numbers are from 2024 and their versions are
+   not stated in the paper. Installing a 2024 stack is not possible under ACEGEN's own
+   uv.lock at the commit we build from.
+3. MolScore version. The Albuterol_similarity objective is scored by MolScore, whose
+   version determines the reference molecule, the similarity measure and the threshold.
+   A change there shifts every score on the task. The published work does not state the
+   version used.
+4. The ACEGEN commit behind the published numbers. We build from
+   1d3fb4196252dc3ef9042ee73ac58c7c600a36b5. Which commit produced the 2024 table is not
+   established, and the repository history shows the A2C and REINFORCE scripts have both
+   changed since, so the published numbers may not correspond to any commit we can run.
+
+Candidate 4 is the one that would explain a one-sided shortfall most economically, since
+it would leave REINFORCE untouched while changing A2C, but establishing it would require
+the authors to name the commit. It is recorded as the leading untested candidate rather
+than as a conclusion.
+
+Section 2.4 states how JNK3, if it can be run, separates candidate 3, which is specific
+to the Albuterol scoring function, from candidates 1, 2 and 4, which are not.
