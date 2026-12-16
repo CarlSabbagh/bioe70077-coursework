@@ -195,6 +195,21 @@ Declared ablation, outside the headline comparison:
 Its purpose is section 12.1. It never enters the headline table and does not alter the
 matched budgets of the eight main conditions.
 
+Declared diagnostic and checks, added 16 December 2026, all outside the headline
+comparison and none of them altering the matched budgets above:
+
+| Algorithm | Task | Condition | Seeds | Runs | Purpose |
+|---|---|---|---|---|---|
+| A2C | Albuterol_similarity | diag_prefetch | 5 | 5 | section 12.4 |
+| REINFORCE | Albuterol_similarity | repeat_check | 901, twice | 2 | section 12.4 |
+| A2C | Albuterol_similarity | repeat_check, prefetch off | 901, twice | 2 | section 12.4 |
+| A2C | Albuterol_similarity | repeat_check, prefetch on | 901, twice | 2 | section 12.4 |
+
+`diag_prefetch` was added after the default condition and is declared in section 12.4
+with the reading of its outcome fixed before it was run. The `repeat_check` pairs are a
+repeatability check, not a comparison, and seed 901 lies outside every seed reserved for
+a reported, tuning or pilot run. None of these eleven runs appears in any score table.
+
 ## 6. The matched tuning protocol
 
 Every condition gets identical:
@@ -344,6 +359,45 @@ JNK3:
 
 Total runs across the study: 57 on Albuterol plus 52 on JNK3 plus the JNK3 timing
 runs, giving 111 logged runs.
+
+**Measured, 16 December 2026, now that the Albuterol side is complete.** The estimates
+above are superseded for Albuterol by the wall clock actually recorded for the 64 logged
+runs, every value taken from results/run_index.csv:
+
+| Block | Runs | Median per run | Total |
+|---|---|---|---|
+| REINFORCE default | 5 | 158.1 s | 0.22 h |
+| A2C default | 5 | 855.4 s | 1.17 h |
+| REINFORCE tuning, 8 trials x 2 seeds | 16 | 274.7 s | 1.45 h |
+| A2C tuning, 8 trials x 2 seeds | 16 | 597.6 s | 2.90 h |
+| REINFORCE ablation, replay off | 5 | 125.6 s | 0.18 h |
+| A2C diagnostic, prefetching on | 5 | 829.5 s | 1.15 h |
+| Pilots, seed 900 | 2 | - | 0.28 h |
+| Subtotal, excluding the tuned block | 54 | - | 7.34 h |
+| REINFORCE tuned | 5 | 5740.8 s | 6.63 h |
+| A2C tuned | 5 | 513.5 s | 7.38 h |
+| Albuterol total as logged | 64 | - | 21.35 h |
+
+The estimate of about 7.5 h was accurate for everything except the tuned block: 54 of the
+64 runs took 7.34 h in total, against 7.5 h predicted for a comparable 57.
+
+**The tuned block's wall clock is anomalous and is excluded from every timing claim.**
+Configuration t07 took 290.2 s and 289.4 s per run in the REINFORCE tuning sweep and a
+median of 5740.8 s per run in the tuned block at identical settings, a factor of about 20.
+Within the tuned block, reinforce_albuterol_tuned_s105 took 1034.5 s against 5293.9 to
+5962.9 s for its four siblings, and a2c_albuterol_tuned_s104 and _s105 took 15198.7 s and
+9821.6 s against 508.7 to 513.5 s for the other three. The scores in that block agree with
+the same configurations at the tuning seeds, so the computation itself appears unaffected.
+Machine sleep is ruled out, because run_experiment.py wraps every run in `caffeinate -i`;
+thermal throttling and contention from other work on the machine remain, and which of
+those applied is not established. The cause is recorded as unknown rather than guessed,
+and the paper reports per-run wall clock from the default, tuning, ablation and diagnostic
+blocks only. One further case in the tuning sweep is excluded on the same grounds:
+reinforce_albuterol_tune_t05 took 1083.0 s at seed 201 and 158.9 s at seed 202 on
+identical settings.
+
+Six `repeat_check` runs are additional to the 111: four at the shipped settings and two
+more for the negative control, about 1 h in total on the same machine.
 
 Scaled-down fallback, if the JNK3 timing shows the block does not fit:
 1. First reduce the tuning trial count from 8 to 4, applied identically to both
