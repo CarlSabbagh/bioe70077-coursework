@@ -153,3 +153,10 @@ my own logged runs, including any run launched by an agent on my behalf.
   machine reproduces them exactly, because the resampling is seeded. Claude also drafted
   the three figure captions in paper/paper.md and rewrote README item 8 to describe the
   command.
+- Wrote scripts/behavioural_overlap.py, the second comparison layer: whether the two
+  algorithms find the same molecules at matched score. It measures the Jaccard overlap
+  of each run's highest scoring molecules and of their Bemis-Murcko scaffolds, and
+  compares between-arm overlap against seed-to-seed overlap within each arm. I asked for
+  it. It has not been run against my data yet, so this repository contains no result
+  from it. Claude wrote it without reading anything under results/raw/, which is a rule
+  I set; the file layout it expects was taken from the repository's own code.
