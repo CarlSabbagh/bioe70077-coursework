@@ -1,0 +1,11 @@
+run_id,algorithm,seed,valid_unique,top_molecules,scaffolds,internal_diversity,unique_rate_q1,unique_rate_q2,unique_rate_q3,unique_rate_q4
+a2c_albuterol_default_s101,a2c,101,9633,100,25,0.791310,1.000000,0.999200,0.996000,0.994800
+a2c_albuterol_default_s102,a2c,102,9652,100,7,0.730033,1.000000,0.999200,0.996400,0.992800
+a2c_albuterol_default_s103,a2c,103,9614,100,18,0.768437,0.999600,0.997600,0.997600,0.991600
+a2c_albuterol_default_s104,a2c,104,9603,100,20,0.781451,0.999600,0.998400,0.996400,0.994800
+a2c_albuterol_default_s105,a2c,105,9638,100,17,0.790703,1.000000,0.998800,0.997200,0.989600
+reinforce_albuterol_default_s101,reinforce,101,9419,100,6,0.738399,1.000000,0.998800,0.978000,0.895200
+reinforce_albuterol_default_s102,reinforce,102,9442,100,1,0.526097,1.000000,0.998800,0.987200,0.860800
+reinforce_albuterol_default_s103,reinforce,103,9486,100,1,0.521305,0.999600,0.998000,0.992000,0.887200
+reinforce_albuterol_default_s104,reinforce,104,9402,100,3,0.673752,1.000000,0.997200,0.970400,0.888800
+reinforce_albuterol_default_s105,reinforce,105,9522,100,3,0.692067,0.999200,0.998000,0.991600,0.922400

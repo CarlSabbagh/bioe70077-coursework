@@ -1,0 +1,46 @@
+run_a,run_b,comparison,shared_top10,top10_jaccard,shared_molecules,molecule_jaccard,shared_scaffolds,scaffold_jaccard
+a2c_albuterol_tuned_s101,a2c_albuterol_tuned_s102,within a2c,1,0.052632,3,0.015228,1,0.041667
+a2c_albuterol_tuned_s101,a2c_albuterol_tuned_s103,within a2c,4,0.250000,22,0.123596,2,0.666667
+a2c_albuterol_tuned_s101,a2c_albuterol_tuned_s104,within a2c,2,0.111111,2,0.010101,2,0.076923
+a2c_albuterol_tuned_s101,a2c_albuterol_tuned_s105,within a2c,3,0.176471,26,0.149425,2,0.500000
+a2c_albuterol_tuned_s101,reinforce_albuterol_tuned_s101,between a2c and reinforce,1,0.052632,3,0.015228,1,0.500000
+a2c_albuterol_tuned_s101,reinforce_albuterol_tuned_s102,between a2c and reinforce,0,0.000000,6,0.030928,1,0.500000
+a2c_albuterol_tuned_s101,reinforce_albuterol_tuned_s103,between a2c and reinforce,0,0.000000,5,0.025641,1,0.500000
+a2c_albuterol_tuned_s101,reinforce_albuterol_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,1,0.500000
+a2c_albuterol_tuned_s101,reinforce_albuterol_tuned_s105,between a2c and reinforce,2,0.111111,4,0.020408,1,0.500000
+a2c_albuterol_tuned_s102,a2c_albuterol_tuned_s103,within a2c,1,0.052632,3,0.015228,2,0.083333
+a2c_albuterol_tuned_s102,a2c_albuterol_tuned_s104,within a2c,0,0.000000,2,0.010101,7,0.166667
+a2c_albuterol_tuned_s102,a2c_albuterol_tuned_s105,within a2c,0,0.000000,4,0.020408,2,0.080000
+a2c_albuterol_tuned_s102,reinforce_albuterol_tuned_s101,between a2c and reinforce,0,0.000000,0,0.000000,1,0.043478
+a2c_albuterol_tuned_s102,reinforce_albuterol_tuned_s102,between a2c and reinforce,0,0.000000,2,0.010101,1,0.043478
+a2c_albuterol_tuned_s102,reinforce_albuterol_tuned_s103,between a2c and reinforce,0,0.000000,1,0.005025,1,0.043478
+a2c_albuterol_tuned_s102,reinforce_albuterol_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,1,0.043478
+a2c_albuterol_tuned_s102,reinforce_albuterol_tuned_s105,between a2c and reinforce,0,0.000000,0,0.000000,1,0.043478
+a2c_albuterol_tuned_s103,a2c_albuterol_tuned_s104,within a2c,1,0.052632,2,0.010101,3,0.115385
+a2c_albuterol_tuned_s103,a2c_albuterol_tuned_s105,within a2c,5,0.333333,40,0.250000,3,0.750000
+a2c_albuterol_tuned_s103,reinforce_albuterol_tuned_s101,between a2c and reinforce,1,0.052632,4,0.020408,1,0.333333
+a2c_albuterol_tuned_s103,reinforce_albuterol_tuned_s102,between a2c and reinforce,0,0.000000,9,0.047120,1,0.333333
+a2c_albuterol_tuned_s103,reinforce_albuterol_tuned_s103,between a2c and reinforce,0,0.000000,7,0.036269,1,0.333333
+a2c_albuterol_tuned_s103,reinforce_albuterol_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,1,0.333333
+a2c_albuterol_tuned_s103,reinforce_albuterol_tuned_s105,between a2c and reinforce,2,0.111111,4,0.020408,1,0.333333
+a2c_albuterol_tuned_s104,a2c_albuterol_tuned_s105,within a2c,0,0.000000,2,0.010101,4,0.153846
+a2c_albuterol_tuned_s104,reinforce_albuterol_tuned_s101,between a2c and reinforce,0,0.000000,0,0.000000,1,0.038462
+a2c_albuterol_tuned_s104,reinforce_albuterol_tuned_s102,between a2c and reinforce,0,0.000000,2,0.010101,1,0.038462
+a2c_albuterol_tuned_s104,reinforce_albuterol_tuned_s103,between a2c and reinforce,0,0.000000,0,0.000000,1,0.038462
+a2c_albuterol_tuned_s104,reinforce_albuterol_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,1,0.038462
+a2c_albuterol_tuned_s104,reinforce_albuterol_tuned_s105,between a2c and reinforce,0,0.000000,0,0.000000,1,0.038462
+a2c_albuterol_tuned_s105,reinforce_albuterol_tuned_s101,between a2c and reinforce,1,0.052632,5,0.025641,1,0.250000
+a2c_albuterol_tuned_s105,reinforce_albuterol_tuned_s102,between a2c and reinforce,0,0.000000,9,0.047120,1,0.250000
+a2c_albuterol_tuned_s105,reinforce_albuterol_tuned_s103,between a2c and reinforce,0,0.000000,12,0.063830,1,0.250000
+a2c_albuterol_tuned_s105,reinforce_albuterol_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,1,0.250000
+a2c_albuterol_tuned_s105,reinforce_albuterol_tuned_s105,between a2c and reinforce,2,0.111111,6,0.030928,1,0.250000
+reinforce_albuterol_tuned_s101,reinforce_albuterol_tuned_s102,within reinforce,0,0.000000,9,0.047120,1,1.000000
+reinforce_albuterol_tuned_s101,reinforce_albuterol_tuned_s103,within reinforce,2,0.111111,36,0.219512,1,1.000000
+reinforce_albuterol_tuned_s101,reinforce_albuterol_tuned_s104,within reinforce,2,0.111111,19,0.104972,1,1.000000
+reinforce_albuterol_tuned_s101,reinforce_albuterol_tuned_s105,within reinforce,2,0.111111,36,0.219512,1,1.000000
+reinforce_albuterol_tuned_s102,reinforce_albuterol_tuned_s103,within reinforce,0,0.000000,18,0.098901,1,1.000000
+reinforce_albuterol_tuned_s102,reinforce_albuterol_tuned_s104,within reinforce,1,0.052632,4,0.020408,1,1.000000
+reinforce_albuterol_tuned_s102,reinforce_albuterol_tuned_s105,within reinforce,0,0.000000,10,0.052632,1,1.000000
+reinforce_albuterol_tuned_s103,reinforce_albuterol_tuned_s104,within reinforce,0,0.000000,5,0.025641,1,1.000000
+reinforce_albuterol_tuned_s103,reinforce_albuterol_tuned_s105,within reinforce,1,0.052632,37,0.226994,1,1.000000
+reinforce_albuterol_tuned_s104,reinforce_albuterol_tuned_s105,within reinforce,0,0.000000,7,0.036269,1,1.000000
