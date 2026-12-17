@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/carlsabbagh/Code/bioe70077-coursework/src/mine/seeded_acegen.py", line 30, in <module>
+    from acegen.script_helpers import set_seed
+ModuleNotFoundError: No module named 'acegen'

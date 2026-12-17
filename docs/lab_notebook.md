@@ -616,3 +616,10 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Problems / what did not work: none. Wall clock in this block is clean and usable,
   median 829.5 s, range 780.0 to 854.9 s, comparable with the 855.4 s median of the
   default A2C block, so the two conditions cost the same.
+
+### a2c_albuterol_repeat1_s901 - 2026-12-17
+- What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_repeat1_s901.yaml
+- Result: failed. Top-10 AUC: none. Wall clock: 673.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
