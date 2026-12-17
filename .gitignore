@@ -6,3 +6,9 @@ __pycache__/
 !results/raw/
 # Do not commit the paper PDF to the public repo until after marking.
 paper/*.pdf
+
+# Sweep console logs: progress-bar output, not a result. The record of a run is
+# results/raw/<run_id>/console.log and the row in results/run_index.csv.
+sweep.log
+*.log
+!results/raw/**/console.log
