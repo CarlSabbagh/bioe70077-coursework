@@ -187,14 +187,30 @@ tuning seeds. The cause is not established and is recorded as unknown in
 
 ## 8. Regenerating every figure and table
 
-<!-- OUTSTANDING. figures/ currently holds only a .gitkeep and no figure script exists.
-This item cannot be written honestly until the figure scripts are in scripts/ and have
-been run. The brief treats a step the README does not explain as not reproducible, so
-this section is a submission blocker, not a nicety. -->
+Every figure in the paper is produced by one command, from the run index alone:
 
-Not yet written. The figure and table scripts do not exist. Until they do, every number
-in the paper can be recomputed from `results/run_index.csv`, and every run's raw output
-is under `results/raw/<run_id>/`.
+    $ACEGEN_DIR/.venv/bin/python scripts/make_figures.py
+
+It writes `figures/fig1_headline.pdf`, `figures/fig2_sensitivity.pdf` and
+`figures/fig3_ablation.pdf`, and prints to the terminal every value it plotted: each
+cell's mean, its 95 per cent stratified bootstrap interval, its standard deviation, the
+differences between conditions with their intervals, and the run_ids behind every cell.
+That printed table is the source of the numbers in the paper's tables, so a figure and
+the text cannot drift apart.
+
+The resampling is seeded (`BOOTSTRAP_SEED` in the script), so the intervals are
+identical on every run and on any machine. The script reads only
+`results/run_index.csv`. It reads nothing under `results/raw/` and runs no experiment,
+so it is safe to run at any time and cannot alter a logged result.
+
+Output is PDF, because this repository requires vector figures. If a raster copy is
+wanted for a slide, change the file extensions in `main()`; do not redraw a figure by
+hand.
+
+The repeatability check of Section 9.5 of the paper is produced separately, because it
+reads the generated molecules rather than the index:
+
+    $ACEGEN_DIR/.venv/bin/python scripts/check_repeatability.py
 
 ## 9. Known limitations
 
