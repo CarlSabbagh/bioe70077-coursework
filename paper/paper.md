@@ -128,6 +128,11 @@ Our contributions are:
    our reproducibility fix removed.
 5. A pre-registered prediction, committed before any JNK3 run, that distinguishes a
    task-specific from an environmental cause of the A2C shortfall.
+6. A behavioural comparison at matched score, showing that two arms whose Top-10 AUC is
+   not separable reach it on different chemistry: between-arm agreement of their
+   highest-scoring molecules is below seed-to-seed agreement within either arm, and
+   REINFORCE's top 100 occupy 2.8 plus or minus 2.0 distinct scaffolds against A2C's
+   17.4 plus or minus 6.6.
 
 In summary, we found that the published advantage of A2C over REINFORCE on
 Albuterol_similarity was not present in our runs at the published settings, and that
@@ -337,7 +342,7 @@ paper appears unless it traces to a row in that index.
 ### 8.6 Compute
 
 Measured wall clock for the Albuterol_similarity half of the study, over the 71 logged
-runs, is given in Table 6.
+runs, is given in Table 8.
 
 ### 8.7 JNK3
 
@@ -519,11 +524,63 @@ diagnostic condition in Section 9.4 were produced with prefetching restored and 
 therefore not repeatable from their seed, by construction; this is stated in the
 condition's configuration files and in Section 12.4 of the experimental design.
 
-### 9.6 Compute
+### 9.6 Behavioural comparison at matched score
 
-Table 6 gives measured wall clock.
+At default settings the two arms are not separable by score, A2C minus REINFORCE being
+-0.0039 with a 95 per cent interval of -0.0389 to +0.0352 (Section 9.1). Tables 6 and 7
+report what the two arms found, computed from the molecules saved under `results/raw/`
+for the ten default runs by `scripts/behavioural_overlap.py`. No additional runs were
+performed.
 
-**Table 6. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 71 logged
+**Table 6. Agreement between runs, Albuterol_similarity, default condition.** Jaccard
+index of the highest-scoring molecule sets of two runs, as the mean over run pairs plus
+or minus one standard deviation. Within-arm values are over the 10 pairs of five seeds of
+one algorithm; between-arm values are over the 25 cross-arm pairs. Scaffolds are
+Bemis-Murcko scaffolds of the top 100.
+
+| Agreement | Between arms | Within A2C | Within REINFORCE |
+|---|---|---|---|
+| Top 10, by molecule | 0.042 plus or minus 0.058 | 0.080 plus or minus 0.075 | 0.126 plus or minus 0.144 |
+| Top 100, by molecule | 0.019 plus or minus 0.012 | 0.033 plus or minus 0.010 | 0.058 plus or minus 0.065 |
+| Top 100, by scaffold | 0.089 plus or minus 0.043 | 0.114 plus or minus 0.045 | 0.328 plus or minus 0.250 |
+
+On all three measures the between-arm value is below both within-arm values. The standard
+deviations of the top-10 row and of the within-REINFORCE column are of the same order as
+the means they accompany, so the ordering is consistent across the three measures rather
+than established by any one of them.
+
+**Table 7. Composition of the top 100, Albuterol_similarity, default condition.** Mean
+over five seeds plus or minus one standard deviation. Internal diversity is the mean
+pairwise Tanimoto distance on 2048-bit ECFP4 fingerprints within one run's top 100, so a
+higher value is a more varied set. The unique-generation rate is the proportion of
+generated molecules not previously generated in the same run, measured over the whole
+generated sequence in each quarter of the 10,000-molecule budget.
+
+| Quantity | REINFORCE | A2C |
+|---|---|---|
+| Distinct Bemis-Murcko scaffolds | 2.8 plus or minus 2.0 | 17.4 plus or minus 6.6 |
+| Internal diversity (Tanimoto distance) | 0.630 plus or minus 0.100 | 0.772 plus or minus 0.025 |
+| Unique-generation rate, quarter 1 | 1.000 plus or minus 0.000 | 1.000 plus or minus 0.000 |
+| Unique-generation rate, quarter 2 | 0.998 plus or minus 0.001 | 0.999 plus or minus 0.001 |
+| Unique-generation rate, quarter 3 | 0.984 plus or minus 0.009 | 0.997 plus or minus 0.001 |
+| Unique-generation rate, quarter 4 | 0.891 plus or minus 0.022 | 0.993 plus or minus 0.002 |
+
+The per-run range of the scaffold count is 1 to 6 for REINFORCE and 7 to 25 for A2C. Two
+of the five REINFORCE runs reached their top 100 on a single scaffold. Per-run values are
+in `results/behavioural_per_run.csv` and every run pair is in
+`results/behavioural_overlap.csv`.
+
+For comparison with the published behavioural evidence, ACEGEN's Table 2 reports the
+proportion of unique molecules generated, summed over the 23 MolOpt tasks, as 22.28 plus
+or minus 0.10 for REINFORCE and 18.38 plus or minus 0.50 for A2C. That quantity is the
+whole-run unique proportion over all tasks; the quantities in Table 7 are per-task and,
+for the scaffold count and internal diversity, restricted to the top 100.
+
+### 9.7 Compute
+
+Table 8 gives measured wall clock.
+
+**Table 8. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 71 logged
 runs, from `results/run_index.csv`, of which 70 completed and one failed. One block is
 excluded from per-run timing claims and the reason is given below the table. Medians
 are over the completed runs of a block; the failed run is counted in the run count and
@@ -638,16 +695,21 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
 5. Top-10 AUC at a fixed budget measures how quickly a high-scoring set is reached. The
    pilot run was still improving at the cutoff, so this study compares speed under a
    budget rather than converged performance.
-6. The two tasks belong to different families, one similarity-based and one
+6. The behavioural comparison in Section 9.6 is an observation, not a test. No
+   significance test is applied to the overlap values, several of their standard
+   deviations are of the same order as their means, and the measures are not
+   independent of one another. The consistent ordering across three measures is what
+   the claim rests on, not any single value.
+7. The two tasks belong to different families, one similarity-based and one
    target-based, so the size of any difference is confounded with the type of task. This
    was a deliberate choice of a contrasting pair and is not corrected by the design.
-7. All runs were executed on one machine with one software environment. Nothing here
+8. All runs were executed on one machine with one software environment. Nothing here
    separates an effect of the algorithms from an effect of that environment.
-8. Wall clock for ten of the 71 runs is anomalous by a factor of about 20 relative to
+9. Wall clock for ten of the 71 runs is anomalous by a factor of about 20 relative to
    the same configurations elsewhere, and the cause is not established. Those runs are
    excluded from timing claims but their scores are retained, because the scores agree
    with the same configurations at other seeds.
-9. JNK3 WAS NOT RUN. <!-- CONDITIONAL. If JNK3 is executed before submission this item is
+10. JNK3 WAS NOT RUN. <!-- CONDITIONAL. If JNK3 is executed before submission this item is
    deleted and the control is reported in Results. If it is not, this item must say
    plainly that the control task was not executed, that the prediction in Section 10.4
    was therefore not tested, and that the study covers one objective rather than the

@@ -705,3 +705,31 @@ Required by the brief. Write the entry on the day, not afterwards.
   read of the iCloud-resident ACEGEN environment, not a change in the machine. This is a
   lead for the tuned block's wall-clock anomaly and not yet evidence: the test is to rerun
   one tuned configuration from local disk under a new run_id and compare.
+
+## 17 December 2026: the behavioural second layer, executed
+
+- `scripts/behavioural_overlap.py --condition default`, over the ten default runs. No new
+  runs; it reads only the molecules already saved under `results/raw/`.
+- First execution reported two of the five metrics section 9 of the design declares. The
+  script was extended to all five and rerun. Both outputs are committed:
+  `results/behavioural_overlap.csv` (one row per run pair) and
+  `results/behavioural_per_run.csv` (one row per run).
+- THE FINDING: at default settings the two arms are not separable by score
+  (A2C minus REINFORCE = -0.0039, 95% CI -0.0389 to +0.0352) and yet between-arm
+  agreement of their highest-scoring molecules is below seed-to-seed agreement within
+  either arm, on all three overlap measures. Equal score, different chemistry.
+- The sharpest number is the scaffold count: REINFORCE's top 100 occupy 2.8 +- 2.0
+  distinct Bemis-Murcko scaffolds (range 1 to 6; two runs reached their top 100 on a
+  single scaffold) against A2C's 17.4 +- 6.6 (range 7 to 25). Internal diversity agrees:
+  0.630 +- 0.100 against 0.772 +- 0.025.
+- The unique-generation rate separates the arms only in the final quarter of the budget:
+  REINFORCE 0.891 +- 0.022 against A2C 0.993 +- 0.002. Consistent in direction with the
+  14 December pilot, which fell to 78 per cent, but that was one run and the pilot figure
+  is not comparable as a number.
+- WORDING DISCIPLINE, recorded here so it is not lost: several standard deviations are of
+  the same order as their means, and the measures are not independent. The claim rests on
+  the ordering being consistent across three measures, not on any single value. No
+  significance test is applied, and Limitations item 6 says so.
+- Written into the paper as Results 9.6 with Tables 6 and 7, contribution 6 in the
+  introduction, and Limitations item 6. The compute section is now 9.7 and its table is
+  Table 8.

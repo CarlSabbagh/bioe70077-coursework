@@ -49,6 +49,7 @@ here.
 | `scripts/run_sweep.py` | Feeds configs to `run_experiment.py`, skips anything already logged, resumable |
 | `scripts/select_tuned_config.py` | Applies the selection rule to logged tuning trials, prints the spread, writes the selected configs, refuses on a partial sweep |
 | `scripts/check_repeatability.py` | Compares each same-seed pair molecule by molecule and reports the first disagreement |
+| `scripts/behavioural_overlap.py` | Computes the five behavioural metrics of the second layer from the saved molecules, writing per-pair and per-run tables |
 | `scripts/verify.py` | Checks the run index, the configs, the budgets and the figures before a commit |
 
 The two modifications to ACEGEN's behaviour, both applied through the wrapper rather
@@ -154,6 +155,16 @@ negative control that is expected to differ:
 $PY scripts/run_sweep.py --condition repeat_check --task albuterol
 $PY scripts/check_repeatability.py
 ```
+
+**The behavioural comparison**, which performs no runs and reads only the molecules
+already saved:
+
+```
+$PY scripts/behavioural_overlap.py --condition default
+```
+
+It writes `results/behavioural_overlap.csv`, one row per run pair, and
+`results/behavioural_per_run.csv`, one row per run.
 
 Add `--list` to any `run_sweep.py` command to see what it would run without running it.
 Every command is resumable: a run already in the index is skipped.
