@@ -128,16 +128,21 @@ Our contributions are:
    our reproducibility fix removed.
 5. A pre-registered prediction, committed before any JNK3 run, that distinguishes a
    task-specific from an environmental cause of the A2C shortfall.
-6. A behavioural comparison at matched score, showing that two arms whose Top-10 AUC is
-   not separable reach it on different chemistry: between-arm agreement of their
-   highest-scoring molecules is below seed-to-seed agreement within either arm, and
-   REINFORCE's top 100 occupy 2.8 plus or minus 2.0 distinct scaffolds against A2C's
-   17.4 plus or minus 6.6.
+6. A behavioural comparison showing what the score does not. At default settings, where
+   the two arms are not separable by Top-10 AUC, their highest-scoring molecules agree
+   with each other less than seeds of either arm agree among themselves, and REINFORCE's
+   top 100 occupy 2.8 plus or minus 2.0 distinct scaffolds against A2C's 17.4 plus or
+   minus 6.6. At the tuned settings, where REINFORCE leads by 0.2048, all five REINFORCE
+   seeds reach their top 100 on one scaffold, generate 3001 plus or minus 289 valid
+   unique molecules of a 10,000 budget, and end the run generating 9.5 plus or minus 2.9
+   new molecules per hundred.
 
 In summary, we found that the published advantage of A2C over REINFORCE on
 Albuterol_similarity was not present in our runs at the published settings, and that
 after matched tuning REINFORCE led A2C by 0.2048 (95 per cent confidence interval 0.1526
-to 0.2548) on that objective.
+to 0.2548) on that objective, while in the same condition every REINFORCE seed reached its
+top 100 on a single scaffold and ended the run generating 9.5 plus or minus 2.9 new
+molecules per hundred.
 
 <!-- FAILURE MODE 10 CHECK: contribution 5 is a prediction, not a result, and is worded
 as one. Contributions 1 to 4 are all delivered by the Results below. If the JNK3 half is
@@ -342,7 +347,7 @@ paper appears unless it traces to a row in that index.
 ### 8.6 Compute
 
 Measured wall clock for the Albuterol_similarity half of the study, over the 71 logged
-runs, is given in Table 8.
+runs, is given in Table 10.
 
 ### 8.7 JNK3
 
@@ -570,6 +575,39 @@ of the five REINFORCE runs reached their top 100 on a single scaffold. Per-run v
 in `results/behavioural_per_run.csv` and every run pair is in
 `results/behavioural_overlap.csv`.
 
+Tables 8 and 9 report the same quantities for the tuned condition, where the two arms are
+separable by score and REINFORCE leads by 0.2048 (Section 9.2).
+
+**Table 8. Agreement between runs, Albuterol_similarity, tuned condition.** Defined as in
+Table 6.
+
+| Agreement | Between arms | Within A2C | Within REINFORCE |
+|---|---|---|---|
+| Top 10, by molecule | 0.020 plus or minus 0.039 | 0.103 plus or minus 0.115 | 0.044 plus or minus 0.051 |
+| Top 100, by molecule | 0.016 plus or minus 0.018 | 0.061 plus or minus 0.084 | 0.105 plus or minus 0.085 |
+| Top 100, by scaffold | 0.233 plus or minus 0.180 | 0.263 plus or minus 0.268 | 1.000 plus or minus 0.000 |
+
+**Table 9. Composition of the top 100, Albuterol_similarity, tuned condition.** Defined as
+in Table 7.
+
+| Quantity | REINFORCE | A2C |
+|---|---|---|
+| Distinct Bemis-Murcko scaffolds | 1.0 plus or minus 0.0 | 11.6 plus or minus 11.8 |
+| Internal diversity (Tanimoto distance) | 0.516 plus or minus 0.068 | 0.659 plus or minus 0.130 |
+| Unique-generation rate, quarter 1 | 0.758 plus or minus 0.057 | 1.000 plus or minus 0.001 |
+| Unique-generation rate, quarter 2 | 0.322 plus or minus 0.054 | 0.998 plus or minus 0.002 |
+| Unique-generation rate, quarter 3 | 0.146 plus or minus 0.036 | 0.987 plus or minus 0.019 |
+| Unique-generation rate, quarter 4 | 0.095 plus or minus 0.029 | 0.929 plus or minus 0.090 |
+
+In the tuned condition each of the five REINFORCE runs has exactly one distinct scaffold
+in its top 100, and the within-REINFORCE scaffold overlap is 1.000 plus or minus 0.000, so
+all five seeds reached their top 100 on the same single scaffold. The per-run count of
+valid unique molecules is 3001 plus or minus 289, ranging from 2,645 to 3,349, against
+9,402 to 9,522 for the same algorithm at default settings (Section 9.6). The unique-generation rate falls from 0.758
+in the first quarter of the budget to 0.095 in the last. Per-run values are in
+`results/behavioural_per_run_tuned.csv` and every run pair is in
+`results/behavioural_overlap_tuned.csv`.
+
 For comparison with the published behavioural evidence, ACEGEN's Table 2 reports the
 proportion of unique molecules generated, summed over the 23 MolOpt tasks, as 22.28 plus
 or minus 0.10 for REINFORCE and 18.38 plus or minus 0.50 for A2C. That quantity is the
@@ -578,9 +616,9 @@ for the scaffold count and internal diversity, restricted to the top 100.
 
 ### 9.7 Compute
 
-Table 8 gives measured wall clock.
+Table 10 gives measured wall clock.
 
-**Table 8. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 71 logged
+**Table 10. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 71 logged
 runs, from `results/run_index.csv`, of which 70 completed and one failed. One block is
 excluded from per-run timing claims and the reason is given below the table. Medians
 are over the completed runs of a block; the failed run is counted in the run count and

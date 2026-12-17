@@ -197,3 +197,13 @@ my own logged runs, including any run launched by an agent on my behalf.
   wrote the dated notebook entry and the README additions.
 - All reported values come from runs I performed myself and trace to run_ids in
   `results/run_index.csv`.
+
+### 17 December 2026: the tuned-condition behavioural tables
+- Tool: Claude Opus 5 (Anthropic, claude.ai/code).
+- Purpose: wrote Tables 8 and 9 and the surrounding factual text in Results 9.6 from the
+  output of `scripts/behavioural_overlap.py --condition tuned` on my own five logged tuned
+  runs per arm, extended contribution 6 and the introduction's summary sentence, and
+  renumbered the compute table. The explanation of why the collapse occurs is not written
+  and is mine to supply in the Discussion.
+- All reported values come from runs I performed myself and trace to run_ids in
+  `results/run_index.csv`.

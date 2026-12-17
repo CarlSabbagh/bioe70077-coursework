@@ -733,3 +733,35 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Written into the paper as Results 9.6 with Tables 6 and 7, contribution 6 in the
   introduction, and Limitations item 6. The compute section is now 9.7 and its table is
   Table 8.
+
+## 17 December 2026: the behavioural layer on the TUNED condition, and what it shows
+
+- Run after the default condition, because the design declares the metrics per condition
+  and a marker could ask. It needed no new runs.
+- OPERATOR ERROR WORTH RECORDING: the first tuned run was executed before pulling the fix
+  that gives each condition its own output files, so it overwrote the default condition's
+  two CSVs. Both conditions were rerun afterwards and all four files are committed. The
+  printed numbers were not lost.
+- THE FINDING, and it is the strongest in the study. Tuned REINFORCE reaches 0.9187 by
+  collapsing:
+  - 3001 +- 289 valid unique molecules of a 10,000 budget (range 2,645 to 3,349), against
+    9,402 to 9,522 for the same algorithm at default settings.
+  - Unique-generation rate 0.758, 0.322, 0.146, 0.095 across the four quarters. A2C in the
+    same condition: 1.000, 0.998, 0.987, 0.929.
+  - EXACTLY ONE distinct Bemis-Murcko scaffold in the top 100 of every one of the five
+    seeds, sd 0.000, and within-REINFORCE scaffold overlap 1.000 +- 0.000. All five seeds
+    converged on the SAME single scaffold.
+  - Internal diversity 0.516 +- 0.068 against A2C's 0.659 +- 0.130.
+- Between-arm overlap is again below both within-arm values on all three measures.
+- WHY THIS MATTERS FOR THE WRITE-UP: the 0.2048 lead after matched tuning is bought with
+  near-total loss of diversity. That is the mechanism behind the headline number and it is
+  exactly Criterion 4's "explains why the results occurred". The pieces that make the
+  explanation are already in the repository: REINFORCE's replay is REINVENT-style hill
+  climbing over the 100 best molecules (design section 3), the tuned learning rate is
+  7.53e-4 against a shipped 1e-4, and Top-10 AUC at a fixed budget rewards reaching a high
+  score fast (Limitations item 5).
+- THE INTERPRETATION IS NOT WRITTEN AND MUST NOT BE WRITTEN BY AI. Element 9 forbids
+  interpretation in Results, and the Discussion judgements are Carl's own. Results 9.6 now
+  holds Tables 8 and 9 with the numbers and no explanation. The compute table is Table 10.
+- The introduction's summary sentence and contribution 6 now carry the finding, because a
+  result buried in Results does not get credited.
