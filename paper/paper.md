@@ -53,7 +53,7 @@ two algorithms may reflect the settings rather than the algorithms. We asked whe
 advantage that Advantage Actor-Critic (A2C) holds over REINFORCE in the published ACEGEN
 benchmark survives when both algorithms receive an identical tuning budget over the
 hyperparameters their implementations share. Using ACEGEN unchanged except for two
-declared reproducibility fixes, we ran 64 logged experiments on the
+declared reproducibility fixes, we ran 71 logged experiments on the
 Albuterol_similarity objective of the MolOpt benchmark at a fixed budget of 10,000
 scored molecules, five seeds per condition, with 95 per cent stratified bootstrap
 confidence intervals over seeds. At the published default settings we reproduced the
@@ -336,8 +336,8 @@ paper appears unless it traces to a row in that index.
 
 ### 8.6 Compute
 
-Measured wall clock for the Albuterol_similarity half of the study, over the 64 logged
-runs, is given in Table 5.
+Measured wall clock for the Albuterol_similarity half of the study, over the 71 logged
+runs, is given in Table 6.
 
 ### 8.7 JNK3
 
@@ -359,6 +359,13 @@ All values below are Top-10 AUC at a budget of 10,000 scored molecules, reported
 mean over five seeds plus or minus one standard deviation, with a 95 per cent stratified
 bootstrap confidence interval over seeds in brackets. Differences are reported with the
 bootstrap interval on the difference.
+
+Seventy-one runs were executed on Albuterol_similarity and all are logged in
+`results/run_index.csv`. Seventy completed. One, `a2c_albuterol_repeat1_s901`, failed
+before generating a molecule when a package import did not resolve after the installed
+copy of ACEGEN was moved; it is retained in the index with status `failed`, its cause is
+recorded in the laboratory notebook, and the retry carries a separate run_id. No reported
+value depends on it.
 
 ### 9.1 Reproduction of the published results
 
@@ -478,19 +485,49 @@ difference between the arms is
 
 ### 9.5 Repeatability
 
-<!-- TO BE FILLED FROM scripts/check_repeatability.py ONCE THE SIX repeat_check RUNS ARE
-LOGGED. The sentence this section must support is that the same seed produces the same
-molecules with the fixes applied, and does not without them. Numbers: the count of
-agreeing positions in each pair, and the position of the first disagreement in the
-negative control. CS was running these when this draft was written. -->
+Table 5 reports the repeatability check. Repeatability is measured as agreement between
+the molecule sequences of two runs at the same seed, compared position by position in
+generation order. Scores are not compared, because two runs that differ would differ in
+score by chance and a score comparison would carry no information about determinism.
+
+**Table 5. Repeatability at seed 901, Albuterol_similarity, 10,000-molecule budget.**
+Each pair is the same configuration run twice under two run_ids. Agreement is the number
+of generation positions at which the two runs produced the same molecule, over the
+positions the shorter run reached. The third pair is a negative control: with ACEGEN's
+asynchronous mini-batch prefetching restored, the two runs are expected to differ, and
+the check is informative only because it detects that difference.
+
+| Pair | Expected | Molecules | Agreement | Result |
+|---|---|---|---|---|
+| REINFORCE, seed applied | identical | 10,108 and 10,108 | 10,108 of 10,108 (100.00%) | identical |
+| A2C, prefetching off | identical | 10,012 and 10,012 | 10,012 of 10,012 (100.00%) | identical |
+| A2C, prefetching restored (control) | different | 10,015 and 10,000 | 16 of 10,000 (0.16%) | different |
+
+Run_ids: `reinforce_albuterol_repeat1_s901` and `reinforce_albuterol_repeat2_s901`;
+`a2c_albuterol_repeat1b_s901` and `a2c_albuterol_repeat2_s901`;
+`a2c_albuterol_repeatprefetch1_s901` and `a2c_albuterol_repeatprefetch2_s901`.
+
+In the control pair the first disagreement occurs at generation position 17, and the two
+runs did not generate the same number of molecules, 10,015 against 10,000. A seventh run,
+`a2c_albuterol_repeat1_s901`, failed before generating any molecule and is reported in
+Section 9.1 with the other executed runs; its run_id is retained and the retry carries
+the suffix `b`.
+
+Every run reported in Sections 9.1 to 9.4 was produced with the seed applied and
+prefetching off, so each is repeatable from its recorded seed. The five runs of the
+diagnostic condition in Section 9.4 were produced with prefetching restored and are
+therefore not repeatable from their seed, by construction; this is stated in the
+condition's configuration files and in Section 12.4 of the experimental design.
 
 ### 9.6 Compute
 
-Table 5 gives measured wall clock.
+Table 6 gives measured wall clock.
 
-**Table 5. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 64 logged
-runs, from `results/run_index.csv`. One block is excluded from per-run timing claims and
-the reason is given below the table.
+**Table 6. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 71 logged
+runs, from `results/run_index.csv`, of which 70 completed and one failed. One block is
+excluded from per-run timing claims and the reason is given below the table. Medians
+are over the completed runs of a block; the failed run is counted in the run count and
+in the block total.
 
 | Block | Runs | Median per run | Block total |
 |---|---|---|---|
@@ -503,7 +540,9 @@ the reason is given below the table.
 | Pilots | 2 | | 0.28 h |
 | REINFORCE tuned | 5 | 5740.8 s | 6.63 h |
 | A2C tuned | 5 | 513.5 s | 7.38 h |
-| Total | 64 | | 21.35 h |
+| REINFORCE repeatability check, seed 901 | 2 | 171.7 s | 0.10 h |
+| A2C repeatability check, seed 901 | 5 | 897.3 s | 1.22 h |
+| Total | 71 | | 22.66 h |
 
 A2C is slower than REINFORCE for the same molecule budget because ACEGEN ships it at 16
 molecules per batch against REINFORCE's 128, so an equal molecule budget is not an equal
@@ -604,7 +643,7 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    was a deliberate choice of a contrasting pair and is not corrected by the design.
 7. All runs were executed on one machine with one software environment. Nothing here
    separates an effect of the algorithms from an effect of that environment.
-8. Wall clock for ten of the 64 runs is anomalous by a factor of about 20 relative to
+8. Wall clock for ten of the 71 runs is anomalous by a factor of about 20 relative to
    the same configurations elsewhere, and the cause is not established. Those runs are
    excluded from timing claims but their scores are retained, because the scores agree
    with the same configurations at other seeds.

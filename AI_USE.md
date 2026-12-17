@@ -170,3 +170,13 @@ my own logged runs, including any run launched by an agent on my behalf.
   `scripts/make_configs.py`, and made `scripts/check_repeatability.py` resolve each pair
   slot from the run index rather than assume the run_id.
 - All results remain from runs I performed myself on my own machine.
+
+### 17 December 2026: Results 9.5 and the compute update
+- Tool: Claude Opus 5 (Anthropic, claude.ai/code).
+- Purpose: wrote Results 9.5 and Table 5 from the output of `scripts/check_repeatability.py`
+  on my own six logged runs, renumbered the compute table to Table 6, updated the run count
+  and total wall clock to 71 runs and 22.66 h in the paper and the README, added the
+  statement in Section 9 that one run failed and is retained, and wrote the dated notebook
+  and design-document addenda.
+- All reported values come from runs I performed myself and trace to run_ids in
+  `results/run_index.csv`.

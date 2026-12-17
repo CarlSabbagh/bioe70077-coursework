@@ -685,3 +685,23 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Config: configs/reinforce_albuterol_repeat2_s901.yaml
 - Result: complete. Top-10 AUC: 0.649128. Wall clock: 169.1 s. <what you noticed>
 - Problems / what did not work: <fill in>
+
+## 17 December 2026: the repeat_check block, second attempt, all six complete
+
+- Six runs at seed 901, 68 minutes in total, none failed. `scripts/check_repeatability.py`
+  reports three of three pairs as expected.
+- REINFORCE with the seed applied: 10,108 of 10,108 molecules identical, in order.
+- A2C with prefetching off, which is how every main run was made: 10,012 of 10,012
+  identical.
+- A2C with ACEGEN's prefetching restored, the negative control: 16 of 10,000 positions
+  match, first disagreement at position 17, and the two runs generated different numbers
+  of molecules (10,015 against 10,000). The control is what makes the two identical
+  results informative, because it shows the check detects non-determinism when present.
+- Written into the paper as Results 9.5, Table 5. The compute table is now Table 6 and
+  covers 71 logged runs and 22.66 h.
+- Wall clock for the REINFORCE pair was 174.2 s and 169.1 s, against 175 s for the
+  14 December pilot and a 158.1 s median for the default block, so the machine is behaving
+  normally. The 20.6 minutes the 256-molecule smoke test took beforehand was a cold-cache
+  read of the iCloud-resident ACEGEN environment, not a change in the machine. This is a
+  lead for the tuned block's wall-clock anomaly and not yet evidence: the test is to rerun
+  one tuned configuration from local disk under a new run_id and compare.

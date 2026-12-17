@@ -173,7 +173,9 @@ the wall-clock column of `results/run_index.csv`.
 | A2C diagnostic | 5 | 830 s | 1.15 h |
 | REINFORCE tuned | 5 | 5741 s | 6.63 h |
 | A2C tuned | 5 | 514 s | 7.38 h |
-| Albuterol total, 64 logged runs | | | 21.35 h |
+| REINFORCE repeatability check, seed 901 | 2 | 171.7 s | 0.10 h |
+| A2C repeatability check, seed 901 | 5 | 897.3 s | 1.22 h |
+| Albuterol total, 71 logged runs | | | 22.66 h |
 
 A2C takes longer than REINFORCE for the same molecule budget because ACEGEN ships it at
 16 molecules per batch against REINFORCE's 128, so an equal molecule budget is not an

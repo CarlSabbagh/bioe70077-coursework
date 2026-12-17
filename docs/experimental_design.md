@@ -651,3 +651,15 @@ than as a conclusion.
 
 Section 2.4 states how JNK3, if it can be run, separates candidate 3, which is specific
 to the Albuterol scoring function, from candidates 1, 2 and 4, which are not.
+
+### 8.1 Addendum, 17 December 2026: the repeatability check is executed
+
+The six `repeat_check` runs promised in section 12.4 are complete and logged. With them
+the Albuterol_similarity side is 71 logged runs taking 22.66 h, of which 70 completed.
+The seventh run of the block, `a2c_albuterol_repeat1_s901`, failed before generating a
+molecule (a package import that did not resolve after the installed copy of ACEGEN was
+moved) and is retained in the index with status `failed`, as the requirement to report
+every executed run demands. The measured compute table above is unchanged for the blocks
+it covers; the repeatability block is reported separately by arm, because its two
+REINFORCE runs (median 171.7 s) and its A2C runs (median 897.3 s) differ by the same
+batch-size factor as every other block.
