@@ -20,6 +20,7 @@ check can be run as part of scripts/verify.py.
 """
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -61,8 +62,27 @@ def molecules(run_id):
     return frame[column].tolist(), column, matches[0]
 
 
+def slot(prefix, number):
+    """The completed run that fills one slot of a pair.
+
+    A run_id is never reused, so a run that failed keeps its id in the index and the
+    retry carries a suffix (a2c_albuterol_repeat1b_s901). The slot is therefore resolved
+    from the index, taking the completed run, rather than assumed from the prefix.
+    """
+    index = ROOT / "results/run_index.csv"
+    if not index.is_file():
+        return f"{prefix}{number}_s901"
+    rows = pd.read_csv(index, dtype=str)
+    pattern = re.compile(rf"^{re.escape(prefix)}{number}[a-z]*_s901$")
+    done = [r.run_id for r in rows.itertuples()
+            if pattern.match(str(r.run_id)) and r.status == "complete"]
+    if not done:
+        return f"{prefix}{number}_s901"
+    return done[-1]
+
+
 def compare(prefix, claim, expect_match):
-    first, second = f"{prefix}1_s901", f"{prefix}2_s901"
+    first, second = slot(prefix, 1), slot(prefix, 2)
     try:
         a, column, path_a = molecules(first)
         b, _, _ = molecules(second)
@@ -77,6 +97,7 @@ def compare(prefix, claim, expect_match):
     agreed = "as expected" if identical == expect_match else "NOT AS EXPECTED"
 
     print(f"{prefix}")
+    print(f"  runs:     {first} and {second}")
     print(f"  claim:    {claim}")
     print(f"  expected: {'identical' if expect_match else 'different'}")
     shown = path_a.relative_to(ROOT) if path_a.is_relative_to(ROOT) else path_a

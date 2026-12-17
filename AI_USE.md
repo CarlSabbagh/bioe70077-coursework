@@ -160,3 +160,13 @@ my own logged runs, including any run launched by an agent on my behalf.
   it. It has not been run against my data yet, so this repository contains no result
   from it. Claude wrote it without reading anything under results/raw/, which is a rule
   I set; the file layout it expects was taken from the repository's own code.
+
+### 17 December 2026: diagnosing and fixing the ACEGEN import failure
+- Tool: Claude Opus 5 (Anthropic, claude.ai/code).
+- Purpose: diagnosed why the repeat_check runs failed with
+  `ModuleNotFoundError: No module named 'acegen'` (a stale editable-install finder path
+  after iCloud renamed the Desktop), added `PYTHONPATH` for the ACEGEN subprocess and a
+  package check to `src/mine/run_experiment.py`, gave the spent run_id a retry suffix in
+  `scripts/make_configs.py`, and made `scripts/check_repeatability.py` resolve each pair
+  slot from the run index rather than assume the run_id.
+- All results remain from runs I performed myself on my own machine.
