@@ -300,17 +300,23 @@ def main():
           "same score.\nThis is an observation about these runs. It is not a "
           "significance test.")
 
+    # One file per condition, so running a second condition does not overwrite the
+    # first. The default condition keeps the original unsuffixed names.
+    out = OUT if args.condition == "default" else OUT.with_name(
+        f"behavioural_overlap_{args.condition}.csv")
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    with OUT.open("w", newline="") as handle:
+    with out.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    per_run_out = OUT.with_name("behavioural_per_run.csv")
+    per_run_out = OUT.with_name(
+        "behavioural_per_run.csv" if args.condition == "default"
+        else f"behavioural_per_run_{args.condition}.csv")
     with per_run_out.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(per_run[0]))
         writer.writeheader()
         writer.writerows(per_run)
-    print(f"\nEvery pair written to {OUT.relative_to(ROOT)}")
+    print(f"\nEvery pair written to {out.relative_to(ROOT)}")
     print(f"Every run written to {per_run_out.relative_to(ROOT)}")
     return 0
 
