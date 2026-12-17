@@ -643,3 +643,45 @@ Required by the brief. Write the entry on the day, not afterwards.
 - The failed run is reported, not deleted. It is kept in the run index with
   `status=failed` as the brief's Section 7 requires. The retry uses new run_ids with the
   suffix `b` (`*_repeat1b_s901`), so no run_id ever names two different attempts.
+
+### a2c_albuterol_repeat1b_s901 - 2026-12-17
+- What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_repeat1b_s901.yaml
+- Result: complete. Top-10 AUC: 0.842817. Wall clock: 864.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_repeat2_s901 - 2026-12-17
+- What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_repeat2_s901.yaml
+- Result: complete. Top-10 AUC: 0.842817. Wall clock: 910.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_repeatprefetch1_s901 - 2026-12-17
+- What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_repeatprefetch1_s901.yaml
+- Result: complete. Top-10 AUC: 0.659047. Wall clock: 1046.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_repeatprefetch2_s901 - 2026-12-17
+- What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_repeatprefetch2_s901.yaml
+- Result: complete. Top-10 AUC: 0.699388. Wall clock: 883.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_repeat1_s901 - 2026-12-17
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_repeat1_s901.yaml
+- Result: complete. Top-10 AUC: 0.649128. Wall clock: 174.2 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_repeat2_s901 - 2026-12-17
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_repeat2_s901.yaml
+- Result: complete. Top-10 AUC: 0.649128. Wall clock: 169.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
