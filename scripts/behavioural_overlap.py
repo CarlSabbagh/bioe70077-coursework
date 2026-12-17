@@ -30,9 +30,16 @@ lower, they are not, and two runs with the same score are not the same result.
     $ACEGEN_DIR/.venv/bin/python scripts/behavioural_overlap.py
     $ACEGEN_DIR/.venv/bin/python scripts/behavioural_overlap.py --condition tuned
 
+It reports the five metrics section 9 of docs/experimental_design.md declares:
+top-10 overlap, top-100 overlap, the number of distinct Bemis-Murcko scaffolds
+among the top 100, internal diversity as the mean pairwise Tanimoto distance on
+ECFP4 within the top 100, and the unique-generation rate by quarter of the
+budget. Overlaps are summarised over run pairs and the rest over runs, each
+with a standard deviation.
+
 It reads results/raw/ and results/run_index.csv, writes
-results/behavioural_overlap.csv, and runs no experiment. It changes nothing
-under results/raw/.
+results/behavioural_overlap.csv and results/behavioural_per_run.csv, and runs no
+experiment. It changes nothing under results/raw/.
 """
 
 import argparse
@@ -106,15 +113,29 @@ def scored_molecules(run_id, budget):
         raise ValueError(f"{run_id}: scores.csv has no column of molecules")
 
     frame = frame.head(budget)
+
+    def boolean(column):
+        if column.dtype == object:
+            return column.astype(str).str.strip().str.lower().isin({"true", "1", "yes"})
+        return column.astype(bool)
+
+    # The unique-generation rate is measured over the whole generated sequence, before
+    # the valid and unique filters are applied, because the falling rate is the quantity
+    # of interest and filtering would remove exactly what it measures.
+    quarters = []
+    if "unique" in frame.columns:
+        flags = boolean(frame["unique"]).tolist()
+        size = max(1, len(flags) // 4)
+        for q in range(4):
+            chunk = flags[q * size:(q + 1) * size] if q < 3 else flags[3 * size:]
+            quarters.append(sum(chunk) / len(chunk) if chunk else float("nan"))
+
     for flag in ("valid", "unique"):
         if flag in frame.columns:
-            column = frame[flag]
-            if column.dtype == object:
-                column = column.astype(str).str.strip().str.lower().isin(
-                    {"true", "1", "yes"}
-                )
-            frame = frame[column.astype(bool)]
-    return frame[smiles_column].astype(str).tolist(), frame[endpoint].tolist()
+            frame = frame[boolean(frame[flag])]
+    return (frame[smiles_column].astype(str).tolist(),
+            frame[endpoint].tolist(),
+            quarters)
 
 
 def top_sets(smiles, scores, top_n):
@@ -135,19 +156,54 @@ def top_sets(smiles, scores, top_n):
     return molecules, scaffolds
 
 
+def internal_diversity(molecules):
+    """Mean pairwise Tanimoto distance on ECFP4 within one run's top molecules.
+
+    Distance is 1 minus the Tanimoto similarity, so a higher value means a more
+    chemically varied set. Computed on the same molecules the overlap uses.
+    """
+    need("rdkit")
+    from rdkit import Chem, DataStructs
+
+    try:
+        from rdkit.Chem import rdFingerprintGenerator
+        generator = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
+        fingerprint = generator.GetFingerprint
+    except (ImportError, AttributeError):  # older RDKit
+        from rdkit.Chem import AllChem
+        def fingerprint(mol):
+            return AllChem.GetMorganFingerprintAsBitVect(mol, 2, nBits=2048)
+
+    prints = []
+    for smile in sorted(molecules):
+        mol = Chem.MolFromSmiles(smile)
+        if mol is not None:
+            prints.append(fingerprint(mol))
+    if len(prints) < 2:
+        return float("nan")
+    total, pairs = 0.0, 0
+    for i in range(len(prints) - 1):
+        similarities = DataStructs.BulkTanimotoSimilarity(prints[i], prints[i + 1:])
+        total += sum(1.0 - value for value in similarities)
+        pairs += len(similarities)
+    return total / pairs
+
+
 def jaccard(a, b):
     union = a | b
     return len(a & b) / len(union) if union else float("nan")
 
 
-def summarise(label, values):
+def summarise(label, values, unit="pairs"):
+    values = [v for v in values if v == v]  # drop NaN
     if not values:
-        return f"  {label:<34}  no pairs"
+        return f"  {label:<34}  no {unit}"
     mean = sum(values) / len(values)
     if len(values) > 1:
         spread = (sum((v - mean) ** 2 for v in values) / (len(values) - 1)) ** 0.5
-        return f"  {label:<34}{mean:>8.3f}  sd {spread:.3f}  n = {len(values)} pairs"
-    return f"  {label:<34}{mean:>8.3f}  n = 1 pair"
+        return (f"  {label:<34}{mean:>8.3f}  sd {spread:.3f}  "
+                f"n = {len(values)} {unit}")
+    return f"  {label:<34}{mean:>8.3f}  n = 1 {unit[:-1]}"
 
 
 def main():
@@ -164,17 +220,30 @@ def main():
     print(f"Condition {args.condition}, task matching '{args.task}', "
           f"top {args.top_n} molecules per run.\n")
 
-    sets = {}
+    sets, top10, per_run = {}, {}, []
     for row in runs:
         try:
-            smiles, scores = scored_molecules(row["run_id"], int(row["budget"]))
+            smiles, scores, quarters = scored_molecules(
+                row["run_id"], int(row["budget"]))
         except (OSError, ValueError, KeyError) as problem:
             print(f"  skipped {row['run_id']}: {problem}")
             continue
         molecules, scaffolds = top_sets(smiles, scores, args.top_n)
+        ten, _ = top_sets(smiles, scores, 10)
+        diversity = internal_diversity(molecules)
         sets[row["run_id"]] = (row["algorithm"], molecules, scaffolds)
+        top10[row["run_id"]] = (row["algorithm"], ten)
+        per_run.append({
+            "run_id": row["run_id"], "algorithm": row["algorithm"],
+            "seed": row["seed"], "valid_unique": len(smiles),
+            "top_molecules": len(molecules), "scaffolds": len(scaffolds),
+            "internal_diversity": f"{diversity:.6f}",
+            **{f"unique_rate_q{i + 1}": f"{q:.6f}"
+               for i, q in enumerate(quarters)},
+        })
         print(f"  {row['run_id']:<46}{len(smiles):>7} valid unique, "
-              f"{len(molecules):>4} top molecules, {len(scaffolds):>4} scaffolds")
+              f"{len(molecules):>4} top molecules, {len(scaffolds):>4} scaffolds, "
+              f"diversity {diversity:.3f}")
     if len(sets) < 2:
         sys.exit("\nfewer than two runs could be read; nothing to compare")
 
@@ -187,20 +256,44 @@ def main():
                 else "between " + " and ".join(sorted({arm_a, arm_b})))
         molecule_overlap = jaccard(mol_a, mol_b)
         scaffold_overlap = jaccard(scaf_a, scaf_b)
+        ten_overlap = jaccard(top10[left][1], top10[right][1])
         groups.setdefault(("molecules", kind), []).append(molecule_overlap)
         groups.setdefault(("scaffolds", kind), []).append(scaffold_overlap)
+        groups.setdefault(("top 10 molecules", kind), []).append(ten_overlap)
         rows.append({
             "run_a": left, "run_b": right, "comparison": kind,
+            "shared_top10": len(top10[left][1] & top10[right][1]),
+            "top10_jaccard": f"{ten_overlap:.6f}",
             "shared_molecules": len(mol_a & mol_b),
             "molecule_jaccard": f"{molecule_overlap:.6f}",
             "shared_scaffolds": len(scaf_a & scaf_b),
             "scaffold_jaccard": f"{scaffold_overlap:.6f}",
         })
 
-    for level in ("molecules", "scaffolds"):
-        print(f"\nJaccard overlap of the top {args.top_n}, by {level}:")
+    for level in ("top 10 molecules", "molecules", "scaffolds"):
+        size = 10 if level == "top 10 molecules" else args.top_n
+        name = "molecules" if level == "top 10 molecules" else level
+        print(f"\nJaccard overlap of the top {size}, by {name}:")
         for kind in sorted({k for lvl, k in groups if lvl == level}):
             print(summarise(kind, groups[(level, kind)]))
+
+    print(f"\nPer run, over the top {args.top_n}, by algorithm:")
+    for arm in sorted({r["algorithm"] for r in per_run}):
+        mine = [r for r in per_run if r["algorithm"] == arm]
+        print(summarise(f"{arm}: distinct scaffolds",
+                        [float(r["scaffolds"]) for r in mine], "runs"))
+        print(summarise(f"{arm}: internal diversity",
+                        [float(r["internal_diversity"]) for r in mine], "runs"))
+
+    print("\nUnique-generation rate by quarter of the budget, "
+          "over the whole sequence:")
+    for arm in sorted({r["algorithm"] for r in per_run}):
+        mine = [r for r in per_run if r["algorithm"] == arm]
+        for q in range(1, 5):
+            key = f"unique_rate_q{q}"
+            if key in mine[0]:
+                print(summarise(f"{arm}: quarter {q}",
+                                [float(r[key]) for r in mine], "runs"))
 
     print("\nRead the between-arm line against the two within-arm lines. Lower "
           "between\nthan within means the arms found different chemistry at the "
@@ -212,7 +305,13 @@ def main():
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
+    per_run_out = OUT.with_name("behavioural_per_run.csv")
+    with per_run_out.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(per_run[0]))
+        writer.writeheader()
+        writer.writerows(per_run)
     print(f"\nEvery pair written to {OUT.relative_to(ROOT)}")
+    print(f"Every run written to {per_run_out.relative_to(ROOT)}")
     return 0
 
 

@@ -180,3 +180,11 @@ my own logged runs, including any run launched by an agent on my behalf.
   and design-document addenda.
 - All reported values come from runs I performed myself and trace to run_ids in
   `results/run_index.csv`.
+
+### 17 December 2026: completing the behavioural second layer
+- Tool: Claude Opus 5 (Anthropic, claude.ai/code).
+- Purpose: extended `scripts/behavioural_overlap.py` from two metrics to the five that
+  section 9 of the experimental design declares, adding top-10 overlap, distinct scaffold
+  counts and internal diversity summarised per arm, and the unique-generation rate by
+  quarter of the budget, with a per-run output file.
+- I run the script myself and every reported value traces to a run_id.
