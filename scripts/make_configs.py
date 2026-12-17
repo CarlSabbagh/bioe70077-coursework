@@ -331,10 +331,19 @@ def main():
         ("a2c", "shipped", "prefetching is on, the negative control: these two runs are "
                            "expected to DIFFER"),
     ]
+    # On 17 December a2c_albuterol_repeat1_s901 failed before it generated a molecule
+    # (ModuleNotFoundError: no module named 'acegen'; see docs/lab_notebook.md). The
+    # failed run stays in the index, as Section 7 requires every executed run to, so its
+    # run_id is spent and the retry needs a new one. The suffix records that, rather
+    # than quietly overwriting a logged failure.
+    SPENT = {"a2c_albuterol_repeat1_s901": "b"}
     for algorithm, prefetch, what in repeat_pairs:
         for repeat in (1, 2):
             tag = "repeat" if prefetch == "off" else "repeatprefetch"
             run_id = f"{algorithm}_albuterol_{tag}{repeat}_s{REPEAT_SEED}"
+            if run_id in SPENT:
+                run_id = (f"{algorithm}_albuterol_{tag}{repeat}{SPENT[run_id]}"
+                          f"_s{REPEAT_SEED}")
             text = config_text(
                 comment=[
                     "Repeatability CHECK, not a result and never in any score table.",

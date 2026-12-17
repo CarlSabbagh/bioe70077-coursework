@@ -13,7 +13,7 @@
 # tuning seeds (201 and 202) and the pilot seed (900), so a check run
 # cannot be mistaken for, or reused as, any of them.
 
-run_id: a2c_albuterol_repeat1_s901
+run_id: a2c_albuterol_repeat1b_s901
 condition: repeat_check
 algorithm: a2c
 task: MolOpt:Albuterol_similarity

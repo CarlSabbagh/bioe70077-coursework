@@ -623,3 +623,23 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Config: configs/a2c_albuterol_repeat1_s901.yaml
 - Result: failed. Top-10 AUC: none. Wall clock: 673.1 s. <what you noticed>
 - Problems / what did not work: <fill in>
+=======
+## 17 December 2026: the repeat_check block, first attempt, failed
+
+- Ran `scripts/run_sweep.py --condition repeat_check`. The first run,
+  `a2c_albuterol_repeat1_s901`, failed after 673.1 s with
+  `ModuleNotFoundError: No module named 'acegen'`. Logged with `status=failed` in
+  `results/run_index.csv`. The sweep then stopped and reported, correctly,
+  `0 of 6 completed in 27 minutes (1 attempted, 5 never started)`.
+- Cause. ACEGEN was installed editable, so `site-packages` holds only
+  `__editable__.acegen-1.1.pth` and `__editable___acegen_1_1_finder.py`, which carry the
+  absolute path of the folder ACEGEN was installed from. iCloud Drive renamed the Desktop,
+  so that path no longer resolves. `importlib.metadata.version('acegen')` still returned
+  `1.1`, because the `.dist-info` folder is separate from the finder, which is why the
+  failure looked like a working install.
+- Fix, in `src/mine/run_experiment.py`: the wrapper now puts `ACEGEN_DIR` on the child
+  process's `PYTHONPATH`, and `require_acegen()` now also refuses to start when
+  `$ACEGEN_DIR/acegen/__init__.py` is missing. No ACEGEN file is modified; a path is added.
+- The failed run is reported, not deleted. It is kept in the run index with
+  `status=failed` as the brief's Section 7 requires. The retry uses new run_ids with the
+  suffix `b` (`*_repeat1b_s901`), so no run_id ever names two different attempts.

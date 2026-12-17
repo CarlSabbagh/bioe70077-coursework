@@ -58,6 +58,11 @@ def require_acegen():
             f"Set ACEGEN_DIR to the folder it was cloned into, for example:\n"
             f'  export ACEGEN_DIR="$HOME/acegen-open"'
         )
+    if not (ACEGEN / "acegen" / "__init__.py").is_file():
+        sys.exit(
+            f"no importable acegen package under {ACEGEN}\n"
+            f"ACEGEN_DIR must be the repository root, the folder that holds acegen/."
+        )
 
 
 def git(folder, *args):
@@ -163,9 +168,21 @@ def run_acegen(cfg, run_dir):
         command = ["caffeinate", "-i", *command]  # stop the Mac idling to sleep
     (run_dir / "command.txt").write_text("\n".join(command) + "\n")
 
+    # ACEGEN is installed editable, so site-packages holds only a finder that points at
+    # the absolute path it was installed from. When that path moves, `import acegen`
+    # fails while the package metadata still resolves. Naming the repository on the
+    # child's PYTHONPATH makes the import work from wherever ACEGEN_DIR now points.
+    # It adds a path; it does not modify a single ACEGEN file.
+    env = dict(os.environ)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [str(ACEGEN)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
+    )
+
     start = time.time()
     with (run_dir / "console.log").open("wb") as log:
-        process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        process = subprocess.Popen(
+            command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env
+        )
         try:
             while chunk := process.stdout.read1(4096):
                 log.write(chunk)
