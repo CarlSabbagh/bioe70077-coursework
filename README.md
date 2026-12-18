@@ -47,6 +47,7 @@ here.
 | `src/mine/seeded_acegen.py` | Starts an ACEGEN script with the seed applied and, by default, without buffer prefetching, so a run repeats from its seed. Patches nothing on disk |
 | `scripts/make_configs.py` | Generates all 102 committed configuration files from the protocol, including the single recorded tuning draw |
 | `scripts/run_sweep.py` | Feeds configs to `run_experiment.py`, skips anything already logged, resumable |
+| `scripts/submit_block.py` | The cluster counterpart: one PBS job per config, same filtering, submits only |
 | `scripts/select_tuned_config.py` | Applies the selection rule to logged tuning trials, prints the spread, writes the selected configs, refuses on a partial sweep |
 | `scripts/check_repeatability.py` | Compares each same-seed pair molecule by molecule and reports the first disagreement |
 | `scripts/behavioural_overlap.py` | Computes the five behavioural metrics of the second layer from the saved molecules, writing per-pair and per-run tables |

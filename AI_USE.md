@@ -216,3 +216,7 @@ my own logged runs, including any run launched by an agent on my behalf.
   in `hpc/smoke.pbs`. No experimental number in this repository was produced by Claude;
   the 256-molecule warm-up was executed by Carl Sabbagh on the cluster and is recorded as
   non-reportable.
+- 18 December 2026, Claude (Anthropic, claude.ai project thread). Wrote
+  `scripts/submit_block.py`, the cluster counterpart of `run_sweep.py`, importing that
+  script's filtering rather than duplicating it, plus its README row and the
+  corresponding section of `docs/hpc.md`. Executed no run and produced no number.

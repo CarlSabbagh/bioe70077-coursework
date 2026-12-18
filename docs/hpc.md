@@ -158,3 +158,25 @@ This is the first demonstration that JNK3 can be scored at all in this project. 
 carries no `run_id` in `results/run_index.csv`, supports no reported value, and its
 timing is an indication only: the two `pilot` runs are what measure JNK3 wall clock, and
 section 8 of the experimental design stays MISSING until they are logged.
+
+## Submitting a block
+
+`scripts/run_sweep.py` runs configs one after another in one process, which suits the
+laptop. On the cluster each run is its own job, so the queue runs them in parallel and
+one failure cannot take a block down. `scripts/submit_block.py` takes the same filters
+and submits one `hpc/run_config.pbs` job per matching config:
+
+```
+python scripts/submit_block.py --condition default --task JNK3 --list
+python scripts/submit_block.py --condition default --task JNK3
+```
+
+It imports the filtering and the already-logged check from `run_sweep.py` rather than
+copying them, so the laptop and the cluster cannot drift apart on what counts as a run
+still to do. A `run_id` already in the index with a status other than `complete` is
+named and never resubmitted silently, for the same reason the laptop sweep names it: a
+failed run is reported, not quietly repeated. `--max N` submits only the first N, for a
+first batch while the queue's behaviour is still being learned.
+
+A submitted job is not a completed run. The test of a finished block is
+`scripts/verify.py`, not the absence of jobs from `qstat`.
