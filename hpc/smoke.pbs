@@ -3,6 +3,11 @@
 #PBS -l select=1:ncpus=4:mem=16gb
 #PBS -l walltime=01:00:00
 #PBS -j oe
+# Never let PBS rerun this job automatically. run_experiment.py refuses a run_id
+# whose results/raw folder already exists, so a silent requeue would come back as
+# "has already been run" and leave a half-written folder behind. A job that dies
+# is reported and resubmitted deliberately, which is what the brief asks for.
+#PBS -r n
 #PBS -o /rds/general/user/cs2023/home/bioe70077/pbs_logs/
 
 # The gate. A 256-molecule JNK3 run that proves, in one job, that the queue works, that
