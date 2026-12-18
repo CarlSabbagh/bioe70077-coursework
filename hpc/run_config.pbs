@@ -1,6 +1,11 @@
 #!/bin/bash
 #PBS -N bioe70077
-#PBS -l select=1:ncpus=8:mem=32gb
+# The resource shape proven by hpc/smoke.pbs on this cluster. An earlier
+# ncpus=8:mem=32gb request failed with PBS Exit_status -3, a node-level execution
+# failure, fifteen times in a row without ever starting the script. The work is a
+# single CPU process plus one MolScore oracle process, and the Albuterol half ran
+# in 16 GB on a laptop, so neither the cores nor the memory were needed.
+#PBS -l select=1:ncpus=4:mem=16gb
 #PBS -l walltime=08:00:00
 #PBS -j oe
 # Never let PBS rerun this job automatically. run_experiment.py refuses a run_id
