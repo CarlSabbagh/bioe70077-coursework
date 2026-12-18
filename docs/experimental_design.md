@@ -663,3 +663,36 @@ every executed run demands. The measured compute table above is unchanged for th
 it covers; the repeatability block is reported separately by arm, because its two
 REINFORCE runs (median 171.7 s) and its A2C runs (median 897.3 s) differ by the same
 batch-size factor as every other block.
+
+### 8.2 Addendum, 18 December 2026: the JNK3 half is unblocked, and the hardware decision
+
+HPC access to Imperial's CX3 cluster is working and ACEGEN is installed there at the same
+commit as the Mac, `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`, with library versions
+pinned to those a logged Albuterol run recorded. Section 8 above still records JNK3 wall
+clock as MISSING and that remains true: no JNK3 job has run.
+
+DECIDED, before any JNK3 run, so it cannot be chosen after seeing a result.
+
+1. JNK3 runs are requested with CPUs and no GPU. The reasons are in `docs/hpc.md`: the
+   JNK3 score is produced by a separate CPU process and is expected to dominate the wall
+   clock; every Albuterol run was executed on a CPU, so this leaves one hardware
+   difference between the halves rather than two; repeatability was verified on a CPU and
+   CUDA recurrent kernels are not deterministic by default; and CPU resources queue
+   faster. If the pilot runs show the policy network dominating instead, the decision is
+   revisited, the measured numbers are recorded, and both arms move together. A hardware
+   change is applied to every condition of a task or to none.
+2. Within each task both arms run on identical hardware. No comparison the hypothesis
+   rests on spans two machines. The two tasks were already confounded with task family by
+   the deliberate choice of a contrasting pair; the machine adds a second task-level
+   difference and is reported as one.
+3. The gate on everything else is unchanged and is now four steps, in this order: build
+   MolScore's LegacyQSAR environment on the login node, where the internet is known to
+   work; one short JNK3 job through the PBS queue under `--smoke-dir`, which touches no
+   index; the two logged pilot runs at seed 900, which supply the missing wall clock; and
+   a same-seed pair on the cluster, because Section 9.5's repeatability claim was
+   established on the Mac and does not transfer to another machine. Nothing that takes
+   hours is submitted until the short job has returned.
+4. The fallback ladder in Section 8 is unchanged and is not invoked in advance: trials
+   8 to 4 for every condition alike, then seeds 5 to 3 on JNK3 only, all four cells alike,
+   never a reduction of the 10,000-molecule budget, and never two budgets in one table.
+   Which rung, if any, is needed is decided from the pilot wall clock and not before.

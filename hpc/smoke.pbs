@@ -1,0 +1,33 @@
+#!/bin/bash
+#PBS -N bioe70077_smoke
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o /rds/general/user/cs2023/home/bioe70077/pbs_logs/
+
+# The gate. A 256-molecule JNK3 run that proves, in one job, that the queue works, that
+# the compute node can reach whatever the scoring environment needs, that MolScore's
+# LegacyQSAR environment is usable from a compute node, and that run_experiment.py's
+# version and hardware checks pass on Linux. It writes to a scratch folder with
+# --smoke-dir, so it never touches the run index and produces no reportable number.
+#
+#   qsub hpc/smoke.pbs
+#
+# Nothing that takes hours is submitted until this job comes back complete.
+
+set -euo pipefail
+
+REPO="$HOME/bioe70077/bioe70077-coursework"
+export ACEGEN_DIR="$HOME/bioe70077/acegen-open"
+
+module load Miniforge3/24.11.3-0
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$HOME/bioe70077/env"
+
+cd "$REPO"
+echo "node:     $(hostname)"
+echo "started:  $(date -Is)"
+python -c "import acegen, torch; print('acegen ok', torch.__version__, torch.cuda.device_count(), 'gpu(s)')"
+python src/mine/run_experiment.py configs/reinforce_jnk3_pilot_s900.yaml \
+    --smoke-dir "$HOME/bioe70077/smoke"
+echo "finished: $(date -Is)"

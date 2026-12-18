@@ -1,0 +1,42 @@
+#!/bin/bash
+#PBS -N bioe70077
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -o /rds/general/user/cs2023/home/bioe70077/pbs_logs/
+
+# One logged run on Imperial's CX3 cluster.
+#
+#   qsub -v CONFIG=configs/reinforce_jnk3_pilot_s900.yaml hpc/run_config.pbs
+#
+# CPU only, by design. JNK3's score comes from MolScore's LegacyQSAR, which runs as a
+# separate process on the CPU, so the oracle and not the policy network is expected to
+# dominate the wall clock. The two pilot runs measure whether that is true before any
+# GPU request is made. See docs/hpc.md.
+#
+# Every run still goes through src/mine/run_experiment.py, so the run index, the raw
+# results, the version and hardware records and the lab notebook stub are identical to
+# the Albuterol runs. Nothing about the logging changes because the machine changed.
+
+set -euo pipefail
+
+REPO="$HOME/bioe70077/bioe70077-coursework"
+export ACEGEN_DIR="$HOME/bioe70077/acegen-open"
+
+if [ -z "${CONFIG:-}" ]; then
+    echo "pass a config: qsub -v CONFIG=configs/<file>.yaml hpc/run_config.pbs" >&2
+    exit 2
+fi
+
+module load Miniforge3/24.11.3-0
+source "$(conda info --base)/etc/profile.d/conda.sh"
+conda activate "$HOME/bioe70077/env"
+
+cd "$REPO"
+echo "node:     $(hostname)"
+echo "config:   $CONFIG"
+echo "started:  $(date -Is)"
+
+python src/mine/run_experiment.py "$CONFIG"
+
+echo "finished: $(date -Is)"
