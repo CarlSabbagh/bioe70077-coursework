@@ -765,3 +765,41 @@ Required by the brief. Write the entry on the day, not afterwards.
   holds Tables 8 and 9 with the numbers and no explanation. The compute table is Table 10.
 - The introduction's summary sentence and contribution 6 now carry the finding, because a
   result buried in Results does not get credited.
+
+## 18 December 2026: CX3 environment built and the JNK3 scoring path proved
+
+WHAT WAS RUN. The repository and ACEGEN were cloned on Imperial's CX3 cluster, a conda
+environment built, and one 256-molecule JNK3 run executed on the login node with
+`--smoke-dir`, to force MolScore to build its `LegacyQSAR` environment where the internet
+is known to work. No run entered `results/run_index.csv`.
+
+WHY. JNK3 cannot be scored on the Mac, so the whole JNK3 half depends on this path
+existing. Whether `LegacyQSAR` could build its old-package environment at all was the
+largest open risk in the study.
+
+WHAT HAPPENED.
+
+- `ms_molopt successfully created`, and the JNK3 model server launched against
+  `molopt/jnk3.pkl` with ECFP6, 2048 bits. JNK3 scoring works.
+- The smoke run completed: 256 molecules, 7.2 minutes wall clock including the one-off
+  environment build, Top-10 AUC 0.195531. NONE OF THIS IS REPORTABLE. It has no run_id,
+  it is 256 molecules rather than 10,000, and it ran on a shared login node.
+
+WHAT DID NOT WORK, in order, because each one would have failed silently later.
+
+1. GitHub refused the clone. The repository is private and GitHub no longer accepts
+   account passwords, so a fine-grained personal access token was required. Embedding the
+   token in the clone URL failed; pasting it at git's own password prompt with
+   `credential.helper store` worked.
+2. Two early attempts failed because a multi-line block was pasted into a terminal that
+   was waiting at a password prompt, so the following lines were consumed as the password.
+3. `import molscore` failed with `No module named 'six'`. Fixed by installing
+   `six==1.17.0`, the version the Mac records. An earlier check had reported the
+   environment working because it only imported `acegen`.
+4. The harness refused to run: `python: config says 3.11.15, installed is 3.11.18`.
+   `python=3.11` had resolved to the newest patch. Python was downgraded to 3.11.15 to
+   match every Albuterol run. The version check was NOT relaxed. This is the fourth time
+   one of this project's own checks has stopped a problem before it reached the paper.
+
+NEXT. `qsub hpc/smoke.pbs`, to establish that a compute node can do what the login node
+just did, before any JNK3 run that takes hours is submitted.

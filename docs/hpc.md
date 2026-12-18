@@ -114,3 +114,47 @@ and neither by editing ACEGEN:
    shipped trains twice on the first batch and this study's version once.
 
 Both are declared in `docs/experimental_design.md` section 12.4 and in the Methodology.
+
+## The environment as actually built on CX3, 18 December 2026
+
+Recorded because the install differed from the Mac in two ways that had to be corrected
+before any JNK3 run, and because Criterion 3 asks for every difference explained.
+
+- `$HOME/bioe70077/bioe70077-coursework`, branch `claude/project-thread-bfw58k`, the repo.
+- `$HOME/bioe70077/acegen-open`, detached at `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`,
+  the same commit as the Mac, installed editable with `--no-deps`.
+- `$HOME/bioe70077/env`, a conda environment created with Miniforge3/24.11.3-0.
+
+Two corrections, both made before the first run and both to make the cluster match the
+Mac rather than to work around a check:
+
+1. `import molscore` failed with `No module named 'six'`. The Mac has `six==1.17.0`, so
+   that exact version was installed. `import acegen` had passed, which is why an earlier
+   check reported the environment as working when it was not.
+2. `python=3.11` resolved to 3.11.18 while every Albuterol run used 3.11.15. The
+   harness's version check refused to start, which is correct behaviour. Python was
+   downgraded to 3.11.15 rather than the check being relaxed.
+
+Three MolScore warnings appear on every run and are expected, because they appear in
+every Albuterol run's `console.log` on the Mac as well: `joblib`, `openeye` and `prolif`
+are absent from both environments. The pandas `ChainedAssignmentError` raised inside
+`molscore/manager.py` likewise appears 625 times in each Albuterol console log. Neither
+is a cluster artefact.
+
+## The login-node warm-up, 18 December 2026
+
+MolScore's `LegacyQSAR` builds its own conda environment, `ms_molopt`, the first time a
+JNK3 score is requested, and that build needs the internet. The login node has internet
+and compute nodes are unverified, so the environment was built there first, by a
+256-molecule run written to a scratch folder outside the repository:
+
+```
+ms_molopt successfully created
+Launching server: mamba run -n ms_molopt python .../legacy_qsar_server.py
+    --port 8000 --model_path .../molopt/jnk3.pkl --fp ECFP6 --nBits 2048
+```
+
+This is the first demonstration that JNK3 can be scored at all in this project. The run
+carries no `run_id` in `results/run_index.csv`, supports no reported value, and its
+timing is an indication only: the two `pilot` runs are what measure JNK3 wall clock, and
+section 8 of the experimental design stays MISSING until they are logged.

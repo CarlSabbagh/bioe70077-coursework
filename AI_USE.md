@@ -207,3 +207,12 @@ my own logged runs, including any run launched by an agent on my behalf.
   and is mine to supply in the Discussion.
 - All reported values come from runs I performed myself and trace to run_ids in
   `results/run_index.csv`.
+
+- 18 December 2026, Claude (Anthropic, claude.ai project thread). Diagnosed two failures
+  in the CX3 environment build by reading this repository's own `packages.txt` and
+  `console.log` for a logged Albuterol run, rather than from memory: the missing `six`
+  dependency and the Python patch mismatch. Wrote the cluster sections of `docs/hpc.md`,
+  the 18 December entry in `docs/lab_notebook.md`, and the unique-scratch-folder change
+  in `hpc/smoke.pbs`. No experimental number in this repository was produced by Claude;
+  the 256-molecule warm-up was executed by Carl Sabbagh on the cluster and is recorded as
+  non-reportable.

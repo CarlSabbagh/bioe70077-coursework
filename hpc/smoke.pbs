@@ -28,6 +28,8 @@ cd "$REPO"
 echo "node:     $(hostname)"
 echo "started:  $(date -Is)"
 python -c "import acegen, torch; print('acegen ok', torch.__version__, torch.cuda.device_count(), 'gpu(s)')"
+# A unique scratch folder per submission. A run_id may be claimed only once, so a
+# resubmission into the same folder would be refused by the harness.
 python src/mine/run_experiment.py configs/reinforce_jnk3_pilot_s900.yaml \
-    --smoke-dir "$HOME/bioe70077/smoke"
+    --smoke-dir "$HOME/bioe70077/smoke_${PBS_JOBID%%.*}"
 echo "finished: $(date -Is)"
