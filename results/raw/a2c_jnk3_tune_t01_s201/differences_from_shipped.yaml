@@ -1,0 +1,12 @@
+eps:
+  shipped: 1.0e-06
+  this_run: 2.49e-07
+lr:
+  shipped: 0.0001
+  this_run: 1.94e-05
+molscore_task:
+  shipped: MolOpt:Albuterol_similarity
+  this_run: MolOpt:JNK3
+seed:
+  shipped: 101
+  this_run: 201

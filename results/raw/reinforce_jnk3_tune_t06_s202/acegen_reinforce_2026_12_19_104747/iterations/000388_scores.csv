@@ -1,0 +1,14 @@
+,model,task,step,batch_idx,absolute_time,smiles,valid,valid_score,unique,occurrences,JNK3_pred_proba,raw_JNK3_pred_proba,single,filter,score_time
+6081,reinforce,JNK3,388,0,1515.6227071285248,c1cnc(-c2cc(Nc3ccc(N4CCNCC4)cc3)ncc2Nc2ccncc2)nc1,true,1,true,0,0.56,0.56,0.56,1.0,0.12927603721618652
+6082,reinforce,JNK3,388,1,1515.6227071285248,Nc1ccc(Nc2cc(-c3ccnc(Nc4ccc(Cc5cnc(N)nc5)cc4)n3)ccn2)cc1,true,1,true,0,0.7,0.7,0.7,1.0,0.12927603721618652
+6083,reinforce,JNK3,388,2,1515.6227071285248,Nc1ncc(Nc2cc(-c3ccnc(Nc4ccc(N5CCOCC5)cc4)c3)ccn2)cn1,true,1,false,2,0.88,0.88,0.88,1.0,0.12927603721618652
+6084,reinforce,JNK3,388,3,1515.6227071285248,Cn1cc(Nc2cc(-c3ccnc(Nc4ccc(N5CCOCC5)cc4)c3)ccn2)cn1,true,1,false,15,0.89,0.89,0.89,1.0,0.12927603721618652
+6085,reinforce,JNK3,388,4,1515.6227071285248,c1cc(Nc2ccnc(Nc3nccc(-c4ccnc(Nc5ccc(N6CCOCC6)cc5)c4)n3)c2)[nH]n1,true,1,false,1,0.87,0.87,0.87,1.0,0.12927603721618652
+6086,reinforce,JNK3,388,5,1515.6227071285248,Cc1ccc(Nc2cc(Nc3nccc(-c4ccnc(Nc5ccc(N6CCOCC6)cc5)c4)n3)ccn2)cn1,true,1,false,8,0.9,0.9,0.9,1.0,0.12927603721618652
+6087,reinforce,JNK3,388,6,1515.6227071285248,Fc1ccc(Nc2cc(Nc3nccc(-c4ccnc(Nc5ccc(N6CCOCC6)cc5)c4)n3)ccn2)cn1,true,1,false,22,0.89,0.89,0.89,1.0,0.12927603721618652
+6088,reinforce,JNK3,388,7,1515.6227071285248,CN1CCN(c2ccc(Nc3cc(Nc4nccc(-c5ccnc(Nc6ccc(N7CCNCC7)cc6)c5)n4)ccn3)cn2)CC1,true,1,false,19,0.84,0.84,0.84,1.0,0.12927603721618652
+6089,reinforce,JNK3,388,8,1515.6227071285248,c1cc(Nc2nccc(-c3ccnc(Nc4ccc(N5CCOCC5)cc4)c3)n2)cc(Nc2ccc(N3CCOCC3)nc2)n1,true,1,false,30,0.89,0.89,0.89,1.0,0.12927603721618652
+6090,reinforce,JNK3,388,9,1515.6227071285248,Nc1ccc(Nc2cc(Nc3nccc(-c4ccnc(Nc5ccc(N6CCOCC6)cc5)c4)n3)ccn2)cn1,true,1,false,25,0.89,0.89,0.89,1.0,0.12927603721618652
+6091,reinforce,JNK3,388,10,1515.6227071285248,c1cc(Nc2ccc(Nc3nccc(-c4ccc(N5CCOCC5)cc4)n3)cc2)ccn1,true,1,true,0,0.74,0.74,0.74,1.0,0.12927603721618652
+6092,reinforce,JNK3,388,11,1515.6227071285248,Cc1ccc(Nc2cc(Nc3nccc(-c4ccnc(Nc5ccc(N6CCOCC6)cc5)c4)n3)ccn2)cn1,true,1,false,9,0.9,0.9,0.9,1.0,0.12927603721618652
+6093,reinforce,JNK3,388,12,1515.6227071285248,c1cnc(Nc2nccc(-c3ccnc(Nc4ccc(N5CCOCC5)cc4)c3)n2)cn1,true,1,false,4,0.88,0.88,0.88,1.0,0.12927603721618652

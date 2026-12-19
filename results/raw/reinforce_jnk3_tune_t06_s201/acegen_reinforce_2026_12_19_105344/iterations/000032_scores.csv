@@ -1,0 +1,17 @@
+,model,task,step,batch_idx,absolute_time,smiles,valid,valid_score,unique,occurrences,JNK3_pred_proba,raw_JNK3_pred_proba,single,filter,score_time
+496,reinforce,JNK3,32,0,162.2068796157837,Cc1ncc(-c2cc(C(=O)NCc3ccc(Br)cc3)cnc2Nc2cncnc2)cn1,true,1,true,0,0.14,0.14,0.14,1.0,0.1963648796081543
+497,reinforce,JNK3,32,1,162.2068796157837,CCc1c[nH]c(CNC(=O)c2noc(C(=O)Nc3ccc(OC(F)(F)F)cc3)c2C)n1,true,1,true,0,0.03,0.03,0.03,1.0,0.1963648796081543
+498,reinforce,JNK3,32,2,162.2068796157837,O=C(c1ccc(CN2CCc3cnc(N4CCOC(c5cccnc5)C4)nc3C2)c(F)c1)N1CC2CCCN2C1,true,1,true,0,0.14,0.14,0.14,1.0,0.1963648796081543
+499,reinforce,JNK3,32,3,162.2068796157837,Cc1c(O)cc(-c2nc(-c3cccc(C#N)c3)nc(N3CCC(C)(O)C3)c2F)cc1F,true,1,true,0,0.04,0.04,0.04,1.0,0.1963648796081543
+500,reinforce,JNK3,32,4,162.2068796157837,CN(CCO)C(=O)c1cn2ncnc(NC3CCC(C(N)=O)CC3)c2c1-c1c(Cl)cccc1Cl,true,1,true,0,0.06,0.06,0.06,1.0,0.1963648796081543
+501,reinforce,JNK3,32,5,162.2068796157837,N#CC1CCCN1C(=O)C1CCN(c2ccnc(N3CCOCC3)n2)CC1,true,1,true,0,0.09,0.09,0.09,1.0,0.1963648796081543
+502,reinforce,JNK3,32,6,162.2068796157837,COc1ccc(-n2nnc([N+](=O)[O-])c2Nc2ccc(C(=O)O)cc2)cc1OC,true,1,true,0,0.07,0.07,0.07,1.0,0.1963648796081543
+503,reinforce,JNK3,32,7,162.2068796157837,Cn1cc(-c2c(CN3CCC(O)C3)nc3ccc(N4CCCC4c4cc(F)ccc4F)nn23)cn1,true,1,true,0,0.09,0.09,0.09,1.0,0.1963648796081543
+504,reinforce,JNK3,32,8,162.2068796157837,Cc1cc(C)n(-c2csc(-c3ccc(C4CNCCO4)cc3)n2)n1,true,1,true,0,0.03,0.03,0.03,1.0,0.1963648796081543
+505,reinforce,JNK3,32,9,162.2068796157837,Cc1cc(NC(=O)C2CNC(=O)N2)cc(F)c1S(=O)(=O)Nc1ncncc1-c1cc(F)c(-c2cnc(N)cn2)c(F)c1C,true,1,true,0,0.19,0.19,0.19,1.0,0.1963648796081543
+506,reinforce,JNK3,32,10,162.2068796157837,CN(C)Cc1ccn2ccc(C(=O)N3CCC4(CC3)Cc3cc(F)ccc3C4=O)c2c1,true,1,true,0,0.02,0.02,0.02,1.0,0.1963648796081543
+507,reinforce,JNK3,32,11,162.2068796157837,COc1ccnnc1Nc1cn2cc(C)cc(NC(C)c3ncc(F)cn3)c2n1,true,1,true,0,0.18,0.18,0.18,1.0,0.1963648796081543
+508,reinforce,JNK3,32,12,162.2068796157837,c12nc(O)[nH]c1cc(CCc1c(C)c3cc(Cl)ccc3o1)c(OC)c(OC)c2,false,0,true,0,0.0,1e-06,1e-06,1.0,0.1963648796081543
+509,reinforce,JNK3,32,13,162.2068796157837,Cc1ccc2[nH]c(-c3ccnnc3NCC(C)C)nc2c1,true,1,true,0,0.05,0.05,0.05,1.0,0.1963648796081543
+510,reinforce,JNK3,32,14,162.2068796157837,NC1Cc2c([nH]c3sc(C(=O)Nc4cc(F)cc(F)c4)c(-c4cccc(C(=O)O)c4)c23)C12CC2,true,1,true,0,0.07,0.07,0.07,1.0,0.1963648796081543
+511,reinforce,JNK3,32,15,162.2068796157837,Cn1c(=O)[nH]c2sc(=O)n(C3CCCC(C)(O)C3)c2c1=O,true,1,true,0,0.02,0.02,0.02,1.0,0.1963648796081543

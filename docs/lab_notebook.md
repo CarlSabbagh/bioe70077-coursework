@@ -882,3 +882,297 @@ NOTE FOR WHEN THE DEFAULT BLOCK LANDS. Published JNK3 is REINFORCE 0.75 plus or 
 0.03 and A2C 0.74 plus or minus 0.06. One run is not evidence either way, so nothing is
 concluded here; it is written down only so that the reading of the default block cannot
 later be said to have been chosen after seeing it.
+
+### reinforce_jnk3_default_s103 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition default, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_default_s103.yaml
+- Result: complete. Top-10 AUC: 0.809930. Wall clock: 1271.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_default_s104 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition default, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_default_s104.yaml
+- Result: complete. Top-10 AUC: 0.734630. Wall clock: 1552.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_default_s101 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition default, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_default_s101.yaml
+- Result: complete. Top-10 AUC: 0.756645. Wall clock: 1446.3 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_default_s102 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition default, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_default_s102.yaml
+- Result: complete. Top-10 AUC: 0.748395. Wall clock: 1664.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t02_s202 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t02_s202.yaml
+- Result: complete. Top-10 AUC: 0.703345. Wall clock: 1747.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t07_s201 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t07_s201.yaml
+- Result: failed. Top-10 AUC: none. Wall clock: 1658.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t02_s201 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t02_s201.yaml
+- Result: complete. Top-10 AUC: 0.737171. Wall clock: 1691.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t04_s201 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t04_s201.yaml
+- Result: complete. Top-10 AUC: 0.813755. Wall clock: 1774.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t07_s201 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t07_s201.yaml
+- Result: complete. Top-10 AUC: 0.843765. Wall clock: 2250.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t05_s201 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t05_s201.yaml
+- Result: complete. Top-10 AUC: 0.785370. Wall clock: 1582.3 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t07_s202 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t07_s202.yaml
+- Result: failed. Top-10 AUC: none. Wall clock: 1569.2 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t08_s201 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t08_s201.yaml
+- Result: complete. Top-10 AUC: 0.535710. Wall clock: 1558.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t05_s202 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t05_s202.yaml
+- Result: complete. Top-10 AUC: 0.829740. Wall clock: 1840.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_default_s105 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition default, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_default_s105.yaml
+- Result: complete. Top-10 AUC: 0.758270. Wall clock: 3885.3 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t02_s201 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t02_s201.yaml
+- Result: complete. Top-10 AUC: 0.577505. Wall clock: 4106.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_default_s103 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition default, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_jnk3_default_s103.yaml
+- Result: complete. Top-10 AUC: 0.680720. Wall clock: 4743.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t02_s202 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t02_s202.yaml
+- Result: complete. Top-10 AUC: 0.609425. Wall clock: 4377.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t06_s202 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t06_s202.yaml
+- Result: complete. Top-10 AUC: 0.817260. Wall clock: 2545.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t03_s202 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t03_s202.yaml
+- Result: complete. Top-10 AUC: 0.840980. Wall clock: 2264.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t01_s202 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t01_s202.yaml
+- Result: complete. Top-10 AUC: 0.610280. Wall clock: 4700.2 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t04_s201 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t04_s201.yaml
+- Result: complete. Top-10 AUC: 0.725600. Wall clock: 4336.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t01_s201 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t01_s201.yaml
+- Result: complete. Top-10 AUC: 0.800235. Wall clock: 3317.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t05_s202 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t05_s202.yaml
+- Result: complete. Top-10 AUC: 0.679635. Wall clock: 3801.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t05_s201 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t05_s201.yaml
+- Result: complete. Top-10 AUC: 0.664485. Wall clock: 3836.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t06_s201 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t06_s201.yaml
+- Result: failed. Top-10 AUC: none. Wall clock: 2458.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t08_s202 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t08_s202.yaml
+- Result: failed. Top-10 AUC: none. Wall clock: 2464.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t04_s202 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t04_s202.yaml
+- Result: complete. Top-10 AUC: 0.870170. Wall clock: 2471.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t03_s201 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t03_s201.yaml
+- Result: complete. Top-10 AUC: 0.843180. Wall clock: 3011.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t03_s202 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t03_s202.yaml
+- Result: complete. Top-10 AUC: 0.682920. Wall clock: 4542.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_default_s102 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition default, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_jnk3_default_s102.yaml
+- Result: complete. Top-10 AUC: 0.688895. Wall clock: 5543.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t01_s201 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t01_s201.yaml
+- Result: complete. Top-10 AUC: 0.617995. Wall clock: 4969.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t04_s202 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t04_s202.yaml
+- Result: complete. Top-10 AUC: 0.750460. Wall clock: 4070.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t08_s201 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t08_s201.yaml
+- Result: complete. Top-10 AUC: 0.576960. Wall clock: 3971.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_default_s101 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition default, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_jnk3_default_s101.yaml
+- Result: complete. Top-10 AUC: 0.693640. Wall clock: 5602.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t03_s201 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t03_s201.yaml
+- Result: complete. Top-10 AUC: 0.674590. Wall clock: 4653.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t07_s202 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t07_s202.yaml
+- Result: complete. Top-10 AUC: 0.678105. Wall clock: 4674.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t01_s202 - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t01_s202.yaml
+- Result: complete. Top-10 AUC: 0.768860. Wall clock: 3598.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t08_s202 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t08_s202.yaml
+- Result: complete. Top-10 AUC: 0.583510. Wall clock: 4763.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_default_s105 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition default, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_jnk3_default_s105.yaml
+- Result: complete. Top-10 AUC: 0.664316. Wall clock: 6646.2 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t06_s202 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t06_s202.yaml
+- Result: complete. Top-10 AUC: 0.646935. Wall clock: 5863.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_tune_t06_s201 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t06_s201.yaml
+- Result: complete. Top-10 AUC: 0.652470. Wall clock: 5986.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_default_s104 - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition default, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_jnk3_default_s104.yaml
+- Result: complete. Top-10 AUC: 0.687735. Wall clock: 7555.1 s. <what you noticed>
+- Problems / what did not work: <fill in>

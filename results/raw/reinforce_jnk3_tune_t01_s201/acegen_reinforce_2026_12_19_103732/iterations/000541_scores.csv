@@ -1,0 +1,17 @@
+,model,task,step,batch_idx,absolute_time,smiles,valid,valid_score,unique,occurrences,JNK3_pred_proba,raw_JNK3_pred_proba,single,filter,score_time
+8605,reinforce,JNK3,541,0,2813.5609850883484,Cc1ncn(-c2ccc(Nc3nccc(-c4ccc(-c5ccncc5C)cc4)n3)cc2)n1,true,1,true,0,0.87,0.87,0.87,1.0,0.15547394752502441
+8606,reinforce,JNK3,541,1,2813.5609850883484,Fc1ccc(CNc2cn(-c3ccc(Nc4cc(-c5ccc(N6CCNCC6)cc5)ccn4)cc3)cn2)cc1,true,1,true,0,0.72,0.72,0.72,1.0,0.15547394752502441
+8607,reinforce,JNK3,541,2,2813.5609850883484,Cn1c(-c2ccnc(Nc3cccc(-c4ccnc(Nc5ccc(N6CCOCC6)cc5)n4)c3)n2)c[nH]c1=O,true,1,true,0,0.69,0.69,0.69,1.0,0.15547394752502441
+8608,reinforce,JNK3,541,3,2813.5609850883484,Cc1ncn(-c2ccc(Nc3nccc(-c4cccc(NC(=O)c5ccnc(Nc6cc(N)ccn6)c5)c4)n3)cc2)n1,true,1,true,0,0.81,0.81,0.81,1.0,0.15547394752502441
+8609,reinforce,JNK3,541,4,2813.5609850883484,Cc1ncn(-c2ccc(Nc3cc(-c4ccnc(Nc5ccc(-n6cnc(C)n6)cc5)n4)ccn3)cc2)n1,true,1,false,34,0.97,0.97,0.97,1.0,0.15547394752502441
+8610,reinforce,JNK3,541,5,2813.5609850883484,Cc1ncn(-c2ccc(Nc3nc(N)cc(-c4ccnc(Nc5ccc(F)cc5)c4)n3)cc2)n1,true,1,false,1,0.87,0.87,0.87,1.0,0.15547394752502441
+8611,reinforce,JNK3,541,6,2813.5609850883484,Cc1ncn(-c2ccc(Nc3ccc(-n4cc(C(=O)NC5CCOC5)cn4)cc3)cc2)n1,true,1,true,0,0.38,0.38,0.38,1.0,0.15547394752502441
+8612,reinforce,JNK3,541,7,2813.5609850883484,Cc1ncn(-c2ccc(Nc3nccc(-c4ccnc(Nc5cc[nH]c(=O)c5)c4)n3)cc2)n1,true,1,true,0,0.9,0.9,0.9,1.0,0.15547394752502441
+8613,reinforce,JNK3,541,8,2813.5609850883484,Cc1ncn(-c2ccc(Nc3nccc(-c4ccnc(Nc5ccc(Cl)cc5)c4)n3)cc2)n1,true,1,false,7,0.96,0.96,0.96,1.0,0.15547394752502441
+8614,reinforce,JNK3,541,9,2813.5609850883484,Cc1ncn(-c2ccc(Nc3cc(-c4ccnc(Nc5ccnc(NC6CCOCC6)c5)n4)ccn3)cc2)n1,true,1,false,26,0.98,0.98,0.98,1.0,0.15547394752502441
+8615,reinforce,JNK3,541,10,2813.5609850883484,Cc1ncn(-c2ccc(Nc3cc(-c4ccnc(Nc5cc[nH]c5)n4)ccn3)cc2)n1,true,1,false,7,0.94,0.94,0.94,1.0,0.15547394752502441
+8616,reinforce,JNK3,541,11,2813.5609850883484,Cc1ncn(-c2ccc(Nc3cc(-c4ccnc(Nc5ccc(-n6cnc(C)n6)cc5)n4)ccn3)cc2)n1,true,1,false,35,0.97,0.97,0.97,1.0,0.15547394752502441
+8617,reinforce,JNK3,541,12,2813.5609850883484,Cc1ncn(-c2ccc(Nc3nccc(-c4ccnc(Nc5ccnc(N6CCOCC6)c5)c4)n3)cc2)n1,true,1,false,25,0.95,0.95,0.95,1.0,0.15547394752502441
+8618,reinforce,JNK3,541,13,2813.5609850883484,Cc1ncn(-c2ccc(Nc3cc(-c4ccnc(Nc5ccnc(NC6CCOC6)c5)n4)ccn3)cc2)n1,true,1,false,68,0.96,0.96,0.96,1.0,0.15547394752502441
+8619,reinforce,JNK3,541,14,2813.5609850883484,Cc1ncn(-c2ccc(Nc3cc(-c4ccc(-n5cnc(N)n5)cc4)ccn3)cc2)n1,true,1,true,0,0.9,0.9,0.9,1.0,0.15547394752502441
+8620,reinforce,JNK3,541,15,2813.5609850883484,Fc1ccc(Nc2ccc(-c3cc(Nc4cc(-c5ccnc(NC6CCOCC6)c5)ccn4)cc(-c4ccc(N5CCOCC5)nc4)n3)cc2)nc1,true,1,true,0,0.8,0.8,0.8,1.0,0.15547394752502441
