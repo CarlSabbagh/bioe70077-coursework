@@ -180,3 +180,50 @@ first batch while the queue's behaviour is still being learned.
 
 A submitted job is not a completed run. The test of a finished block is
 `scripts/verify.py`, not the absence of jobs from `qstat`.
+
+## One job per node at a time, and why (19 December 2026)
+
+JNK3 jobs must not be submitted so that two of them can start on the same compute node
+within the same minute. Submit a JNK3 block with:
+
+    python scripts/submit_block.py --condition tuning --task JNK3 --serial
+
+`--serial` chains the jobs with `-W depend=afterany:<previous>`, so each waits for the one
+before it to finish, whether it succeeded or not, and only one of our jobs ever runs. All
+but the first sit in the queue as `H`.
+
+The reason is a race in MolScore, not in anything this study wrote.
+`molscore/scoring_functions/base.py` picks the scoring server's port with
+
+    port = 8000
+    while self._check_port(port):
+        port += 1
+
+and `_check_port` reports a port busy only once something is listening on it. A MolScore
+server takes tens of seconds to come up, so two jobs starting on one node inside that
+window both choose the same port and both launch a server there. One binds it; the
+other's server process dies; both clients set `server_url` to that port; and the loser's
+`_wait_for_server` readiness check still passes, because the winner is answering. The
+loser then scores through a server it does not own and loses it the instant the winner
+exits, which appears as `Connection refused` partway through the run. Four of the
+thirty-two JNK3 tuning runs died this way on 19 December 2026. Three groups of surviving
+runs shared an oracle too, and survived only because the owner happened to exit last.
+
+Two consequences worth keeping in mind when reading any JNK3 result:
+
+- Scores are not affected. The oracle is one `jnk3.pkl` model with fixed ECFP6 /
+  2048-bit settings, called through a stateless POST per batch with the output directory
+  supplied by the client. Two clients interleaved on one server get the same values as
+  two clients on two servers.
+- Wall clock from a run that shared an oracle carries a caveat, because sharing cannot
+  be separated from node CPU contention. `a2c_jnk3_default_s101` and
+  `a2c_jnk3_default_s102` shared one. The section 8.3 ratio does not use them: it comes
+  from the two pilots, which ran alone.
+
+Which port a run used is in its own log: `grep "port [0-9]*" results/raw/<run_id>/console.log`.
+Grepping for `localhost:` finds only crashed runs, because that string is in the
+traceback and nowhere else.
+
+Exclusive nodes (`place=excl`) would also remove the race and were rejected. They hand
+each run a whole node's cores, which changes torch's CPU thread count, and the
+repeatability check in section 9.5 depends on that being constant.

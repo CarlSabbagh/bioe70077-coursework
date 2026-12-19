@@ -1176,3 +1176,79 @@ later be said to have been chosen after seeing it.
 - Config: configs/a2c_jnk3_default_s104.yaml
 - Result: complete. Top-10 AUC: 0.687735. Wall clock: 7555.1 s. <what you noticed>
 - Problems / what did not work: <fill in>
+
+### Four JNK3 tuning runs lost their scoring server - 2026-12-19
+
+- What: of the 44 JNK3 rows now in the index, 40 are complete and 4 are failed:
+  `a2c_jnk3_tune_t07_s201`, `reinforce_jnk3_tune_t06_s201`,
+  `reinforce_jnk3_tune_t07_s202` and `reinforce_jnk3_tune_t08_s202`. All four are in the
+  tuning sweep. The ten-run default block, which is the reproduction and the section 2.4
+  pre-registered control, is clean.
+- Symptom: each run died partway through its 10,000 molecules, at 15%, 47%, 70% and 83%,
+  with `Server killed` and then
+  `ConnectionError ... http://localhost:8000` (8002 in one case) `Connection refused`.
+  The RL code, the config and the seed had nothing to do with it.
+- Diagnosis, in order. (1) The PBS logs give each job its compute node and its start and
+  finish times. Every one of the four lost its oracle within 10 to 30 seconds of ANOTHER
+  JOB FINISHING ON THE SAME NODE, and no failure anywhere happened without one. On
+  cx3-13-24 a single job finishing took down both of its neighbours in the same second.
+  (2) MolScore's own source was then read on the cluster, in
+  `molscore/scoring_functions/base.py`. `_kill_server` uses
+  `os.killpg(os.getpgid(self.server_subprocess.pid), SIGTERM)` and the server is launched
+  with `preexec_fn=os.setsid`, so a job can only kill its own server. (3) The cause is
+  therefore the port selection, lines 127 to 141:
+
+      port = 8000
+      while self._check_port(port):
+          port += 1
+
+  `_check_port` returns true only when something is ALREADY LISTENING. A MolScore server
+  takes tens of seconds to come up, so two jobs that start on one node inside that window
+  both see the same port as free and both launch on it. One binds; the other's server
+  process dies; both clients set `server_url` to that port, and the loser's
+  `_wait_for_server` readiness check PASSES, because the winner is answering there. The
+  loser then scores through a server it does not own, with no warning in any log, and
+  loses it the moment the winner exits.
+- Confirmed by the ports, which `base.py` logs per run as `Launching server: ... --port N`.
+  Cross-referenced against the node map: on cx3-13-24, `reinforce_tune_t04_s202` (10:51:59)
+  and the two victims (10:52:34, 10:52:35) all took port 8000, and both victims died when
+  t04 exited. On cx3-2-23, `reinforce_tune_t08_s201` and `reinforce_tune_t07_s202` started
+  in the same second and both took 8002.
+- WHAT DID NOT WORK, recorded because it cost a step: the first attempt to find the ports
+  grepped the console logs for `localhost:[0-9]+`. That string appears only in the crash
+  traceback, so it returned the four failures and nothing else, and said nothing at all
+  about the 40 runs that survived. The string that is present in every run is `--port N`.
+- SURVIVING RUNS THAT ALSO SHARED AN ORACLE, found by the same cross-reference. They
+  survived only because in each group the run that owned the server happened to exit last.
+    - cx3-13-21: `a2c_jnk3_default_s101` and `a2c_jnk3_default_s102`, both port 8000, both
+      started 10:01:35.
+    - cx3-13-19: `a2c_jnk3_tune_t05_s202` and `a2c_jnk3_tune_t08_s201`, both 8002, four
+      seconds apart.
+    - cx3-2-21: `a2c_jnk3_tune_t03_s201`, `a2c_jnk3_tune_t03_s202` and
+      `a2c_jnk3_tune_t04_s201`, all three on 8002, within one second.
+- Consequence for the reported numbers. SCORES are unaffected: the oracle is one
+  `jnk3.pkl` model with fixed ECFP6 / 2048-bit settings, called through a stateless POST
+  per batch with the output directory supplied by the client, so two clients interleaved
+  on one server receive the same values as two clients on two servers. WALL CLOCK from the
+  two shared default runs cannot support a timing claim, not because sharing must inflate
+  it but because sharing cannot be separated from node CPU contention: the two shared runs
+  took about 94 minutes each while the two A2C default runs with their own servers on
+  cx3-6-3 took 127 and 112 minutes on a busier node. The section 8.3 wall-clock ratio is
+  unaffected, because it comes from the two pilots, which ran alone on cx3-7-23 and
+  cx3-13-22 on separate days.
+- Action. The four failed rows stay in the index with status failed and support no
+  reported value, as `a2c_albuterol_repeat1_s901` does. Four retry configs were generated
+  under new run_ids ending `b`, each the same trial at the same seed with byte-identical
+  settings, recorded in `SPENT_TUNING` in `scripts/make_configs.py` with the cause. The
+  spent ids keep their config files, because every row in the index must be defined by a
+  committed config.
+- Fix for the resubmission: `scripts/submit_block.py --serial` chains the jobs with
+  `-W depend=afterany`, so only one of our jobs runs at a time and the race cannot occur.
+  The resource request is unchanged at 4 cpus and 16 gb, so the computation is unchanged
+  and there is no new declared difference. Exclusive nodes were considered and rejected:
+  they would hand each run a whole node's cores, changing torch's thread count, which the
+  section 9.5 repeatability check depends on.
+- Still open at the time of writing: the four retries have not been run, so no winning
+  tuning configuration can be selected for either arm on JNK3.
+  `scripts/select_tuned_config.py` refuses to choose while a trial has fewer than two
+  completed seeds, which is the correct behaviour and was not relaxed.

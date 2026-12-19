@@ -41,6 +41,28 @@ REPORTED_SEEDS = [101, 102, 103, 104, 105]
 BUDGET = 10_000
 TASKS = {"albuterol": "MolOpt:Albuterol_similarity", "jnk3": "MolOpt:JNK3"}
 
+# Tuning run_ids that were executed, failed, and are reported as failed. Each keeps its
+# config file, because every row in results/run_index.csv must be defined by a committed
+# config and a failed run is reported rather than removed. The value is the suffix of the
+# retry's run_id. The retry is the same trial at the same seed under a new id, so the
+# matched budget in section 6 is unchanged: each configuration still contributes one
+# completed run per tuning seed.
+#
+# All four failed on 19 December 2026 on CX3 for the same reason, which is a race in
+# MolScore and not in anything this study wrote. MolScore picks its scoring server's port
+# with `port = 8000; while self._check_port(port): port += 1`, and `_check_port` reports a
+# port busy only once something is listening on it. Two jobs that start on one compute
+# node before either server is up therefore choose the same port. One binds it, the
+# other's server dies, and the loser's own readiness check still passes because the
+# winner is answering there. The loser then scores through a server it does not own and
+# loses it the moment the winner exits. See docs/lab_notebook.md and docs/hpc.md.
+SPENT_TUNING = {
+    "a2c_jnk3_tune_t07_s201": "b",
+    "reinforce_jnk3_tune_t06_s201": "b",
+    "reinforce_jnk3_tune_t07_s202": "b",
+    "reinforce_jnk3_tune_t08_s202": "b",
+}
+
 PROVENANCE = {
     "acegen_commit": "1d3fb4196252dc3ef9042ee73ac58c7c600a36b5",
     "repo_commit": "",
@@ -197,25 +219,36 @@ def main():
             for point in points:
                 overrides = {k: point[k] for k in TUNED}
                 for seed in TUNING_SEEDS:
-                    run_id = f"{algorithm}_{task}_tune_{point['trial_id']}_s{seed}"
-                    path = CONFIGS / "tuning" / f"{run_id}.yaml"
-                    text = config_text(
-                        comment=[
-                            f"Tuning trial {point['trial_id']} of {TRIALS}, {algorithm} on {TASKS[task]}.",
-                            "",
-                            "One of the eight configurations in configs/tuning/draw_seed7.yaml, the",
-                            "same eight for both algorithms and both tasks. Each trial is run at",
-                            f"seeds {TUNING_SEEDS[0]} and {TUNING_SEEDS[1]} and selected on their mean. These seeds are",
-                            f"disjoint from the reported seeds {REPORTED_SEEDS[0]} to {REPORTED_SEEDS[-1]}: selecting a",
-                            "configuration on the seeds that are then reported would be a selection",
-                            "confound. A tuning trial is NOT a result and is never reported as one.",
-                        ],
-                        run_id=run_id, condition="tuning", algorithm=algorithm,
-                        task=task, trial_id=point["trial_id"],
-                        acegen=acegen_block(algorithm, task, seed, overrides),
-                        budget=tuning_budget(point),
-                    )
-                    written += write(path, text, args.force)
+                    base_id = f"{algorithm}_{task}_tune_{point['trial_id']}_s{seed}"
+                    ids = [base_id]
+                    if base_id in SPENT_TUNING:
+                        ids.append(base_id + SPENT_TUNING[base_id])
+                    for run_id in ids:
+                        path = CONFIGS / "tuning" / f"{run_id}.yaml"
+                        retry = run_id != base_id
+                        text = config_text(
+                            comment=[
+                                f"Tuning trial {point['trial_id']} of {TRIALS}, {algorithm} on {TASKS[task]}.",
+                                "",
+                                "One of the eight configurations in configs/tuning/draw_seed7.yaml, the",
+                                "same eight for both algorithms and both tasks. Each trial is run at",
+                                f"seeds {TUNING_SEEDS[0]} and {TUNING_SEEDS[1]} and selected on their mean. These seeds are",
+                                f"disjoint from the reported seeds {REPORTED_SEEDS[0]} to {REPORTED_SEEDS[-1]}: selecting a",
+                                "configuration on the seeds that are then reported would be a selection",
+                                "confound. A tuning trial is NOT a result and is never reported as one.",
+                            ] + ([
+                                "",
+                                f"RETRY of {base_id}, which was executed, lost its MolScore scoring",
+                                "server mid-run and is reported with status failed. Same trial, same",
+                                "seed, same settings, new run_id. See SPENT_TUNING in",
+                                "scripts/make_configs.py for the cause.",
+                            ] if retry else []),
+                            run_id=run_id, condition="tuning", algorithm=algorithm,
+                            task=task, trial_id=point["trial_id"],
+                            acegen=acegen_block(algorithm, task, seed, overrides),
+                            budget=tuning_budget(point),
+                        )
+                        written += write(path, text, args.force)
 
     # 2. The default condition: ACEGEN as shipped, 2 algorithms x 2 tasks x 5 seeds.
     #    These twenty runs ARE the reproduction of ACEGEN Table 1: see
@@ -377,7 +410,8 @@ def main():
                 written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
 
     # 6 repeatability configs plus one for each spent run_id, which keeps its file
-    total = 64 + 20 + 2 * len(REPORTED_SEEDS) + 2 + 6 + len(SPENT)
+    total = (64 + len(SPENT_TUNING) + 20 + 2 * len(REPORTED_SEEDS) + 2 + 6
+             + len(SPENT))
     print(f"{written} config files written, {total - written} already present and left alone")
     return 0
 

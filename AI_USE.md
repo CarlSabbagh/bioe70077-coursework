@@ -227,3 +227,20 @@ my own logged runs, including any run launched by an agent on my behalf.
   8.3 and the pilot entry in `docs/lab_notebook.md` from the two logged run_ids, including
   the remaining-compute arithmetic. Every number in them was read from
   `results/run_index.csv`. Executed no run.
+
+## 19 December 2026, diagnosing the four failed JNK3 tuning runs
+
+Tool: Claude (Anthropic), Claude Code in a Claude project, claude.ai/code.
+
+Purpose. I gave Claude the four failed run_ids, the console-log tails, the PBS job logs
+and the MolScore source lines it asked me to print from the cluster. Claude diagnosed the
+cause (a port race in MolScore's `scoring_functions/base.py`, established from the node
+and timing evidence and then confirmed in that source), cross-referenced every run's
+logged port against its compute node to identify three further groups of surviving runs
+that shared a scoring server, and wrote the lab notebook entry, this disclosure, the new
+section of docs/hpc.md, the `SPENT_TUNING` table and retry configs in
+scripts/make_configs.py, and the `--serial` chaining option in scripts/submit_block.py.
+
+Claude executed no run and produced no experimental number. Every value quoted in the
+notebook entry was read from results/run_index.csv, from the PBS logs or from the runs'
+own console logs, all of which this machine wrote. The four retry runs are mine to launch.
