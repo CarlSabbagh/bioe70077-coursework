@@ -696,3 +696,43 @@ DECIDED, before any JNK3 run, so it cannot be chosen after seeing a result.
    8 to 4 for every condition alike, then seeds 5 to 3 on JNK3 only, all four cells alike,
    never a reduction of the 10,000-molecule budget, and never two budgets in one table.
    Which rung, if any, is needed is decided from the pilot wall clock and not before.
+
+### 8.3 JNK3 wall clock, measured 18 December 2026 (addendum, dated)
+
+Section 8 recorded the JNK3 wall clock as MISSING because no JNK3 run had been executed.
+The two `pilot` runs declared as the gate have now been logged on Imperial's CX3 cluster
+and the figure is measured rather than estimated.
+
+| Run | Top-10 AUC | Wall clock | Hardware |
+|---|---|---|---|
+| `reinforce_jnk3_pilot_s900` | 0.745110 | 2860.9 s (47.7 min) | CX3, 4 CPUs, 16 GB |
+| `a2c_jnk3_pilot_s900` | 0.692280 | 6183.4 s (103.1 min) | CX3, 4 CPUs, 16 GB |
+
+Both at seed 900, 10,000 molecules, CPU, no GPU requested, as decided in 8.2 before any
+JNK3 run. The scores are single runs at a seed disjoint from the reported seeds. They are
+not a comparison, not a reproduction and support no claim; the five-seed `default`
+condition is the reproduction, exactly as the Albuterol pilots at seed 900 supported no
+claim.
+
+**The CPU decision in 8.2 is confirmed by measurement, not assumed.** A2C takes 2.16
+times REINFORCE's wall clock here, against 4.70 times on Albuterol (822 s against 175 s).
+The shipped batch sizes differ by a factor of eight, so the policy update is what that
+ratio measures; its collapse from 4.70 to 2.16 is consistent with the MolScore oracle,
+which is identical for both arms, taking a large share of JNK3's wall clock. That is the
+reasoning 8.2 gave for not requesting a GPU, and it now rests on two measured ratios.
+
+**Remaining JNK3 compute, from these rates.** 26 runs per arm remain: 16 tuning (8
+configurations at 2 tuning seeds), 5 `default` and 5 `tuned`.
+
+$$
+\begin{aligned}
+t_{\text{REINFORCE}} &= 26 \times 2860.9\ \text{s} = 74{,}383\ \text{s} = 20.7\ \text{h} \\
+t_{\text{A2C}} &= 26 \times 6183.4\ \text{s} = 160{,}768\ \text{s} = 44.7\ \text{h} \\
+t_{\text{total}} &= 235{,}151\ \text{s} = 65.3\ \text{h}
+\end{aligned}
+$$
+
+plus the two pilots already logged, 2.5 h, and the same-seed repeatability pair that 8.2
+requires on CX3. This is CPU time, not elapsed time: each run is a separate PBS job, so
+the queue runs them concurrently and the block's elapsed time is set by the queue rather
+than by the sum. The fallback ladder in section 8 is therefore not invoked.

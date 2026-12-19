@@ -840,3 +840,33 @@ WHAT IS NOT CLAIMED. PBS reported a node-level failure and the resource shape is
 declared difference, but the cluster gave no further reason, so the cause is recorded as
 the resource request on the balance of evidence and not as established. If the proven
 shape also fails, that reading is wrong and this note is what will say so.
+
+## 18 December 2026: the two JNK3 pilot runs, logged
+
+WHAT WAS RUN. `reinforce_jnk3_pilot_s900` (PBS job 248097) and `a2c_jnk3_pilot_s900`
+(248118), both on CX3 with `select=1:ncpus=4:mem=16gb`, both `run_count = 1`.
+
+WHY. Section 8 of the experimental design recorded the JNK3 wall clock as MISSING, and
+these two runs were declared as the gate on the rest of the JNK3 half.
+
+WHAT HAPPENED. Both completed.
+
+- `reinforce_jnk3_pilot_s900`: Top-10 AUC 0.745110, 2860.9 s.
+- `a2c_jnk3_pilot_s900`: Top-10 AUC 0.692280, 6183.4 s.
+
+The timings are now in design addendum 8.3 with the arithmetic for the remaining 52 runs.
+The A2C-to-REINFORCE wall-clock ratio is 2.16 here against 4.70 on Albuterol, which is
+what the CPU decision in 8.2 predicted would happen if the shared MolScore oracle takes a
+large share of JNK3's time.
+
+WHAT IS NOT CLAIMED, and this matters. These are single runs at seed 900, which is
+disjoint from the reported seeds 101-105. They are not a comparison between the arms, not
+a reproduction of any published cell, and they are not the pre-registered JNK3 test in
+section 2.4. That test is the five-seed `default` condition and nothing else. The
+Albuterol pilots at the same seed were handled the same way and their 0.049 gap was never
+read as a comparison; the same discipline applies here.
+
+NOTE FOR WHEN THE DEFAULT BLOCK LANDS. Published JNK3 is REINFORCE 0.75 plus or minus
+0.03 and A2C 0.74 plus or minus 0.06. One run is not evidence either way, so nothing is
+concluded here; it is written down only so that the reading of the default block cannot
+later be said to have been chosen after seeing it.
