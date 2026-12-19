@@ -60,9 +60,9 @@ confidence intervals over seeds. At the published default settings we reproduced
 REINFORCE result, 0.6903 plus or minus 0.0318 against a published 0.68 plus or minus
 0.03, but not the A2C result, 0.6863 plus or minus 0.0352 against a published 0.82 plus
 or minus 0.04, so the published gap of 0.14 in A2C's favour was absent in our runs at
--0.0039 (95 per cent confidence interval -0.0384 to 0.0354). Under matched tuning,
-REINFORCE improved by 0.2285 (0.2015 to 0.2584) and A2C by 0.0276 (-0.0291 to 0.0844),
-leaving REINFORCE ahead by 0.2048 (0.1526 to 0.2548).
+-0.0039 (95 per cent confidence interval -0.0389 to 0.0352). Under matched tuning,
+REINFORCE improved by 0.2285 (0.2016 to 0.2581) and A2C by 0.0276 (-0.0291 to 0.0829),
+leaving REINFORCE ahead by 0.2048 (0.1526 to 0.2559).
 
 <!-- WORD COUNT: this draft is over 250 words and must be cut. It also ends without a
 conclusion sentence, because the conclusion is not yet earned. -->
@@ -140,7 +140,7 @@ Our contributions are:
 In summary, we found that the published advantage of A2C over REINFORCE on
 Albuterol_similarity was not present in our runs at the published settings, and that
 after matched tuning REINFORCE led A2C by 0.2048 (95 per cent confidence interval 0.1526
-to 0.2548) on that objective, while in the same condition every REINFORCE seed reached its
+to 0.2559) on that objective, while in the same condition every REINFORCE seed reached its
 top 100 on a single scaffold and ended the run generating 9.5 plus or minus 2.9 new
 molecules per hundred.
 
@@ -405,7 +405,7 @@ our interval, a rule fixed before the runs in `docs/reproduction_target.md`.
 The published difference between the two algorithms on this objective is +0.14 in A2C's
 favour. In our default condition the difference is
 
-    A2C minus REINFORCE = -0.0039,  95% CI -0.0384 to +0.0354.
+    A2C minus REINFORCE = -0.0039,  95% CI -0.0389 to +0.0352.
 
 ### 9.2 The effect of matched tuning
 
@@ -421,14 +421,14 @@ those reported here.
 | Condition | REINFORCE | A2C |
 |---|---|---|
 | Default | 0.6903 plus or minus 0.0318 [0.6629, 0.7133] | 0.6863 plus or minus 0.0352 [0.6616, 0.7162] |
-| Tuned | 0.9187 plus or minus 0.0173 [0.9057, 0.9323] | 0.7139 plus or minus 0.0633 [0.6645, 0.7634] |
+| Tuned | 0.9187 plus or minus 0.0173 [0.9057, 0.9330] | 0.7139 plus or minus 0.0633 [0.6645, 0.7634] |
 
 The within-arm effect of tuning, and the between-arm difference in each condition, are
 
-    REINFORCE tuned minus default   = +0.2285,  95% CI +0.2015 to +0.2584
-    A2C tuned minus default         = +0.0276,  95% CI -0.0291 to +0.0844
-    A2C minus REINFORCE, default    = -0.0039,  95% CI -0.0384 to +0.0354
-    A2C minus REINFORCE, tuned      = -0.2048,  95% CI -0.2548 to -0.1526.
+    REINFORCE tuned minus default   = +0.2285,  95% CI +0.2016 to +0.2581
+    A2C tuned minus default         = +0.0276,  95% CI -0.0291 to +0.0829
+    A2C minus REINFORCE, default    = -0.0039,  95% CI -0.0389 to +0.0352
+    A2C minus REINFORCE, tuned      = -0.2048,  95% CI -0.2559 to -0.1526.
 
 ### 9.3 Sensitivity to the four shared hyperparameters
 
@@ -485,8 +485,8 @@ reference condition in exactly one respect. Neither row enters Table 1 or Table 
 
 | Condition | Differs from | Top-10 AUC | Difference from reference |
 |---|---|---|---|
-| REINFORCE, experience replay removed | REINFORCE default | 0.6151 plus or minus 0.0236 [0.5966, 0.6324] | -0.0752, 95% CI -0.1058 to -0.0427 |
-| A2C, ACEGEN's prefetching restored | A2C default | 0.7155 plus or minus 0.0578 [0.6703, 0.7606] | +0.0291, 95% CI -0.0235 to +0.0816 |
+| REINFORCE, experience replay removed | REINFORCE default | 0.6151 plus or minus 0.0236 [0.5966, 0.6324] | -0.0752, 95% CI -0.1052 to -0.0427 |
+| A2C, ACEGEN's prefetching restored | A2C default | 0.7155 plus or minus 0.0578 [0.6703, 0.7606] | +0.0291, 95% CI -0.0236 to +0.0816 |
 
 With ACEGEN's prefetching restored for A2C and REINFORCE at its default settings, the
 difference between the arms is
@@ -669,7 +669,7 @@ literature needed for the comparison Criterion 4 requires. -->
 To be written with CS. The evidence available: the shortfall is 0.1337 and is systematic
 rather than incidental, since the single pilot run at a seed outside the reported set
 scored 0.6814; the one candidate testable on this hardware, our prefetching fix, was
-tested and moved the mean by +0.0291 (95 per cent confidence interval -0.0235 to
+tested and moved the mean by +0.0291 (95 per cent confidence interval -0.0236 to
 +0.0816), which does not exclude zero; the remaining candidates are the processor, the
 library and MolScore versions, and the commit behind the published numbers, which is not
 identified in the source paper. The REINFORCE cell reproduced on the same machine, in
@@ -678,8 +678,8 @@ that appeals to the environment alone.
 
 ### 10.2 What matched tuning shows
 
-To be written with CS. The evidence available: tuning raised REINFORCE by 0.2285 (0.2015
-to 0.2584) and A2C by 0.0276 (-0.0291 to 0.0844); the eight shared configurations span
+To be written with CS. The evidence available: tuning raised REINFORCE by 0.2285 (0.2016
+to 0.2581) and A2C by 0.0276 (-0.0291 to 0.0829); the eight shared configurations span
 0.4016 for REINFORCE and 0.2476 for A2C; the comparison establishes parity over shared
 hyperparameters only.
 
@@ -720,7 +720,7 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    implementation has no branch for at all. No tuning-parity experiment can therefore
    attribute the published difference to the baseline alone. The ablation measures the
    size of the replay confound at 0.0752 (95 per cent confidence interval 0.0427 to
-   0.1058) rather than leaving it unquantified, and that is smaller than the published
+   0.1052) rather than leaving it unquantified, and that is smaller than the published
    difference of 0.14.
 3. One of the two published cells did not reproduce and the reason is not established.
    The candidates are bounded and are listed in Section 10.1, but none of the remaining

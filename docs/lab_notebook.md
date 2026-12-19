@@ -1252,3 +1252,26 @@ later be said to have been chosen after seeing it.
   tuning configuration can be selected for either arm on JNK3.
   `scripts/select_tuned_config.py` refuses to choose while a trial has fewer than two
   completed seeds, which is the correct behaviour and was not relaxed.
+
+### Bootstrap interval endpoints requoted from the figure script - 2026-12-19
+
+- What: nine interval endpoints in paper/paper.md and docs/experimental_design.md were
+  requoted from `scripts/make_figures.py`. No mean, no standard deviation and no verdict
+  changed. The stale values are left in the earlier entries of this notebook on purpose,
+  because those entries record what was computed on the day.
+- Found: the paper's Table 2 gave tuned REINFORCE as [0.9057, 0.9323] while the committed
+  figure script prints [0.9057, 0.9330]. Eight more endpoints differed in the third or
+  fourth decimal.
+- Cause: the 16 December intervals were computed before `scripts/make_figures.py` existed,
+  on 17 December. Two calculations of the same quantity had drifted, which is exactly the
+  second source of truth that CLAUDE.md forbids.
+- Ruled out, and this is why it was worth a check rather than an assumption: the
+  alternative was that the seeded bootstrap is not identical across machines, which would
+  make the script's own docstring false and would need the claim qualified rather than the
+  paper corrected. The committed script was run on the Mac and on a Linux container and
+  both print 0.9330, so the bootstrap is machine-stable and the paper was the thing to fix.
+- Changed, old to new: 0.9323 to 0.9330; -0.0384 to -0.0389; +0.0354 to +0.0352;
+  +0.2015 to +0.2016; +0.2584 to +0.2581; +0.0844 to +0.0829; -0.2548 to -0.2559;
+  0.1058 to 0.1052; -0.0235 to -0.0236.
+- Standing rule from here: every interval in the paper is read from
+  `scripts/make_figures.py`, for either task, and from nothing else.

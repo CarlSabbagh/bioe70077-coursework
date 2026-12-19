@@ -70,7 +70,7 @@ failed and states what is claimed instead, so that the two are never confused.
 The hypothesis is conditional on the published Albuterol gap of 0.14 being present in
 our runs. It is not. At ACEGEN's own shipped settings, over five seeds each, the gap is
 
-    A2C minus REINFORCE = -0.0039,  95% CI -0.0384 to +0.0354
+    A2C minus REINFORCE = -0.0039,  95% CI -0.0389 to +0.0352
 
 because our REINFORCE reproduces the published cell and our A2C does not. Under the
 match rule in docs/reproduction_target.md, our REINFORCE mean of 0.6903 (95% CI 0.6629
@@ -85,9 +85,9 @@ and its satisfaction would carry no information.
 
 What the Albuterol runs do establish is reported in the Results without interpretation
 and discussed as a POST HOC finding, labelled as post hoc wherever it appears. Equal
-tuning over the four shared parameters raised REINFORCE by 0.2285 (95% CI 0.2015 to
-0.2584) and A2C by 0.0276 (95% CI -0.0291 to 0.0844), so after matched tuning REINFORCE
-leads A2C by 0.2048 (95% CI 0.1526 to 0.2548) on this task. That is consistent with the
+tuning over the four shared parameters raised REINFORCE by 0.2285 (95% CI 0.2016 to
+0.2581) and A2C by 0.0276 (95% CI -0.0291 to 0.0829), so after matched tuning REINFORCE
+leads A2C by 0.2048 (95% CI 0.1526 to 0.2559) on this task. That is consistent with the
 study's motivation, that published comparisons at unmatched settings are sensitive to the
 settings, but it is not a confirmation of the hypothesis above and must not be written as
 one.
@@ -96,7 +96,7 @@ The A2C shortfall is not attributable to anything we changed. The one deliberate
 departure from ACEGEN's A2C training loop, our prefetching fix, was tested as condition
 `diag_prefetch` under the reading fixed in section 12.4 before those runs: restoring
 ACEGEN's prefetching moved the mean to 0.7155 (95% CI 0.6703 to 0.7606), a change of
-+0.0291 (95% CI -0.0235 to +0.0816) that does not exclude zero and that accounts for
++0.0291 (95% CI -0.0236 to +0.0816) that does not exclude zero and that accounts for
 about a fifth of the shortfall at its point estimate. With ACEGEN's own loop restored,
 A2C minus REINFORCE is +0.0252 (95% CI -0.0258 to +0.0767), still far from the published
 +0.14. The shortfall is therefore reported as not explained by anything testable on this
@@ -736,3 +736,14 @@ plus the two pilots already logged, 2.5 h, and the same-seed repeatability pair 
 requires on CX3. This is CPU time, not elapsed time: each run is a separate PBS job, so
 the queue runs them concurrently and the block's elapsed time is set by the queue rather
 than by the sum. The fallback ladder in section 8 is therefore not invoked.
+
+### Note, 19 December 2026: interval endpoints requoted
+
+Seven bootstrap interval endpoints in sections 2.3 and 12.4 above were requoted from
+`scripts/make_figures.py`, which did not exist when those sections were written on 16
+December. No mean, no standard deviation, no threshold and no verdict changed; the
+differences are in the third and fourth decimal. The script was run on both machines to
+confirm that its seeded bootstrap is machine-stable before the documents were altered
+rather than the script's claim qualified. The full list of changes is in
+docs/lab_notebook.md under this date. Nothing in section 2 itself, which is the
+hypothesis, was touched.
