@@ -272,3 +272,15 @@ Claude executed no run and produced no experimental number. Every number in Sect
 was taken from a table already in the paper and traces to a run_id in
 results/run_index.csv. The judgement paragraph that closes Section 10.3 is marked in the
 draft as mine to write and has deliberately been left unwritten.
+
+## 19 December 2026, the two-column conversion and the page-count check
+
+Tool: Claude (Anthropic), Claude Code in a Claude project, claude.ai/code. Tool used in
+the conversion itself: pandoc (John MacFarlane, https://pandoc.org), already installed.
+
+Claude wrote `scripts/to_ieee.sh`, `paper/ieee_template.tex` and
+`docs/format_and_page_limit.md`, and raised unprompted that the paper is likely to exceed
+the 12-page limit, which is a binary fail. No LaTeX distribution was available, so the
+page count has NOT been measured; the figure in that document is an estimate and is
+labelled as one. Compiling it, reading the count and deciding what moves to the
+supplementary repository are mine.

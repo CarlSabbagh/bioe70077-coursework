@@ -1,0 +1,29 @@
+% IEEEtran template for the page-count check required by the brief (6 to 12 pages, two
+% columns). Pandoc fills $body$. Compile where IEEEtran is available, or on Overleaf.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% pandoc emits longtable for pipe tables; IEEEtran is two-column, where longtable cannot
+% float. Tables wider than one column must be converted to table* by hand, or the
+% document must be compiled one-column for a first count. See scripts/to_ieee.sh.
+\usepackage{ltablex}
+\keepXColumns
+\begin{document}
+\title{$title$}
+\author{\IEEEauthorblockN{Carl Sabbagh}
+\IEEEauthorblockA{Department of Bioengineering\\
+Imperial College London\\
+BIOE70077 Reinforcement Learning for Bioengineers}}
+\maketitle
+$body$
+\end{document}

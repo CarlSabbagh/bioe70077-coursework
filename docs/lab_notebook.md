@@ -1308,3 +1308,21 @@ Three gaps found in the existing draft while doing it, all now closed or recorde
 Still mine, and not done: opening every one of the twenty references and performing
 checks 1 to 3 in docs/citation_audit.md. Nothing in Sections 6, 10.3 or 15 should be
 treated as final until that is finished.
+
+## 19 December 2026, late: the format task, and a length warning
+
+Not an experiment. `scripts/to_ieee.sh` and `paper/ieee_template.tex` now convert
+paper/paper.md to two-column IEEEtran LaTeX with the drafting comments stripped. The
+conversion runs. The compile does not, because no LaTeX distribution is installed on the
+machine, so the page count is still unmeasured and Overleaf is the quickest route.
+
+The warning, raised before anyone asked for it: stripped of comments and table rows the
+paper is already 9,375 words, with 12 tables and 4 figures, and the Discussion, the
+Conclusion, Methodology 7.2 and the real Abstract are all still to be written. At the 850
+to 1,000 words a page that two-column IEEE runs, that is about 10 pages of prose before
+any table. The limit is 12 and it is a binary fail. docs/format_and_page_limit.md records
+the estimate as an estimate, and lists in order what moves to the supplementary
+repository if the measured count is over: the tuning table and its figure first, then the
+four behavioural tables, then the two compute tables, then the repeatability table. None
+of those removes a number from the record. The order of work changes as a result: measure
+the count before drafting the Discussion, not after.

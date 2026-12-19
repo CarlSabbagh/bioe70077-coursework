@@ -12,3 +12,4 @@ paper/*.pdf
 sweep.log
 *.log
 !results/raw/**/console.log
+paper/build/
