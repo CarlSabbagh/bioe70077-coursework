@@ -116,6 +116,52 @@ def load():
     return runs
 
 
+def load_all():
+    """Every logged run of the selected task, completed or not.
+
+    The compute table counts a failed run in its block, because the brief requires
+    every executed run to be reported, so it cannot be built from load()'s output.
+    """
+    rows = []
+    with INDEX.open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            if TASK in row["task"].lower():
+                rows.append(row)
+    return rows
+
+
+def compute_report(rows):
+    """Measured wall clock per block, the source for the paper's compute table."""
+    if not rows:
+        return
+    blocks, order = {}, []
+    for row in rows:
+        key = (row["condition"], row["algorithm"])
+        if key not in blocks:
+            blocks[key] = []
+            order.append(key)
+        blocks[key].append(row)
+
+    print(f"\nMeasured wall clock, {TASK_LABEL[TASK]}. Every logged run, failed runs "
+          f"included in\nthe count and the total; the median is over completed runs only.")
+    print(f"{'condition':<20}{'arm':<11}{'runs':>5}{'failed':>7}  {'median/run':>12}"
+          f"{'block total':>13}")
+    total_s, total_n = 0.0, 0
+    for key in order:
+        rows_here = blocks[key]
+        seconds = [float(r["wall_clock_s"]) for r in rows_here if r["wall_clock_s"]]
+        done = [float(r["wall_clock_s"]) for r in rows_here
+                if r["status"] == "complete" and r["wall_clock_s"]]
+        failed = sum(1 for r in rows_here if r["status"] != "complete")
+        block = sum(seconds)
+        total_s += block
+        total_n += len(rows_here)
+        median = f"{float(np.median(done)):.1f} s" if done else "n/a"
+        print(f"{key[0]:<20}{ARM_LABEL.get(key[1], key[1]):<11}{len(rows_here):>5}"
+              f"{failed:>7}  {median:>12}{block / 3600:>12.2f} h")
+    print(f"{'Total':<31}{total_n:>5}{'':>7}  {'':>12}{total_s / 3600:>12.2f} h")
+
+
 def pick(runs, condition, algorithm, trial_id=None):
     """The metric values of one cell, with their run_ids, in seed order."""
     cell = [r for r in runs
@@ -410,6 +456,7 @@ def main():
     FIGURES.mkdir(exist_ok=True)
     runs = load()
     cells = report(runs)
+    compute_report(load_all())
 
     # The Albuterol files keep their original names, because the paper and the
     # README already reference them. The second task's files carry its name.

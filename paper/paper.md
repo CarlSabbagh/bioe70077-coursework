@@ -267,14 +267,65 @@ at one seed: REINFORCE with the seeding fix, A2C without prefetching, and A2C wi
 ACEGEN's prefetching restored as a negative control. The pairs are compared molecule by
 molecule in generation order.
 
-### 7.6 Computational requirements
+### 7.6 Computational requirements, and the one hardware difference
 
-All runs reported here were trained on an Apple M4 CPU with 16 GB of memory under macOS
-15.6. ACEGEN uses a graphics processing unit where one is available and a central
-processing unit otherwise; no GPU was used. The software versions recorded for every run
-are torch 2.11.0, torchrl 0.11.1, tensordict 0.11.0, rdkit 2026.9.1 and Python 3.11.15,
-with ACEGEN 1.1 at the commit given in Section 7.1. Measured compute is reported in
-Section 8.6.
+The two tasks were run on two machines, and the difference is declared here rather than
+left to be inferred from the run index.
+
+Every Albuterol_similarity run was trained on an Apple M4 CPU with 16 GB of memory under
+macOS 15.6. Every JNK3 run was trained on Imperial College London's CX3 cluster, on an
+x86_64 node under Red Hat Enterprise Linux 8.10, with four CPU cores and 16 GB of memory
+requested per job. ACEGEN uses a graphics processing unit where one is available and a
+central processing unit otherwise. No GPU was used for either task, which was a decision
+and not a constraint: the JNK3 reward is computed by a separate scoring process on the
+CPU, and the ratio of A2C to REINFORCE wall clock measured in the two pilot runs of each task,
+2.16 on JNK3 against 4.71 on Albuterol_similarity at equal molecule budgets, is consistent
+with the scoring process rather than the policy network dominating the JNK3 wall clock.
+Those are single runs at a pilot seed, reported here as the measurement that informed the
+hardware decision and not as a result.
+
+The reason for the second machine is that JNK3's scoring model requires package versions
+that have no build for the processor used for the first, so that half of the study could
+not be run locally at all.
+
+Two consequences follow and are observed throughout. Within each task both algorithms ran
+on identical hardware, so no comparison between the arms is confounded by the machine. No
+claim in this paper compares wall clock across the two tasks, and Table 10 reports each
+task's compute separately with its machine named. The corresponding limitation, that a
+difference in score between the tasks cannot be separated from the difference in machine
+because each task ran on one machine only, is stated in Section 11.
+
+The software versions recorded for every run are identical on both machines: torch
+2.11.0, torchrl 0.11.1, tensordict 0.11.0, rdkit 2026.9.1 and Python 3.11.15, with ACEGEN
+1.1 at the commit given in Section 7.1. The version check in the harness refuses to start
+a run whose installed versions differ from those its configuration records, and it
+refused once on the cluster until the Python patch version was brought into line.
+Measured compute is reported in Section 8.6.
+
+### 7.7 The JNK3 scoring server, and one declared difference
+
+JNK3 is scored by MolScore, which launches a separate server process holding one fixed
+model file and answers one request per batch of molecules. The server is started on the
+first local port on which nothing is yet listening, beginning at 8000. A server takes
+tens of seconds to begin answering, so two jobs that start on the same compute node inside
+that window select the same port: one binds it, the other's server process exits, and the
+second job then queries the first job's server without any record of having done so in
+either job's own log beyond the port number.
+
+This has two effects, which are separated here because they are not equally consequential.
+
+Scores are unaffected. The server evaluates one fixed model file with fixed fingerprint
+settings and returns a value per molecule that does not depend on which client asked, so
+two clients sharing a server receive the values that two servers would have returned.
+
+Wall clock is affected, and in a direction that cannot be determined. A shared server
+answers two runs instead of one, and the jobs that share a node also share its processor,
+so sharing cannot be separated from contention. Of the runs reported in this paper, two
+A2C JNK3 runs at the shipped settings shared a server with each other, and their
+wall-clock times therefore support no timing claim. Four runs lost a shared server
+altogether when its owner exited and are reported as failed in Section 9.8. Later JNK3
+jobs were submitted as a dependency chain so that no two of them run at once, which
+removes the condition without altering the resources requested for any run.
 
 ## 8. Experimental design
 
@@ -351,12 +402,15 @@ runs, is given in Table 10.
 
 ### 8.7 JNK3
 
-No JNK3 run of any condition had been executed when this draft was written. The JNK3
-scoring model requires packages with no build for the processor used here, so that half
-of the study requires high-performance computing access, which was granted but which
-requires a virtual private network client that had not been installed. The JNK3
-predictions committed in advance are reported in Section 10.4 and the consequences of
-not executing them are in Section 11.
+The JNK3 half was executed after the Albuterol_similarity half, on the cluster described
+in Section 7.6, because its scoring model requires package versions with no build for the
+processor used locally. Forty-four JNK3 runs have been executed: two pilot runs at a seed
+outside every reported set, the five-seed default condition for both algorithms, and the
+tuning sweep. The default condition is reported in Section 9.8. The tuned condition has
+not been run, because four tuning runs failed for the reason given in Section 7.7 and the
+selection rule of Section 8.3 admits no winner while a configuration has fewer completed
+seeds than another; the four have been resubmitted under new run_ids. The JNK3
+predictions committed in advance are reported in Section 10.4.
 
 ## 9. Results
 
@@ -629,14 +683,14 @@ in the block total.
 | REINFORCE default | 5 | 158.1 s | 0.22 h |
 | A2C default | 5 | 855.4 s | 1.17 h |
 | REINFORCE tuning, 8 configurations by 2 seeds | 16 | 274.7 s | 1.45 h |
-| A2C tuning, 8 configurations by 2 seeds | 16 | 597.6 s | 2.90 h |
+| A2C tuning, 8 configurations by 2 seeds | 16 | 597.5 s | 2.90 h |
 | REINFORCE ablation, replay removed | 5 | 125.6 s | 0.18 h |
 | A2C diagnostic, prefetching restored | 5 | 829.5 s | 1.15 h |
 | Pilots | 2 | | 0.28 h |
 | REINFORCE tuned | 5 | 5740.8 s | 6.63 h |
 | A2C tuned | 5 | 513.5 s | 7.38 h |
 | REINFORCE repeatability check, seed 901 | 2 | 171.7 s | 0.10 h |
-| A2C repeatability check, seed 901 | 5 | 897.3 s | 1.22 h |
+| A2C repeatability check, seed 901 | 5 | 897.2 s | 1.22 h |
 | Total | 71 | | 22.66 h |
 
 A2C is slower than REINFORCE for the same molecule budget because ACEGEN ships it at 16
@@ -651,6 +705,94 @@ and 9821.6 s against 508.7 to 513.5 s for the other three. Scores in that block 
 with the same configurations at the tuning seeds. One run of the tuning sweep is
 excluded on the same grounds, having taken 1083.0 s at one seed and 158.9 s at the other
 on identical settings.
+
+### 9.8 JNK3: reproduction at the shipped settings
+
+<!-- The Results are currently ordered by finding, with Albuterol first, because the
+JNK3 half arrived later. Once the JNK3 tuned condition has been run, Section 9 is to be
+reorganised by task in one pass, so that each task's reproduction, tuning and behavioural
+results sit together. Deferring that avoids renumbering every table twice. -->
+
+Forty-four runs were executed on JNK3 and all are logged in `results/run_index.csv`.
+Forty completed. Four failed, all four in the tuning sweep:
+`a2c_jnk3_tune_t07_s201`, `reinforce_jnk3_tune_t06_s201`,
+`reinforce_jnk3_tune_t07_s202` and `reinforce_jnk3_tune_t08_s202`. Each lost the
+MolScore scoring server it was querying, part way through its budget, when a different
+job on the same compute node exited; the mechanism is recorded in Section 7.7 and in the
+laboratory notebook. They are retained in the index with status `failed`. No value
+reported here depends on them, and the five-seed default condition below contains none of
+them.
+
+Figure 4 and Table 11 give the default condition on JNK3 against the published values.
+
+**Figure 4. JNK3 at shipped settings, with the published values.** Top-10 AUC
+(dimensionless) for both algorithms at ACEGEN's shipped settings. Filled markers are our
+five-seed means with 95 per cent stratified bootstrap intervals over seeds; open markers
+are the published means with their standard deviations, from ACEGEN's Table 1. Circles
+are REINFORCE, squares are A2C. Higher is better. Generated by
+`scripts/make_figures.py --task jnk3` from `results/run_index.csv`; the underlying
+run_ids are listed in Section 13.
+
+**Table 11. Reproduction of ACEGEN's published JNK3 results.** Top-10 AUC at a budget of
+10,000 scored molecules, seeds 101 to 105. Published values are the mean and standard
+deviation over five seeds as reported in ACEGEN's Table 1. Ours are the mean and standard
+deviation over five seeds, with a 95 per cent stratified bootstrap confidence interval
+over seeds. A cell is counted as reproduced when the published mean falls inside our
+interval, the same rule applied to Table 1 and fixed before the runs in
+`docs/reproduction_target.md`.
+
+| Algorithm | Published | Ours | Difference | Published mean inside our interval |
+|---|---|---|---|---|
+| REINFORCE | 0.75 plus or minus 0.03 | 0.7616 plus or minus 0.0286 [0.7434, 0.7873] | +0.0116 | Yes |
+| A2C | 0.74 plus or minus 0.06 | 0.6831 plus or minus 0.0115 [0.6735, 0.6906] | -0.0569 | No |
+
+The published difference between the two algorithms on this objective is -0.01. In our
+default condition the difference is
+
+    A2C minus REINFORCE = -0.0785,  95% CI -0.1050 to -0.0573.
+
+Section 2 states the JNK3 equivalence claim under matched tuning, so the value above is
+not a test of that claim. The JNK3 tuned condition has not been run: three REINFORCE
+tuning configurations and one A2C configuration are currently short of one of their two
+tuning seeds, and the selection rule of Section 8.3 admits no winner from a sweep in
+which a configuration has fewer completed seeds than another. The equivalence test at the
+declared margin of 0.07 is therefore reported for the tuned condition when that condition
+exists, and for no condition before then.
+
+Table 12 gives the measured wall clock for every JNK3 run. It is reported separately
+from Table 10 and is not compared with it, because the two tasks ran on different
+machines.
+
+**Table 12. Measured wall clock, JNK3, Imperial College London CX3, x86_64 CPU, four
+cores and 16 GB per job.** All 44 logged runs, from `results/run_index.csv`, of which 40
+completed and four failed. Failed runs are counted in the run count and in the block
+total; medians are over the completed runs of a block. The pilot runs used a seed outside
+every reported set and are listed for completeness. Produced by
+`scripts/make_figures.py --task jnk3`.
+
+| Block | Runs | Failed | Median per run | Block total |
+|---|---|---|---|---|
+| REINFORCE default | 5 | 0 | 1552.0 s | 2.73 h |
+| A2C default | 5 | 0 | 5602.9 s | 8.36 h |
+| REINFORCE tuning, 8 configurations by 2 seeds | 16 | 3 | 2250.4 s | 10.04 h |
+| A2C tuning, 8 configurations by 2 seeds | 16 | 1 | 4542.0 s | 19.53 h |
+| REINFORCE pilot | 1 | 0 | 2860.9 s | 0.79 h |
+| A2C pilot | 1 | 0 | 6183.4 s | 1.72 h |
+| Total | 44 | 4 | | 43.17 h |
+
+No ratio of A2C to REINFORCE wall clock is computed from this table. The median A2C
+default run, `a2c_jnk3_default_s101` at 5602.9 s, is one of the two runs that shared a
+scoring server, and Section 7.7 gives the reason such a time is not interpretable. The
+ratio quoted in Section 7.6 is taken from the two pilot runs, which ran alone on their
+nodes.
+
+Two of the five A2C default runs, `a2c_jnk3_default_s101` and `a2c_jnk3_default_s102`,
+were placed by the scheduler on the same compute node and, as their own logs record,
+queried the same scoring server process rather than one each. The scores are unaffected:
+the server evaluates one fixed model file with fixed fingerprint settings and returns a
+value per molecule independently of which client asked, so two clients receive the values
+that two servers would have returned. Their wall-clock times are reported in Table 10 but
+carry no timing claim, for the reason given in Section 7.7.
 
 ## 10. Discussion
 
@@ -741,17 +883,31 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
 7. The two tasks belong to different families, one similarity-based and one
    target-based, so the size of any difference is confounded with the type of task. This
    was a deliberate choice of a contrasting pair and is not corrected by the design.
-8. All runs were executed on one machine with one software environment. Nothing here
-   separates an effect of the algorithms from an effect of that environment.
+8. Each task was executed on one machine and the two tasks on different machines, for
+   the reason given in Section 7.6. Within a task both algorithms ran on identical
+   hardware, so no comparison between the arms is confounded by the machine, but a
+   difference between the two tasks cannot be separated from the difference in machine.
+   The software versions were identical on both. Nothing here separates an effect of the
+   algorithms from an effect of the environment common to both.
 9. Wall clock for ten of the 71 runs is anomalous by a factor of about 20 relative to
    the same configurations elsewhere, and the cause is not established. Those runs are
    excluded from timing claims but their scores are retained, because the scores agree
    with the same configurations at other seeds.
-10. JNK3 WAS NOT RUN. <!-- CONDITIONAL. If JNK3 is executed before submission this item is
-   deleted and the control is reported in Results. If it is not, this item must say
-   plainly that the control task was not executed, that the prediction in Section 10.4
-   was therefore not tested, and that the study covers one objective rather than the
-   contrasting pair it was designed around. -->
+10. The JNK3 half is executed in part. The default condition is reported in Section 9.8
+   and the tuning sweep is complete apart from four runs that failed for the reason in
+   Section 7.7 and have been resubmitted. The JNK3 tuned condition does not yet exist, so
+   the equivalence claim of Section 2 has been tested on neither task under matched
+   tuning, and the comparison between the tasks rests on the shipped settings alone.
+   <!-- CONDITIONAL. Update this item when the JNK3 tuned condition is run. If it is not
+   run before submission, this item must say plainly that the control was executed only
+   at the shipped settings, that the matched-tuning half of the hypothesis was therefore
+   tested on Albuterol_similarity alone, and what Section 10.4's prediction can and
+   cannot be said to have settled. -->
+11. Four of the 44 JNK3 runs failed when a scoring server they did not own was closed
+   under them, as Section 7.7 describes, and two further runs that completed had shared a
+   server with each other. No score is affected, for the reason given there, but the
+   wall clock of a run that shared a server is not interpretable and is excluded from
+   timing claims.
 
 ## 12. Conclusion
 
