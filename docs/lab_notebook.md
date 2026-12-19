@@ -1275,3 +1275,36 @@ later be said to have been chosen after seeing it.
   0.1058 to 0.1052; -0.0235 to -0.0236.
 - Standing rule from here: every interval in the paper is read from
   `scripts/make_figures.py`, for either task, and from nothing else.
+
+## 19 December 2026, evening: Related Work, References and Section 10.3
+
+Not an experiment. Recorded here because the brief's Section 7 asks for a note on what
+was done and what did not work, and because the citation state is now a thing that has to
+be tracked.
+
+Done. Twenty works retrieved through the OpenAlex connector, Section 6 drafted in six
+themes (RL for de novo design, benchmarks and what the metric measures, policy gradients
+and the two remedies, implementation choices against algorithmic ones, hyperparameters
+and statistical reporting, and the positioning), Section 15 written, Section 10.3 drafted
+as four comparisons with the literature, and docs/citation_audit.md created as the list of
+checks that are mine.
+
+Three gaps found in the existing draft while doing it, all now closed or recorded:
+
+- The paper did not mention PPO anywhere, although docs/experimental_design.md section
+  12.3 states that the exclusion and both of its reasons are stated in the paper. They
+  now are, in Section 8.2.
+- Section 10.3's first draft cited Section 7.1 for the six shipped differences between
+  the two implementations. Section 7.1 does not record them; only Limitations item 2 does,
+  and then as a count. The enumeration belongs in Section 7.2, which is still blocked on
+  my explain-back. The cross-reference now points at Limitations item 2 and carries a note
+  to repoint it once 7.2 exists.
+- Section 10.3's first draft compared the tuned REINFORCE unique-molecule count against
+  A2C's. Table 9 makes no such comparison: it compares tuned REINFORCE against REINFORCE
+  at its shipped settings, 3,001 plus or minus 289 against 9,402 to 9,522. Corrected
+  before the commit. The lesson is the same one as the JNK3 wall-clock ratio on this
+  morning: a comparison that reads well is not therefore a comparison the tables support.
+
+Still mine, and not done: opening every one of the twenty references and performing
+checks 1 to 3 in docs/citation_audit.md. Nothing in Sections 6, 10.3 or 15 should be
+treated as final until that is finished.

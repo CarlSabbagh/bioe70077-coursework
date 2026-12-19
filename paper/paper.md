@@ -78,22 +78,21 @@ compared, and the property the study turns on. -->
 ## 5. Introduction
 
 <!-- STRUCTURE, following the funnel Dr Janan uses in his own papers: broad stake, then
-the modality, then the task, then the gap. The broad opening needs one citation for drug
-discovery attrition and one for generative design, NEITHER OF WHICH I MAY SUPPLY: under
-the project rules a citation enters only when CS has retrieved and opened it. The
-paragraph below is written so the claim is modest enough to be supportable, with the
-citation points marked. -->
+the modality, then the task, then the gap. The two opening citations were retrieved on
+19 December and are now in place. The attrition claim is deliberately qualitative: the
+source's own success-rate tables were corrected after publication, so no figure from it
+is quoted. CS must still open [19], [20], [3] and [6] and confirm each says what the
+sentence citing it says. -->
 
 Bringing a new drug to market requires searching a chemical space far larger than can be
-enumerated, and most candidates that enter development do not reach approval
-[CITATION NEEDED: attrition]. Generative models of molecules narrow that search by
-proposing structures directly, and reinforcement learning is the standard means of
-steering such a generator towards a property of interest
-[CITATION NEEDED: generative design for drug discovery]. The choice of learning
+enumerated, and most candidates that enter clinical development do not reach approval [19, 20].
+Generative models of molecules narrow that search by proposing structures directly, and
+reinforcement learning is the standard means of steering such a generator towards a
+property of interest [3, 6]. The choice of learning
 algorithm is therefore a practical decision, and practitioners make it from published
 benchmark comparisons.
 
-ACEGEN [CITATION NEEDED: Bou et al. 2024, CS has opened this one] provides those
+ACEGEN [1, 2] provides those
 comparisons for a library of algorithms over the 23 objectives of the MolOpt benchmark,
 reporting a total Top-10 area under the curve of 13.67 for REINFORCE and 14.27 for A2C.
 Each algorithm was run at its own shipped configuration. Those configurations are not
@@ -161,34 +160,130 @@ item 10. -->
 
 ## 6. Related work
 
-<!-- BLOCKED. Under the project rules a citation may enter only when CS has retrieved
-and opened the source and confirmed it says what the sentence cites it for. Nothing has
-been retrieved in a session that produced this draft, so writing this section now would
-breach Criterion 2's mandatory item and risk failure mode 8.
+<!-- Organised BY THEME, not by paper, which is what Criterion 2's 70 per cent band asks
+for, and closing on the position of this work, which is what failure mode 8 penalises the
+absence of. Every reference below was retrieved through the OpenAlex connector on 19
+December 2026 and its bibliographic record read. Each sentence cites a source for a claim
+taken from that record's title or abstract, except where marked. CS MUST STILL OPEN EACH
+ONE and confirm the three things the project rules require: that the paper exists, that
+authors, year and venue match, and that it says what the sentence cites it for. Until
+that is done this section is drafted, not verified. The audit list is in
+docs/citation_audit.md. -->
 
-UNBLOCKED BY: a citation-retrieval session. The themes the section should be organised
-under are already determined by the study and are recorded here so the retrieval has a
-target:
+### 6.1 Reinforcement learning for de novo molecular design
 
-  Theme 1. Reinforcement learning for de novo molecular design: the REINVENT line, the
-           MolOpt/PMO benchmark, and ACEGEN itself as the source paper.
-  Theme 2. Policy gradient methods and the baseline: Williams 1992 for REINFORCE and the
-           baseline's effect on convergence, actor-critic methods, and PPO as the second
-           remedy the module teaches.
-  Theme 3. Implementation choices dominating algorithmic ones: the closest ancestor of
-           this task is "Implementation Matters in Deep Policy Gradients", and
-           Henderson et al. on reproducibility in deep RL.
-  Theme 4. Hyperparameter sensitivity and tuning budgets in RL: Adkins, Bowling and
-           White on evaluating hyperparameter sensitivity, and work on efficient tuning
-           for policy gradient methods.
-  Theme 5. Statistical reporting for small numbers of runs: Agarwal et al. and rliable,
-           Patterson et al. on empirical design in RL.
+Generative models of molecules written as SMILES strings are tuned towards a design
+objective by reinforcement learning. Olivecrona et al. introduced the approach this study
+inherits, tuning a sequence-based generative model through an augmented episodic
+likelihood so that it generates structures with specified properties, and demonstrated it
+on analogue generation and on activity against the dopamine D2 receptor [3]. Thomas et al.
+later examined the learning strategy itself, benchmarking REINFORCE, REINVENT versions 1
+and 2, hill-climbing and best-agent reminder on docking objectives, and proposing
+Augmented Hill-Climb as a hybrid of REINVENT and hill-climbing [4]. That comparison
+matters here for a reason specific to this study: the implementation of REINFORCE whose
+published result we reproduce carries an experience replay buffer over its
+highest-scoring molecules, which is a hill-climbing mechanism rather than a variance
+reduction, as Section 7.1 sets out. The strategies that paper separates are therefore not
+separated in the comparison we audit.
 
-  The positioning sentence that must close the section: prior work has shown that
-  implementation details can dominate algorithmic differences in continuous control, and
-  that RL results are sensitive to hyperparameters; this work asks the same question of
-  a published generative-chemistry benchmark, where the comparison is between
-  algorithms whose shipped settings were never matched. -->
+ACEGEN is the source paper of this study [1]. It presents a toolkit for generative drug
+design built on TorchRL, and validates it by benchmarking its algorithms against other
+published generative modelling algorithms, reporting comparable or improved performance
+[1]. The version this study started from is recorded by commit hash in [2].
+
+### 6.2 Benchmarks, and what the reported number measures
+
+The numbers this study reproduces come from a benchmark, so what the benchmark measures
+sets the limits of the claim. Brown et al. proposed GuacaMol to standardise the
+assessment of models for de novo design, covering distribution fidelity, novelty, and
+single and multi-objective optimisation tasks [7]. Gao et al. created the practical
+molecular optimization benchmark, which this study's tasks come from, and reported that
+most methods described as state of the art fail to outperform their predecessors under a
+budget of 10,000 oracle queries [6]. That budget is the one used here, and it is why
+Section 7.3 states that Top-10 AUC at a fixed budget measures how fast a high-scoring set
+is reached rather than converged performance. Thomas et al. built MolScore, which
+re-implements GuacaMol, MOSES and MolOpt within one scoring framework [5], and MolScore
+supplies the oracle for both tasks in this study.
+
+Molecular frameworks in the sense of Bemis and Murcko, who grouped the atoms of each drug
+molecule into ring, linker, framework and side-chain atoms and found 1,179 distinct
+frameworks among 5,120 compounds [8], are the unit of the scaffold counts reported in
+Section 9.6.
+
+### 6.3 Policy gradients and the two remedies
+
+Williams introduced the class of algorithms from which REINFORCE takes its name, and
+analysed the effect of subtracting a reinforcement baseline from the return [9].
+<!-- CS: this sentence rests on the retrieval and reading of Williams 1992 recorded in
+this project on 9 December, not on the OpenAlex record alone, which returned no abstract.
+Section 8.3 of that paper carries the counter-prediction recorded in Section 10.3 and
+must be re-read before this sentence is accepted. -->
+Mnih et al. introduced asynchronous variants of four standard algorithms and reported
+that the asynchronous actor-critic variant surpassed the state of the art on Atari while
+training on a single multi-core processor rather than a graphics processor [10]. Schulman
+et al. proposed proximal policy optimization, which limits the size of a policy update
+through a surrogate objective and permits several epochs of minibatch updates per sample
+[11]. These are the two remedies for REINFORCE that the module teaches and that the
+published totals in Table 1 rank above it. The second is excluded from this study for the
+two reasons given in Section 8.2.
+
+### 6.4 Implementation choices against algorithmic ones
+
+The closest ancestor of this study's question is work that asks whether a published
+improvement belongs to the algorithm or to its implementation. Engstrom et al. studied
+code-level optimizations, meaning augmentations found only in implementations or
+described as auxiliary details, and reported that they are responsible for most of PPO's
+gain in cumulative reward over TRPO and that they change how the methods function [12].
+Andrychowicz et al. implemented more than fifty such choices in one framework, trained
+over 250,000 agents across five continuous control environments, and gave practical
+recommendations, stating as their motivation that design choices are usually not
+discussed in the literature, which produces a discrepancy between published descriptions
+of algorithms and their implementations [14]. Henderson et al. investigated the
+reproducibility of deep reinforcement learning results and reported that non-determinism
+in benchmark environments combined with the variance intrinsic to the methods makes
+reported results difficult to interpret [13].
+
+This study applies that question to generative chemistry rather than to continuous
+control. Two differences are worth stating. First, the implementations compared here were
+not written as competing claims; both ship inside one toolkit, which is why the
+difference in their shipped settings, set out in Section 7.4, was available to be matched
+at all. Second, the discrepancy this study reports is between a published number and a
+re-run of the code that produced it, which is the case Henderson et al. describe rather
+than the case Engstrom et al. do.
+
+### 6.5 Hyperparameters and statistical reporting with few runs
+
+Adkins, Bowling and White stated that the performance of modern reinforcement learning
+algorithms relies on tuning increasing numbers of hyperparameters, that small changes can
+produce large changes in performance, and that the field lacks a widely accepted way of
+characterising these interactions, and proposed an empirical measure of hyperparameter
+sensitivity [15]. Section 9.3 reports a measurement of exactly that quantity for the four
+hyperparameters the two implementations share.
+
+Agarwal et al. argued that point estimates of aggregate performance ignore the
+uncertainty implied by a finite number of runs, and advocated interval estimates and more
+robust aggregate statistics, releasing the rliable library [16, 17]. This study follows
+that recommendation in the form stated in Section 8.4, reporting stratified bootstrap
+intervals per task, and departs from it in one respect that Section 8.4 declares and
+justifies: it does not aggregate the two tasks into an interquartile mean. Patterson et
+al. set out how to design reinforcement learning experiments, covering the statistical
+assumptions behind common performance measures, how to characterise performance
+variation, and how to handle hyperparameters and experimenter bias [18]. The
+pre-registration in Section 10.4 and the decision not to restate the hypothesis threshold
+after the results, explained in Section 8.1, are responses to the last of those.
+
+### 6.6 Where this work sits
+
+Prior work has established that implementation details can account for most of a reported
+improvement in continuous control [12], that published algorithm descriptions and their
+implementations diverge [14], and that reinforcement learning results are sensitive to
+hyperparameters that are rarely matched across the methods being compared [15]. No
+equivalent audit exists for the reinforcement learning algorithms used in generative
+chemistry, where the published comparison that motivates this study ranks three
+algorithms whose shipped settings differ in every hyperparameter they share. This study
+asks whether that ranking survives when those settings are matched under an equal tuning
+budget, on a pair of objectives chosen so that one carries the largest published
+difference and one carries none.
 
 ## 7. Methodology
 
@@ -235,16 +330,16 @@ WHAT THIS SUBSECTION MUST COVER, so the loop has an agenda:
 
 ### 7.3 Reward and the metric
 
-The reward is the score the MolScore implementation of the MolOpt objective assigns to
-each completed molecule. On Albuterol_similarity the score is a similarity to albuterol,
+The reward is the score the MolScore implementation [5] of the MolOpt objective [6]
+assigns to each completed molecule. On Albuterol_similarity the score is a similarity to albuterol,
 and the objective awards the maximum to any molecule at a similarity of 0.75 or above,
 so a score of 1.0 indicates a molecule at or above that threshold rather than the
 rediscovery of albuterol itself.
 
 The reported metric is the area under the curve of the mean score of the top 10
 molecules, abbreviated Top-10 AUC, evaluated over a fixed budget of 10,000 scored
-molecules. This is the metric ACEGEN's Table 1 reports, as stated in that table's
-caption; the ACEGEN repository README refers to a top-100 variant, and where the two
+molecules. This is the metric ACEGEN's Table 1 reports [1], as stated in that table's
+caption; the ACEGEN repository README [2] refers to a top-100 variant, and where the two
 disagree we follow the paper. Because the budget is fixed and the curve is cumulative,
 Top-10 AUC on this objective measures how quickly a high-scoring set is reached rather
 than the quality eventually reached.
@@ -356,6 +451,19 @@ The dependent variable is Top-10 AUC at a budget of 10,000 scored molecules. The
 task is JNK3, chosen because the published difference between the two algorithms there
 is -0.01: a difference opened on the control by matched tuning would indicate that the
 protocol manufactures differences rather than revealing them.
+
+A third arm, proximal policy optimization [11], was considered and excluded, and both
+reasons are recorded here rather than left implicit. First, the shipped PPO
+configuration in the repository sets `experience_replay: True`, a flag whose own comment
+in the source reads "If True, the algorithm is PPO+D", with a replay batch size of 24 and
+a buffer of 100. Running that configuration therefore corresponds to the published PPOD
+row rather than the published PPO row, and which configuration produced the published PPO
+row is not established from the repository. An arm built on it would not compare against
+the row it appears to compare against. Second, a third arm would add approximately 20
+main runs and 32 matched tuning runs, and its wall clock on this hardware had not been
+measured at the point the decision was taken. The exclusion narrows the study to the
+first of the two remedies the module teaches, which is stated as a limit on scope rather
+than a result.
 
 ### 8.3 The matched tuning protocol
 
@@ -836,13 +944,81 @@ hyperparameters only.
 
 ### 10.3 Comparison with the literature
 
-<!-- BLOCKED on retrieved citations. Criterion 4's top band requires comparison with the
-literature and this cannot be written without it. One comparison is already available
-from the source paper itself and needs no new retrieval: ACEGEN's own Table 2 reports
+<!-- Criterion 4's top band requires comparison with the literature. The citations used
+here were retrieved on 19 December and are listed in Section 15; each is still subject to
+CS's own check. What this subsection does NOT do is draw the overall judgement. The
+sentence marked CS JUDGEMENT below is a placeholder for CS's own reading and must be
+replaced by him, not by an assistant, because the project rules reserve Discussion
+judgements to the author. -->
+
+Three findings in this study have direct counterparts in the literature, and one does
+not.
+
+The first is the size of the hyperparameter effect. Adkins, Bowling and White state that
+small changes in a hyperparameter can produce large changes in performance and that
+different environments require very different settings to reach the performance reported
+in the literature [15]. Section 9.3 measures that effect for the four hyperparameters
+shared by the two implementations: Top-10 AUC ranges by 0.4016 across eight
+configurations for REINFORCE and by 0.2476 for A2C, against a published difference
+between the algorithms of 0.14. The direction of that result agrees with [15]; the
+magnitude relative to the quantity under study is what this study adds for this
+benchmark.
+
+The second is the status of a difference that is not reproduced. Henderson et al. report
+that non-determinism in benchmark environments, combined with the variance intrinsic to
+the methods, makes published results difficult to interpret, and recommend tighter
+standardisation of experimental reporting [13]. Patterson et al. extend that to the
+design of the experiment itself, covering the statistical assumptions behind common
+performance measures and the handling of hyperparameters and experimenter bias [18]. This
+study's A2C cell does not reproduce on either objective, by 0.1337 on Albuterol_similarity
+and 0.0569 on JNK3, while the REINFORCE cell reproduces on both, by +0.0103 and +0.0116.
+The A2C standard deviation on JNK3 is 0.0115, the smallest of any cell reported here, so
+within-condition variance of the kind [13] describes does not account for the shortfall.
+What remains is a difference between our environment and the one that produced the
+published numbers, and Section 10.1 lists the candidates that remain untested.
+
+The third is the attribution question itself. Engstrom et al. report that code-level
+optimizations, meaning augmentations present only in implementations, are responsible for
+most of PPO's gain in cumulative reward over TRPO [12], and Andrychowicz et al. give as
+their motivation that such choices are usually not discussed, producing a discrepancy
+between published descriptions of algorithms and their implementations [14]. Section 11
+item 2 records that at least six differences separate the two implementations compared
+here, of which the experience replay buffer is the one this study measures, and
+Section 9.4 puts its contribution at 0.0752 (95 per cent confidence interval 0.0427 to
+0.1052). That is smaller than the
+published difference of 0.14 it would have to carry. The mechanism those papers identify
+is therefore present in this benchmark and is quantified here rather than assumed, but it
+is not large enough on its own to be the explanation.
+
+<!-- CS: this paragraph refers to the six shipped differences between the two
+implementations. They are recorded in Section 11 item 2 as a count, and the enumeration
+belongs in Section 7.2, which is still blocked on the explain-back. Once 7.2 is written,
+change this cross-reference to point at it. -->
+
+The one finding with a partial counterpart is behavioural. ACEGEN's own Table 2 reports
 the proportion of unique molecules summed over 23 objectives as 22.28 plus or minus 0.10
-for REINFORCE and 18.38 plus or minus 0.50 for A2C, so the published results already
-show REINFORCE generating more distinct molecules than A2C while trailing by 0.60 in
-total Top-10 AUC. -->
+for REINFORCE and 18.38 plus or minus 0.50 for A2C [1], so the published results already
+show REINFORCE generating more distinct molecules than A2C while trailing it by 0.60 in
+total Top-10 AUC. Section 9.6 reports the opposite ordering on the quantity it measures:
+in the tuned condition on Albuterol_similarity, REINFORCE produced 3,001 plus or minus 289
+valid unique molecules of a 10,000 budget against 9,402 to 9,522 for the same algorithm at
+its shipped settings, its unique-generation rate fell to 0.095 plus or minus 0.029 in the
+final quarter against A2C's 0.929 plus or minus 0.090, and every REINFORCE seed reached
+its top 100 on the same single Bemis-Murcko framework [8]. These two statements are
+not in contradiction, because they are different quantities measured in different
+conditions: the published figure is the unique proportion summed across all 23 objectives
+at shipped settings, and ours is the unique count on one objective after matched tuning.
+Thomas et al. provide the mechanism that connects them, having benchmarked hill-climbing
+against REINVENT and REINFORCE on docking objectives and reported that the hill-climbing
+family trades breadth for speed of optimisation [4]. REINFORCE as shipped in this toolkit
+carries a hill-climbing replay over its hundred best molecules, so the collapse in
+Section 9.6 is the behaviour that family is known to produce, surfacing here only once the
+learning rate is raised by tuning.
+
+<!-- CS JUDGEMENT REQUIRED. One paragraph belongs here and only CS can write it: what the
+pattern across these four comparisons means for a practitioner choosing between the two
+algorithms from the published table. The evidence is assembled above; the reading is
+not. -->
 
 ### 10.4 A prediction for the control task, committed before it was run
 
@@ -961,8 +1137,98 @@ is traceable to a raw result and a run identifier in `results/run_index.csv`.
 
 ## 15. References
 
-<!-- BLOCKED. No reference may be entered that has not been retrieved and opened and
-checked to say what the sentence cites it for. The citation points marked
-[CITATION NEEDED] in Sections 5 and 6 are the list to work from. The source paper and
-the ACEGEN repository with its commit are a mandatory item and must appear here, and
-both have been opened and verified. -->
+<!-- Retrieved through the OpenAlex connector on 19 December 2026; every field below is
+copied from the record returned, not from memory. CS MUST OPEN EACH ONE and confirm the
+three checks the project rules require before submission: the paper exists, the authors,
+year and venue match, and it says what the sentence citing it says it does. Entries 11,
+12, 14 and 18 were retrieved as arXiv records; for three of them a later peer-reviewed
+version is likely to exist and the venue must be confirmed before the entry is final.
+Reference 2 is the mandatory source-repository citation and carries the commit the work
+started from. -->
+
+[1] A. Bou, M. C. Thomas, S. Dittert, C. Navarro, M. Majewski, Y. Wang, S. Patel,
+G. Tresadern, M. Ahmad, V. Moens, W. Sherman, S. Sciabola and G. De Fabritiis, "ACEGEN:
+Reinforcement Learning of Generative Chemical Agents for Drug Discovery," *Journal of
+Chemical Information and Modeling*, vol. 64, no. 15, pp. 5900-5911, 2024.
+doi:10.1021/acs.jcim.4c00895.
+
+[2] Acellera, "acegen-open," GitHub repository, MIT licence.
+https://github.com/Acellera/acegen-open. Commit
+`1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`, the version from which every run reported
+here was built.
+
+[3] M. Olivecrona, T. Blaschke, O. Engkvist and H. Chen, "Molecular de-novo design
+through deep reinforcement learning," *Journal of Cheminformatics*, vol. 9, no. 1,
+art. 48, 2017. doi:10.1186/s13321-017-0235-x.
+
+[4] M. C. Thomas, N. M. O'Boyle, A. Bender and C. de Graaf, "Augmented Hill-Climb
+increases reinforcement learning efficiency for language-based de novo molecule
+generation," *Journal of Cheminformatics*, vol. 14, no. 1, art. 68, 2022.
+doi:10.1186/s13321-022-00646-z.
+
+[5] M. C. Thomas, N. M. O'Boyle, A. Bender and C. de Graaf, "MolScore: a scoring,
+evaluation and benchmarking framework for generative models in de novo drug design,"
+*Journal of Cheminformatics*, vol. 16, no. 1, art. 64, 2024.
+doi:10.1186/s13321-024-00861-w.
+
+[6] W. Gao, T. Fu, J. Sun and C. W. Coley, "Sample Efficiency Matters: A Benchmark for
+Practical Molecular Optimization," in *Advances in Neural Information Processing
+Systems*, vol. 35, 2022, pp. 21342-21357. arXiv:2206.12411.
+
+[7] N. Brown, M. Fiscato, M. H. S. Segler and A. C. Vaucher, "GuacaMol: Benchmarking
+Models for de Novo Molecular Design," *Journal of Chemical Information and Modeling*,
+vol. 59, no. 3, pp. 1096-1108, 2019. doi:10.1021/acs.jcim.8b00839.
+
+[8] G. W. Bemis and M. A. Murcko, "The Properties of Known Drugs. 1. Molecular
+Frameworks," *Journal of Medicinal Chemistry*, vol. 39, no. 15, pp. 2887-2893, 1996.
+doi:10.1021/jm9602928.
+
+[9] R. J. Williams, "Simple Statistical Gradient-Following Algorithms for Connectionist
+Reinforcement Learning," *Machine Learning*, vol. 8, no. 3-4, pp. 229-256, 1992.
+doi:10.1007/BF00992696.
+
+[10] V. Mnih, A. Puigdomenech Badia, M. Mirza, A. Graves, T. P. Lillicrap, T. Harley,
+D. Silver and K. Kavukcuoglu, "Asynchronous Methods for Deep Reinforcement Learning," in
+*Proceedings of the 33rd International Conference on Machine Learning*, vol. 48, 2016,
+pp. 1928-1937. arXiv:1602.01783.
+
+[11] J. Schulman, F. Wolski, P. Dhariwal, A. Radford and O. Klimov, "Proximal Policy
+Optimization Algorithms," arXiv preprint arXiv:1707.06347, 2017.
+
+[12] L. Engstrom, A. Ilyas, S. Santurkar, D. Tsipras, F. Janoos, L. Rudolph and
+A. Madry, "Implementation Matters in Deep Policy Gradients: A Case Study on PPO and
+TRPO," arXiv preprint arXiv:2005.12729, 2020.
+
+[13] P. Henderson, R. Islam, P. Bachman, J. Pineau, D. Precup and D. Meger, "Deep
+Reinforcement Learning that Matters," in *Proceedings of the AAAI Conference on
+Artificial Intelligence*, vol. 32, no. 1, 2018, pp. 3207-3214. arXiv:1709.06560.
+
+[14] M. Andrychowicz, A. Raichuk, P. Stanczyk, M. Orsini, S. Girgin, R. Marinier,
+L. Hussenot, M. Geist, O. Pietquin, M. Michalski, S. Gelly and O. Bachem, "What Matters
+in On-Policy Reinforcement Learning? A Large-Scale Empirical Study," arXiv preprint
+arXiv:2006.05990, 2020.
+
+[15] J. Adkins, M. Bowling and A. White, "A Method for Evaluating Hyperparameter
+Sensitivity in Reinforcement Learning," in *Advances in Neural Information Processing
+Systems*, vol. 37, 2024.
+
+[16] R. Agarwal, M. Schwarzer, P. S. Castro, A. C. Courville and M. G. Bellemare, "Deep
+Reinforcement Learning at the Edge of the Statistical Precipice," in *Advances in Neural
+Information Processing Systems*, vol. 34, 2021, pp. 29304-29320. arXiv:2108.13264.
+
+[17] Google Research, "rliable," GitHub repository.
+https://github.com/google-research/rliable.
+
+[18] A. Patterson, S. Neumann, M. White and A. White, "Empirical Design in Reinforcement
+Learning," arXiv preprint arXiv:2304.01315, 2023.
+
+[19] C. H. Wong, K. W. Siah and A. W. Lo, "Estimation of clinical trial success rates and
+related parameters," *Biostatistics*, vol. 20, no. 2, pp. 273-286, 2019.
+doi:10.1093/biostatistics/kxx069. Cited here only for the general statement that most
+candidates entering clinical development do not reach approval. No figure from this paper
+is quoted, because Tables 1 and 2 of the original article were corrected after
+publication; see [20].
+
+[20] C. H. Wong, K. W. Siah and A. W. Lo, "Corrigendum: Estimation of clinical trial
+success rates and related parameters," *Biostatistics*, vol. 20, no. 2, p. 366, 2018.
+doi:10.1093/biostatistics/kxy072.
