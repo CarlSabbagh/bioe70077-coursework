@@ -115,9 +115,10 @@ Our contributions are:
    in which the set of tuned hyperparameters is not chosen but forced, because only four
    hyperparameters appear in both implementations, and in which the same eight
    configurations, drawn once under a recorded sampler seed, are applied to both arms.
-2. A reproduction of ACEGEN's published Albuterol_similarity results at five seeds with
-   interval estimates, in which the REINFORCE cell reproduces and the A2C cell does not,
-   with the difference quantified rather than asserted.
+2. A reproduction of ACEGEN's published results on two objectives, Albuterol_similarity
+   and JNK3, at five seeds each with interval estimates. On both objectives the REINFORCE
+   cell reproduces and the A2C cell does not, with every difference quantified rather
+   than asserted.
 3. A measurement of the sensitivity of both algorithms to the four shared
    hyperparameters, showing that Top-10 AUC varies by 0.4016 across eight configurations
    for REINFORCE and 0.2476 for A2C, which is between 1.8 and 2.9 times the published
@@ -127,7 +128,10 @@ Our contributions are:
    experience replay, and a diagnostic that restores the asynchronous batch collection
    our reproducibility fix removed.
 5. A pre-registered prediction, committed before any JNK3 run, that distinguishes a
-   task-specific from an environmental cause of the A2C shortfall.
+   task-specific from an environmental cause of the A2C shortfall, and its execution. The
+   two explanations were given opposite predictions in advance, and the control task
+   returned the pattern assigned in advance to the environmental explanation: A2C short of
+   its published value on both objectives, REINFORCE inside its interval on both.
 6. A behavioural comparison showing what the score does not. At default settings, where
    the two arms are not separable by Top-10 AUC, their highest-scoring molecules agree
    with each other less than seeds of either arm agree among themselves, and REINFORCE's
@@ -138,17 +142,22 @@ Our contributions are:
    new molecules per hundred.
 
 In summary, we found that the published advantage of A2C over REINFORCE on
-Albuterol_similarity was not present in our runs at the published settings, and that
-after matched tuning REINFORCE led A2C by 0.2048 (95 per cent confidence interval 0.1526
-to 0.2559) on that objective, while in the same condition every REINFORCE seed reached its
+Albuterol_similarity was not present in our runs at the published settings, that after
+matched tuning REINFORCE led A2C by 0.2048 (95 per cent confidence interval 0.1526 to
+0.2559) on that objective, while in the same condition every REINFORCE seed reached its
 top 100 on a single scaffold and ended the run generating 9.5 plus or minus 2.9 new
-molecules per hundred.
+molecules per hundred, and that on the JNK3 control objective REINFORCE again reproduced
+its published value while A2C again fell short of its own, by 0.0569.
 
-<!-- FAILURE MODE 10 CHECK: contribution 5 is a prediction, not a result, and is worded
-as one. Contributions 1 to 4 are all delivered by the Results below. If the JNK3 half is
-never run, contribution 5 stays as written, because a pre-registration that was not
-executed is still a contribution to the record, but the Limitations must say it was not
-executed. -->
+<!-- FAILURE MODE 10 CHECK, re-run 19 December after the JNK3 default condition landed.
+Contributions 1 to 4 and 6 are delivered by the Results below. Contribution 5 is now
+delivered too: the prediction was committed in Section 10.4 before any JNK3 run and the
+control was executed, so it is no longer worded as a prediction alone. What contribution 5
+does NOT claim is that the environmental cause is identified; the pre-registration
+distinguishes between two classes of explanation and nothing here names the mechanism
+inside the surviving class. Section 11 item 3 keeps that open. The matched-tuning half of
+the hypothesis is still tested on Albuterol_similarity alone, which is Section 11
+item 10. -->
 
 ## 6. Related work
 
