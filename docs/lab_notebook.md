@@ -623,7 +623,6 @@ Required by the brief. Write the entry on the day, not afterwards.
 - Config: configs/a2c_albuterol_repeat1_s901.yaml
 - Result: failed. Top-10 AUC: none. Wall clock: 673.1 s. <what you noticed>
 - Problems / what did not work: <fill in>
-=======
 ## 17 December 2026: the repeat_check block, first attempt, failed
 
 - Ran `scripts/run_sweep.py --condition repeat_check`. The first run,
@@ -817,3 +816,69 @@ just did, before any JNK3 run that takes hours is submitted.
 - Config: configs/a2c_jnk3_pilot_s900.yaml
 - Result: complete. Top-10 AUC: 0.692280. Wall clock: 6183.4 s. <what you noticed>
 - Problems / what did not work: <fill in>
+## 18 December 2026: the first two JNK3 pilot submissions failed before running
+
+WHAT WAS RUN. `qsub -v CONFIG=configs/reinforce_jnk3_pilot_s900.yaml hpc/run_config.pbs`
+and the same for `a2c_jnk3_pilot_s900`, jobs 247816 and 247817 on CX3.
+
+WHAT HAPPENED. Neither job ever executed the script. Both reported PBS
+`Exit_status = -3`, a node-level execution failure raised before the job's own commands
+begin, and both were requeued automatically because the scripts did not set `-r n`:
+`run_count` reached 14 and 15 respectively. No PBS output file was written, because a
+requeued job discards its output, and **no row reached `results/run_index.csv`**, so no
+reported value is affected by any of this.
+
+The only trace on disk was `results/raw/reinforce_jnk3_pilot_s900/`, written at 19:47 by
+the fourteenth attempt and killed about a minute later by `qdel -W force`. It held a
+zero-byte `console.log` and no results. It was deleted so the run id could be used, which
+is recorded here rather than left silent.
+
+WHY, as far as the evidence supports. The failing jobs requested
+`select=1:ncpus=8:mem=32gb`. `hpc/smoke.pbs`, which ran first time on the same queue
+(`v1_small24`) an hour earlier, requested `select=1:ncpus=4:mem=16gb`. That is the only
+declared difference between the job that worked and the jobs that did not. The larger
+request was never needed: the run is one CPU process plus the MolScore oracle process,
+and the whole Albuterol half ran inside 16 GB on an M4 laptop.
+
+TWO FIXES, both committed before resubmitting.
+
+1. `#PBS -r n` on `hpc/run_config.pbs` and `hpc/smoke.pbs`. `run_experiment.py` refuses a
+   run id whose `results/raw` folder already exists, so an automatic requeue would bounce
+   off that guard and leave a half-written folder behind. A job that dies is now reported
+   and resubmitted deliberately.
+2. `hpc/run_config.pbs` now requests the proven `ncpus=4:mem=16gb`.
+
+WHAT IS NOT CLAIMED. PBS reported a node-level failure and the resource shape is the one
+declared difference, but the cluster gave no further reason, so the cause is recorded as
+the resource request on the balance of evidence and not as established. If the proven
+shape also fails, that reading is wrong and this note is what will say so.
+
+## 18 December 2026: the two JNK3 pilot runs, logged
+
+WHAT WAS RUN. `reinforce_jnk3_pilot_s900` (PBS job 248097) and `a2c_jnk3_pilot_s900`
+(248118), both on CX3 with `select=1:ncpus=4:mem=16gb`, both `run_count = 1`.
+
+WHY. Section 8 of the experimental design recorded the JNK3 wall clock as MISSING, and
+these two runs were declared as the gate on the rest of the JNK3 half.
+
+WHAT HAPPENED. Both completed.
+
+- `reinforce_jnk3_pilot_s900`: Top-10 AUC 0.745110, 2860.9 s.
+- `a2c_jnk3_pilot_s900`: Top-10 AUC 0.692280, 6183.4 s.
+
+The timings are now in design addendum 8.3 with the arithmetic for the remaining 52 runs.
+The A2C-to-REINFORCE wall-clock ratio is 2.16 here against 4.70 on Albuterol, which is
+what the CPU decision in 8.2 predicted would happen if the shared MolScore oracle takes a
+large share of JNK3's time.
+
+WHAT IS NOT CLAIMED, and this matters. These are single runs at seed 900, which is
+disjoint from the reported seeds 101-105. They are not a comparison between the arms, not
+a reproduction of any published cell, and they are not the pre-registered JNK3 test in
+section 2.4. That test is the five-seed `default` condition and nothing else. The
+Albuterol pilots at the same seed were handled the same way and their 0.049 gap was never
+read as a comparison; the same discipline applies here.
+
+NOTE FOR WHEN THE DEFAULT BLOCK LANDS. Published JNK3 is REINFORCE 0.75 plus or minus
+0.03 and A2C 0.74 plus or minus 0.06. One run is not evidence either way, so nothing is
+concluded here; it is written down only so that the reading of the default block cannot
+later be said to have been chosen after seeing it.

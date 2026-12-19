@@ -220,3 +220,10 @@ my own logged runs, including any run launched by an agent on my behalf.
   `scripts/submit_block.py`, the cluster counterpart of `run_sweep.py`, importing that
   script's filtering rather than duplicating it, plus its README row and the
   corresponding section of `docs/hpc.md`. Executed no run and produced no number.
+- 18 December 2026, Claude (Anthropic, claude.ai project thread). Diagnosed the PBS
+  `Exit_status = -3` requeue loop from `qstat -xf` output, wrote the two job-script fixes
+  (`-r n` and the proven resource shape) and this lab notebook entry. Executed no run.
+- 18 December 2026, Claude (Anthropic, claude.ai project thread). Wrote design addendum
+  8.3 and the pilot entry in `docs/lab_notebook.md` from the two logged run_ids, including
+  the remaining-compute arithmetic. Every number in them was read from
+  `results/run_index.csv`. Executed no run.
