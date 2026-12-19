@@ -284,3 +284,14 @@ the 12-page limit, which is a binary fail. No LaTeX distribution was available, 
 page count has NOT been measured; the figure in that document is an estimate and is
 labelled as one. Compiling it, reading the count and deciding what moves to the
 supplementary repository are mine.
+
+### Supplementary split and page-count reduction, 19 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: after the two measured Overleaf compiles reported 13 and 11 pages, moved eight
+tables and one figure from `paper/paper.md` into `docs/supplementary_tables.md`, rewrote
+the affected Results passages so that no cross-reference dangles, renumbered the surviving
+tables and figures, and trimmed repeated reporting-convention text from the captions. No
+number was changed, added or removed; every value moved keeps the run_ids it had. The
+page count itself is measured by Carl compiling the generated LaTeX on Overleaf, not by
+this tool.

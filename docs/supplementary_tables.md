@@ -1,0 +1,170 @@
+# Supplementary tables and figures
+
+These tables and one figure were moved out of `paper/paper.md` on 19 December 2026 to
+bring the paper inside the brief's 12-page limit, which is a binary requirement. Nothing
+was removed from the record: every value here is printed by `scripts/make_figures.py` or
+`scripts/behavioural_overlap.py` from `results/run_index.csv` and `results/raw/`, and
+every run behind it is in the run index with its run_id. The paper states the quantity
+each table carries and points here for the full table.
+
+Numbering in the paper changed when these moved. The map is:
+
+| Here | In the paper before 19 December |
+|---|---|
+| Table S1 | Table 3 |
+| Table S2 | Table 5 |
+| Table S3 | Table 6 |
+| Table S4 | Table 7 |
+| Table S5 | Table 8 |
+| Table S6 | Table 9 |
+| Table S7 | Table 10 |
+| Table S8 | Table 12 |
+| Figure S1 | Figure 2 |
+
+Captions below are unchanged except for the table number and for cross-references
+between these tables, which now name the table in this document. Section numbers in a
+caption refer to sections of the paper.
+
+
+**Table S1. Top-10 AUC of the eight tuning configurations, each arm, Albuterol_similarity.**
+Mean over tuning seeds 201 and 202, budget 10,000 scored molecules. The same eight
+configurations, drawn once under sampler seed 7, were applied to both arms. Learning rate
+and batch size are shown; Adam's epsilon and the weight decay are in
+`configs/tuning/draw_seed7.yaml`. The configuration selected for each arm is marked.
+
+| Configuration | Learning rate | Batch size | REINFORCE | A2C |
+|---|---|---|---|---|
+| t01 | 1.94e-05 | 16 | 0.7884 | 0.5641 |
+| t02 | 4.60e-05 | 64 | 0.6770 | 0.5752 |
+| t03 | 1.36e-04 | 32 | 0.8678 | 0.7054 |
+| t04 | 3.27e-04 | 64 | 0.8921 | 0.7669 (selected) |
+| t05 | 2.19e-04 | 128 | 0.7479 | 0.6505 |
+| t06 | 5.86e-05 | 16 | 0.8688 | 0.6616 |
+| t07 | 7.53e-04 | 32 | 0.9139 (selected) | 0.6836 |
+| t08 | 1.20e-05 | 128 | 0.5123 | 0.5193 |
+| Range | | | 0.4016 | 0.2476 |
+
+
+**Table S2. Repeatability at seed 901, Albuterol_similarity, 10,000-molecule budget.**
+Each pair is the same configuration run twice under two run_ids. Agreement is the number
+of generation positions at which the two runs produced the same molecule, over the
+positions the shorter run reached. The third pair is a negative control: with ACEGEN's
+asynchronous mini-batch prefetching restored, the two runs are expected to differ, and
+the check is informative only because it detects that difference.
+
+| Pair | Expected | Molecules | Agreement | Result |
+|---|---|---|---|---|
+| REINFORCE, seed applied | identical | 10,108 and 10,108 | 10,108 of 10,108 (100.00%) | identical |
+| A2C, prefetching off | identical | 10,012 and 10,012 | 10,012 of 10,012 (100.00%) | identical |
+| A2C, prefetching restored (control) | different | 10,015 and 10,000 | 16 of 10,000 (0.16%) | different |
+
+Run_ids, in table order: `reinforce_albuterol_repeat1_s901` and
+`reinforce_albuterol_repeat2_s901`; `a2c_albuterol_repeat1b_s901` and
+`a2c_albuterol_repeat2_s901`; `a2c_albuterol_repeatprefetch1_s901` and
+`a2c_albuterol_repeatprefetch2_s901`. In the control pair the first disagreement occurs at
+generation position 17. A seventh run, `a2c_albuterol_repeat1_s901`, failed before
+generating any molecule and is reported in Section 9.1 of the paper with the other
+executed runs; its run_id is retained and the retry carries the suffix `b`.
+
+
+**Table S3. Agreement between runs, Albuterol_similarity, default condition.** Jaccard
+index of the highest-scoring molecule sets of two runs, as the mean over run pairs plus
+or minus one standard deviation. Within-arm values are over the 10 pairs of five seeds of
+one algorithm; between-arm values are over the 25 cross-arm pairs. Scaffolds are
+Bemis-Murcko scaffolds of the top 100.
+
+| Agreement | Between arms | Within A2C | Within REINFORCE |
+|---|---|---|---|
+| Top 10, by molecule | 0.042 plus or minus 0.058 | 0.080 plus or minus 0.075 | 0.126 plus or minus 0.144 |
+| Top 100, by molecule | 0.019 plus or minus 0.012 | 0.033 plus or minus 0.010 | 0.058 plus or minus 0.065 |
+| Top 100, by scaffold | 0.089 plus or minus 0.043 | 0.114 plus or minus 0.045 | 0.328 plus or minus 0.250 |
+
+
+**Table S4. Composition of the top 100, Albuterol_similarity, default condition.** Mean
+over five seeds plus or minus one standard deviation. Internal diversity is the mean
+pairwise Tanimoto distance on 2048-bit ECFP4 fingerprints within one run's top 100, so a
+higher value is a more varied set. The unique-generation rate is the proportion of
+generated molecules not previously generated in the same run, measured over the whole
+generated sequence in each quarter of the 10,000-molecule budget.
+
+| Quantity | REINFORCE | A2C |
+|---|---|---|
+| Distinct Bemis-Murcko scaffolds | 2.8 plus or minus 2.0 | 17.4 plus or minus 6.6 |
+| Internal diversity (Tanimoto distance) | 0.630 plus or minus 0.100 | 0.772 plus or minus 0.025 |
+| Unique-generation rate, quarter 1 | 1.000 plus or minus 0.000 | 1.000 plus or minus 0.000 |
+| Unique-generation rate, quarter 2 | 0.998 plus or minus 0.001 | 0.999 plus or minus 0.001 |
+| Unique-generation rate, quarter 3 | 0.984 plus or minus 0.009 | 0.997 plus or minus 0.001 |
+| Unique-generation rate, quarter 4 | 0.891 plus or minus 0.022 | 0.993 plus or minus 0.002 |
+
+
+**Table S5. Agreement between runs, Albuterol_similarity, tuned condition.** Defined as in Table S3.
+
+| Agreement | Between arms | Within A2C | Within REINFORCE |
+|---|---|---|---|
+| Top 10, by molecule | 0.020 plus or minus 0.039 | 0.103 plus or minus 0.115 | 0.044 plus or minus 0.051 |
+| Top 100, by molecule | 0.016 plus or minus 0.018 | 0.061 plus or minus 0.084 | 0.105 plus or minus 0.085 |
+| Top 100, by scaffold | 0.233 plus or minus 0.180 | 0.263 plus or minus 0.268 | 1.000 plus or minus 0.000 |
+
+
+**Table S6. Composition of the top 100, Albuterol_similarity, tuned condition.** Defined as in Table S4.
+
+| Quantity | REINFORCE | A2C |
+|---|---|---|
+| Distinct Bemis-Murcko scaffolds | 1.0 plus or minus 0.0 | 11.6 plus or minus 11.8 |
+| Internal diversity (Tanimoto distance) | 0.516 plus or minus 0.068 | 0.659 plus or minus 0.130 |
+| Unique-generation rate, quarter 1 | 0.758 plus or minus 0.057 | 1.000 plus or minus 0.001 |
+| Unique-generation rate, quarter 2 | 0.322 plus or minus 0.054 | 0.998 plus or minus 0.002 |
+| Unique-generation rate, quarter 3 | 0.146 plus or minus 0.036 | 0.987 plus or minus 0.019 |
+| Unique-generation rate, quarter 4 | 0.095 plus or minus 0.029 | 0.929 plus or minus 0.090 |
+
+
+**Table S7. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 71 logged
+runs, from `results/run_index.csv`, of which 70 completed and one failed. One block is
+excluded from per-run timing claims and the reason is given below the table. Medians
+are over the completed runs of a block; the failed run is counted in the run count and
+in the block total.
+
+| Block | Runs | Median per run | Block total |
+|---|---|---|---|
+| REINFORCE default | 5 | 158.1 s | 0.22 h |
+| A2C default | 5 | 855.4 s | 1.17 h |
+| REINFORCE tuning, 8 configurations by 2 seeds | 16 | 274.7 s | 1.45 h |
+| A2C tuning, 8 configurations by 2 seeds | 16 | 597.5 s | 2.90 h |
+| REINFORCE ablation, replay removed | 5 | 125.6 s | 0.18 h |
+| A2C diagnostic, prefetching restored | 5 | 829.5 s | 1.15 h |
+| Pilots | 2 | | 0.28 h |
+| REINFORCE tuned | 5 | 5740.8 s | 6.63 h |
+| A2C tuned | 5 | 513.5 s | 7.38 h |
+| REINFORCE repeatability check, seed 901 | 2 | 171.7 s | 0.10 h |
+| A2C repeatability check, seed 901 | 5 | 897.2 s | 1.22 h |
+| Total | 71 | | 22.66 h |
+
+
+**Table S8. Measured wall clock, JNK3, Imperial College London CX3, x86_64 CPU, four
+cores and 16 GB per job.** All 44 logged runs, from `results/run_index.csv`, of which 40
+completed and four failed. Failed runs are counted in the run count and in the block
+total; medians are over the completed runs of a block. The pilot runs used a seed outside
+every reported set and are listed for completeness. Produced by
+`scripts/make_figures.py --task jnk3`.
+
+| Block | Runs | Failed | Median per run | Block total |
+|---|---|---|---|---|
+| REINFORCE default | 5 | 0 | 1552.0 s | 2.73 h |
+| A2C default | 5 | 0 | 5602.9 s | 8.36 h |
+| REINFORCE tuning, 8 configurations by 2 seeds | 16 | 3 | 2250.4 s | 10.04 h |
+| A2C tuning, 8 configurations by 2 seeds | 16 | 1 | 4542.0 s | 19.53 h |
+| REINFORCE pilot | 1 | 0 | 2860.9 s | 0.79 h |
+| A2C pilot | 1 | 0 | 6183.4 s | 1.72 h |
+| Total | 44 | 4 | | 43.17 h |
+
+**Figure S1. Both algorithms are sensitive to the four shared hyperparameters.** Top-10
+AUC (dimensionless) of each of the eight sampled configurations, per algorithm, ranked
+by score rather than by configuration identity, so that the two arms' ranges can be
+compared directly. Each point is the mean of two tuning seeds (201 and 202), which are
+disjoint from the five reported seeds; these are selection values and are not results.
+The annotated spread is the range across the eight configurations. Higher is better.
+Generated by `scripts/make_figures.py` from `results/run_index.csv`.
+
+`scripts/make_figures.py` writes Figure S1 to `figures/`. The paper does not reproduce
+it, because the sweep is a selection step at tuning seeds and not a result; the range it
+annotates is stated in Section 9.3 of the paper.
