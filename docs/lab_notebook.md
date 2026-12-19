@@ -803,3 +803,17 @@ WHAT DID NOT WORK, in order, because each one would have failed silently later.
 
 NEXT. `qsub hpc/smoke.pbs`, to establish that a compute node can do what the login node
 just did, before any JNK3 run that takes hours is submitted.
+
+### reinforce_jnk3_pilot_s900 - 2026-12-18
+- What: one reinforce run on MolOpt:JNK3, condition pilot, seed 900, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_pilot_s900.yaml
+- Result: complete. Top-10 AUC: 0.745110. Wall clock: 2860.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_pilot_s900 - 2026-12-18
+- What: one a2c run on MolOpt:JNK3, condition pilot, seed 900, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_jnk3_pilot_s900.yaml
+- Result: complete. Top-10 AUC: 0.692280. Wall clock: 6183.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
