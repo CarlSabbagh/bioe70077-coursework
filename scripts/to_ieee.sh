@@ -2,31 +2,22 @@
 # Convert paper/paper.md to a two-column IEEE LaTeX source for the page-count check.
 #
 # The brief sets 6 to 12 pages, two columns, IEEE or equivalent, and the page limit is a
-# binary fail. This script is the measurement, not a formatting preference: it produces
-# paper/build/paper.tex, which compiles against IEEEtran.
+# binary fail. This script is the measurement, not a formatting preference.
 #
-# HTML comments in paper.md are drafting notes and are stripped, so the page count
-# reflects the paper a marker reads.
+# Usage:
+#   bash scripts/to_ieee.sh                    # the paper as it stands
+#   bash scripts/to_ieee.sh --drop 3,6,7,8,9   # minus those tables, to price a move
 #
-# Compiling needs a LaTeX distribution with IEEEtran. If one is not installed locally,
-# upload paper/build/paper.tex to Overleaf, select the IEEE Conference or Journal
-# template, and read the page count there.
+# --drop does NOT edit paper.md. It answers how many pages a table is worth before anyone
+# decides to move it to the supplementary repository. A dropped table leaves its text
+# references dangling, which is acceptable in a page-count probe and nowhere else.
 #
-# Usage:  bash scripts/to_ieee.sh
+# Output: paper/build/paper.tex. Compiling needs a LaTeX distribution with IEEEtran; if
+# there is none locally, upload that file to Overleaf and read the page count there.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p paper/build
-python3 - <<'PY'
-import re
-src = open('paper/paper.md').read()
-# Strip drafting comments. They are notes to the author, not paper content.
-src = re.sub(r'<!--.*?-->', '', src, flags=re.S)
-# The numbered element headings are the brief's checklist, not IEEE section names.
-src = re.sub(r'^(#{2,3}) (\d+(\.\d+)?)\.? ', r'\1 ', src, flags=re.M)
-src = re.sub(r'\n{3,}', '\n\n', src)
-open('paper/build/paper_stripped.md', 'w').write(src)
-print('stripped draft written: paper/build/paper_stripped.md')
-PY
+python3 scripts/strip_for_ieee.py "$@"
 pandoc paper/build/paper_stripped.md \
   --from=markdown+pipe_tables \
   --to=latex \
