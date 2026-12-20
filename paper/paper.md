@@ -60,9 +60,9 @@ confidence intervals over seeds. At the published default settings we reproduced
 REINFORCE result, 0.6903 plus or minus 0.0318 against a published 0.68 plus or minus
 0.03, but not the A2C result, 0.6863 plus or minus 0.0352 against a published 0.82 plus
 or minus 0.04, so the published gap of 0.14 in A2C's favour was absent in our runs at
--0.0039 (95 per cent confidence interval -0.0384 to 0.0354). Under matched tuning,
-REINFORCE improved by 0.2285 (0.2015 to 0.2584) and A2C by 0.0276 (-0.0291 to 0.0844),
-leaving REINFORCE ahead by 0.2048 (0.1526 to 0.2548).
+-0.0039 (95 per cent confidence interval -0.0389 to 0.0352). Under matched tuning,
+REINFORCE improved by 0.2285 (0.2016 to 0.2581) and A2C by 0.0276 (-0.0291 to 0.0829),
+leaving REINFORCE ahead by 0.2048 (0.1526 to 0.2559).
 
 <!-- WORD COUNT: this draft is over 250 words and must be cut. It also ends without a
 conclusion sentence, because the conclusion is not yet earned. -->
@@ -78,22 +78,21 @@ compared, and the property the study turns on. -->
 ## 5. Introduction
 
 <!-- STRUCTURE, following the funnel Dr Janan uses in his own papers: broad stake, then
-the modality, then the task, then the gap. The broad opening needs one citation for drug
-discovery attrition and one for generative design, NEITHER OF WHICH I MAY SUPPLY: under
-the project rules a citation enters only when CS has retrieved and opened it. The
-paragraph below is written so the claim is modest enough to be supportable, with the
-citation points marked. -->
+the modality, then the task, then the gap. The two opening citations were retrieved on
+19 December and are now in place. The attrition claim is deliberately qualitative: the
+source's own success-rate tables were corrected after publication, so no figure from it
+is quoted. CS must still open [19], [20], [3] and [6] and confirm each says what the
+sentence citing it says. -->
 
 Bringing a new drug to market requires searching a chemical space far larger than can be
-enumerated, and most candidates that enter development do not reach approval
-[CITATION NEEDED: attrition]. Generative models of molecules narrow that search by
-proposing structures directly, and reinforcement learning is the standard means of
-steering such a generator towards a property of interest
-[CITATION NEEDED: generative design for drug discovery]. The choice of learning
+enumerated, and most candidates that enter clinical development do not reach approval [19, 20].
+Generative models of molecules narrow that search by proposing structures directly, and
+reinforcement learning is the standard means of steering such a generator towards a
+property of interest [3, 6]. The choice of learning
 algorithm is therefore a practical decision, and practitioners make it from published
 benchmark comparisons.
 
-ACEGEN [CITATION NEEDED: Bou et al. 2024, CS has opened this one] provides those
+ACEGEN [1, 2] provides those
 comparisons for a library of algorithms over the 23 objectives of the MolOpt benchmark,
 reporting a total Top-10 area under the curve of 13.67 for REINFORCE and 14.27 for A2C.
 Each algorithm was run at its own shipped configuration. Those configurations are not
@@ -115,9 +114,10 @@ Our contributions are:
    in which the set of tuned hyperparameters is not chosen but forced, because only four
    hyperparameters appear in both implementations, and in which the same eight
    configurations, drawn once under a recorded sampler seed, are applied to both arms.
-2. A reproduction of ACEGEN's published Albuterol_similarity results at five seeds with
-   interval estimates, in which the REINFORCE cell reproduces and the A2C cell does not,
-   with the difference quantified rather than asserted.
+2. A reproduction of ACEGEN's published results on two objectives, Albuterol_similarity
+   and JNK3, at five seeds each with interval estimates. On both objectives the REINFORCE
+   cell reproduces and the A2C cell does not, with every difference quantified rather
+   than asserted.
 3. A measurement of the sensitivity of both algorithms to the four shared
    hyperparameters, showing that Top-10 AUC varies by 0.4016 across eight configurations
    for REINFORCE and 0.2476 for A2C, which is between 1.8 and 2.9 times the published
@@ -127,7 +127,10 @@ Our contributions are:
    experience replay, and a diagnostic that restores the asynchronous batch collection
    our reproducibility fix removed.
 5. A pre-registered prediction, committed before any JNK3 run, that distinguishes a
-   task-specific from an environmental cause of the A2C shortfall.
+   task-specific from an environmental cause of the A2C shortfall, and its execution. The
+   two explanations were given opposite predictions in advance, and the control task
+   returned the pattern assigned in advance to the environmental explanation: A2C short of
+   its published value on both objectives, REINFORCE inside its interval on both.
 6. A behavioural comparison showing what the score does not. At default settings, where
    the two arms are not separable by Top-10 AUC, their highest-scoring molecules agree
    with each other less than seeds of either arm agree among themselves, and REINFORCE's
@@ -138,48 +141,149 @@ Our contributions are:
    new molecules per hundred.
 
 In summary, we found that the published advantage of A2C over REINFORCE on
-Albuterol_similarity was not present in our runs at the published settings, and that
-after matched tuning REINFORCE led A2C by 0.2048 (95 per cent confidence interval 0.1526
-to 0.2548) on that objective, while in the same condition every REINFORCE seed reached its
+Albuterol_similarity was not present in our runs at the published settings, that after
+matched tuning REINFORCE led A2C by 0.2048 (95 per cent confidence interval 0.1526 to
+0.2559) on that objective, while in the same condition every REINFORCE seed reached its
 top 100 on a single scaffold and ended the run generating 9.5 plus or minus 2.9 new
-molecules per hundred.
+molecules per hundred, and that on the JNK3 control objective REINFORCE again reproduced
+its published value while A2C again fell short of its own, by 0.0569.
 
-<!-- FAILURE MODE 10 CHECK: contribution 5 is a prediction, not a result, and is worded
-as one. Contributions 1 to 4 are all delivered by the Results below. If the JNK3 half is
-never run, contribution 5 stays as written, because a pre-registration that was not
-executed is still a contribution to the record, but the Limitations must say it was not
-executed. -->
+<!-- FAILURE MODE 10 CHECK, re-run 19 December after the JNK3 default condition landed.
+Contributions 1 to 4 and 6 are delivered by the Results below. Contribution 5 is now
+delivered too: the prediction was committed in Section 10.4 before any JNK3 run and the
+control was executed, so it is no longer worded as a prediction alone. What contribution 5
+does NOT claim is that the environmental cause is identified; the pre-registration
+distinguishes between two classes of explanation and nothing here names the mechanism
+inside the surviving class. Section 11 item 3 keeps that open. The matched-tuning half of
+the hypothesis is still tested on Albuterol_similarity alone, which is Section 11
+item 10. -->
 
 ## 6. Related work
 
-<!-- BLOCKED. Under the project rules a citation may enter only when CS has retrieved
-and opened the source and confirmed it says what the sentence cites it for. Nothing has
-been retrieved in a session that produced this draft, so writing this section now would
-breach Criterion 2's mandatory item and risk failure mode 8.
+<!-- Organised BY THEME, not by paper, which is what Criterion 2's 70 per cent band asks
+for, and closing on the position of this work, which is what failure mode 8 penalises the
+absence of. Every reference below was retrieved through the OpenAlex connector on 19
+December 2026 and its bibliographic record read. Each sentence cites a source for a claim
+taken from that record's title or abstract, except where marked. CS MUST STILL OPEN EACH
+ONE and confirm the three things the project rules require: that the paper exists, that
+authors, year and venue match, and that it says what the sentence cites it for. Until
+that is done this section is drafted, not verified. The audit list is in
+docs/citation_audit.md. -->
 
-UNBLOCKED BY: a citation-retrieval session. The themes the section should be organised
-under are already determined by the study and are recorded here so the retrieval has a
-target:
+### 6.1 Reinforcement learning for de novo molecular design
 
-  Theme 1. Reinforcement learning for de novo molecular design: the REINVENT line, the
-           MolOpt/PMO benchmark, and ACEGEN itself as the source paper.
-  Theme 2. Policy gradient methods and the baseline: Williams 1992 for REINFORCE and the
-           baseline's effect on convergence, actor-critic methods, and PPO as the second
-           remedy the module teaches.
-  Theme 3. Implementation choices dominating algorithmic ones: the closest ancestor of
-           this task is "Implementation Matters in Deep Policy Gradients", and
-           Henderson et al. on reproducibility in deep RL.
-  Theme 4. Hyperparameter sensitivity and tuning budgets in RL: Adkins, Bowling and
-           White on evaluating hyperparameter sensitivity, and work on efficient tuning
-           for policy gradient methods.
-  Theme 5. Statistical reporting for small numbers of runs: Agarwal et al. and rliable,
-           Patterson et al. on empirical design in RL.
+Generative models of molecules written as SMILES strings are tuned towards a design
+objective by reinforcement learning. Olivecrona et al. introduced the approach this study
+inherits, tuning a sequence-based generative model through an augmented episodic
+likelihood so that it generates structures with specified properties, and demonstrated it
+on analogue generation and on activity against the dopamine D2 receptor [3]. Thomas et al.
+later examined the learning strategy itself, benchmarking REINFORCE, REINVENT versions 1
+and 2, hill-climbing and best-agent reminder on docking objectives, and proposing
+Augmented Hill-Climb as a hybrid of REINVENT and hill-climbing [4]. That comparison
+matters here for a reason specific to this study: the implementation of REINFORCE whose
+published result we reproduce carries an experience replay buffer over its
+highest-scoring molecules, which is a hill-climbing mechanism rather than a variance
+reduction, as Section 7.1 sets out. The strategies that paper separates are therefore not
+separated in the comparison we audit.
 
-  The positioning sentence that must close the section: prior work has shown that
-  implementation details can dominate algorithmic differences in continuous control, and
-  that RL results are sensitive to hyperparameters; this work asks the same question of
-  a published generative-chemistry benchmark, where the comparison is between
-  algorithms whose shipped settings were never matched. -->
+ACEGEN is the source paper of this study [1]. It presents a toolkit for generative drug
+design built on TorchRL, and validates it by benchmarking its algorithms against other
+published generative modelling algorithms, reporting comparable or improved performance
+[1]. The version this study started from is recorded by commit hash in [2].
+
+### 6.2 Benchmarks, and what the reported number measures
+
+The numbers this study reproduces come from a benchmark, so what the benchmark measures
+sets the limits of the claim. Brown et al. proposed GuacaMol to standardise the
+assessment of models for de novo design, covering distribution fidelity, novelty, and
+single and multi-objective optimisation tasks [7]. Gao et al. created the practical
+molecular optimization benchmark, which this study's tasks come from, and reported that
+most methods described as state of the art fail to outperform their predecessors under a
+budget of 10,000 oracle queries [6]. That budget is the one used here, and it is why
+Section 7.3 states that Top-10 AUC at a fixed budget measures how fast a high-scoring set
+is reached rather than converged performance. Thomas et al. built MolScore, which
+re-implements GuacaMol, MOSES and MolOpt within one scoring framework [5], and MolScore
+supplies the oracle for both tasks in this study.
+
+Molecular frameworks in the sense of Bemis and Murcko, who grouped the atoms of each drug
+molecule into ring, linker, framework and side-chain atoms and found 1,179 distinct
+frameworks among 5,120 compounds [8], are the unit of the scaffold counts reported in
+Section 9.6.
+
+### 6.3 Policy gradients and the two remedies
+
+Williams introduced the class of algorithms from which REINFORCE takes its name, and
+analysed the effect of subtracting a reinforcement baseline from the return [9].
+<!-- CS: this sentence rests on the retrieval and reading of Williams 1992 recorded in
+this project on 9 December, not on the OpenAlex record alone, which returned no abstract.
+Section 8.3 of that paper carries the counter-prediction recorded in Section 10.3 and
+must be re-read before this sentence is accepted. -->
+Mnih et al. introduced asynchronous variants of four standard algorithms and reported
+that the asynchronous actor-critic variant surpassed the state of the art on Atari while
+training on a single multi-core processor rather than a graphics processor [10]. Schulman
+et al. proposed proximal policy optimization, which limits the size of a policy update
+through a surrogate objective and permits several epochs of minibatch updates per sample
+[11]. These are the two remedies for REINFORCE that the module teaches and that the
+published totals in ACEGEN's Table 1 rank above it. The second is excluded from this study for the
+two reasons given in Section 8.2.
+
+### 6.4 Implementation choices against algorithmic ones
+
+The closest ancestor of this study's question is work that asks whether a published
+improvement belongs to the algorithm or to its implementation. Engstrom et al. studied
+code-level optimizations, meaning augmentations found only in implementations or
+described as auxiliary details, and reported that they are responsible for most of PPO's
+gain in cumulative reward over TRPO and that they change how the methods function [12].
+Andrychowicz et al. implemented more than fifty such choices in one framework, trained
+over 250,000 agents across five continuous control environments, and gave practical
+recommendations, stating as their motivation that design choices are usually not
+discussed in the literature, which produces a discrepancy between published descriptions
+of algorithms and their implementations [14]. Henderson et al. investigated the
+reproducibility of deep reinforcement learning results and reported that non-determinism
+in benchmark environments combined with the variance intrinsic to the methods makes
+reported results difficult to interpret [13].
+
+This study applies that question to generative chemistry rather than to continuous
+control. Two differences are worth stating. First, the implementations compared here were
+not written as competing claims; both ship inside one toolkit, which is why the
+difference in their shipped settings, set out in Section 7.4, was available to be matched
+at all. Second, the discrepancy this study reports is between a published number and a
+re-run of the code that produced it, which is the case Henderson et al. describe rather
+than the case Engstrom et al. do.
+
+### 6.5 Hyperparameters and statistical reporting with few runs
+
+Adkins, Bowling and White stated that the performance of modern reinforcement learning
+algorithms relies on tuning increasing numbers of hyperparameters, that small changes can
+produce large changes in performance, and that the field lacks a widely accepted way of
+characterising these interactions, and proposed an empirical measure of hyperparameter
+sensitivity [15]. Section 9.3 reports a measurement of exactly that quantity for the four
+hyperparameters the two implementations share.
+
+Agarwal et al. argued that point estimates of aggregate performance ignore the
+uncertainty implied by a finite number of runs, and advocated interval estimates and more
+robust aggregate statistics, releasing the rliable library [16, 17]. This study follows
+that recommendation in the form stated in Section 8.4, reporting stratified bootstrap
+intervals per task, and departs from it in one respect that Section 8.4 declares and
+justifies: it does not aggregate the two tasks into an interquartile mean. Patterson et
+al. set out how to design reinforcement learning experiments, covering the statistical
+assumptions behind common performance measures, how to characterise performance
+variation, and how to handle hyperparameters and experimenter bias [18]. The
+pre-registration in Section 10.4 and the decision not to restate the hypothesis threshold
+after the results, explained in Section 8.1, are responses to the last of those.
+
+### 6.6 Where this work sits
+
+Prior work has established that implementation details can account for most of a reported
+improvement in continuous control [12], that published algorithm descriptions and their
+implementations diverge [14], and that reinforcement learning results are sensitive to
+hyperparameters that are rarely matched across the methods being compared [15]. No
+equivalent audit exists for the reinforcement learning algorithms used in generative
+chemistry, where the published comparison that motivates this study ranks three
+algorithms whose shipped settings differ in every hyperparameter they share. This study
+asks whether that ranking survives when those settings are matched under an equal tuning
+budget, on a pair of objectives chosen so that one carries the largest published
+difference and one carries none.
 
 ## 7. Methodology
 
@@ -226,16 +330,16 @@ WHAT THIS SUBSECTION MUST COVER, so the loop has an agenda:
 
 ### 7.3 Reward and the metric
 
-The reward is the score the MolScore implementation of the MolOpt objective assigns to
-each completed molecule. On Albuterol_similarity the score is a similarity to albuterol,
+The reward is the score the MolScore implementation [5] of the MolOpt objective [6]
+assigns to each completed molecule. On Albuterol_similarity the score is a similarity to albuterol,
 and the objective awards the maximum to any molecule at a similarity of 0.75 or above,
 so a score of 1.0 indicates a molecule at or above that threshold rather than the
 rediscovery of albuterol itself.
 
 The reported metric is the area under the curve of the mean score of the top 10
 molecules, abbreviated Top-10 AUC, evaluated over a fixed budget of 10,000 scored
-molecules. This is the metric ACEGEN's Table 1 reports, as stated in that table's
-caption; the ACEGEN repository README refers to a top-100 variant, and where the two
+molecules. This is the metric ACEGEN's Table 1 reports [1], as stated in that table's
+caption; the ACEGEN repository README [2] refers to a top-100 variant, and where the two
 disagree we follow the paper. Because the budget is fixed and the curve is cumulative,
 Top-10 AUC on this objective measures how quickly a high-scoring set is reached rather
 than the quality eventually reached.
@@ -267,14 +371,65 @@ at one seed: REINFORCE with the seeding fix, A2C without prefetching, and A2C wi
 ACEGEN's prefetching restored as a negative control. The pairs are compared molecule by
 molecule in generation order.
 
-### 7.6 Computational requirements
+### 7.6 Computational requirements, and the one hardware difference
 
-All runs reported here were trained on an Apple M4 CPU with 16 GB of memory under macOS
-15.6. ACEGEN uses a graphics processing unit where one is available and a central
-processing unit otherwise; no GPU was used. The software versions recorded for every run
-are torch 2.11.0, torchrl 0.11.1, tensordict 0.11.0, rdkit 2026.9.1 and Python 3.11.15,
-with ACEGEN 1.1 at the commit given in Section 7.1. Measured compute is reported in
-Section 8.6.
+The two tasks were run on two machines, and the difference is declared here rather than
+left to be inferred from the run index.
+
+Every Albuterol_similarity run was trained on an Apple M4 CPU with 16 GB of memory under
+macOS 15.6. Every JNK3 run was trained on Imperial College London's CX3 cluster, on an
+x86_64 node under Red Hat Enterprise Linux 8.10, with four CPU cores and 16 GB of memory
+requested per job. ACEGEN uses a graphics processing unit where one is available and a
+central processing unit otherwise. No GPU was used for either task, which was a decision
+and not a constraint: the JNK3 reward is computed by a separate scoring process on the
+CPU, and the ratio of A2C to REINFORCE wall clock measured in the two pilot runs of each task,
+2.16 on JNK3 against 4.71 on Albuterol_similarity at equal molecule budgets, is consistent
+with the scoring process rather than the policy network dominating the JNK3 wall clock.
+Those are single runs at a pilot seed, reported here as the measurement that informed the
+hardware decision and not as a result.
+
+The reason for the second machine is that JNK3's scoring model requires package versions
+that have no build for the processor used for the first, so that half of the study could
+not be run locally at all.
+
+Two consequences follow and are observed throughout. Within each task both algorithms ran
+on identical hardware, so no comparison between the arms is confounded by the machine. No
+claim in this paper compares wall clock across the two tasks, and Section 9.7 reports each
+task's compute separately with its machine named. The corresponding limitation, that a
+difference in score between the tasks cannot be separated from the difference in machine
+because each task ran on one machine only, is stated in Section 11.
+
+The software versions recorded for every run are identical on both machines: torch
+2.11.0, torchrl 0.11.1, tensordict 0.11.0, rdkit 2026.9.1 and Python 3.11.15, with ACEGEN
+1.1 at the commit given in Section 7.1. The version check in the harness refuses to start
+a run whose installed versions differ from those its configuration records, and it
+refused once on the cluster until the Python patch version was brought into line.
+Measured compute is reported in Section 8.6.
+
+### 7.7 The JNK3 scoring server, and one declared difference
+
+JNK3 is scored by MolScore, which launches a separate server process holding one fixed
+model file and answers one request per batch of molecules. The server is started on the
+first local port on which nothing is yet listening, beginning at 8000. A server takes
+tens of seconds to begin answering, so two jobs that start on the same compute node inside
+that window select the same port: one binds it, the other's server process exits, and the
+second job then queries the first job's server without any record of having done so in
+either job's own log beyond the port number.
+
+This has two effects, which are separated here because they are not equally consequential.
+
+Scores are unaffected. The server evaluates one fixed model file with fixed fingerprint
+settings and returns a value per molecule that does not depend on which client asked, so
+two clients sharing a server receive the values that two servers would have returned.
+
+Wall clock is affected, and in a direction that cannot be determined. A shared server
+answers two runs instead of one, and the jobs that share a node also share its processor,
+so sharing cannot be separated from contention. Of the runs reported in this paper, two
+A2C JNK3 runs at the shipped settings shared a server with each other, and their
+wall-clock times therefore support no timing claim. Four runs lost a shared server
+altogether when its owner exited and are reported as failed in Section 9.8. Later JNK3
+jobs were submitted as a dependency chain so that no two of them run at once, which
+removes the condition without altering the resources requested for any run.
 
 ## 8. Experimental design
 
@@ -296,6 +451,19 @@ The dependent variable is Top-10 AUC at a budget of 10,000 scored molecules. The
 task is JNK3, chosen because the published difference between the two algorithms there
 is -0.01: a difference opened on the control by matched tuning would indicate that the
 protocol manufactures differences rather than revealing them.
+
+A third arm, proximal policy optimization [11], was considered and excluded, and both
+reasons are recorded here rather than left implicit. First, the shipped PPO
+configuration in the repository sets `experience_replay: True`, a flag whose own comment
+in the source reads "If True, the algorithm is PPO+D", with a replay batch size of 24 and
+a buffer of 100. Running that configuration therefore corresponds to the published PPOD
+row rather than the published PPO row, and which configuration produced the published PPO
+row is not established from the repository. An arm built on it would not compare against
+the row it appears to compare against. Second, a third arm would add approximately 20
+main runs and 32 matched tuning runs, and its wall clock on this hardware had not been
+measured at the point the decision was taken. The exclusion narrows the study to the
+first of the two remedies the module teaches, which is stated as a limit on scope rather
+than a result.
 
 ### 8.3 The matched tuning protocol
 
@@ -347,16 +515,19 @@ paper appears unless it traces to a row in that index.
 ### 8.6 Compute
 
 Measured wall clock for the Albuterol_similarity half of the study, over the 71 logged
-runs, is given in Table 10.
+runs, is given in Section 9.7.
 
 ### 8.7 JNK3
 
-No JNK3 run of any condition had been executed when this draft was written. The JNK3
-scoring model requires packages with no build for the processor used here, so that half
-of the study requires high-performance computing access, which was granted but which
-requires a virtual private network client that had not been installed. The JNK3
-predictions committed in advance are reported in Section 10.4 and the consequences of
-not executing them are in Section 11.
+The JNK3 half was executed after the Albuterol_similarity half, on the cluster described
+in Section 7.6, because its scoring model requires package versions with no build for the
+processor used locally. Forty-four JNK3 runs have been executed: two pilot runs at a seed
+outside every reported set, the five-seed default condition for both algorithms, and the
+tuning sweep. The default condition is reported in Section 9.8. The tuned condition has
+not been run, because four tuning runs failed for the reason given in Section 7.7 and the
+selection rule of Section 8.3 admits no winner while a configuration has fewer completed
+seeds than another; the four have been resubmitted under new run_ids. The JNK3
+predictions committed in advance are reported in Section 10.4.
 
 ## 9. Results
 
@@ -388,14 +559,13 @@ tuning protocol of Section 8.3. Filled markers are our five-seed means with 95 p
 stratified bootstrap intervals over seeds; open markers at the shipped settings are the
 published means with their standard deviations, from ACEGEN's Table 1. Circles are
 REINFORCE, squares are A2C. Higher is better. Generated by `scripts/make_figures.py`
-from `results/run_index.csv`; the underlying run_ids are listed in Section 13.
+from `results/run_index.csv`.
 
 **Table 1. Reproduction of ACEGEN's published Albuterol_similarity results.** Top-10 AUC
-at a budget of 10,000 scored molecules. Published values are the mean and standard
-deviation over five seeds as reported in ACEGEN's Table 1. Ours are the mean and
-standard deviation over five seeds, with a 95 per cent stratified bootstrap confidence
-interval over seeds. A cell is counted as reproduced when the published mean falls inside
-our interval, a rule fixed before the runs in `docs/reproduction_target.md`.
+Published values are the mean and standard deviation over five seeds as reported in
+ACEGEN's Table 1; ours are reported as stated at the head of Section 9. A cell counts as
+reproduced when the published mean falls inside our interval, a rule fixed before the runs
+in `docs/reproduction_target.md`.
 
 | Algorithm | Published | Ours | Difference | Published mean inside our interval |
 |---|---|---|---|---|
@@ -403,73 +573,48 @@ our interval, a rule fixed before the runs in `docs/reproduction_target.md`.
 | A2C | 0.82 plus or minus 0.04 | 0.6863 plus or minus 0.0352 [0.6616, 0.7162] | -0.1337 | No |
 
 The published difference between the two algorithms on this objective is +0.14 in A2C's
-favour. In our default condition the difference is
-
-    A2C minus REINFORCE = -0.0039,  95% CI -0.0384 to +0.0354.
+favour. In our default condition it is -0.0039, 95 per cent CI -0.0389 to +0.0352.
 
 ### 9.2 The effect of matched tuning
 
 Table 2 gives both algorithms in both tuning conditions.
 
-**Table 2. Top-10 AUC by algorithm and tuning condition, Albuterol_similarity.** Five
-seeds per cell, budget 10,000 scored molecules, mean plus or minus one standard
-deviation with a 95 per cent stratified bootstrap confidence interval over seeds. The
-default condition is ACEGEN's shipped configuration. The tuned condition uses the
-configuration selected by the protocol of Section 8.3 at tuning seeds disjoint from
-those reported here.
+**Table 2. Top-10 AUC by algorithm and tuning condition, Albuterol_similarity.**
+Reported as stated at the head of Section 9. The default condition is ACEGEN's shipped
+configuration; the tuned condition uses the configuration selected by the protocol of
+Section 8.3 at tuning seeds disjoint from those reported here.
 
 | Condition | REINFORCE | A2C |
 |---|---|---|
 | Default | 0.6903 plus or minus 0.0318 [0.6629, 0.7133] | 0.6863 plus or minus 0.0352 [0.6616, 0.7162] |
-| Tuned | 0.9187 plus or minus 0.0173 [0.9057, 0.9323] | 0.7139 plus or minus 0.0633 [0.6645, 0.7634] |
+| Tuned | 0.9187 plus or minus 0.0173 [0.9057, 0.9330] | 0.7139 plus or minus 0.0633 [0.6645, 0.7634] |
 
 The within-arm effect of tuning, and the between-arm difference in each condition, are
 
-    REINFORCE tuned minus default   = +0.2285,  95% CI +0.2015 to +0.2584
-    A2C tuned minus default         = +0.0276,  95% CI -0.0291 to +0.0844
-    A2C minus REINFORCE, default    = -0.0039,  95% CI -0.0384 to +0.0354
-    A2C minus REINFORCE, tuned      = -0.2048,  95% CI -0.2548 to -0.1526.
+    REINFORCE tuned minus default   = +0.2285,  95% CI +0.2016 to +0.2581
+    A2C tuned minus default         = +0.0276,  95% CI -0.0291 to +0.0829
+    A2C minus REINFORCE, default    = -0.0039,  95% CI -0.0389 to +0.0352
+    A2C minus REINFORCE, tuned      = -0.2048,  95% CI -0.2559 to -0.1526.
 
 ### 9.3 Sensitivity to the four shared hyperparameters
 
-Figure 2 and Table 3 give the eight configurations of the tuning sweep for each arm.
 
-**Figure 2. Both algorithms are sensitive to the four shared hyperparameters.** Top-10
-AUC (dimensionless) of each of the eight sampled configurations, per algorithm, ranked
-by score rather than by configuration identity, so that the two arms' ranges can be
-compared directly. Each point is the mean of two tuning seeds (201 and 202), which are
-disjoint from the five reported seeds; these are selection values and are not results.
-The annotated spread is the range across the eight configurations. Higher is better.
-Generated by `scripts/make_figures.py` from `results/run_index.csv`.
+Across the eight sampled configurations, the mean over the two tuning seeds ranged from
+0.5123 to 0.9139 for REINFORCE, a range of 0.4016, and from 0.5193 to 0.7669 for A2C, a
+range of 0.2476. The selected configurations were t07 for REINFORCE and t04 for A2C. The
+eight configurations with their learning rates and batch sizes, and the score of each
+under each arm, are Table S1 of `docs/supplementary_tables.md`, and the same values are
+drawn as Figure S1 there; the full draw is in `configs/tuning/draw_seed7.yaml`. These are
+means over two tuning seeds and are selection values, not results: they are not comparable
+with the five-seed values in Tables 1 and 2.
 
-These values
-are means over two tuning seeds and are not comparable with the five-seed values in
-Tables 1 and 2.
-
-**Table 3. Top-10 AUC of the eight tuning configurations, each arm, Albuterol_similarity.**
-Mean over tuning seeds 201 and 202, budget 10,000 scored molecules. The same eight
-configurations, drawn once under sampler seed 7, were applied to both arms. Learning rate
-and batch size are shown; Adam's epsilon and the weight decay are in
-`configs/tuning/draw_seed7.yaml`. The configuration selected for each arm is marked.
-
-| Configuration | Learning rate | Batch size | REINFORCE | A2C |
-|---|---|---|---|---|
-| t01 | 1.94e-05 | 16 | 0.7884 | 0.5641 |
-| t02 | 4.60e-05 | 64 | 0.6770 | 0.5752 |
-| t03 | 1.36e-04 | 32 | 0.8678 | 0.7054 |
-| t04 | 3.27e-04 | 64 | 0.8921 | 0.7669 (selected) |
-| t05 | 2.19e-04 | 128 | 0.7479 | 0.6505 |
-| t06 | 5.86e-05 | 16 | 0.8688 | 0.6616 |
-| t07 | 7.53e-04 | 32 | 0.9139 (selected) | 0.6836 |
-| t08 | 1.20e-05 | 128 | 0.5123 | 0.5193 |
-| Range | | | 0.4016 | 0.2476 |
 
 ### 9.4 Ablation: experience replay
 
-Figure 3 and Table 4 give the ablation and the diagnostic, both at otherwise default
+Figure 2 and Table 3 give the ablation and the diagnostic, both at otherwise default
 settings.
 
-**Figure 3. Neither declared difference between the two implementations accounts for the
+**Figure 2. Neither declared difference between the two implementations accounts for the
 published gap.** Top-10 AUC (dimensionless) at otherwise default settings, each point a
 five-seed mean with its 95 per cent stratified bootstrap interval. REINFORCE is shown
 with experience replay disabled and as shipped; A2C is shown as shipped, meaning with
@@ -478,15 +623,14 @@ marks the published A2C value of 0.82. Each condition differs from its reference
 condition in exactly one respect. Higher is better. Generated by
 `scripts/make_figures.py` from `results/run_index.csv`.
 
-**Table 4. Declared ablation and diagnostic, Albuterol_similarity.** Five seeds per cell,
-budget 10,000 scored molecules, mean plus or minus one standard deviation with a 95 per
-cent stratified bootstrap confidence interval over seeds. Each row differs from its
-reference condition in exactly one respect. Neither row enters Table 1 or Table 2.
+**Table 3. Declared ablation and diagnostic, Albuterol_similarity.** Reported as stated
+at the head of Section 9. Each row differs from its reference condition in exactly one
+respect. Neither row enters Table 1 or Table 2.
 
 | Condition | Differs from | Top-10 AUC | Difference from reference |
 |---|---|---|---|
-| REINFORCE, experience replay removed | REINFORCE default | 0.6151 plus or minus 0.0236 [0.5966, 0.6324] | -0.0752, 95% CI -0.1058 to -0.0427 |
-| A2C, ACEGEN's prefetching restored | A2C default | 0.7155 plus or minus 0.0578 [0.6703, 0.7606] | +0.0291, 95% CI -0.0235 to +0.0816 |
+| REINFORCE, experience replay removed | REINFORCE default | 0.6151 plus or minus 0.0236 [0.5966, 0.6324] | -0.0752, 95% CI -0.1052 to -0.0427 |
+| A2C, ACEGEN's prefetching restored | A2C default | 0.7155 plus or minus 0.0578 [0.6703, 0.7606] | +0.0291, 95% CI -0.0236 to +0.0816 |
 
 With ACEGEN's prefetching restored for A2C and REINFORCE at its default settings, the
 difference between the arms is
@@ -495,33 +639,21 @@ difference between the arms is
 
 ### 9.5 Repeatability
 
-Table 5 reports the repeatability check. Repeatability is measured as agreement between
-the molecule sequences of two runs at the same seed, compared position by position in
-generation order. Scores are not compared, because two runs that differ would differ in
-score by chance and a score comparison would carry no information about determinism.
+Repeatability is measured as agreement between the molecule sequences of two runs at the
+same seed, compared position by position in generation order. Scores are not compared,
+because two runs that differ would differ in score by chance and a score comparison would
+carry no information about determinism.
 
-**Table 5. Repeatability at seed 901, Albuterol_similarity, 10,000-molecule budget.**
-Each pair is the same configuration run twice under two run_ids. Agreement is the number
-of generation positions at which the two runs produced the same molecule, over the
-positions the shorter run reached. The third pair is a negative control: with ACEGEN's
-asynchronous mini-batch prefetching restored, the two runs are expected to differ, and
-the check is informative only because it detects that difference.
+Three pairs were run at seed 901. REINFORCE with the seed applied agreed at 10,108 of
+10,108 positions, and A2C with prefetching off at 10,012 of 10,012, both of which were
+pre-stated as identical. The third pair is a negative control: with ACEGEN's asynchronous
+mini-batch prefetching restored, the two runs were pre-stated as expected to differ, and
+they agreed at 16 of 10,000 positions. The check is informative only because it detects
+that difference. The full table is Table S2 of `docs/supplementary_tables.md`.
 
-| Pair | Expected | Molecules | Agreement | Result |
-|---|---|---|---|---|
-| REINFORCE, seed applied | identical | 10,108 and 10,108 | 10,108 of 10,108 (100.00%) | identical |
-| A2C, prefetching off | identical | 10,012 and 10,012 | 10,012 of 10,012 (100.00%) | identical |
-| A2C, prefetching restored (control) | different | 10,015 and 10,000 | 16 of 10,000 (0.16%) | different |
 
-Run_ids: `reinforce_albuterol_repeat1_s901` and `reinforce_albuterol_repeat2_s901`;
-`a2c_albuterol_repeat1b_s901` and `a2c_albuterol_repeat2_s901`;
-`a2c_albuterol_repeatprefetch1_s901` and `a2c_albuterol_repeatprefetch2_s901`.
-
-In the control pair the first disagreement occurs at generation position 17, and the two
-runs did not generate the same number of molecules, 10,015 against 10,000. A seventh run,
-`a2c_albuterol_repeat1_s901`, failed before generating any molecule and is reported in
-Section 9.1 with the other executed runs; its run_id is retained and the retry carries
-the suffix `b`.
+The six run_ids and the position of the first disagreement in the control pair are given
+with Table S2.
 
 Every run reported in Sections 9.1 to 9.4 was produced with the seed applied and
 prefetching off, so each is repeatable from its recorded seed. The five runs of the
@@ -531,113 +663,55 @@ condition's configuration files and in Section 12.4 of the experimental design.
 
 ### 9.6 Behavioural comparison at matched score
 
-At default settings the two arms are not separable by score, A2C minus REINFORCE being
--0.0039 with a 95 per cent interval of -0.0389 to +0.0352 (Section 9.1). Tables 6 and 7
-report what the two arms found, computed from the molecules saved under `results/raw/`
-for the ten default runs by `scripts/behavioural_overlap.py`. No additional runs were
-performed.
+At default settings the two arms are not separable by score (Section 9.1). What each arm
+found was computed from the molecules saved under `results/raw/` for the ten default runs
+by `scripts/behavioural_overlap.py`, with no additional runs. The full tables for both
+conditions are Tables S3 to S6 of `docs/supplementary_tables.md`.
 
-**Table 6. Agreement between runs, Albuterol_similarity, default condition.** Jaccard
-index of the highest-scoring molecule sets of two runs, as the mean over run pairs plus
-or minus one standard deviation. Within-arm values are over the 10 pairs of five seeds of
-one algorithm; between-arm values are over the 25 cross-arm pairs. Scaffolds are
-Bemis-Murcko scaffolds of the top 100.
+Agreement between the highest-scoring molecule sets of two runs was measured as a Jaccard
+index, within each arm over the 10 seed pairs of that arm and between arms over the 25
+cross-arm pairs. On all three measures the between-arm value is below both within-arm
+values: 0.042 between arms against 0.080 and 0.126 within, for the top 10 by molecule;
+0.019 against 0.033 and 0.058 for the top 100 by molecule; and 0.089 against 0.114 and
+0.328 for the top 100 by Bemis-Murcko scaffold. The standard deviations of the top-10 row
+and of the within-REINFORCE column are of the same order as the means they accompany, so
+the ordering is consistent across the three measures rather than established by any one
+of them.
 
-| Agreement | Between arms | Within A2C | Within REINFORCE |
-|---|---|---|---|
-| Top 10, by molecule | 0.042 plus or minus 0.058 | 0.080 plus or minus 0.075 | 0.126 plus or minus 0.144 |
-| Top 100, by molecule | 0.019 plus or minus 0.012 | 0.033 plus or minus 0.010 | 0.058 plus or minus 0.065 |
-| Top 100, by scaffold | 0.089 plus or minus 0.043 | 0.114 plus or minus 0.045 | 0.328 plus or minus 0.250 |
+In the top 100, REINFORCE produced 2.8 plus or minus 2.0 distinct scaffolds against A2C's
+17.4 plus or minus 6.6, and internal diversity, the mean pairwise Tanimoto distance on
+2048-bit ECFP4 fingerprints within a run's top 100, was 0.630 plus or minus 0.100 against
+0.772 plus or minus 0.025. The unique-generation rate, the proportion of generated
+molecules not previously generated in the same run, fell over the four quarters of the
+budget from 1.000 to 0.891 for REINFORCE while A2C stayed at 0.993 or above.
 
-On all three measures the between-arm value is below both within-arm values. The standard
-deviations of the top-10 row and of the within-REINFORCE column are of the same order as
-the means they accompany, so the ordering is consistent across the three measures rather
-than established by any one of them.
 
-**Table 7. Composition of the top 100, Albuterol_similarity, default condition.** Mean
-over five seeds plus or minus one standard deviation. Internal diversity is the mean
-pairwise Tanimoto distance on 2048-bit ECFP4 fingerprints within one run's top 100, so a
-higher value is a more varied set. The unique-generation rate is the proportion of
-generated molecules not previously generated in the same run, measured over the whole
-generated sequence in each quarter of the 10,000-molecule budget.
+The per-run scaffold count ranges from 1 to 6 for REINFORCE and 7 to 25 for A2C, and two
+of the five REINFORCE runs reached their top 100 on a single scaffold.
 
-| Quantity | REINFORCE | A2C |
-|---|---|---|
-| Distinct Bemis-Murcko scaffolds | 2.8 plus or minus 2.0 | 17.4 plus or minus 6.6 |
-| Internal diversity (Tanimoto distance) | 0.630 plus or minus 0.100 | 0.772 plus or minus 0.025 |
-| Unique-generation rate, quarter 1 | 1.000 plus or minus 0.000 | 1.000 plus or minus 0.000 |
-| Unique-generation rate, quarter 2 | 0.998 plus or minus 0.001 | 0.999 plus or minus 0.001 |
-| Unique-generation rate, quarter 3 | 0.984 plus or minus 0.009 | 0.997 plus or minus 0.001 |
-| Unique-generation rate, quarter 4 | 0.891 plus or minus 0.022 | 0.993 plus or minus 0.002 |
-
-The per-run range of the scaffold count is 1 to 6 for REINFORCE and 7 to 25 for A2C. Two
-of the five REINFORCE runs reached their top 100 on a single scaffold. Per-run values are
-in `results/behavioural_per_run.csv` and every run pair is in
-`results/behavioural_overlap.csv`.
-
-Tables 8 and 9 report the same quantities for the tuned condition, where the two arms are
-separable by score and REINFORCE leads by 0.2048 (Section 9.2).
-
-**Table 8. Agreement between runs, Albuterol_similarity, tuned condition.** Defined as in
-Table 6.
-
-| Agreement | Between arms | Within A2C | Within REINFORCE |
-|---|---|---|---|
-| Top 10, by molecule | 0.020 plus or minus 0.039 | 0.103 plus or minus 0.115 | 0.044 plus or minus 0.051 |
-| Top 100, by molecule | 0.016 plus or minus 0.018 | 0.061 plus or minus 0.084 | 0.105 plus or minus 0.085 |
-| Top 100, by scaffold | 0.233 plus or minus 0.180 | 0.263 plus or minus 0.268 | 1.000 plus or minus 0.000 |
-
-**Table 9. Composition of the top 100, Albuterol_similarity, tuned condition.** Defined as
-in Table 7.
-
-| Quantity | REINFORCE | A2C |
-|---|---|---|
-| Distinct Bemis-Murcko scaffolds | 1.0 plus or minus 0.0 | 11.6 plus or minus 11.8 |
-| Internal diversity (Tanimoto distance) | 0.516 plus or minus 0.068 | 0.659 plus or minus 0.130 |
-| Unique-generation rate, quarter 1 | 0.758 plus or minus 0.057 | 1.000 plus or minus 0.001 |
-| Unique-generation rate, quarter 2 | 0.322 plus or minus 0.054 | 0.998 plus or minus 0.002 |
-| Unique-generation rate, quarter 3 | 0.146 plus or minus 0.036 | 0.987 plus or minus 0.019 |
-| Unique-generation rate, quarter 4 | 0.095 plus or minus 0.029 | 0.929 plus or minus 0.090 |
-
-In the tuned condition each of the five REINFORCE runs has exactly one distinct scaffold
-in its top 100, and the within-REINFORCE scaffold overlap is 1.000 plus or minus 0.000, so
-all five seeds reached their top 100 on the same single scaffold. The per-run count of
-valid unique molecules is 3001 plus or minus 289, ranging from 2,645 to 3,349, against
-9,402 to 9,522 for the same algorithm at default settings (Section 9.6). The unique-generation rate falls from 0.758
-in the first quarter of the budget to 0.095 in the last. Per-run values are in
-`results/behavioural_per_run_tuned.csv` and every run pair is in
-`results/behavioural_overlap_tuned.csv`.
+In the tuned condition, where the two arms are separable by score and REINFORCE leads by
+0.2048 (Section 9.2), each of the five REINFORCE runs has exactly one distinct scaffold in
+its top 100 and the within-REINFORCE scaffold overlap is 1.000 plus or minus 0.000, so all
+five seeds reached their top 100 on the same single scaffold. The per-run count of valid
+unique molecules is 3001 plus or minus 289, ranging from 2,645 to 3,349, against 9,402 to
+9,522 for the same algorithm at default settings. The unique-generation rate falls from
+0.758 in the first quarter of the budget to 0.095 in the last. Per-run values are in
+`results/behavioural_per_run[_tuned].csv` and every run pair in
+`results/behavioural_overlap[_tuned].csv`.
 
 For comparison with the published behavioural evidence, ACEGEN's Table 2 reports the
 proportion of unique molecules generated, summed over the 23 MolOpt tasks, as 22.28 plus
 or minus 0.10 for REINFORCE and 18.38 plus or minus 0.50 for A2C. That quantity is the
-whole-run unique proportion over all tasks; the quantities in Table 7 are per-task and,
-for the scaffold count and internal diversity, restricted to the top 100.
+whole-run unique proportion over all tasks; the quantities reported here are per-task
+and, for the scaffold count and internal diversity, restricted to the top 100.
 
 ### 9.7 Compute
 
-Table 10 gives measured wall clock.
+All 71 logged runs took 22.66 hours of processor time in total on one Apple M4 CPU, of
+which 70 completed and one failed; the failed run is counted in the total. Median per-run
+times ranged from 125.6 s for the REINFORCE ablation block to 5740.8 s for the REINFORCE
+tuned block. The per-block run counts, medians and totals are Table S7 of `docs/supplementary_tables.md`.
 
-**Table 10. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 71 logged
-runs, from `results/run_index.csv`, of which 70 completed and one failed. One block is
-excluded from per-run timing claims and the reason is given below the table. Medians
-are over the completed runs of a block; the failed run is counted in the run count and
-in the block total.
-
-| Block | Runs | Median per run | Block total |
-|---|---|---|---|
-| REINFORCE default | 5 | 158.1 s | 0.22 h |
-| A2C default | 5 | 855.4 s | 1.17 h |
-| REINFORCE tuning, 8 configurations by 2 seeds | 16 | 274.7 s | 1.45 h |
-| A2C tuning, 8 configurations by 2 seeds | 16 | 597.6 s | 2.90 h |
-| REINFORCE ablation, replay removed | 5 | 125.6 s | 0.18 h |
-| A2C diagnostic, prefetching restored | 5 | 829.5 s | 1.15 h |
-| Pilots | 2 | | 0.28 h |
-| REINFORCE tuned | 5 | 5740.8 s | 6.63 h |
-| A2C tuned | 5 | 513.5 s | 7.38 h |
-| REINFORCE repeatability check, seed 901 | 2 | 171.7 s | 0.10 h |
-| A2C repeatability check, seed 901 | 5 | 897.3 s | 1.22 h |
-| Total | 71 | | 22.66 h |
 
 A2C is slower than REINFORCE for the same molecule budget because ACEGEN ships it at 16
 molecules per batch against REINFORCE's 128, so an equal molecule budget is not an equal
@@ -651,6 +725,82 @@ and 9821.6 s against 508.7 to 513.5 s for the other three. Scores in that block 
 with the same configurations at the tuning seeds. One run of the tuning sweep is
 excluded on the same grounds, having taken 1083.0 s at one seed and 158.9 s at the other
 on identical settings.
+
+### 9.8 JNK3: reproduction at the shipped settings
+
+<!-- The Results are currently ordered by finding, with Albuterol first, because the
+JNK3 half arrived later. Once the JNK3 tuned condition has been run, Section 9 is to be
+reorganised by task in one pass, so that each task's reproduction, tuning and behavioural
+results sit together. Deferring that avoids renumbering every table twice. -->
+
+Forty-four runs were executed on JNK3 and all are logged in `results/run_index.csv`.
+Forty completed. Four failed, all four in the tuning sweep:
+`a2c_jnk3_tune_t07_s201`, `reinforce_jnk3_tune_t06_s201`,
+`reinforce_jnk3_tune_t07_s202` and `reinforce_jnk3_tune_t08_s202`. Each lost the
+MolScore scoring server it was querying, part way through its budget, when a different
+job on the same compute node exited; the mechanism is recorded in Section 7.7 and in the
+laboratory notebook. They are retained in the index with status `failed`. No value
+reported here depends on them, and the five-seed default condition below contains none of
+them.
+
+Figure 3 and Table 4 give the default condition on JNK3 against the published values.
+
+**Figure 3. JNK3 at shipped settings, with the published values.** Top-10 AUC
+(dimensionless) for both algorithms at ACEGEN's shipped settings. Filled markers are our
+five-seed means with 95 per cent stratified bootstrap intervals over seeds; open markers
+are the published means with their standard deviations, from ACEGEN's Table 1. Circles
+are REINFORCE, squares are A2C. Higher is better. Generated by
+`scripts/make_figures.py --task jnk3` from `results/run_index.csv`; the underlying
+run_ids are listed in Section 13.
+
+**Table 4. Reproduction of ACEGEN's published JNK3 results.** Top-10 AUC at a budget of
+10,000 scored molecules, seeds 101 to 105. Published values are the mean and standard
+deviation over five seeds as reported in ACEGEN's Table 1. Ours are the mean and standard
+deviation over five seeds, with a 95 per cent stratified bootstrap confidence interval
+over seeds. A cell is counted as reproduced when the published mean falls inside our
+interval, the same rule applied to Table 1 and fixed before the runs in
+`docs/reproduction_target.md`.
+
+| Algorithm | Published | Ours | Difference | Published mean inside our interval |
+|---|---|---|---|---|
+| REINFORCE | 0.75 plus or minus 0.03 | 0.7616 plus or minus 0.0286 [0.7434, 0.7873] | +0.0116 | Yes |
+| A2C | 0.74 plus or minus 0.06 | 0.6831 plus or minus 0.0115 [0.6735, 0.6906] | -0.0569 | No |
+
+The published difference between the two algorithms on this objective is -0.01. In our
+default condition the difference is
+
+    A2C minus REINFORCE = -0.0785,  95% CI -0.1050 to -0.0573.
+
+Section 2 states the JNK3 equivalence claim under matched tuning, so the value above is
+not a test of that claim. The JNK3 tuned condition has not been run: three REINFORCE
+tuning configurations and one A2C configuration are currently short of one of their two
+tuning seeds, and the selection rule of Section 8.3 admits no winner from a sweep in
+which a configuration has fewer completed seeds than another. The equivalence test at the
+declared margin of 0.07 is therefore reported for the tuned condition when that condition
+exists, and for no condition before then.
+
+The 44 logged JNK3 runs took 43.17 hours in total on CX3, with four cores and 16 GB per
+job, of which 40 completed and four failed; the failed runs are counted in the total.
+Median per-run times ranged from 1552.0 s for the REINFORCE default block to 6183.4 s for
+the A2C pilot. The per-block breakdown is Table S8 of `docs/supplementary_tables.md`. It is reported
+separately from the Albuterol_similarity compute and is not compared with it, because the
+two tasks ran on different
+machines.
+
+
+No ratio of A2C to REINFORCE wall clock is computed from this table. The median A2C
+default run, `a2c_jnk3_default_s101` at 5602.9 s, is one of the two runs that shared a
+scoring server, and Section 7.7 gives the reason such a time is not interpretable. The
+ratio quoted in Section 7.6 is taken from the two pilot runs, which ran alone on their
+nodes.
+
+Two of the five A2C default runs, `a2c_jnk3_default_s101` and `a2c_jnk3_default_s102`,
+were placed by the scheduler on the same compute node and, as their own logs record,
+queried the same scoring server process rather than one each. The scores are unaffected:
+the server evaluates one fixed model file with fixed fingerprint settings and returns a
+value per molecule independently of which client asked, so two clients receive the values
+that two servers would have returned. Their wall-clock times are in Table S8 but carry no
+timing claim, for the reason given in Section 7.7.
 
 ## 10. Discussion
 
@@ -669,7 +819,7 @@ literature needed for the comparison Criterion 4 requires. -->
 To be written with CS. The evidence available: the shortfall is 0.1337 and is systematic
 rather than incidental, since the single pilot run at a seed outside the reported set
 scored 0.6814; the one candidate testable on this hardware, our prefetching fix, was
-tested and moved the mean by +0.0291 (95 per cent confidence interval -0.0235 to
+tested and moved the mean by +0.0291 (95 per cent confidence interval -0.0236 to
 +0.0816), which does not exclude zero; the remaining candidates are the processor, the
 library and MolScore versions, and the commit behind the published numbers, which is not
 identified in the source paper. The REINFORCE cell reproduced on the same machine, in
@@ -678,20 +828,88 @@ that appeals to the environment alone.
 
 ### 10.2 What matched tuning shows
 
-To be written with CS. The evidence available: tuning raised REINFORCE by 0.2285 (0.2015
-to 0.2584) and A2C by 0.0276 (-0.0291 to 0.0844); the eight shared configurations span
+To be written with CS. The evidence available: tuning raised REINFORCE by 0.2285 (0.2016
+to 0.2581) and A2C by 0.0276 (-0.0291 to 0.0829); the eight shared configurations span
 0.4016 for REINFORCE and 0.2476 for A2C; the comparison establishes parity over shared
 hyperparameters only.
 
 ### 10.3 Comparison with the literature
 
-<!-- BLOCKED on retrieved citations. Criterion 4's top band requires comparison with the
-literature and this cannot be written without it. One comparison is already available
-from the source paper itself and needs no new retrieval: ACEGEN's own Table 2 reports
+<!-- Criterion 4's top band requires comparison with the literature. The citations used
+here were retrieved on 19 December and are listed in Section 15; each is still subject to
+CS's own check. What this subsection does NOT do is draw the overall judgement. The
+sentence marked CS JUDGEMENT below is a placeholder for CS's own reading and must be
+replaced by him, not by an assistant, because the project rules reserve Discussion
+judgements to the author. -->
+
+Three findings in this study have direct counterparts in the literature, and one does
+not.
+
+The first is the size of the hyperparameter effect. Adkins, Bowling and White state that
+small changes in a hyperparameter can produce large changes in performance and that
+different environments require very different settings to reach the performance reported
+in the literature [15]. Section 9.3 measures that effect for the four hyperparameters
+shared by the two implementations: Top-10 AUC ranges by 0.4016 across eight
+configurations for REINFORCE and by 0.2476 for A2C, against a published difference
+between the algorithms of 0.14. The direction of that result agrees with [15]; the
+magnitude relative to the quantity under study is what this study adds for this
+benchmark.
+
+The second is the status of a difference that is not reproduced. Henderson et al. report
+that non-determinism in benchmark environments, combined with the variance intrinsic to
+the methods, makes published results difficult to interpret, and recommend tighter
+standardisation of experimental reporting [13]. Patterson et al. extend that to the
+design of the experiment itself, covering the statistical assumptions behind common
+performance measures and the handling of hyperparameters and experimenter bias [18]. This
+study's A2C cell does not reproduce on either objective, by 0.1337 on Albuterol_similarity
+and 0.0569 on JNK3, while the REINFORCE cell reproduces on both, by +0.0103 and +0.0116.
+The A2C standard deviation on JNK3 is 0.0115, the smallest of any cell reported here, so
+within-condition variance of the kind [13] describes does not account for the shortfall.
+What remains is a difference between our environment and the one that produced the
+published numbers, and Section 10.1 lists the candidates that remain untested.
+
+The third is the attribution question itself. Engstrom et al. report that code-level
+optimizations, meaning augmentations present only in implementations, are responsible for
+most of PPO's gain in cumulative reward over TRPO [12], and Andrychowicz et al. give as
+their motivation that such choices are usually not discussed, producing a discrepancy
+between published descriptions of algorithms and their implementations [14]. Section 11
+item 2 records that at least six differences separate the two implementations compared
+here, of which the experience replay buffer is the one this study measures, and
+Section 9.4 puts its contribution at 0.0752 (95 per cent confidence interval 0.0427 to
+0.1052). That is smaller than the
+published difference of 0.14 it would have to carry. The mechanism those papers identify
+is therefore present in this benchmark and is quantified here rather than assumed, but it
+is not large enough on its own to be the explanation.
+
+<!-- CS: this paragraph refers to the six shipped differences between the two
+implementations. They are recorded in Section 11 item 2 as a count, and the enumeration
+belongs in Section 7.2, which is still blocked on the explain-back. Once 7.2 is written,
+change this cross-reference to point at it. -->
+
+The one finding with a partial counterpart is behavioural. ACEGEN's own Table 2 reports
 the proportion of unique molecules summed over 23 objectives as 22.28 plus or minus 0.10
-for REINFORCE and 18.38 plus or minus 0.50 for A2C, so the published results already
-show REINFORCE generating more distinct molecules than A2C while trailing by 0.60 in
-total Top-10 AUC. -->
+for REINFORCE and 18.38 plus or minus 0.50 for A2C [1], so the published results already
+show REINFORCE generating more distinct molecules than A2C while trailing it by 0.60 in
+total Top-10 AUC. Section 9.6 reports the opposite ordering on the quantity it measures:
+in the tuned condition on Albuterol_similarity, REINFORCE produced 3,001 plus or minus 289
+valid unique molecules of a 10,000 budget against 9,402 to 9,522 for the same algorithm at
+its shipped settings, its unique-generation rate fell to 0.095 plus or minus 0.029 in the
+final quarter against A2C's 0.929 plus or minus 0.090, and every REINFORCE seed reached
+its top 100 on the same single Bemis-Murcko framework [8]. These two statements are
+not in contradiction, because they are different quantities measured in different
+conditions: the published figure is the unique proportion summed across all 23 objectives
+at shipped settings, and ours is the unique count on one objective after matched tuning.
+Thomas et al. provide the mechanism that connects them, having benchmarked hill-climbing
+against REINVENT and REINFORCE on docking objectives and reported that the hill-climbing
+family trades breadth for speed of optimisation [4]. REINFORCE as shipped in this toolkit
+carries a hill-climbing replay over its hundred best molecules, so the collapse in
+Section 9.6 is the behaviour that family is known to produce, surfacing here only once the
+learning rate is raised by tuning.
+
+<!-- CS JUDGEMENT REQUIRED. One paragraph belongs here and only CS can write it: what the
+pattern across these four comparisons means for a practitioner choosing between the two
+algorithms from the published table. The evidence is assembled above; the reading is
+not. -->
 
 ### 10.4 A prediction for the control task, committed before it was run
 
@@ -720,7 +938,7 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    implementation has no branch for at all. No tuning-parity experiment can therefore
    attribute the published difference to the baseline alone. The ablation measures the
    size of the replay confound at 0.0752 (95 per cent confidence interval 0.0427 to
-   0.1058) rather than leaving it unquantified, and that is smaller than the published
+   0.1052) rather than leaving it unquantified, and that is smaller than the published
    difference of 0.14.
 3. One of the two published cells did not reproduce and the reason is not established.
    The candidates are bounded and are listed in Section 10.1, but none of the remaining
@@ -728,7 +946,7 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
 4. Eight configurations over four dimensions is a thin search. The sweep selects a
    configuration under an equal budget; it is not an ablation of the four
    hyperparameters, because every configuration varies all four at once. No statement
-   that any single hyperparameter caused the variation in Table 3 can be made from this
+   that any single hyperparameter caused the variation in Section 9.3 can be made from this
    design.
 5. Top-10 AUC at a fixed budget measures how quickly a high-scoring set is reached. The
    pilot run was still improving at the cutoff, so this study compares speed under a
@@ -741,17 +959,31 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
 7. The two tasks belong to different families, one similarity-based and one
    target-based, so the size of any difference is confounded with the type of task. This
    was a deliberate choice of a contrasting pair and is not corrected by the design.
-8. All runs were executed on one machine with one software environment. Nothing here
-   separates an effect of the algorithms from an effect of that environment.
+8. Each task was executed on one machine and the two tasks on different machines, for
+   the reason given in Section 7.6. Within a task both algorithms ran on identical
+   hardware, so no comparison between the arms is confounded by the machine, but a
+   difference between the two tasks cannot be separated from the difference in machine.
+   The software versions were identical on both. Nothing here separates an effect of the
+   algorithms from an effect of the environment common to both.
 9. Wall clock for ten of the 71 runs is anomalous by a factor of about 20 relative to
    the same configurations elsewhere, and the cause is not established. Those runs are
    excluded from timing claims but their scores are retained, because the scores agree
    with the same configurations at other seeds.
-10. JNK3 WAS NOT RUN. <!-- CONDITIONAL. If JNK3 is executed before submission this item is
-   deleted and the control is reported in Results. If it is not, this item must say
-   plainly that the control task was not executed, that the prediction in Section 10.4
-   was therefore not tested, and that the study covers one objective rather than the
-   contrasting pair it was designed around. -->
+10. The JNK3 half is executed in part. The default condition is reported in Section 9.8
+   and the tuning sweep is complete apart from four runs that failed for the reason in
+   Section 7.7 and have been resubmitted. The JNK3 tuned condition does not yet exist, so
+   the equivalence claim of Section 2 has been tested on neither task under matched
+   tuning, and the comparison between the tasks rests on the shipped settings alone.
+   <!-- CONDITIONAL. Update this item when the JNK3 tuned condition is run. If it is not
+   run before submission, this item must say plainly that the control was executed only
+   at the shipped settings, that the matched-tuning half of the hypothesis was therefore
+   tested on Albuterol_similarity alone, and what Section 10.4's prediction can and
+   cannot be said to have settled. -->
+11. Four of the 44 JNK3 runs failed when a scoring server they did not own was closed
+   under them, as Section 7.7 describes, and two further runs that completed had shared a
+   server with each other. No score is affected, for the reason given there, but the
+   wall clock of a run that shared a server is not interpretable and is excluded from
+   timing claims.
 
 ## 12. Conclusion
 
@@ -796,8 +1028,98 @@ is traceable to a raw result and a run identifier in `results/run_index.csv`.
 
 ## 15. References
 
-<!-- BLOCKED. No reference may be entered that has not been retrieved and opened and
-checked to say what the sentence cites it for. The citation points marked
-[CITATION NEEDED] in Sections 5 and 6 are the list to work from. The source paper and
-the ACEGEN repository with its commit are a mandatory item and must appear here, and
-both have been opened and verified. -->
+<!-- Retrieved through the OpenAlex connector on 19 December 2026; every field below is
+copied from the record returned, not from memory. CS MUST OPEN EACH ONE and confirm the
+three checks the project rules require before submission: the paper exists, the authors,
+year and venue match, and it says what the sentence citing it says it does. Entries 11,
+12, 14 and 18 were retrieved as arXiv records; for three of them a later peer-reviewed
+version is likely to exist and the venue must be confirmed before the entry is final.
+Reference 2 is the mandatory source-repository citation and carries the commit the work
+started from. -->
+
+[1] A. Bou, M. C. Thomas, S. Dittert, C. Navarro, M. Majewski, Y. Wang, S. Patel,
+G. Tresadern, M. Ahmad, V. Moens, W. Sherman, S. Sciabola and G. De Fabritiis, "ACEGEN:
+Reinforcement Learning of Generative Chemical Agents for Drug Discovery," *Journal of
+Chemical Information and Modeling*, vol. 64, no. 15, pp. 5900-5911, 2024.
+doi:10.1021/acs.jcim.4c00895.
+
+[2] Acellera, "acegen-open," GitHub repository, MIT licence.
+https://github.com/Acellera/acegen-open. Commit
+`1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`, the version from which every run reported
+here was built.
+
+[3] M. Olivecrona, T. Blaschke, O. Engkvist and H. Chen, "Molecular de-novo design
+through deep reinforcement learning," *Journal of Cheminformatics*, vol. 9, no. 1,
+art. 48, 2017. doi:10.1186/s13321-017-0235-x.
+
+[4] M. C. Thomas, N. M. O'Boyle, A. Bender and C. de Graaf, "Augmented Hill-Climb
+increases reinforcement learning efficiency for language-based de novo molecule
+generation," *Journal of Cheminformatics*, vol. 14, no. 1, art. 68, 2022.
+doi:10.1186/s13321-022-00646-z.
+
+[5] M. C. Thomas, N. M. O'Boyle, A. Bender and C. de Graaf, "MolScore: a scoring,
+evaluation and benchmarking framework for generative models in de novo drug design,"
+*Journal of Cheminformatics*, vol. 16, no. 1, art. 64, 2024.
+doi:10.1186/s13321-024-00861-w.
+
+[6] W. Gao, T. Fu, J. Sun and C. W. Coley, "Sample Efficiency Matters: A Benchmark for
+Practical Molecular Optimization," in *Advances in Neural Information Processing
+Systems*, vol. 35, 2022, pp. 21342-21357. arXiv:2206.12411.
+
+[7] N. Brown, M. Fiscato, M. H. S. Segler and A. C. Vaucher, "GuacaMol: Benchmarking
+Models for de Novo Molecular Design," *Journal of Chemical Information and Modeling*,
+vol. 59, no. 3, pp. 1096-1108, 2019. doi:10.1021/acs.jcim.8b00839.
+
+[8] G. W. Bemis and M. A. Murcko, "The Properties of Known Drugs. 1. Molecular
+Frameworks," *Journal of Medicinal Chemistry*, vol. 39, no. 15, pp. 2887-2893, 1996.
+doi:10.1021/jm9602928.
+
+[9] R. J. Williams, "Simple Statistical Gradient-Following Algorithms for Connectionist
+Reinforcement Learning," *Machine Learning*, vol. 8, no. 3-4, pp. 229-256, 1992.
+doi:10.1007/BF00992696.
+
+[10] V. Mnih, A. Puigdomenech Badia, M. Mirza, A. Graves, T. P. Lillicrap, T. Harley,
+D. Silver and K. Kavukcuoglu, "Asynchronous Methods for Deep Reinforcement Learning," in
+*Proceedings of the 33rd International Conference on Machine Learning*, vol. 48, 2016,
+pp. 1928-1937. arXiv:1602.01783.
+
+[11] J. Schulman, F. Wolski, P. Dhariwal, A. Radford and O. Klimov, "Proximal Policy
+Optimization Algorithms," arXiv preprint arXiv:1707.06347, 2017.
+
+[12] L. Engstrom, A. Ilyas, S. Santurkar, D. Tsipras, F. Janoos, L. Rudolph and
+A. Madry, "Implementation Matters in Deep Policy Gradients: A Case Study on PPO and
+TRPO," arXiv preprint arXiv:2005.12729, 2020.
+
+[13] P. Henderson, R. Islam, P. Bachman, J. Pineau, D. Precup and D. Meger, "Deep
+Reinforcement Learning that Matters," in *Proceedings of the AAAI Conference on
+Artificial Intelligence*, vol. 32, no. 1, 2018, pp. 3207-3214. arXiv:1709.06560.
+
+[14] M. Andrychowicz, A. Raichuk, P. Stanczyk, M. Orsini, S. Girgin, R. Marinier,
+L. Hussenot, M. Geist, O. Pietquin, M. Michalski, S. Gelly and O. Bachem, "What Matters
+in On-Policy Reinforcement Learning? A Large-Scale Empirical Study," arXiv preprint
+arXiv:2006.05990, 2020.
+
+[15] J. Adkins, M. Bowling and A. White, "A Method for Evaluating Hyperparameter
+Sensitivity in Reinforcement Learning," in *Advances in Neural Information Processing
+Systems*, vol. 37, 2024.
+
+[16] R. Agarwal, M. Schwarzer, P. S. Castro, A. C. Courville and M. G. Bellemare, "Deep
+Reinforcement Learning at the Edge of the Statistical Precipice," in *Advances in Neural
+Information Processing Systems*, vol. 34, 2021, pp. 29304-29320. arXiv:2108.13264.
+
+[17] Google Research, "rliable," GitHub repository.
+https://github.com/google-research/rliable.
+
+[18] A. Patterson, S. Neumann, M. White and A. White, "Empirical Design in Reinforcement
+Learning," arXiv preprint arXiv:2304.01315, 2023.
+
+[19] C. H. Wong, K. W. Siah and A. W. Lo, "Estimation of clinical trial success rates and
+related parameters," *Biostatistics*, vol. 20, no. 2, pp. 273-286, 2019.
+doi:10.1093/biostatistics/kxx069. Cited here only for the general statement that most
+candidates entering clinical development do not reach approval. No figure from this paper
+is quoted, because Tables 1 and 2 of the original article were corrected after
+publication; see [20].
+
+[20] C. H. Wong, K. W. Siah and A. W. Lo, "Corrigendum: Estimation of clinical trial
+success rates and related parameters," *Biostatistics*, vol. 20, no. 2, p. 366, 2018.
+doi:10.1093/biostatistics/kxy072.

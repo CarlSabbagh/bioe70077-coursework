@@ -9,6 +9,10 @@ traces to a run_id. The script reads nothing under results/raw/ and runs no
 experiment.
 
     ~/code/acegen-open/.venv/bin/python scripts/make_figures.py
+    ~/code/acegen-open/.venv/bin/python scripts/make_figures.py --task jnk3
+
+One task at a time. Section 7 of the experimental design reports each task
+separately and forbids aggregating the two, so the script never mixes them.
 
 It writes PDF (CLAUDE.md requires vector output) into figures/ and prints the
 table of every value it plotted, so the numbers in the paper and the numbers in
@@ -19,6 +23,7 @@ following Agarwal et al. 2021. The resampling is seeded (BOOTSTRAP_SEED) so the
 intervals are identical on every run.
 """
 
+import argparse
 import csv
 import sys
 from pathlib import Path
@@ -35,17 +40,35 @@ except ModuleNotFoundError as missing:
     )
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_configs import TUNING_SEEDS  # noqa: E402  one source for the seed count
+
 INDEX = ROOT / "results" / "run_index.csv"
 FIGURES = ROOT / "figures"
 METRIC = "Top-10 AUC"
-TASK = "albuterol"
 RESAMPLES = 10_000
 BOOTSTRAP_SEED = 20261216
 
 # ACEGEN Table 1, Bou et al. 2024, page 5902. Mean and standard deviation over
 # five seeds, as Table 6's caption states. Opened and checked against the paper
 # by hand; see docs/reproduction_target.md.
-PUBLISHED = {"reinforce": (0.68, 0.03), "a2c": (0.82, 0.04)}
+PUBLISHED_BY_TASK = {
+    "albuterol": {"reinforce": (0.68, 0.03), "a2c": (0.82, 0.04)},
+    "jnk3": {"reinforce": (0.75, 0.03), "a2c": (0.74, 0.06)},
+}
+TASK_LABEL = {"albuterol": "Albuterol_similarity", "jnk3": "JNK3"}
+
+# The equivalence margin for the control claim, declared in
+# docs/experimental_design.md sections 2.1 and 2.2 before any JNK3 run and derived
+# from the published standard deviations, never from our own spread. It applies to
+# the JNK3 default gap and to nothing else. Albuterol carries no such claim, so its
+# entry is None and no equivalence verdict is printed for it.
+MARGIN = {"albuterol": None, "jnk3": 0.07}
+
+# Set from --task in main(). The script reports one task at a time, because the
+# design forbids aggregating the two (section 7: per-task intervals, no IQM).
+TASK = "albuterol"
+PUBLISHED = PUBLISHED_BY_TASK["albuterol"]
 
 ARM_LABEL = {"reinforce": "REINFORCE", "a2c": "A2C"}
 # One focal hue for the arm the study is about, one desaturated comparator.
@@ -74,7 +97,7 @@ def style():
 
 
 def load():
-    """Completed Albuterol runs, grouped by (condition, algorithm)."""
+    """Completed runs of the selected task, grouped by (condition, algorithm)."""
     if not INDEX.exists():
         sys.exit(f"no run index at {INDEX}")
     runs = []
@@ -88,8 +111,55 @@ def load():
                 continue
             runs.append(row)
     if not runs:
-        sys.exit("no completed Albuterol runs with a metric value in the index")
+        sys.exit(f"no completed {TASK_LABEL[TASK]} runs with a metric value "
+                 f"in the index")
     return runs
+
+
+def load_all():
+    """Every logged run of the selected task, completed or not.
+
+    The compute table counts a failed run in its block, because the brief requires
+    every executed run to be reported, so it cannot be built from load()'s output.
+    """
+    rows = []
+    with INDEX.open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            if TASK in row["task"].lower():
+                rows.append(row)
+    return rows
+
+
+def compute_report(rows):
+    """Measured wall clock per block, the source for the paper's compute table."""
+    if not rows:
+        return
+    blocks, order = {}, []
+    for row in rows:
+        key = (row["condition"], row["algorithm"])
+        if key not in blocks:
+            blocks[key] = []
+            order.append(key)
+        blocks[key].append(row)
+
+    print(f"\nMeasured wall clock, {TASK_LABEL[TASK]}. Every logged run, failed runs "
+          f"included in\nthe count and the total; the median is over completed runs only.")
+    print(f"{'condition':<20}{'arm':<11}{'runs':>5}{'failed':>7}  {'median/run':>12}"
+          f"{'block total':>13}")
+    total_s, total_n = 0.0, 0
+    for key in order:
+        rows_here = blocks[key]
+        seconds = [float(r["wall_clock_s"]) for r in rows_here if r["wall_clock_s"]]
+        done = [float(r["wall_clock_s"]) for r in rows_here
+                if r["status"] == "complete" and r["wall_clock_s"]]
+        failed = sum(1 for r in rows_here if r["status"] != "complete")
+        block = sum(seconds)
+        total_s += block
+        total_n += len(rows_here)
+        median = f"{float(np.median(done)):.1f} s" if done else "n/a"
+        print(f"{key[0]:<20}{ARM_LABEL.get(key[1], key[1]):<11}{len(rows_here):>5}"
+              f"{failed:>7}  {median:>12}{block / 3600:>12.2f} h")
+    print(f"{'Total':<31}{total_n:>5}{'':>7}  {'':>12}{total_s / 3600:>12.2f} h")
 
 
 def pick(runs, condition, algorithm, trial_id=None):
@@ -134,7 +204,7 @@ def report(runs):
             cells[(condition, arm)] = (values, ids)
             order.append((condition, arm))
 
-    print(f"{METRIC}, Albuterol_similarity, mean with 95% stratified bootstrap")
+    print(f"{METRIC}, {TASK_LABEL[TASK]}, mean with 95% stratified bootstrap")
     print(f"interval over seeds, {RESAMPLES} resamples, seed {BOOTSTRAP_SEED}.\n")
     print(f"{'condition':<20}{'arm':<11}{'n':>3}  {'mean':>8}{'low':>9}{'high':>9}"
           f"{'sd':>8}")
@@ -144,6 +214,23 @@ def report(runs):
         sd = values.std(ddof=1) if len(values) > 1 else float("nan")
         print(f"{key[0]:<20}{ARM_LABEL[key[1]]:<11}{len(values):>3}  "
               f"{mean:>8.4f}{low:>9.4f}{high:>9.4f}{sd:>8.4f}")
+
+    # Criterion 3's match rule, from docs/reproduction_target.md: a cell reproduces
+    # when the published mean falls inside our 95% interval. The signed difference is
+    # printed either way, so a cell that does not reproduce is reported, not buried.
+    if ("default", "reinforce") in cells or ("default", "a2c") in cells:
+        print("\nReproduction of the published default cells "
+              "(ACEGEN Table 1, p. 5902):")
+        for arm in ("reinforce", "a2c"):
+            if ("default", arm) not in cells:
+                continue
+            values, _ = cells[("default", arm)]
+            mean, low, high = bootstrap(values, np.random.default_rng(BOOTSTRAP_SEED))
+            published = PUBLISHED[arm][0]
+            inside = low <= published <= high
+            print(f"  {ARM_LABEL[arm]:<11}ours {mean:.4f} [{low:.4f}, {high:.4f}]  "
+                  f"published {published:.2f}  difference {mean - published:>+.4f}  "
+                  f"{'REPRODUCED' if inside else 'NOT reproduced'}")
 
     print("\nDifferences:")
     for label, (left, right) in {
@@ -159,6 +246,34 @@ def report(runs):
             continue
         mean, low, high = difference(cells[left][0], cells[right][0], rng)
         print(f"  {label:<30}{mean:>+9.4f}  [{low:>+.4f}, {high:>+.4f}]")
+
+    # The control claim is an equivalence claim, so it is tested as one: the whole
+    # interval must lie inside the declared margin. An interval that merely contains
+    # zero is absence of evidence. See design sections 2.1 and 2.2.
+    margin = MARGIN[TASK]
+    if margin is not None:
+        print(f"\nEquivalence of the arms at the declared margin of {margin:.2f} "
+              f"(design 2.1 and 2.2).")
+        # Section 2's hypothesis states the JNK3 claim UNDER MATCHED TUNING. The
+        # shipped-settings row below is therefore not the hypothesis test: it is a
+        # description of the default condition, which is the reproduction and the
+        # section 2.4 diagnostic. Only the tuned row tests the hypothesis, and it
+        # appears once the tuned block has been run. Labelling them the same way
+        # would turn a reproduction result into a hypothesis result.
+        print("  Section 2's claim is the TUNED row. The shipped-settings row "
+              "describes the\n  default condition and tests no hypothesis.")
+        for condition, label in (("default", "shipped settings"),
+                                 ("tuned", "matched tuning")):
+            if (condition, "a2c") not in cells or (condition, "reinforce") not in cells:
+                print(f"  {label:<18}{'not run':>9}")
+                continue
+            mean, low, high = difference(cells[(condition, "a2c")][0],
+                                         cells[(condition, "reinforce")][0],
+                                         np.random.default_rng(BOOTSTRAP_SEED))
+            passed = -margin <= low and high <= margin
+            print(f"  {label:<18}{mean:>+9.4f} [{low:>+.4f}, {high:>+.4f}]  "
+                  f"{'within' if passed else 'OUTSIDE'} "
+                  f"-{margin:.2f} to +{margin:.2f}")
 
     print("\nrun_ids behind each cell:")
     for key in order:
@@ -207,7 +322,13 @@ def figure_headline(cells, path):
     ax.set_xticklabels(["Shipped settings" if c == "default" else "Matched tuning"
                         for c in conditions])
     ax.set_ylabel(f"{METRIC} (dimensionless)")
-    ax.set_title("Matched tuning does not favour A2C")
+    # The title must be true of what is actually drawn. With only the default
+    # condition on the panel, a claim about matched tuning would assert a
+    # comparison that this task has not yet run.
+    if "tuned" in conditions:
+        ax.set_title("Matched tuning does not favour A2C")
+    else:
+        ax.set_title(f"{TASK_LABEL[TASK]} at shipped settings, with the published values")
     ax.set_xlim(-0.45, len(conditions) - 0.20)
     ax.margins(y=0.14)
     ax.text(0.02, 0.97, "higher = better", transform=ax.transAxes, ha="left",
@@ -228,11 +349,22 @@ def figure_sensitivity(cells, runs, path):
         trials = sorted({r["trial_id"] for r in runs
                          if r["condition"] == "tuning" and r["algorithm"] == arm
                          and r["trial_id"]})
-        means = []
+        means, short = [], []
         for trial in trials:
             values, _ = pick(runs, "tuning", arm, trial)
-            if len(values):
+            # A trial with a missing seed is not comparable with one that has both,
+            # and plotting its single run beside the others would show a spread that
+            # the protocol did not produce. The figure is withheld until the sweep is
+            # whole, which is the same rule select_tuned_config.py applies.
+            if len(values) == len(TUNING_SEEDS):
                 means.append(values.mean())
+            elif len(values):
+                short.append(f"{trial} ({len(values)} of {len(TUNING_SEEDS)} seeds)")
+        if short:
+            print(f"  fig2 withheld for {ARM_LABEL[arm]}: incomplete trials "
+                  f"{', '.join(short)}")
+            plt.close(fig)
+            return False
         if not means:
             continue
         drawn = True
@@ -272,6 +404,11 @@ def figure_ablation(cells, path):
         ("A2C\nprefetch on", ("diag_prefetch", "a2c")),
     ]
     bars = [(label, key) for label, key in bars if key in cells]
+    # The title is a claim about the declared differences, so the figure is only
+    # honest when at least one of them was actually run on this task. With the
+    # default cells alone it would assert an ablation that does not exist.
+    if not any(condition != "default" for _, (condition, _) in bars):
+        return False
     if not bars:
         return False
     fig, ax = plt.subplots(figsize=(3.5, 2.6))
@@ -306,19 +443,33 @@ def figure_ablation(cells, path):
 
 
 def main():
+    global TASK, PUBLISHED
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task", default="albuterol",
+                        choices=list(PUBLISHED_BY_TASK),
+                        help="which task to report and plot (default: albuterol)")
+    args = parser.parse_args()
+    TASK = args.task
+    PUBLISHED = PUBLISHED_BY_TASK[TASK]
+
     style()
     FIGURES.mkdir(exist_ok=True)
     runs = load()
     cells = report(runs)
+    compute_report(load_all())
+
+    # The Albuterol files keep their original names, because the paper and the
+    # README already reference them. The second task's files carry its name.
+    tag = "" if TASK == "albuterol" else f"_{TASK}"
 
     written = []
     if any(("default", a) in cells for a in ARM_LABEL):
-        figure_headline(cells, FIGURES / "fig1_headline.pdf")
-        written.append("fig1_headline.pdf")
-    if figure_sensitivity(cells, runs, FIGURES / "fig2_sensitivity.pdf"):
-        written.append("fig2_sensitivity.pdf")
-    if figure_ablation(cells, FIGURES / "fig3_ablation.pdf"):
-        written.append("fig3_ablation.pdf")
+        figure_headline(cells, FIGURES / f"fig1_headline{tag}.pdf")
+        written.append(f"fig1_headline{tag}.pdf")
+    if figure_sensitivity(cells, runs, FIGURES / f"fig2_sensitivity{tag}.pdf"):
+        written.append(f"fig2_sensitivity{tag}.pdf")
+    if figure_ablation(cells, FIGURES / f"fig3_ablation{tag}.pdf"):
+        written.append(f"fig3_ablation{tag}.pdf")
 
     print("written to figures/: " + (", ".join(written) or "nothing"))
     print("Open each one and check it before it goes in the paper.")

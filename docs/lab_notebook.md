@@ -1280,3 +1280,116 @@ later be said to have been chosen after seeing it.
 - Config: configs/tuning/reinforce_jnk3_tune_t08_s202b.yaml
 - Result: complete. Top-10 AUC: 0.560430. Wall clock: 2177.9 s. <what you noticed>
 - Problems / what did not work: <fill in>
+### Bootstrap interval endpoints requoted from the figure script - 2026-12-19
+
+- What: nine interval endpoints in paper/paper.md and docs/experimental_design.md were
+  requoted from `scripts/make_figures.py`. No mean, no standard deviation and no verdict
+  changed. The stale values are left in the earlier entries of this notebook on purpose,
+  because those entries record what was computed on the day.
+- Found: the paper's Table 2 gave tuned REINFORCE as [0.9057, 0.9323] while the committed
+  figure script prints [0.9057, 0.9330]. Eight more endpoints differed in the third or
+  fourth decimal.
+- Cause: the 16 December intervals were computed before `scripts/make_figures.py` existed,
+  on 17 December. Two calculations of the same quantity had drifted, which is exactly the
+  second source of truth that CLAUDE.md forbids.
+- Ruled out, and this is why it was worth a check rather than an assumption: the
+  alternative was that the seeded bootstrap is not identical across machines, which would
+  make the script's own docstring false and would need the claim qualified rather than the
+  paper corrected. The committed script was run on the Mac and on a Linux container and
+  both print 0.9330, so the bootstrap is machine-stable and the paper was the thing to fix.
+- Changed, old to new: 0.9323 to 0.9330; -0.0384 to -0.0389; +0.0354 to +0.0352;
+  +0.2015 to +0.2016; +0.2584 to +0.2581; +0.0844 to +0.0829; -0.2548 to -0.2559;
+  0.1058 to 0.1052; -0.0235 to -0.0236.
+- Standing rule from here: every interval in the paper is read from
+  `scripts/make_figures.py`, for either task, and from nothing else.
+
+## 19 December 2026, evening: Related Work, References and Section 10.3
+
+Not an experiment. Recorded here because the brief's Section 7 asks for a note on what
+was done and what did not work, and because the citation state is now a thing that has to
+be tracked.
+
+Done. Twenty works retrieved through the OpenAlex connector, Section 6 drafted in six
+themes (RL for de novo design, benchmarks and what the metric measures, policy gradients
+and the two remedies, implementation choices against algorithmic ones, hyperparameters
+and statistical reporting, and the positioning), Section 15 written, Section 10.3 drafted
+as four comparisons with the literature, and docs/citation_audit.md created as the list of
+checks that are mine.
+
+Three gaps found in the existing draft while doing it, all now closed or recorded:
+
+- The paper did not mention PPO anywhere, although docs/experimental_design.md section
+  12.3 states that the exclusion and both of its reasons are stated in the paper. They
+  now are, in Section 8.2.
+- Section 10.3's first draft cited Section 7.1 for the six shipped differences between
+  the two implementations. Section 7.1 does not record them; only Limitations item 2 does,
+  and then as a count. The enumeration belongs in Section 7.2, which is still blocked on
+  my explain-back. The cross-reference now points at Limitations item 2 and carries a note
+  to repoint it once 7.2 exists.
+- Section 10.3's first draft compared the tuned REINFORCE unique-molecule count against
+  A2C's. Table 9 makes no such comparison: it compares tuned REINFORCE against REINFORCE
+  at its shipped settings, 3,001 plus or minus 289 against 9,402 to 9,522. Corrected
+  before the commit. The lesson is the same one as the JNK3 wall-clock ratio on this
+  morning: a comparison that reads well is not therefore a comparison the tables support.
+
+Still mine, and not done: opening every one of the twenty references and performing
+checks 1 to 3 in docs/citation_audit.md. Nothing in Sections 6, 10.3 or 15 should be
+treated as final until that is finished.
+
+## 19 December 2026, late: the format task, and a length warning
+
+Not an experiment. `scripts/to_ieee.sh` and `paper/ieee_template.tex` now convert
+paper/paper.md to two-column IEEEtran LaTeX with the drafting comments stripped. The
+conversion runs. The compile does not, because no LaTeX distribution is installed on the
+machine, so the page count is still unmeasured and Overleaf is the quickest route.
+
+The warning, raised before anyone asked for it: stripped of comments and table rows the
+paper is already 9,375 words, with 12 tables and 4 figures, and the Discussion, the
+Conclusion, Methodology 7.2 and the real Abstract are all still to be written. At the 850
+to 1,000 words a page that two-column IEEE runs, that is about 10 pages of prose before
+any table. The limit is 12 and it is a binary fail. docs/format_and_page_limit.md records
+the estimate as an estimate, and lists in order what moves to the supplementary
+repository if the measured count is over: the tuning table and its figure first, then the
+four behavioural tables, then the two compute tables, then the repeatability table. None
+of those removes a number from the record. The order of work changes as a result: measure
+the count before drafting the Discussion, not after.
+
+## 19 December 2026, evening: eight tables and one figure moved to the supplementary document
+
+Measured, not estimated. Two Overleaf compiles of `paper/build/paper.tex` settled the
+page count: the paper as it stood was **13 pages** against a limit of 6 to 12, which is a
+binary fail, and with eight tables dropped by the `--drop` probe it was **11 pages**. So
+those eight tables were worth only two pages, and moving tables alone does not solve it.
+
+Acted on that measurement:
+
+- Created `docs/supplementary_tables.md`, holding old Tables 3, 5, 6, 7, 8, 9, 10 and 12
+  as Tables S1 to S8 and old Figure 2 as Figure S1, with a header mapping each to the
+  number it carried in the paper.
+- Removed those eight tables and that figure from `paper/paper.md`, replacing each with
+  prose that carries the values the text needs and points at the supplementary document.
+  Nothing was removed from the record: every value is still in `results/run_index.csv`
+  and in the supplementary document, both of which are mandatory items in their own right.
+- Renumbered the survivors: Table 4 to Table 3, Table 11 to Table 4, Figure 3 to Figure 2,
+  Figure 4 to Figure 3. Fixed four cross-references that the renumbering exposed, one of
+  which was already wrong: Section 9.8 said the JNK3 wall clock was in Table 10 when it
+  was in Table 12.
+- Trimmed the Results prose: the per-caption repetition of the reporting convention now
+  points at the head of Section 9 where that convention is stated once; the six
+  repeatability run_ids and the position of the first disagreement in the control pair
+  moved to sit with Table S2.
+
+Word count, drafting comments stripped: 10,403 before, 9,299 after. Section totals now
+Results 2,490, Methodology 1,232, Related work 1,130, Discussion 1,005, Experimental
+design 930, Introduction 694, References 657, Limitations 621, Abstract 226.
+
+What did not work, and is worth recording: the first `--drop` pattern used `.` under
+`re.S`, so it matched newlines and the table pattern ate the rest of the document
+(33,725 characters) instead of stopping at the end of the table. The fix is `[^\n]`. Also,
+a pandoc body variable written inside a template comment is substituted too, which pasted
+the whole paper in before `\documentclass` and produced 66 LaTeX errors.
+
+Still open on length: the arithmetic from here is about 11 pages now, plus the figures
+once embedded, plus Methodology 7.2, Discussion 10.1 and 10.2 and the Conclusion. That
+lands over 12 unless the unwritten sections are held to about 1,000 words in total or
+further prose comes out. The decision about what else moves is Carl's.

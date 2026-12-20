@@ -1,0 +1,28 @@
+% IEEEtran template for the page-count check required by the brief (6 to 12 pages, two
+% columns). Compile where IEEEtran is available, or on Overleaf. Do not write the pandoc
+% body variable anywhere in this file except at its one real position below: pandoc
+% substitutes every occurrence, comments included.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% pandoc writes pipe tables as longtable, which cannot float inside IEEEtran's two
+% columns. scripts/to_ieee.sh rewrites each one as a table* float spanning both columns.
+\begin{document}
+\title{Matched hyperparameter tuning removes the published advantage of A2C over REINFORCE in generative molecular design}
+\author{\IEEEauthorblockN{Carl Sabbagh}
+\IEEEauthorblockA{Department of Bioengineering\\
+Imperial College London\\
+BIOE70077 Reinforcement Learning for Bioengineers}}
+\maketitle
+$body$
+\end{document}

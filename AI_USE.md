@@ -244,3 +244,54 @@ scripts/make_configs.py, and the `--serial` chaining option in scripts/submit_bl
 Claude executed no run and produced no experimental number. Every value quoted in the
 notebook entry was read from results/run_index.csv, from the PBS logs or from the runs'
 own console logs, all of which this machine wrote. The four retry runs are mine to launch.
+
+## 19 December 2026, Related Work, References and the comparison with the literature
+
+Tool: Claude (Anthropic), Claude Code in a Claude project, claude.ai/code.
+
+Connector: OpenAlex MCP server (OurResearch, https://openalex.org), used for all
+bibliographic retrieval. Twenty works were retrieved on 19 December 2026, each by DOI or
+arXiv identifier where one was known and by title search otherwise, and the record
+returned for each was read before it entered the bibliography.
+
+Purpose. Claude drafted Section 6 (Related work) in six thematic subsections, Section 15
+(References), Section 10.3 (Comparison with the literature), the paragraph in Section 8.2
+that records why proximal policy optimization was excluded as a third arm, and
+docs/citation_audit.md.
+
+What the connector did and did not establish. The retrieval established that each work
+exists and supplied its authors, year, venue, volume and pages. It did not establish that
+any work says what the sentence citing it says it does. That check is mine, it has not
+been performed for most entries, and docs/citation_audit.md is the list I work from. Until
+those rows are ticked the sections above are drafted, not verified. Two entries are
+flagged there for a further reason: Williams 1992 was retrieved earlier in this project
+rather than through this connector and its Section 8.3 must be re-read, and four entries
+were retrieved as arXiv records whose later peer-reviewed venue I must confirm.
+
+Claude executed no run and produced no experimental number. Every number in Section 10.3
+was taken from a table already in the paper and traces to a run_id in
+results/run_index.csv. The judgement paragraph that closes Section 10.3 is marked in the
+draft as mine to write and has deliberately been left unwritten.
+
+## 19 December 2026, the two-column conversion and the page-count check
+
+Tool: Claude (Anthropic), Claude Code in a Claude project, claude.ai/code. Tool used in
+the conversion itself: pandoc (John MacFarlane, https://pandoc.org), already installed.
+
+Claude wrote `scripts/to_ieee.sh`, `paper/ieee_template.tex` and
+`docs/format_and_page_limit.md`, and raised unprompted that the paper is likely to exceed
+the 12-page limit, which is a binary fail. No LaTeX distribution was available, so the
+page count has NOT been measured; the figure in that document is an estimate and is
+labelled as one. Compiling it, reading the count and deciding what moves to the
+supplementary repository are mine.
+
+### Supplementary split and page-count reduction, 19 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: after the two measured Overleaf compiles reported 13 and 11 pages, moved eight
+tables and one figure from `paper/paper.md` into `docs/supplementary_tables.md`, rewrote
+the affected Results passages so that no cross-reference dangles, renumbered the surviving
+tables and figures, and trimmed repeated reporting-convention text from the captions. No
+number was changed, added or removed; every value moved keeps the run_ids it had. The
+page count itself is measured by Carl compiling the generated LaTeX on Overleaf, not by
+this tool.
