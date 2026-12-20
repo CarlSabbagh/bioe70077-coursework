@@ -1252,3 +1252,31 @@ later be said to have been chosen after seeing it.
   tuning configuration can be selected for either arm on JNK3.
   `scripts/select_tuned_config.py` refuses to choose while a trial has fewer than two
   completed seeds, which is the correct behaviour and was not relaxed.
+
+### a2c_jnk3_tune_t07_s201b - 2026-12-19
+- What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/a2c_jnk3_tune_t07_s201b.yaml
+- Result: complete. Top-10 AUC: 0.733185. Wall clock: 6482.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t06_s201b - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t06_s201b.yaml
+- Result: complete. Top-10 AUC: 0.838370. Wall clock: 3343.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t07_s202b - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t07_s202b.yaml
+- Result: complete. Top-10 AUC: 0.864240. Wall clock: 3067.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_tune_t08_s202b - 2026-12-19
+- What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
+- Why: <fill in>
+- Config: configs/tuning/reinforce_jnk3_tune_t08_s202b.yaml
+- Result: complete. Top-10 AUC: 0.560430. Wall clock: 2177.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
