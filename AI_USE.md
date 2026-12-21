@@ -373,3 +373,12 @@ predated the bootstrap fix of 8edca289 and disagreed with Section 9.9, and that 
 comparison stated in Section 9.4 had no entry in `scripts/make_figures.py` and so no audited
 interval. Claude added that comparison to the script and corrected both values to the
 script's output. I run the script and verify every number against the run index.
+
+### The length pass, 21 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: Claude measured how far the paper stood over the 12-page limit from the compiled
+PDF, tightened Related work, Limitations, the Introduction, Experimental design and parts
+of Results without dropping a theme, citation, contribution or limitation, and merged the
+two reproduction tables and the two condition tables so that each carries both objectives.
+No reported value changed. I compile the document and check the result.

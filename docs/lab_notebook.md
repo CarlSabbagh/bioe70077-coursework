@@ -1706,3 +1706,26 @@ estimated. Reading that PDF found something worse than the page count.
 
 LESSON, the third of the day: each of these was found by looking at the compiled page.
 None of them is visible in the Markdown, and `verify.py` passes on all 129 runs throughout.
+
+### 21 December 2026, the length pass
+
+The compile that included the figures was 13 pages, but page 13 carried only 143 words of
+references, so the paper stood about 150 words over 12 rather than three pages over. With
+Methodology 7.2, Discussion 10.1 and 10.2 and the Conclusion still to write at roughly
+1,200 words, the space to find is about 1,350 words, not the 2,500 first estimated. Sizing
+the cut against the measurement rather than the page number is what kept criterion-bearing
+text in the paper.
+
+- TIGHTENED, with no theme, citation, contribution or limitation dropped: Related work
+  (six themes and all twenty references kept), Limitations (all eleven items kept), the
+  Introduction (all six contributions kept), Experimental design, and the compute and
+  failure paragraphs of Results. The per-run wall clocks of the anomalous tuned block now
+  point at Table S7 instead of being listed twice.
+- STRUCTURAL, and an improvement rather than a sacrifice: the two reproduction tables were
+  merged into one Table 1 carrying both objectives, and the two condition tables into one
+  Table 2 carrying both objectives. The study's design is a contrasting pair, so the pair
+  belongs in one table where a reader can see it; it also removes two full-width floats and
+  their captions. The paper now has Tables 1 to 3. Every number is unchanged and every
+  cross-reference was re-checked: nothing in the paper now names a Table 4 or a Table 5.
+  The old-number map at the head of `docs/supplementary_tables.md` says explicitly that it
+  maps to the numbering before 19 December, so it cannot be read against the new one.

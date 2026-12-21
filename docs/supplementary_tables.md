@@ -7,7 +7,10 @@ was removed from the record: every value here is printed by `scripts/make_figure
 every run behind it is in the run index with its run_id. The paper states the quantity
 each table carries and points here for the full table.
 
-Numbering in the paper changed when these moved. The map is:
+Numbering in the paper changed when these moved. The map below is to the paper AS IT
+STOOD BEFORE 19 December. The paper was renumbered again on 21 December, when its
+reproduction tables for the two objectives were merged into one Table 1 and its two
+condition tables into one Table 2, leaving the paper with Tables 1 to 3. The map is:
 
 | Here | In the paper before 19 December |
 |---|---|
