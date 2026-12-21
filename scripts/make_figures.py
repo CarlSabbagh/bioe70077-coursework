@@ -300,7 +300,7 @@ def figure_headline(cells, path):
     rng = np.random.default_rng(BOOTSTRAP_SEED)
     conditions = [c for c in ("default", "tuned")
                   if any((c, a) in cells for a in ARM_LABEL)]
-    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    fig, ax = plt.subplots(figsize=(3.5, 2.15))
     offsets = {"reinforce": -0.11, "a2c": 0.11}
 
     for arm in ("reinforce", "a2c"):
@@ -356,7 +356,7 @@ def figure_headline(cells, path):
 
 def figure_sensitivity(cells, runs, path):
     """Figure 2. The eight tuning configurations per arm, ordered by score."""
-    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    fig, ax = plt.subplots(figsize=(3.5, 2.15))
     drawn = False
     for arm in ("reinforce", "a2c"):
         trials = sorted({r["trial_id"] for r in runs
@@ -424,7 +424,7 @@ def figure_ablation(cells, path):
         return False
     if not bars:
         return False
-    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    fig, ax = plt.subplots(figsize=(3.5, 2.15))
     for i, (label, key) in enumerate(bars):
         mean, low, high = bootstrap(cells[key][0], rng)
         arm = key[1]

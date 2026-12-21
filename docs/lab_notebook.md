@@ -1729,3 +1729,12 @@ text in the paper.
   cross-reference was re-checked: nothing in the paper now names a Table 4 or a Table 5.
   The old-number map at the head of `docs/supplementary_tables.md` says explicitly that it
   maps to the numbering before 19 December, so it cannot be read against the new one.
+
+### 21 December 2026, figure height
+
+The compile after the length pass was 12 pages with about 200 words of space left on page
+12, against roughly 1,200 words still to write in Methodology 7.2, Discussion 10.1 and
+10.2 and the Conclusion. The figures were drawn at 3.5 by 2.6 inches; they are simple
+point-and-interval plots and do not need that height, so they are now 3.5 by 2.15. Nothing
+in them changed but the aspect ratio, type sizes included, and all three were regenerated
+and looked at. This buys a fraction of a page and costs nothing.

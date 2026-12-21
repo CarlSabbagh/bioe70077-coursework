@@ -342,8 +342,8 @@ is forced rather than chosen, are given in Section 8.
 First, ACEGEN's `reinforce.py` imports a seeding helper at the commit we build from but
 never calls it, so a REINFORCE run could not be repeated from its recorded seed. Our
 wrapper applies the seed without editing ACEGEN. The call was present at earlier commits
-and was removed in a July 2025 change, so this does not affect the 2024 published
-results and it does not explain the published difference between the two algorithms.
+and removed in a July 2025 change, so it does not affect the 2024 published results and
+does not explain the published difference between the two algorithms.
 
 Second, ACEGEN builds A2C's batch buffer with prefetching, which prepares training
 batches in background threads. Those threads and the molecule generation draw from the
@@ -360,30 +360,27 @@ molecule in generation order.
 ### 7.6 Computational requirements, and the one hardware difference
 
 The two tasks were run on two machines, and the difference is declared here rather than
-left to be inferred from the run index.
+left to be inferred from the run index. Every Albuterol_similarity run was trained on an
+Apple M4 CPU with 16 GB of memory under macOS 15.6. Every JNK3 run was trained on Imperial
+College London's CX3 cluster, on an x86_64 node under Red Hat Enterprise Linux 8.10, with
+four CPU cores and 16 GB of memory per job. The second machine was necessary because
+JNK3's scoring model requires package versions with no build for the first processor, so
+that half of the study could not be run locally at all.
 
-Every Albuterol_similarity run was trained on an Apple M4 CPU with 16 GB of memory under
-macOS 15.6. Every JNK3 run was trained on Imperial College London's CX3 cluster, on an
-x86_64 node under Red Hat Enterprise Linux 8.10, with four CPU cores and 16 GB of memory
-requested per job. ACEGEN uses a graphics processing unit where one is available and a
-central processing unit otherwise. No GPU was used for either task, which was a decision
-and not a constraint: the JNK3 reward is computed by a separate scoring process on the
-CPU, and the ratio of A2C to REINFORCE wall clock measured in the two pilot runs of each task,
-2.16 on JNK3 against 4.71 on Albuterol_similarity at equal molecule budgets, is consistent
-with the scoring process rather than the policy network dominating the JNK3 wall clock.
-Those are single runs at a pilot seed, reported here as the measurement that informed the
-hardware decision and not as a result.
+ACEGEN uses a graphics processing unit where one is available and a central processing
+unit otherwise. No GPU was used for either task, which was a decision and not a
+constraint: the JNK3 reward is computed by a separate scoring process on the CPU, and the
+ratio of A2C to REINFORCE wall clock in the two pilot runs of each task, 2.16 on JNK3
+against 4.71 on Albuterol_similarity at equal molecule budgets, is consistent with the
+scoring process rather than the policy network dominating the JNK3 wall clock. Those are
+single runs at a pilot seed, reported as the measurement that informed the hardware
+decision and not as a result.
 
-The reason for the second machine is that JNK3's scoring model requires package versions
-that have no build for the processor used for the first, so that half of the study could
-not be run locally at all.
-
-Two consequences follow and are observed throughout. Within each task both algorithms ran
-on identical hardware, so no comparison between the arms is confounded by the machine. No
-claim in this paper compares wall clock across the two tasks, and Section 9.7 reports each
-task's compute separately with its machine named. The corresponding limitation, that a
-difference in score between the tasks cannot be separated from the difference in machine
-because each task ran on one machine only, is stated in Section 11.
+Two consequences hold throughout. Within each task both algorithms ran on identical
+hardware, so no comparison between the arms is confounded by the machine. No claim here
+compares wall clock across the two tasks, and Section 9.7 reports each task's compute
+separately with its machine named. The limitation that follows, that a difference in score
+between the tasks cannot be separated from the difference in machine, is Section 11 item 8.
 
 The software versions recorded for every run are identical on both machines: torch
 2.11.0, torchrl 0.11.1, tensordict 0.11.0, rdkit 2026.9.1 and Python 3.11.15, with ACEGEN
@@ -402,20 +399,17 @@ that window select the same port: one binds it, the other's server process exits
 second job then queries the first job's server without any record of having done so in
 either job's own log beyond the port number.
 
-This has two effects, which are separated here because they are not equally consequential.
-
-Scores are unaffected. The server evaluates one fixed model file with fixed fingerprint
-settings and returns a value per molecule that does not depend on which client asked, so
-two clients sharing a server receive the values that two servers would have returned.
-
-Wall clock is affected, and in a direction that cannot be determined. A shared server
-answers two runs instead of one, and the jobs that share a node also share its processor,
-so sharing cannot be separated from contention. Of the runs reported in this paper, two
-A2C JNK3 runs at the shipped settings shared a server with each other, and their
-wall-clock times therefore support no timing claim. Four runs lost a shared server
-altogether when its owner exited and are reported as failed in Section 9.8. Later JNK3
-jobs were submitted as a dependency chain so that no two of them run at once, which
-removes the condition without altering the resources requested for any run.
+This has two effects, unequal in consequence. Scores are unaffected: the server evaluates
+one fixed model file with fixed fingerprint settings and returns a value per molecule that
+does not depend on which client asked, so two clients sharing a server receive what two
+servers would have returned. Wall clock is affected in a direction that cannot be
+determined, because a shared server answers two runs instead of one and the jobs sharing a
+node also share its processor, so sharing cannot be separated from contention. Two A2C
+JNK3 runs at the shipped settings shared a server with each other and their wall clocks
+therefore support no timing claim, and four runs lost a shared server altogether when its
+owner exited and are reported as failed in Section 9.8. Later JNK3 jobs were submitted as
+a dependency chain so that no two run at once, which removes the condition without
+altering the resources requested for any run.
 
 ## 8. Experimental design
 
