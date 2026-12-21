@@ -1506,3 +1506,25 @@ further prose comes out. The decision about what else moves is Carl's.
   (both equivalence rows remain OUTSIDE the 0.07 margin) and no number already quoted in
   paper/paper.md changed, because Albuterol has no margin set and so has no equivalence
   row.
+
+### JNK3 tuned Results written into the paper - 2026-12-21
+
+- Written: Results 9.9 (the tuned condition, Table 5, the three differences and the
+  equivalence test at 0.07) and 9.10 (the JNK3 sweep spread), plus Table S9 and Figure S2
+  in the supplementary document. Every value read from
+  `scripts/make_figures.py --task jnk3` on commit 8edca289 and from nothing else.
+- Corrected as stale, the same trap as 19 December: Section 8.7 said forty-four JNK3 runs
+  and that the tuned condition had not been run; Limitations item 10 said the equivalence
+  claim had been tested on neither task; item 11 said four of 44; Table S8 counted 44 runs
+  and 43.17 hours with sixteen runs per tuning block. All now read 58 runs, 54 complete,
+  57.81 hours, with the tuning blocks at 19 and 17 because a spent run and its replacement
+  are both counted. Limitations item 9 now names Albuterol_similarity explicitly, since
+  "ten of the 71 runs" was ambiguous once the index passed 71.
+- Section 10.4 now states that both limbs of the committed prediction are measured, and
+  stops at a marked placeholder. What the resolution means is Carl's.
+- LENGTH: the paper is now 10,006 words with comments stripped, up from 9,299. Sections
+  9.9 and 9.10 were not in the 1,000-word budget that the 19 December arithmetic left for
+  the four unwritten sections, so that budget is now overspent by about 700 words before
+  any of those sections is written. Prose has to come out. The candidates remain Related
+  work (1,130 words over six themes) and Limitations (621 over eleven items), both to be
+  tightened and never cut to fewer items.

@@ -521,13 +521,16 @@ runs, is given in Section 9.7.
 
 The JNK3 half was executed after the Albuterol_similarity half, on the cluster described
 in Section 7.6, because its scoring model requires package versions with no build for the
-processor used locally. Forty-four JNK3 runs have been executed: two pilot runs at a seed
-outside every reported set, the five-seed default condition for both algorithms, and the
-tuning sweep. The default condition is reported in Section 9.8. The tuned condition has
-not been run, because four tuning runs failed for the reason given in Section 7.7 and the
-selection rule of Section 8.3 admits no winner while a configuration has fewer completed
-seeds than another; the four have been resubmitted under new run_ids. The JNK3
-predictions committed in advance are reported in Section 10.4.
+processor used locally. Fifty-eight JNK3 runs have been executed: two pilot runs at a
+seed outside every reported set, the five-seed default and tuned conditions for both
+algorithms, and the tuning sweep. The default condition is reported in Section 9.8, the
+tuned condition and the equivalence test in Section 9.9, and the sweep in Section 9.10.
+Four tuning runs failed for the reason given in Section 7.7 and were resubmitted under
+new run_ids, so every one of the eight sampled configurations has both of its tuning
+seeds and the selection rule of Section 8.3 admits a winner. The ten runs of the tuned
+condition were chained one at a time on the scheduler, so that no two of them started a
+scoring server in the same moment. The JNK3 predictions committed in advance are
+reported in Section 10.4.
 
 ## 9. Results
 
@@ -733,8 +736,8 @@ JNK3 half arrived later. Once the JNK3 tuned condition has been run, Section 9 i
 reorganised by task in one pass, so that each task's reproduction, tuning and behavioural
 results sit together. Deferring that avoids renumbering every table twice. -->
 
-Forty-four runs were executed on JNK3 and all are logged in `results/run_index.csv`.
-Forty completed. Four failed, all four in the tuning sweep:
+Fifty-eight runs were executed on JNK3 and all are logged in `results/run_index.csv`.
+Fifty-four completed. Four failed, all four in the tuning sweep:
 `a2c_jnk3_tune_t07_s201`, `reinforce_jnk3_tune_t06_s201`,
 `reinforce_jnk3_tune_t07_s202` and `reinforce_jnk3_tune_t08_s202`. Each lost the
 MolScore scoring server it was querying, part way through its budget, when a different
@@ -772,15 +775,10 @@ default condition the difference is
     A2C minus REINFORCE = -0.0785,  95% CI -0.1050 to -0.0573.
 
 Section 2 states the JNK3 equivalence claim under matched tuning, so the value above is
-not a test of that claim. The JNK3 tuned condition has not been run: three REINFORCE
-tuning configurations and one A2C configuration are currently short of one of their two
-tuning seeds, and the selection rule of Section 8.3 admits no winner from a sweep in
-which a configuration has fewer completed seeds than another. The equivalence test at the
-declared margin of 0.07 is therefore reported for the tuned condition when that condition
-exists, and for no condition before then.
+not a test of that claim. That test is Section 9.9.
 
-The 44 logged JNK3 runs took 43.17 hours in total on CX3, with four cores and 16 GB per
-job, of which 40 completed and four failed; the failed runs are counted in the total.
+The 58 logged JNK3 runs took 57.81 hours in total on CX3, with four cores and 16 GB per
+job, of which 54 completed and four failed; the failed runs are counted in the total.
 Median per-run times ranged from 1552.0 s for the REINFORCE default block to 6183.4 s for
 the A2C pilot. The per-block breakdown is Table S8 of `docs/supplementary_tables.md`. It is reported
 separately from the Albuterol_similarity compute and is not compared with it, because the
@@ -801,6 +799,62 @@ the server evaluates one fixed model file with fixed fingerprint settings and re
 value per molecule independently of which client asked, so two clients receive the values
 that two servers would have returned. Their wall-clock times are in Table S8 but carry no
 timing claim, for the reason given in Section 7.7.
+
+### 9.9 JNK3 under matched tuning, and the equivalence test
+
+The selection rule of Section 8.3 chose configuration t07 for REINFORCE and t04 for A2C,
+the same two configurations it chose on Albuterol_similarity. Table 5 gives the tuned
+condition on JNK3 beside the default condition.
+
+**Table 5. JNK3 under matched tuning.** Reported as stated at the head of Section 9.
+Top-10 AUC at a budget of 10,000 scored molecules, seeds 101 to 105, with a 95 per cent
+stratified bootstrap confidence interval over seeds. The tuned rows use the configuration
+selected for each arm under the protocol of Section 8.3, which gives each arm the same
+number of trials, the same tuned hyperparameters, the same per-trial budget and the same
+sampler seed.
+
+| Condition | REINFORCE | A2C |
+|---|---|---|
+| default | 0.7616 plus or minus 0.0286 [0.7434, 0.7873] | 0.6831 plus or minus 0.0115 [0.6735, 0.6906] |
+| tuned | 0.7660 plus or minus 0.1539 [0.6468, 0.8852] | 0.7114 plus or minus 0.0282 [0.6878, 0.7320] |
+
+Matched tuning moved neither arm measurably on this objective:
+
+    REINFORCE, tuned minus default = +0.0044,  95% CI -0.1182 to +0.1260
+    A2C,       tuned minus default = +0.0283,  95% CI +0.0034 to +0.0506
+
+Section 2 states the JNK3 claim as an equivalence claim at a margin of 0.07, fixed in
+Section 2.2 before any JNK3 run from the published standard deviations. An equivalence
+claim at that margin is supported only when the whole confidence interval on the
+difference lies inside plus or minus 0.07. Under matched tuning the difference is
+
+    A2C minus REINFORCE = -0.0546,  95% CI -0.1739 to +0.0673.
+
+The point estimate lies inside the declared margin and the interval does not. The claim
+is therefore not supported. The failure is a failure to demonstrate equivalence at 0.07
+and not a demonstration of a difference: the interval also contains zero, and it contains
+the published difference of -0.01. Both readings are excluded by the data as it stands,
+and no stronger statement is made here.
+
+The width of that interval is attributable to one cell. The five tuned REINFORCE runs
+have a standard deviation of 0.1539 and span 0.6468 to 0.8852, which is the largest
+spread of any cell reported in this paper: five times the A2C cell beside it and thirteen
+times the tightest cell, the A2C default condition at 0.0115. The configuration selected
+for REINFORCE on two tuning seeds is therefore not stable across the five reported seeds
+on this objective. The equivalent comparison on Albuterol_similarity, with the same
+selected configuration, gave a tuned REINFORCE standard deviation of 0.0173.
+
+### 9.10 Sensitivity to the four shared hyperparameters on JNK3
+
+Across the same eight sampled configurations, applied to JNK3, the mean over the two
+tuning seeds ranged from 0.5481 to 0.8540 for REINFORCE, a range of 0.3059, and from
+0.5802 to 0.7380 for A2C, a range of 0.1578. The ordering matches Section 9.3: the range
+is larger for REINFORCE than for A2C on both objectives, and on both it exceeds the
+published difference between the arms on that objective. The eight configurations with
+the score of each under each arm are Table S9 of `docs/supplementary_tables.md`, and the
+same values are drawn as Figure S2 there. As in Section 9.3 these are means over two
+tuning seeds and are selection values, not results.
+
 
 ## 10. Discussion
 
@@ -924,6 +978,18 @@ A result in which both A2C cells fall short while both REINFORCE cells reproduce
 evidence for the environmental explanation; the reverse pattern is evidence for the
 task-specific one.
 
+Both limbs of that prediction are now measured. The pattern across the two tasks is in
+Section 9.8: both A2C cells fall short of their published values, by -0.1337 on
+Albuterol_similarity and -0.0569 on JNK3, and both REINFORCE cells contain theirs, by
++0.0103 and +0.0116. The second limb, the equivalence test at 0.07, is in Section 9.9 and
+is not decisive in either direction, because the interval on the tuned difference contains
+the margin, zero and the published value alike.
+
+<!-- CS JUDGEMENT REQUIRED. What the resolved prediction means for the two explanations,
+and how much weight the inconclusive equivalence test takes off it, is Carl's reading to
+supply. The facts above are stated without interpretation on purpose. Do not write this
+paragraph for him. -->
+
 ## 11. Limitations
 
 <!-- Specific, not generic: failure mode 4. Each item below is a limitation this study's
@@ -965,21 +1031,22 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    difference between the two tasks cannot be separated from the difference in machine.
    The software versions were identical on both. Nothing here separates an effect of the
    algorithms from an effect of the environment common to both.
-9. Wall clock for ten of the 71 runs is anomalous by a factor of about 20 relative to
+9. Wall clock for ten of the 71 Albuterol_similarity runs is anomalous by a factor of
+   about 20 relative to
    the same configurations elsewhere, and the cause is not established. Those runs are
    excluded from timing claims but their scores are retained, because the scores agree
    with the same configurations at other seeds.
-10. The JNK3 half is executed in part. The default condition is reported in Section 9.8
-   and the tuning sweep is complete apart from four runs that failed for the reason in
-   Section 7.7 and have been resubmitted. The JNK3 tuned condition does not yet exist, so
-   the equivalence claim of Section 2 has been tested on neither task under matched
-   tuning, and the comparison between the tasks rests on the shipped settings alone.
-   <!-- CONDITIONAL. Update this item when the JNK3 tuned condition is run. If it is not
-   run before submission, this item must say plainly that the control was executed only
-   at the shipped settings, that the matched-tuning half of the hypothesis was therefore
-   tested on Albuterol_similarity alone, and what Section 10.4's prediction can and
-   cannot be said to have settled. -->
-11. Four of the 44 JNK3 runs failed when a scoring server they did not own was closed
+10. The equivalence claim of Section 2 is not supported on JNK3, and the reason is the
+   width of one cell rather than the position of the difference. The five tuned
+   REINFORCE runs have a standard deviation of 0.1539, the largest of any cell reported
+   here, and the confidence interval on the tuned difference therefore spans -0.1739 to
+   +0.0673, which contains the declared margin, zero and the published difference alike.
+   Five seeds do not separate those readings. The configuration was selected on two
+   tuning seeds, as the protocol fixes, so the instability is a property of the selection
+   under this protocol and not of a choice made after seeing these runs. Narrowing the
+   interval would need more seeds in that cell, which is the measurement this study does
+   not have.
+11. Four of the 58 JNK3 runs failed when a scoring server they did not own was closed
    under them, as Section 7.7 describes, and two further runs that completed had shared a
    server with each other. No score is affected, for the reason given there, but the
    wall clock of a run that shared a server is not interpretable and is excluded from
