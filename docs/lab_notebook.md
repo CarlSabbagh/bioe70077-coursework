@@ -1675,3 +1675,34 @@ and was never measured.
 - `\graphicspath{{figures/}{./}}` is set in the template, and the include calls carry a
   file name with no folder, so the PDFs can be uploaded to Overleaf beside `main.tex`
   without recreating the repository's layout.
+
+### 21 December 2026, numbers were being cut off the page, and two intervals were wrong
+
+The first compile containing the figures was 13 pages, so the figures cost one page, as
+estimated. Reading that PDF found something worse than the page count.
+
+- NUMBERS WERE MISSING FROM THE RENDERED PAPER. Five indented display blocks in Sections
+  9.2, 9.4, 9.8 and 9.9 set their numbers in monospace at 58 to 70 characters wide. The
+  column holds about 38. The overflow was not wrapped, it was clipped: in the right-hand
+  column of page 6, "A2C minus REINFORCE = +0.0252, 95% CI -0.0258 to" simply ended, with
+  the upper bound of the confidence interval off the edge of the paper. All five blocks are
+  now ordinary prose, which fixes the clipping, reads better and is shorter.
+- ONE INTERVAL IN SECTION 9.8 WAS STALE. It gave the JNK3 default difference as -0.0785,
+  95% CI -0.1050 to -0.0573. That was computed before the bootstrap defect of 8edca289,
+  where the differences block and the equivalence block drew separate samples for the same
+  quantity. `scripts/make_figures.py --task jnk3` gives -0.0785 [-0.1044, -0.0577], which
+  Section 9.9 already used. The paper therefore carried two different intervals for one
+  quantity, five sections apart. Corrected to the current value.
+- ONE INTERVAL HAD NO SOURCE AT ALL. Section 9.4 states the difference between A2C with
+  prefetching restored and REINFORCE at its default settings as +0.0252, 95% CI -0.0258 to
+  +0.0767. No entry for that comparison existed in `make_figures.py`, so the interval was
+  not audited and could not be reproduced, against the standing rule that every interval in
+  the paper is read from that script and from nothing else. The comparison has been added
+  to the script and the paper now gives its output, +0.0252 [-0.0255, +0.0773].
+  The entry is appended LAST in the differences table on purpose: the bootstrap draws from
+  one advancing generator, so inserting it anywhere above would have shifted every interval
+  printed after it. Checked by diffing the script's output before and after: the only
+  change is the new line.
+
+LESSON, the third of the day: each of these was found by looking at the compiled page.
+None of them is visible in the Markdown, and `verify.py` passes on all 129 runs throughout.

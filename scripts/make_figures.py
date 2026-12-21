@@ -247,6 +247,13 @@ def report(runs):
         "replay on - off, REINFORCE": (("default", "reinforce"),
                                        ("ablation_noreplay", "reinforce")),
         "prefetch on - off, A2C": (("diag_prefetch", "a2c"), ("default", "a2c")),
+        # Appended LAST on purpose. The bootstrap draws from one advancing generator, so
+        # inserting a row anywhere above would shift every interval printed after it.
+        # Section 9.4 states this comparison, which had no entry here and so no audited
+        # interval, against the standing rule that every interval in the paper is read
+        # from this script and from nothing else.
+        "A2C prefetch on - REINFORCE default": (("diag_prefetch", "a2c"),
+                                                ("default", "reinforce")),
     }.items():
         if left not in cells or right not in cells:
             continue

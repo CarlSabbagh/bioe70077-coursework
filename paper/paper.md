@@ -598,12 +598,9 @@ Section 8.3 at tuning seeds disjoint from those reported here.
 | Default | 0.6903 plus or minus 0.0318 [0.6629, 0.7133] | 0.6863 plus or minus 0.0352 [0.6616, 0.7162] |
 | Tuned | 0.9187 plus or minus 0.0173 [0.9057, 0.9330] | 0.7139 plus or minus 0.0633 [0.6645, 0.7634] |
 
-The within-arm effect of tuning, and the between-arm difference in each condition, are
-
-    REINFORCE tuned minus default   = +0.2285,  95% CI +0.2016 to +0.2581
-    A2C tuned minus default         = +0.0276,  95% CI -0.0291 to +0.0829
-    A2C minus REINFORCE, default    = -0.0039,  95% CI -0.0389 to +0.0352
-    A2C minus REINFORCE, tuned      = -0.2048,  95% CI -0.2559 to -0.1526.
+Matched tuning raised REINFORCE by 0.2285 (95 per cent CI +0.2016 to +0.2581) and A2C by
+0.0276 (-0.0291 to +0.0829). The difference between the arms is -0.0039 (-0.0389 to
++0.0352) at the shipped settings and -0.2048 (-0.2559 to -0.1526) after matched tuning.
 
 ### 9.3 Sensitivity to the four shared hyperparameters
 
@@ -644,9 +641,7 @@ respect. Neither row enters Table 1 or Table 2.
 | A2C, ACEGEN's prefetching restored | A2C default | 0.7155 plus or minus 0.0578 [0.6703, 0.7606] | +0.0291, 95% CI -0.0236 to +0.0816 |
 
 With ACEGEN's prefetching restored for A2C and REINFORCE at its default settings, the
-difference between the arms is
-
-    A2C minus REINFORCE = +0.0252,  95% CI -0.0258 to +0.0767.
+difference between the arms is +0.0252 (95 per cent CI -0.0255 to +0.0773).
 
 ### 9.5 Repeatability
 
@@ -789,9 +784,7 @@ rule are those of Table 1.
 | A2C | 0.74 plus or minus 0.06 | 0.6831 plus or minus 0.0115 [0.6735, 0.6906] | -0.0569 | No |
 
 The published difference between the two algorithms on this objective is -0.01. In our
-default condition the difference is
-
-    A2C minus REINFORCE = -0.0785,  95% CI -0.1050 to -0.0573.
+default condition the difference is -0.0785 (95 per cent CI -0.1044 to -0.0577).
 
 Section 2 states the JNK3 equivalence claim under matched tuning, so the value above is
 not a test of that claim. That test is Section 9.9.
@@ -835,17 +828,13 @@ per-trial budget and the same sampler seed.
 | default | 0.7616 plus or minus 0.0286 [0.7434, 0.7873] | 0.6831 plus or minus 0.0115 [0.6735, 0.6906] |
 | tuned | 0.7660 plus or minus 0.1539 [0.6468, 0.8852] | 0.7114 plus or minus 0.0282 [0.6878, 0.7320] |
 
-Matched tuning moved neither arm measurably on this objective:
-
-    REINFORCE, tuned minus default = +0.0044,  95% CI -0.1182 to +0.1260
-    A2C,       tuned minus default = +0.0283,  95% CI +0.0034 to +0.0506
+Matched tuning moved neither arm far on this objective: REINFORCE by +0.0044 (95 per cent
+CI -0.1182 to +0.1260) and A2C by +0.0283 (+0.0034 to +0.0506).
 
 Section 2 states the JNK3 claim as an equivalence claim at a margin of 0.07, fixed in
 Section 2.2 before any JNK3 run from the published standard deviations. An equivalence
 claim at that margin is supported only when the whole confidence interval on the
-difference lies inside plus or minus 0.07. Under matched tuning the difference is
-
-    A2C minus REINFORCE = -0.0546,  95% CI -0.1739 to +0.0673.
+difference lies inside plus or minus 0.07. Under matched tuning the difference is -0.0546 (95 per cent CI -0.1739 to +0.0673).
 
 The point estimate lies inside the declared margin and the interval does not. The claim
 is therefore not supported. The failure is a failure to demonstrate equivalence at 0.07
