@@ -1,0 +1,46 @@
+run_a,run_b,comparison,shared_top10,top10_jaccard,shared_molecules,molecule_jaccard,shared_scaffolds,scaffold_jaccard
+a2c_jnk3_tuned_s101,a2c_jnk3_tuned_s102,within a2c,0,0.000000,6,0.030928,10,0.078125
+a2c_jnk3_tuned_s101,a2c_jnk3_tuned_s103,within a2c,0,0.000000,2,0.010101,12,0.099174
+a2c_jnk3_tuned_s101,a2c_jnk3_tuned_s104,within a2c,0,0.000000,4,0.020408,10,0.078125
+a2c_jnk3_tuned_s101,a2c_jnk3_tuned_s105,within a2c,0,0.000000,4,0.020408,9,0.070312
+a2c_jnk3_tuned_s101,reinforce_jnk3_tuned_s101,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s101,reinforce_jnk3_tuned_s102,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s101,reinforce_jnk3_tuned_s103,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s101,reinforce_jnk3_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s101,reinforce_jnk3_tuned_s105,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s102,a2c_jnk3_tuned_s103,within a2c,0,0.000000,2,0.010101,9,0.064286
+a2c_jnk3_tuned_s102,a2c_jnk3_tuned_s104,within a2c,1,0.052632,1,0.005025,8,0.054795
+a2c_jnk3_tuned_s102,a2c_jnk3_tuned_s105,within a2c,0,0.000000,2,0.010101,9,0.062500
+a2c_jnk3_tuned_s102,reinforce_jnk3_tuned_s101,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s102,reinforce_jnk3_tuned_s102,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s102,reinforce_jnk3_tuned_s103,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s102,reinforce_jnk3_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s102,reinforce_jnk3_tuned_s105,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s103,a2c_jnk3_tuned_s104,within a2c,0,0.000000,2,0.010101,7,0.049296
+a2c_jnk3_tuned_s103,a2c_jnk3_tuned_s105,within a2c,0,0.000000,4,0.020408,14,0.104478
+a2c_jnk3_tuned_s103,reinforce_jnk3_tuned_s101,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s103,reinforce_jnk3_tuned_s102,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s103,reinforce_jnk3_tuned_s103,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s103,reinforce_jnk3_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s103,reinforce_jnk3_tuned_s105,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s104,a2c_jnk3_tuned_s105,within a2c,0,0.000000,1,0.005025,8,0.055172
+a2c_jnk3_tuned_s104,reinforce_jnk3_tuned_s101,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s104,reinforce_jnk3_tuned_s102,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s104,reinforce_jnk3_tuned_s103,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s104,reinforce_jnk3_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s104,reinforce_jnk3_tuned_s105,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s105,reinforce_jnk3_tuned_s101,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s105,reinforce_jnk3_tuned_s102,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s105,reinforce_jnk3_tuned_s103,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s105,reinforce_jnk3_tuned_s104,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+a2c_jnk3_tuned_s105,reinforce_jnk3_tuned_s105,between a2c and reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s101,reinforce_jnk3_tuned_s102,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s101,reinforce_jnk3_tuned_s103,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s101,reinforce_jnk3_tuned_s104,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s101,reinforce_jnk3_tuned_s105,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s102,reinforce_jnk3_tuned_s103,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s102,reinforce_jnk3_tuned_s104,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s102,reinforce_jnk3_tuned_s105,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s103,reinforce_jnk3_tuned_s104,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s103,reinforce_jnk3_tuned_s105,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_tuned_s104,reinforce_jnk3_tuned_s105,within reinforce,0,0.000000,0,0.000000,0,0.000000
