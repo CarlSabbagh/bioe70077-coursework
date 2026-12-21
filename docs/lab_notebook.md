@@ -1657,3 +1657,21 @@ Found by reading the 12-page compile rather than counting it. Two further faults
   inside long monospace strings. It uses `\allowbreak`, which prints nothing, rather than
   hyphenation, which would put a hyphen inside a path or inside the commit hash. Shortening
   them was not an option: the hash is a mandatory item of Criterion 2 and must appear whole.
+
+### 21 December 2026, the three figures compiled into the paper for the first time
+
+Until now the figures existed as PDFs in `figures/` and were referenced only by caption in
+`paper/paper.md`. No compile had ever contained one, so every page count taken so far,
+including the 13 and the 12, excluded them. Their cost was an estimate of about one page
+and was never measured.
+
+- `paper/paper.md` now carries an image reference above each of the three figure captions:
+  Figure 1 is `fig1_headline.pdf`, Figure 2 is `fig3_ablation.pdf` and Figure 3 is
+  `fig1_headline_jnk3.pdf`. The two sensitivity figures remain supplementary.
+- `scripts/fix_figures_for_ieee.py` wraps each image and the caption paragraph below it in
+  a single-column `figure` float, the caption set as text rather than through `\caption`
+  for the same reason as the tables: the body text cites "Figure 1", not IEEEtran's own
+  numbering.
+- `\graphicspath{{figures/}{./}}` is set in the template, and the include calls carry a
+  file name with no folder, so the PDFs can be uploaded to Overleaf beside `main.tex`
+  without recreating the repository's layout.

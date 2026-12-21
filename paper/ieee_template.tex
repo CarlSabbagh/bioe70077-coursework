@@ -11,6 +11,10 @@
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
+% The figures live in figures/ in the repository. On Overleaf they are usually
+% uploaded beside main.tex, so both places are searched and the \includegraphics
+% calls carry a file name only.
+\graphicspath{{figures/}{./}}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}

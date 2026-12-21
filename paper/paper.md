@@ -560,6 +560,8 @@ value depends on it.
 Table 1 compares our default condition with the published values, and Figure 1 shows
 both tuning conditions against those values.
 
+![](figures/fig1_headline.pdf)
+
 **Figure 1. Matched tuning does not favour A2C on Albuterol_similarity.** Top-10 AUC
 (dimensionless) for both algorithms at ACEGEN's shipped settings and after the matched
 tuning protocol of Section 8.3. Filled markers are our five-seed means with 95 per cent
@@ -620,6 +622,8 @@ with the five-seed values in Tables 1 and 2.
 
 Figure 2 and Table 3 give the ablation and the diagnostic, both at otherwise default
 settings.
+
+![](figures/fig3_ablation.pdf)
 
 **Figure 2. Neither declared difference between the two implementations accounts for the
 published gap.** Top-10 AUC (dimensionless) at otherwise default settings, each point a
@@ -765,6 +769,8 @@ reported here depends on them, and the five-seed default condition below contain
 them.
 
 Figure 3 and Table 4 give the default condition on JNK3 against the published values.
+
+![](figures/fig1_headline_jnk3.pdf)
 
 **Figure 3. JNK3 at shipped settings, with the published values.** Top-10 AUC
 (dimensionless) for both algorithms at ACEGEN's shipped settings. Filled markers are our
