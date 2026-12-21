@@ -25,5 +25,6 @@ pandoc paper/build/paper_stripped.md \
   --template=paper/ieee_template.tex \
   --output=paper/build/paper.tex
 python3 scripts/fix_tables_for_ieee.py paper/build/paper.tex
+python3 scripts/fix_texttt_for_ieee.py paper/build/paper.tex
 echo "wrote paper/build/paper.tex"
 echo "Compile it where IEEEtran is available, then read the page count."

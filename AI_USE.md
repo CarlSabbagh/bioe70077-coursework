@@ -345,3 +345,12 @@ compiled PDF and found three faults in `scripts/fix_tables_for_ieee.py`: tables 
 half width, the bottom rule emitted above the body rows, and captions left behind in the
 running text when the floats moved. Claude rewrote that script and corrected three table
 captions in the paper. I compile the document and verify the result.
+
+### Section numbering and column overflow in the compiled paper, 21 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: Claude read the compiled PDF and found that every heading was one level too deep,
+so the document's section labels did not match the section numbers its own text
+cross-references, and that two file paths overflowed their column and printed over the
+adjacent one. Claude corrected `scripts/strip_for_ieee.py`, `paper/ieee_template.tex` and
+added `scripts/fix_texttt_for_ieee.py`. I compile the document and check the result.

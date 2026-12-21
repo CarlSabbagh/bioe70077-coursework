@@ -1634,3 +1634,26 @@ Section 9 already states, and now point at it.
 LESSON, worth keeping beside the one from `verify.py` earlier today: the page count alone
 would have sent me to cut prose. Looking at the page showed that a third of it was
 whitespace beside half-width tables. Measure the artefact, not the summary of it.
+
+### 21 December 2026, the section numbering in the compiled paper did not match its own cross-references
+
+Found by reading the 12-page compile rather than counting it. Two further faults:
+
+- EVERY HEADING WAS ONE LEVEL TOO DEEP. `paper.md` opens with a level-1 heading carrying
+  the title, which the template already sets through `\title`, so pandoc made that the only
+  `\section` and demoted everything else. IEEEtran then labelled the paper's fifteen
+  elements with subsection letters and their subsections with subsubsection numbers: the
+  Conclusion appeared as "L. Conclusion" and Section 9.7 as "7) Compute". The body text
+  cross-references sections by number more than a hundred times, so a marker following
+  "see Section 9.1" found no Section 9.1 anywhere in the document. The level-1 title line
+  is now dropped and every other heading promoted.
+- THE NUMBERS WERE BEING STRIPPED FROM THE HEADINGS, which is backwards. IEEEtran numbers
+  sections with Roman numerals, which do not spell "9.1". The numbers written in the
+  headings are now kept and automatic numbering is switched off with
+  `\setcounter{secnumdepth}{0}`, so the number a reader sees is the number the
+  cross-reference names.
+- Also: two file paths in Section 9.6 were wider than a column and printed on top of the
+  other column on page 7. `scripts/fix_texttt_for_ieee.py` now inserts break opportunities
+  inside long monospace strings. It uses `\allowbreak`, which prints nothing, rather than
+  hyphenation, which would put a hyphen inside a path or inside the commit hash. Shortening
+  them was not an option: the hash is a mandatory item of Criterion 2 and must appear whole.

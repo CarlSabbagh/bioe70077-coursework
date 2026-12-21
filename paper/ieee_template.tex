@@ -4,6 +4,10 @@
 % substitutes every occurrence, comments included.
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
+% Section numbers are written into the headings themselves, because the body text
+% cross-references them as "Section 9.1" and IEEEtran's automatic Roman numerals do
+% not spell that. Automatic numbering is therefore switched off.
+\setcounter{secnumdepth}{0}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
