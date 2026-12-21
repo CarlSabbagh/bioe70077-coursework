@@ -336,3 +336,12 @@ numbers made necessary. Claude also recomputed every mean and standard deviation
 directly from the committed CSV files and corrected two of its own that were population
 rather than sample standard deviations. The causal reading of the collapse is mine and is
 not written in Results. Every number traces to a run_id in `results/run_index.csv`.
+
+### LaTeX conversion defects, 21 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: after I compiled the paper on Overleaf and reported 13 pages, Claude read the
+compiled PDF and found three faults in `scripts/fix_tables_for_ieee.py`: tables typeset at
+half width, the bottom rule emitted above the body rows, and captions left behind in the
+running text when the floats moved. Claude rewrote that script and corrected three table
+captions in the paper. I compile the document and verify the result.

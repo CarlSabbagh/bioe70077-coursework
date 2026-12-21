@@ -1602,3 +1602,35 @@ further prose comes out. The decision about what else moves is Carl's.
 - Bookkeeping check: the derived standard deviations first written into Table S10 were
   population values for two rows. Corrected to sample standard deviations, the convention
   every other number in the paper uses. No verdict and no reported comparison changed.
+
+### 21 December 2026, three defects in the LaTeX conversion, found by reading the compiled PDF
+
+The first compile that included Results 9.11 was 13 pages against a maximum of 12. Reading
+the PDF rather than only the page number showed three faults in
+`scripts/fix_tables_for_ieee.py`, all of them costing space and two of them costing marks.
+
+- WIDTH. pandoc sizes every table column as a fraction of `\columnwidth`, because it
+  assumes a one-column document. Inside a `table*` in IEEEtran's two columns the width
+  available is `\textwidth`, about twice that, so all five tables were typeset at half
+  their width and every cell wrapped over four or five lines. The script already intended
+  to make this substitution, but applied it only to the regular expression's first group,
+  which the non-greedy match had reduced to the two characters `@{`: the real column
+  specification sat in the second group and was never touched. A fix that is never
+  exercised is not a fix.
+- THE BOTTOM RULE. pandoc puts `\bottomrule` inside longtable's `\endlastfoot`, which
+  precedes the body rows. Stripping the longtable markers left that rule directly under
+  the header and left every table with no rule at its foot. Visible in the PDF.
+- THE CAPTIONS. The captions are bold paragraphs in the Markdown, so pandoc left them in
+  the running text. The floats then moved to the top of a page and the captions stayed
+  behind: page 7 of the compiled PDF carries three tables with no caption above any of
+  them. Each caption is now moved inside its own float. It is set as text rather than
+  through `\caption`, so that the hand-written numbering is kept and does not clash with
+  IEEEtran's Roman numerals, which the body text does not use.
+
+Also corrected in `paper/paper.md`: Table 1's caption read "Top-10 AUC Published values",
+a dropped phrase; Tables 4 and 5 restated the reporting convention that the head of
+Section 9 already states, and now point at it.
+
+LESSON, worth keeping beside the one from `verify.py` earlier today: the page count alone
+would have sent me to cut prose. Looking at the page showed that a third of it was
+whitespace beside half-width tables. Measure the artefact, not the summary of it.
