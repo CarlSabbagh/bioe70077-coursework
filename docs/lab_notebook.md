@@ -1547,3 +1547,22 @@ further prose comes out. The decision about what else moves is Carl's.
 - Worth saying: the verifier had been passing on 119 and 129 runs while two committed
   figures were unexplained, because the figures were untracked until this commit. A check
   that is only run after a change cannot catch what the change did not touch.
+
+### behavioural_overlap.py would have overwritten the Albuterol files - 2026-12-21
+
+- Found while auditing what remains: `scripts/behavioural_overlap.py` names its two output
+  files by CONDITION but not by TASK. Running it with `--task jnk3 --condition default`
+  would therefore have written `results/behavioural_overlap.csv`, which holds the Albuterol
+  default result, and destroyed it.
+- This is the SAME BUG as 17 December, left half fixed. That day a tuned run silently
+  overwrote the default files, the condition was added to the name, and the task was not,
+  because only one task existed at the time.
+- Fix: the name now carries the condition and the task, with the Albuterol default keeping
+  the original unsuffixed names so nothing already committed churns. The four names are
+  `behavioural_overlap[.csv|_tuned|_jnk3|_tuned_jnk3]` and the matching per-run files.
+- Worth recording as a near miss rather than a fix: the bug was caught by reading the
+  script before telling Carl to run it, not by running it. Had it run first, the Albuterol
+  numbers in Results 9.6 would have had to be regenerated.
+- CONSEQUENCE: the JNK3 behavioural layer can now be computed, and it needs NO new runs.
+  The raw outputs are already in the repository for all 58 JNK3 runs. Only rdkit is
+  needed, which the Mac venv and the cluster environment both have.

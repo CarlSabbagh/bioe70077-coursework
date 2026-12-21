@@ -38,7 +38,8 @@ budget. Overlaps are summarised over run pairs and the rest over runs, each
 with a standard deviation.
 
 It reads results/raw/ and results/run_index.csv, writes
-results/behavioural_overlap.csv and results/behavioural_per_run.csv, and runs no
+results/behavioural_overlap[_<condition>][_<task>].csv and the matching
+behavioural_per_run file, and runs no
 experiment. It changes nothing under results/raw/.
 """
 
@@ -300,18 +301,26 @@ def main():
           "same score.\nThis is an observation about these runs. It is not a "
           "significance test.")
 
-    # One file per condition, so running a second condition does not overwrite the
-    # first. The default condition keeps the original unsuffixed names.
-    out = OUT if args.condition == "default" else OUT.with_name(
-        f"behavioural_overlap_{args.condition}.csv")
+    # One file per condition AND per task, so that a second run of this script never
+    # overwrites the first. On 17 December the condition was added to the name after a
+    # tuned run silently overwrote the default files; the task was not, so on 21 December
+    # a JNK3 run would have overwritten the Albuterol files in exactly the same way. The
+    # Albuterol files keep their original names, so nothing already committed churns.
+    def named(stem):
+        parts = [stem]
+        if args.condition != "default":
+            parts.append(args.condition)
+        if args.task.lower() != "albuterol":
+            parts.append(args.task.lower())
+        return OUT.with_name("_".join(parts) + ".csv")
+
+    out = named("behavioural_overlap")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    per_run_out = OUT.with_name(
-        "behavioural_per_run.csv" if args.condition == "default"
-        else f"behavioural_per_run_{args.condition}.csv")
+    per_run_out = named("behavioural_per_run")
     with per_run_out.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(per_run[0]))
         writer.writeheader()

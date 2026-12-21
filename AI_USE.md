@@ -316,3 +316,12 @@ declared run of the whole study with no logged run_id: the same-seed repeatabili
 the cluster that Section 8.2 names as the last step of the JNK3 gate. Claude wrote the four
 configuration files, the Section 8.4 addendum that fixes the reading of the outcome before
 the runs, and the conditional paragraph in Section 9.5. I submit and execute the runs.
+
+### Criteria audit of what remains to run, 21 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: at my request, audited the study against the five marking criteria to identify
+any remaining run that would raise it, and in doing so found that
+`scripts/behavioural_overlap.py` would have overwritten the committed Albuterol results if
+it were run on JNK3, because its output names carry the condition but not the task. Claude
+wrote that fix and the lab notebook entry. I run every analysis and every experiment.
