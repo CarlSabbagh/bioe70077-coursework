@@ -138,7 +138,11 @@ Our contributions are:
    minus 6.6. At the tuned settings, where REINFORCE leads by 0.2048, all five REINFORCE
    seeds reach their top 100 on one scaffold, generate 3001 plus or minus 289 valid
    unique molecules of a 10,000 budget, and end the run generating 9.5 plus or minus 2.9
-   new molecules per hundred.
+   new molecules per hundred. The same measures on JNK3 show that this collapse is not a
+   property of the algorithm but of the algorithm on an objective: there the tuned
+   REINFORCE seeds collapse onto a different chemistry from one another, with a
+   within-arm scaffold agreement of 0.000 against 1.000 on Albuterol_similarity, which is
+   the behaviour behind the widest cell we report.
 
 In summary, we found that the published advantage of A2C over REINFORCE on
 Albuterol_similarity was not present in our runs at the published settings, that after
@@ -692,7 +696,8 @@ values: 0.042 between arms against 0.080 and 0.126 within, for the top 10 by mol
 0.328 for the top 100 by Bemis-Murcko scaffold. The standard deviations of the top-10 row
 and of the within-REINFORCE column are of the same order as the means they accompany, so
 the ordering is consistent across the three measures rather than established by any one
-of them.
+of them. The same comparison on JNK3 is Section 9.11, where the ordering holds for
+overlap and internal diversity and reverses for the scaffold count.
 
 In the top 100, REINFORCE produced 2.8 plus or minus 2.0 distinct scaffolds against A2C's
 17.4 plus or minus 6.6, and internal diversity, the mean pairwise Tanimoto distance on
@@ -712,8 +717,8 @@ five seeds reached their top 100 on the same single scaffold. The per-run count 
 unique molecules is 3001 plus or minus 289, ranging from 2,645 to 3,349, against 9,402 to
 9,522 for the same algorithm at default settings. The unique-generation rate falls from
 0.758 in the first quarter of the budget to 0.095 in the last. Per-run values are in
-`results/behavioural_per_run[_tuned].csv` and every run pair in
-`results/behavioural_overlap[_tuned].csv`.
+`results/behavioural_per_run[_tuned][_jnk3].csv` and every run pair in
+`results/behavioural_overlap[_tuned][_jnk3].csv`.
 
 For comparison with the published behavioural evidence, ACEGEN's Table 2 reports the
 proportion of unique molecules generated, summed over the 23 MolOpt tasks, as 22.28 plus
@@ -868,6 +873,39 @@ the score of each under each arm are Table S9 of `docs/supplementary_tables.md`,
 same values are drawn as Figure S2 there. As in Section 9.3 these are means over two
 tuning seeds and are selection values, not results.
 
+
+### 9.11 Behavioural comparison on JNK3
+
+The same five measures were computed for the twenty JNK3 runs of the default and tuned
+conditions, from the molecules already saved under `results/raw/` and with no additional
+runs. The full tables are Tables S10 and S11 of `docs/supplementary_tables.md`.
+
+At shipped settings the separation between the arms is sharper than on
+Albuterol_similarity. The between-arm Jaccard index is 0.000 for the top 10 by molecule,
+0.000 for the top 100 by molecule and 0.001 for the top 100 by scaffold, against
+within-arm values of 0.005 and 0.016, 0.015 and 0.023, and 0.048 and 0.040. The two arms
+score within 0.0785 of each other (Section 9.8) and their highest-scoring sets do not
+intersect.
+
+One measure runs the other way on this objective. In the top 100, REINFORCE produced 83.0
+plus or minus 5.2 distinct scaffolds against A2C's 75.4 plus or minus 8.4, where on
+Albuterol_similarity the same comparison gave 2.8 against 17.4. Internal diversity keeps
+its direction, 0.375 plus or minus 0.045 for REINFORCE against 0.683 plus or minus 0.015
+for A2C. REINFORCE's top 100 therefore spans more distinct scaffolds than A2C's while
+being less varied by fingerprint distance, and the two measures disagree.
+
+In the tuned condition the collapse reported for Albuterol_similarity in Section 9.6
+appears again, with the opposite consequence for agreement between seeds. Every
+within-REINFORCE Jaccard index is 0.000 plus or minus 0.000 on all three measures, where
+the Albuterol tuned condition gave 1.000 plus or minus 0.000 by scaffold. The per-run
+count of distinct scaffolds is 39.2 plus or minus 27.8, ranging from 1 to 78, and the
+count of valid unique molecules ranges from 759 to 7,017 against a 10,000-molecule budget.
+The unique-generation rate in the first quarter is already 0.616 plus or minus 0.193.
+
+Across the five tuned REINFORCE runs, no behavioural measure orders with score: the
+correlation with Top-10 AUC is -0.09 for the count of valid unique molecules, +0.50 for
+the scaffold count and +0.39 for internal diversity, over five runs. No claim is made that
+the degree of collapse determines the score.
 
 ## 10. Discussion
 
@@ -1030,11 +1068,16 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
 5. Top-10 AUC at a fixed budget measures how quickly a high-scoring set is reached. The
    pilot run was still improving at the cutoff, so this study compares speed under a
    budget rather than converged performance.
-6. The behavioural comparison in Section 9.6 is an observation, not a test. No
+6. The behavioural comparison in Sections 9.6 and 9.11 is an observation, not a test. No
    significance test is applied to the overlap values, several of their standard
-   deviations are of the same order as their means, and the measures are not
-   independent of one another. The consistent ordering across three measures is what
-   the claim rests on, not any single value.
+   deviations are of the same order as their means, and the measures are not independent
+   of one another. The measures also do not agree across the two objectives. Overlap and
+   internal diversity order the same way on both: the arms agree with each other less
+   than seeds of either arm agree among themselves, and A2C is the more varied arm. The
+   scaffold count does not: REINFORCE produces fewer distinct scaffolds than A2C on
+   Albuterol_similarity and slightly more on JNK3. The claim therefore rests on the two
+   measures that agree on both objectives, and the scaffold count is reported as a
+   task-dependent observation rather than a property of either algorithm.
 7. The two tasks belong to different families, one similarity-based and one
    target-based, so the size of any difference is confounded with the type of task. This
    was a deliberate choice of a contrasting pair and is not corrected by the design.

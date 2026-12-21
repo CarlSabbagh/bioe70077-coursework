@@ -325,3 +325,14 @@ any remaining run that would raise it, and in doing so found that
 `scripts/behavioural_overlap.py` would have overwritten the committed Albuterol results if
 it were run on JNK3, because its output names carry the condition but not the task. Claude
 wrote that fix and the lab notebook entry. I run every analysis and every experiment.
+
+### Results 9.11 and the JNK3 behavioural tables, 21 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: after I ran `scripts/behavioural_overlap.py` on both JNK3 conditions and pushed
+the four result files, Claude wrote Results 9.11, Tables S10 and S11, the extension to
+contribution 6, and the corrections to Limitations item 6 and Results 9.6 that the JNK3
+numbers made necessary. Claude also recomputed every mean and standard deviation it quoted
+directly from the committed CSV files and corrected two of its own that were population
+rather than sample standard deviations. The causal reading of the collapse is mine and is
+not written in Results. Every number traces to a run_id in `results/run_index.csv`.

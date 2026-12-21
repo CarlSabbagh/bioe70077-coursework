@@ -1566,3 +1566,39 @@ further prose comes out. The decision about what else moves is Carl's.
 - CONSEQUENCE: the JNK3 behavioural layer can now be computed, and it needs NO new runs.
   The raw outputs are already in the repository for all 58 JNK3 runs. Only rdkit is
   needed, which the Mac venv and the cluster environment both have.
+
+### 21 December 2026, JNK3 behavioural layer executed and written up
+
+- Run on the Mac with `scripts/behavioural_overlap.py --task jnk3` for both conditions,
+  after the task-suffix fix above. No new experimental runs. Outputs committed:
+  `results/behavioural_overlap_jnk3.csv`, `behavioural_per_run_jnk3.csv`,
+  `behavioural_overlap_tuned_jnk3.csv`, `behavioural_per_run_tuned_jnk3.csv`.
+- WHY it was done: Introduction contribution 6 claims the behavioural comparison as a
+  headline finding, and Results 9.6 delivered it for Albuterol only, in a study whose whole
+  design is a contrasting pair of tasks. A marker comparing the two halves would ask.
+- RESULT 1, the headline claim holds and more strongly. Between-arm Jaccard overlap on
+  JNK3 is 0.000 by molecules at both top 10 and top 100 and 0.001 by scaffolds, each below
+  both within-arm values. The two arms score within 0.08 of each other and their best
+  molecules do not intersect.
+- RESULT 2, one measure reverses. Distinct scaffolds in the top 100, default condition:
+  Albuterol REINFORCE 2.8 vs A2C 17.4, JNK3 REINFORCE 83.0 vs A2C 75.4. Scaffold
+  concentration is therefore a property of REINFORCE on that task, not of REINFORCE.
+  Internal diversity keeps its direction on both tasks.
+- RESULT 3, the tuned condition explains the widest cell in the study. On Albuterol all
+  five tuned REINFORCE seeds collapsed onto the same scaffold (within-arm scaffold overlap
+  1.000, sd 0.000). On JNK3 within-arm overlap is 0.000 on all three measures: each seed
+  collapses onto a different chemistry, and the per-run spread (759 to 7,017 valid unique
+  molecules, 1 to 78 scaffolds) mirrors the score spread behind sd 0.1539.
+- WHAT WAS CHECKED AND NOT CLAIMED: against the five seeds' scores the correlations are
+  -0.09 for valid unique molecules, +0.50 for scaffold count and +0.39 for internal
+  diversity, at n = 5. Nothing there supports "more collapse, worse score", and Results
+  9.11 says so explicitly.
+- TWO SENTENCES ALREADY IN THE PAPER WERE WRONG and are corrected in the same commit.
+  Limitations item 6 rested the behavioural claim on the ordering being consistent across
+  three measures, which does not hold across both tasks once scaffold count reverses; it
+  now names the two measures that agree and the one that does not. Results 9.6's
+  generalising sentence is qualified, because in tuned JNK3 within-REINFORCE agreement is
+  exactly 0.000, the same as between-arm, so "less than" becomes "equal to" there.
+- Bookkeeping check: the derived standard deviations first written into Table S10 were
+  population values for two rows. Corrected to sample standard deviations, the convention
+  every other number in the paper uses. No verdict and no reported comparison changed.
