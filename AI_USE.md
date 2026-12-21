@@ -306,3 +306,13 @@ for the same quantity in a single run, because its Differences and equivalence b
 from different generators. Claude wrote the fix (each difference computed once and reused)
 and the two lab notebook entries. Every run was submitted and executed by me on Imperial's
 CX3 cluster; every reported number comes from my own logged runs.
+
+### Audit of the run index against the declared conditions, 21 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: at my request, audited every condition declared in `docs/experimental_design.md`
+against `results/run_index.csv` and against the configuration files, and found one
+declared run of the whole study with no logged run_id: the same-seed repeatability pair on
+the cluster that Section 8.2 names as the last step of the JNK3 gate. Claude wrote the four
+configuration files, the Section 8.4 addendum that fixes the reading of the outcome before
+the runs, and the conditional paragraph in Section 9.5. I submit and execute the runs.

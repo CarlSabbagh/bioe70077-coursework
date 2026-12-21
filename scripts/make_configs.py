@@ -409,8 +409,59 @@ def main():
                 )
                 written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
 
+    # 7. The repeatability check ON THE CLUSTER. Section 8.2 of the experimental design
+    #    names this as the fourth and last step of the JNK3 gate: Section 9.5's
+    #    repeatability claim was established on the Mac and does not transfer to another
+    #    machine. It was the one declared run of the whole study with no logged run_id,
+    #    found by auditing the index against the design on 21 December 2026.
+    #
+    #    Section 8.2 asks for "a same-seed pair". Both arms are run here rather than one,
+    #    because the hypothesis test on JNK3 rests on both arms and a REINFORCE-only pair
+    #    would leave the A2C half of that test unevidenced on this machine. Four runs, all
+    #    outside every score table, so no matched budget changes.
+    for algorithm in ("reinforce", "a2c"):
+        for repeat in (1, 2):
+            run_id = f"{algorithm}_jnk3_repeat{repeat}_s{REPEAT_SEED}"
+            text = config_text(
+                comment=[
+                    "Repeatability CHECK on the cluster, not a result and never in any",
+                    "score table.",
+                    "",
+                    f"One of a pair of {algorithm} runs at the same seed ({REPEAT_SEED}) on",
+                    "JNK3, run under two run_ids. Section 9.5 of the paper establishes",
+                    "repeatability from the recorded seed on the Apple M4 only. Every JNK3",
+                    "run was executed on Imperial's CX3 cluster, a different machine with a",
+                    "different processor, so that claim does not cover the JNK3 half of the",
+                    "study. This pair supplies the evidence that it does.",
+                    "",
+                    "The two runs of a pair are compared molecule by molecule with",
+                    "scripts/check_repeatability.py. A score difference between them is NOT",
+                    "the measurement: identical molecule sequences are.",
+                    "",
+                    "READING FIXED BEFORE THE RUNS. If the two sequences agree at every",
+                    "position, the Section 9.5 claim extends to the cluster and the paper",
+                    "says so. If they do not, the claim stays restricted to the Mac, the",
+                    "JNK3 runs are reported as not demonstrated to be repeatable from their",
+                    "seed, and the disagreement is reported with the position at which it",
+                    "first appears. Neither outcome changes a score, because no score in any",
+                    "table comes from this condition.",
+                    "",
+                    "The two runs are submitted as a serial chain, so that neither starts a",
+                    "MolScore server while the other is starting one. See Section 7.7 of the",
+                    "paper for why that matters and docs/hpc.md for the rule.",
+                ],
+                run_id=run_id, condition="repeat_check", algorithm=algorithm,
+                task="jnk3",
+                acegen=acegen_block(algorithm, "jnk3", REPEAT_SEED),
+                budget={"total_smiles": BUDGET, "tuning_trials": None,
+                        "tuned_hyperparameters": None, "per_trial_budget": None,
+                        "sampler": "", "sampler_seed": None},
+                extra={"prefetch": "off"} if algorithm == "a2c" else None,
+            )
+            written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
+
     # 6 repeatability configs plus one for each spent run_id, which keeps its file
-    total = (64 + len(SPENT_TUNING) + 20 + 2 * len(REPORTED_SEEDS) + 2 + 6
+    total = (64 + len(SPENT_TUNING) + 20 + 2 * len(REPORTED_SEEDS) + 2 + 6 + 4
              + len(SPENT))
     print(f"{written} config files written, {total - written} already present and left alone")
     return 0

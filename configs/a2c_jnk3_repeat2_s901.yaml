@@ -1,0 +1,72 @@
+# Repeatability CHECK on the cluster, not a result and never in any
+# score table.
+#
+# One of a pair of a2c runs at the same seed (901) on
+# JNK3, run under two run_ids. Section 9.5 of the paper establishes
+# repeatability from the recorded seed on the Apple M4 only. Every JNK3
+# run was executed on Imperial's CX3 cluster, a different machine with a
+# different processor, so that claim does not cover the JNK3 half of the
+# study. This pair supplies the evidence that it does.
+#
+# The two runs of a pair are compared molecule by molecule with
+# scripts/check_repeatability.py. A score difference between them is NOT
+# the measurement: identical molecule sequences are.
+#
+# READING FIXED BEFORE THE RUNS. If the two sequences agree at every
+# position, the Section 9.5 claim extends to the cluster and the paper
+# says so. If they do not, the claim stays restricted to the Mac, the
+# JNK3 runs are reported as not demonstrated to be repeatable from their
+# seed, and the disagreement is reported with the position at which it
+# first appears. Neither outcome changes a score, because no score in any
+# table comes from this condition.
+#
+# The two runs are submitted as a serial chain, so that neither starts a
+# MolScore server while the other is starting one. See Section 7.7 of the
+# paper for why that matters and docs/hpc.md for the rule.
+
+run_id: a2c_jnk3_repeat2_s901
+condition: repeat_check
+algorithm: a2c
+task: MolOpt:JNK3
+prefetch: 'off'
+
+# --- ACEGEN passthrough ---
+acegen:
+  seed: 901
+  total_smiles: 10000
+  molscore_mode: single
+  molscore_task: MolOpt:JNK3
+  model: gru
+  num_envs: 16
+  lr: 0.0001
+  eps: 1.0e-06
+  weight_decay: 0.0
+  shared_nets: false
+  gamma: 0.999
+  lmbda: 0.99
+  critic_coef: 0.5
+  entropy_coef: 0.05
+  kl_coef: 0.001
+  mini_batch_size: 16
+  max_grad_norm: 0.5
+
+# --- matched budget declaration ---
+budget:
+  total_smiles: 10000
+  tuning_trials: null
+  tuned_hyperparameters: null
+  per_trial_budget: null
+  sampler: ''
+  sampler_seed: null
+
+# --- provenance ---
+provenance:
+  acegen_commit: 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
+  repo_commit: ''
+  hardware: ''
+  torch: 2.11.0
+  torchrl: 0.11.1
+  tensordict: 0.11.0
+  rdkit: 2026.9.1
+  python: 3.11.15
+  acegen_version: '1.1'

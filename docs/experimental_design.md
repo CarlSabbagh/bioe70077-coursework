@@ -747,3 +747,40 @@ confirm that its seeded bootstrap is machine-stable before the documents were al
 rather than the script's claim qualified. The full list of changes is in
 docs/lab_notebook.md under this date. Nothing in section 2 itself, which is the
 hypothesis, was touched.
+
+### 8.4 Addendum, 21 December 2026: the cluster repeatability pair is defined
+
+An audit of `results/run_index.csv` against the conditions declared in Sections 5 and 8.2
+found that every declared run of the study has a logged run_id with one exception. Section
+8.2 names, as the fourth and last step of the JNK3 gate, "a same-seed pair on the cluster,
+because Section 9.5's repeatability claim was established on the Mac and does not transfer
+to another machine." No such pair was ever run. The three pairs that exist are all on the
+Apple M4, so determinism is evidenced for the Albuterol_similarity half of the study and
+for no run of the JNK3 half, which includes the equivalence test the hypothesis rests on.
+
+DECIDED AND FIXED BEFORE THE RUNS, so neither outcome can be chosen after seeing it.
+
+1. Four runs, not two: `reinforce_jnk3_repeat1_s901`, `reinforce_jnk3_repeat2_s901`,
+   `a2c_jnk3_repeat1_s901` and `a2c_jnk3_repeat2_s901`. Section 8.2 asks for one pair.
+   Both arms are run because the JNK3 equivalence test rests on both, and a REINFORCE-only
+   pair would leave the A2C half of that test unevidenced on this machine.
+2. Seed 901, the same seed the Mac pairs used, which lies outside the reported seeds (101
+   to 105), the tuning seeds (201 and 202) and the pilot seed (900).
+3. Settings are the shipped settings of each arm with the seed applied and, for A2C,
+   prefetching off, which is how every reported run of both tasks was made. The budget is
+   the same 10,000 scored molecules. Nothing about the computation differs from a default
+   run except the seed, so this adds no declared difference and alters no matched budget.
+4. The measurement is agreement between the two molecule sequences of a pair, compared
+   position by position in generation order with `scripts/check_repeatability.py`. Scores
+   are not compared, for the reason given in Section 12.4.
+5. THE READING. Agreement at every position extends Section 9.5's claim to the cluster and
+   the paper says so. Any disagreement leaves the claim restricted to the Apple M4, the
+   JNK3 runs are then reported as not demonstrated to be repeatable from their recorded
+   seeds, and the position of the first disagreement is reported. Neither outcome changes
+   a score: no score in any table comes from this condition, and the four runs never enter
+   one.
+6. The four are submitted as a serial chain, so that no two of them start a MolScore
+   server in the same moment. Section 7.7 of the paper gives the reason.
+
+These four runs are additional to the 129 logged before this addendum and are declared
+here, dated, rather than absorbed into an earlier count.

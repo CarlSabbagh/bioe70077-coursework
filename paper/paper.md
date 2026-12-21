@@ -664,6 +664,19 @@ diagnostic condition in Section 9.4 were produced with prefetching restored and 
 therefore not repeatable from their seed, by construction; this is stated in the
 condition's configuration files and in Section 12.4 of the experimental design.
 
+The three pairs above were executed on the Apple M4. Every JNK3 run was executed on the
+cluster described in Section 7.6, a different processor, and determinism does not transfer
+between machines. Section 8.2 of the experimental design therefore requires a same-seed
+pair on the cluster as well.
+
+<!-- CONDITIONAL, 21 December 2026. The cluster pair is defined in
+configs/{reinforce,a2c}_jnk3_repeat{1,2}_s901.yaml with its reading fixed before the
+runs. Replace this paragraph with the measured outcome when the four runs are logged. If
+they are not run before submission, this paragraph must say plainly that the JNK3 half is
+not demonstrated to be repeatable from its recorded seeds, and a Limitations item must say
+the same. Do not let the paragraph above stand alone, because it evidences one machine and
+says nothing about the other. -->
+
 ### 9.6 Behavioural comparison at matched score
 
 At default settings the two arms are not separable by score (Section 9.1). What each arm
