@@ -1528,3 +1528,22 @@ further prose comes out. The decision about what else moves is Carl's.
   any of those sections is written. Prose has to come out. The candidates remain Related
   work (1,130 words over six themes) and Limitations (621 over eleven items), both to be
   tightened and never cut to fewer items.
+
+### verify.py rejected the two JNK3 figures - 2026-12-21
+
+- What: committing `figures/fig1_headline_jnk3.pdf` and `fig2_sensitivity_jnk3.pdf` made
+  `scripts/verify.py` fail with "no script in scripts/ appears to generate it", for two
+  figures that `scripts/make_figures.py --task jnk3` had just written.
+- Cause: the check tested whether the figure's file name appears literally in any script.
+  The per-task names are built from an f-string, `f"fig1_headline{tag}.pdf"`, so the
+  string "fig1_headline_jnk3" appears nowhere.
+- Fix: a figure now passes if its stem appears literally, or if its stem with the trailing
+  task segment restored as the placeholder appears, and the task segment must be one of the
+  names in `TASK_LABEL`. A first attempt read the task names out of the `--task` choices
+  list, which is `choices=list(PUBLISHED_BY_TASK)` and spells no name, so the guard was
+  vacuous and a figure called `fig1_headline_bogus.pdf` passed. Caught by testing the
+  check against that exact file rather than trusting it. The check now fails on that file
+  and passes on both real ones.
+- Worth saying: the verifier had been passing on 119 and 129 runs while two committed
+  figures were unexplained, because the figures were untracked until this commit. A check
+  that is only run after a change cannot catch what the change did not touch.

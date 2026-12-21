@@ -11,6 +11,7 @@ Exit code 0 = all checks pass. 1 = at least one failure.
 
 import csv
 import subprocess
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -368,8 +369,27 @@ def check_figures():
     script_text = " ".join(
         p.read_text(errors="ignore") for p in SCRIPTS.glob("*.py") if p.name != "verify.py"
     )
+    # scripts/make_figures.py builds a per-task file name from an f-string, as
+    # f"fig1_headline{tag}.pdf", so the literal "fig1_headline_jnk3" never appears in
+    # any script and a plain substring test rejects a figure the script did generate.
+    # A figure therefore passes if its stem appears literally, or if its stem with the
+    # trailing "_<task>" segment put back as the f-string placeholder appears. The tag
+    # must name a task the script actually accepts, so a stray suffix still fails.
+    # The task names come from TASK_LABEL in scripts/make_figures.py, which is the
+    # single place they are spelled. If that mapping is ever renamed this check fails
+    # loudly rather than passing a figure no script builds, which is the right way round.
+    label = re.search(r"^TASK_LABEL\s*=\s*\{([^}]*)\}", script_text, re.M)
+    known = set(re.findall(r'"([a-z0-9_]+)"\s*:', label.group(1))) if label else set()
+    if not known:
+        fail("scripts/verify.py cannot find TASK_LABEL in scripts/make_figures.py, so "
+             "per-task figure names cannot be checked")
     for p in figs:
-        if p.stem not in script_text:
+        stem = p.stem
+        candidates = [stem]
+        head, _, tail = stem.rpartition("_")
+        if head and (not known or tail in known):
+            candidates.append(head + "{tag}")
+        if not any(c in script_text for c in candidates):
             fail(f"{p.name}: no script in scripts/ appears to generate it")
 
 
