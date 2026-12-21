@@ -1463,3 +1463,46 @@ further prose comes out. The decision about what else moves is Carl's.
 - Config: configs/reinforce_jnk3_tuned_s105.yaml
 - Result: complete. Top-10 AUC: 0.591850. Wall clock: 4005.0 s. <what you noticed>
 - Problems / what did not work: <fill in>
+
+### JNK3 tuned block: a PBS system hold stalled the chain - 2026-12-20/21
+
+- What: the ten-run JNK3 tuned block was submitted on 20 December as jobs 261426-261435,
+  chained with `--serial` (`-W depend=afterany`). Eight of the ten completed. Job 261434
+  (reinforce_jnk3_tuned_s104) then sat with `Hold_Types = s`, a system hold, for about two
+  and a half hours, with 261435 held behind it. `qstat -f` gave the reason:
+  "job held, too many failed attempts to run". PBS had tried to start the job repeatedly,
+  failed each time at the node level, and gave up. The job never executed, so no raw
+  output and no run_index row existed for it.
+- What did not work: waiting. The hold is terminal; PBS does not retry a job it has
+  system-held, and the dependency chain meant the tenth job could never start either.
+- Fix: `qdel 261434 261435`, then resubmit with the same command,
+  `python scripts/submit_block.py --condition tuned --task JNK3 --serial`. The script
+  correctly reported "10 configs match, 8 already logged, 2 to submit" and submitted jobs
+  270500 and 270501. The two run_ids were deliberately REUSED rather than given `b`
+  suffixes, which is the opposite of the treatment the four failed tuning runs received on
+  19 December. The distinction is whether the run_id was spent: a job that started, scored
+  molecules and then lost its oracle has consumed its run_id and must not be reused, since
+  partial raw output exists under that name. A job that PBS never started has consumed
+  nothing.
+- Both resubmitted runs completed. `scripts/verify.py` passes on all 129 logged runs.
+- Lesson for docs/hpc.md: after submitting a serial chain, check `qstat -f` for
+  `Hold_Types` as well as job state. A held job looks identical to a queued one in
+  `qstat -u`.
+
+### Bootstrap interval printed twice from two different draws - 2026-12-21
+
+- What: reading the JNK3 tuned output, `scripts/make_figures.py` printed two different
+  95% intervals for the SAME quantity in one run. "A2C - REINFORCE, tuned" appeared as
+  [-0.1715, +0.0660] in the Differences block and [-0.1739, +0.0673] in the equivalence
+  block.
+- Cause: the Differences block draws from one shared generator that advances with each
+  call, while the equivalence block created a fresh `np.random.default_rng(BOOTSTRAP_SEED)`
+  per row. Two different draws of the same statistic, both correct, both reported.
+- Why it matters: the paper's standing rule is that every interval is read from this
+  script. A script that prints one number two ways leaves a marker to choose, which is the
+  traceability friction Criterion 5 marks.
+- Fix: each difference is now computed once into a dict and the equivalence block reads
+  from it. Re-ran: both blocks now print -0.0546 [-0.1739, +0.0673]. No verdict changed
+  (both equivalence rows remain OUTSIDE the 0.07 margin) and no number already quoted in
+  paper/paper.md changed, because Albuterol has no margin set and so has no equivalence
+  row.

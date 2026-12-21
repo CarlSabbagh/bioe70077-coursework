@@ -295,3 +295,14 @@ tables and figures, and trimmed repeated reporting-convention text from the capt
 number was changed, added or removed; every value moved keeps the run_ids it had. The
 page count itself is measured by Carl compiling the generated LaTeX on Overleaf, not by
 this tool.
+
+### JNK3 tuned block and a bootstrap reproducibility fix, 20-21 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: selected the winning tuning configuration per arm with
+`scripts/select_tuned_config.py`, diagnosed a PBS system hold that stalled the serial
+chain, and found that `scripts/make_figures.py` printed two different bootstrap intervals
+for the same quantity in a single run, because its Differences and equivalence blocks drew
+from different generators. Claude wrote the fix (each difference computed once and reused)
+and the two lab notebook entries. Every run was submitted and executed by me on Imperial's
+CX3 cluster; every reported number comes from my own logged runs.
