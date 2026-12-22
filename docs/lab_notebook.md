@@ -1602,3 +1602,31 @@ further prose comes out. The decision about what else moves is Carl's.
 - Bookkeeping check: the derived standard deviations first written into Table S10 were
   population values for two rows. Corrected to sample standard deviations, the convention
   every other number in the paper uses. No verdict and no reported comparison changed.
+
+### a2c_jnk3_repeat1_s901 - 2026-12-21
+- What: one a2c run on MolOpt:JNK3, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_jnk3_repeat1_s901.yaml
+- Result: complete. Top-10 AUC: 0.663970. Wall clock: 10863.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_jnk3_repeat2_s901 - 2026-12-21
+- What: one a2c run on MolOpt:JNK3, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_jnk3_repeat2_s901.yaml
+- Result: complete. Top-10 AUC: 0.663970. Wall clock: 4698.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_repeat1_s901 - 2026-12-21
+- What: one reinforce run on MolOpt:JNK3, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_repeat1_s901.yaml
+- Result: complete. Top-10 AUC: 0.759135. Wall clock: 1623.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_repeat2_s901 - 2026-12-21
+- What: one reinforce run on MolOpt:JNK3, condition repeat_check, seed 901, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_repeat2_s901.yaml
+- Result: complete. Top-10 AUC: 0.759135. Wall clock: 2022.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
