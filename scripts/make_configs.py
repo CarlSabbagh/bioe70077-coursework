@@ -300,6 +300,45 @@ def main():
         )
         written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
 
+    # 3b. The same ablation at the TUNED settings. Declared in section 12.6, added
+    # 22 December 2026. The default-settings ablation above measures the replay
+    # confound at the shipped learning rate of 1e-4. The headline comparison of the
+    # study is in the TUNED condition, where the selected learning rate is 7.53e-4 and
+    # the behavioural evidence of section 9.6 attributes the lead to scaffold collapse,
+    # which is the replay mechanism itself. Measuring the confound only at the settings
+    # where it is weak leaves the headline untested.
+    #
+    # Each config is DERIVED from the tuned config it ablates, read from disk, so that
+    # it cannot drift from it: exactly one key differs.
+    for seed in REPORTED_SEEDS:
+        source = CONFIGS / f"reinforce_albuterol_tuned_s{seed}.yaml"
+        if not source.is_file():
+            print(f"  skipped tuned ablation s{seed}: {source.name} does not exist yet")
+            continue
+        tuned = yaml.safe_load(source.read_text())
+        if tuned["acegen"].get("experience_replay") is not True:
+            sys.exit(f"{source.name} does not have replay on; the ablation would be empty")
+        run_id = f"reinforce_albuterol_ablation_noreplay_tuned_s{seed}"
+        acegen = dict(tuned["acegen"])
+        acegen["experience_replay"] = False
+        text = config_text(
+            comment=[
+                "Declared ablation, NOT a main condition and never in the headline table.",
+                "",
+                "Everything equals the TUNED REINFORCE condition except experience_replay,",
+                f"derived from {source.name} so exactly one key differs. The budget is the",
+                "same 10,000 scored molecules and the same selected configuration t07, so no",
+                "matched budget is altered and no hyperparameter is re-selected.",
+                "",
+                "The question, and the reading of either outcome, are fixed in advance in",
+                "section 12.6 of docs/experimental_design.md, committed before these runs.",
+            ],
+            run_id=run_id, condition="ablation_noreplay_tuned", algorithm="reinforce",
+            task="albuterol", trial_id=tuned.get("trial_id"),
+            acegen=acegen, budget=dict(tuned["budget"]),
+        )
+        written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
+
     # 4. The two JNK3 timing pilots, which fill the last MISSING values in section 8.
     for algorithm in ("reinforce", "a2c"):
         run_id = f"{algorithm}_jnk3_pilot_s900"

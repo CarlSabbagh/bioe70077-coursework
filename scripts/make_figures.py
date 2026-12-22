@@ -196,7 +196,8 @@ def report(runs):
     """Every value the figures use, printed before anything is drawn."""
     rng = np.random.default_rng(BOOTSTRAP_SEED)
     cells, order = {}, []
-    for condition in ("default", "tuned", "ablation_noreplay", "diag_prefetch"):
+    for condition in ("default", "tuned", "ablation_noreplay", "diag_prefetch",
+                      "ablation_noreplay_tuned"):
         for arm in ("reinforce", "a2c"):
             values, ids = pick(runs, condition, arm)
             if len(values) == 0:
@@ -254,6 +255,13 @@ def report(runs):
         # from this script and from nothing else.
         "A2C prefetch on - REINFORCE default": (("diag_prefetch", "a2c"),
                                                 ("default", "reinforce")),
+        # Appended LAST, after the line above, for the same reason it was: the two
+        # comparisons section 12.6 of the design fixes as the reading of the tuned
+        # ablation. Adding them anywhere earlier would shift every interval below.
+        "replay on - off, REINFORCE tuned": (("tuned", "reinforce"),
+                                             ("ablation_noreplay_tuned", "reinforce")),
+        "REINFORCE tuned replay off - A2C tuned": (("ablation_noreplay_tuned", "reinforce"),
+                                                   ("tuned", "a2c")),
     }.items():
         if left not in cells or right not in cells:
             continue

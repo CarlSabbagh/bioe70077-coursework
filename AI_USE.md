@@ -395,3 +395,17 @@ cluster pairs, and updated Table S8 and the JNK3 compute paragraph for the four 
 runs. Claude also wrote the dated lab notebook entry for the block and filled the factual
 lines of the four per-run stubs. Every number comes from `results/run_index.csv` and from
 the script's own output; I ran the runs and I check the values.
+
+### The tuned replay ablation, declared 22 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: at my request Claude re-read the marking bands and tabulated all 133 logged runs
+against the declared conditions, and identified that the replay confound of Section 12.1
+had been ablated only at ACEGEN's shipped settings and never in the tuned condition the
+paper's headline comparison is drawn from. Claude extended `scripts/make_configs.py` to
+derive the five ablation configurations from the tuned configurations they ablate, so that
+exactly one key differs, wrote Section 12.6 of the experimental design fixing the reading
+of all three outcomes before the runs, and added the two comparisons that reading names to
+`scripts/make_figures.py`, appended last so that no existing interval shifted, which was
+verified by diffing the script's output for both tasks. I run the five runs. No number
+reaches the paper that is not in the run index.

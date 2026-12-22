@@ -1805,3 +1805,43 @@ all 133 logged runs.
 
 With this, every condition declared anywhere in the experimental design has been executed
 and reported. The remaining work on the paper is writing.
+
+### 22 December 2026, the replay confound had never been ablated where it matters
+
+Carl asked whether any further run would raise the paper, after I had told him an hour
+earlier that the compute was finished. It was finished against the declared design and not
+against what a reviewer asks first, and re-reading the marking bands against all 133 runs
+found the gap.
+
+The study's headline is that under matched tuning REINFORCE leads A2C on Albuterol by
+0.2048 (95% CI 0.1526 to 0.2559). Section 9.6 attributes that lead to scaffold collapse,
+with every tuned REINFORCE seed reaching it on a single Bemis-Murcko scaffold and 3,001
++- 289 valid unique molecules of a 10,000 budget. Scaffold collapse of that kind is what
+the replay mechanism of Section 12.1 does when the step size is large, and the selected
+configuration t07 carries a learning rate of 7.53e-4 against a shipped 1e-4.
+
+The existing ablation turns replay off at the SHIPPED settings and measures it as +0.0752
+(95% CI +0.0427 to +0.1052). So the paper named a mechanism for its headline result,
+supported it with behavioural evidence, and measured that mechanism only in the condition
+where it is weakest. Criterion 4's top band asks that alternative explanations be tested.
+That was the test, and it was missing.
+
+Declared as Section 12.6 before any run of it exists, with all three readings fixed in
+advance in the same way Section 8.4 fixed the repeatability reading, so neither outcome can
+be chosen afterwards. Five runs, condition `ablation_noreplay_tuned`, REINFORCE on
+Albuterol at the five reported seeds. Each configuration is derived by
+`scripts/make_configs.py` from the tuned configuration it ablates, read from disk, so that
+exactly one key differs and the two cannot drift apart. No budget changes, no
+hyperparameter is re-selected, Section 2 is untouched.
+
+The two comparisons that reading names were added to `scripts/make_figures.py` and
+appended LAST, for the reason recorded on 21 December: the bootstrap draws from one
+advancing generator, so a row inserted higher would shift every interval below it. Verified
+by diffing the script's full output for both tasks before and after: not one existing value
+moved.
+
+Worth writing down because it is the opposite of the 21 December lesson and the same one.
+There, reading the compiled PDF rather than its page number showed that a page of apparent
+overlength was a formatting bug. Here, reading the marking bands rather than the run index
+showed that a complete experiment was an incomplete argument. The index reconciled to the
+design in both cases. The design was what was short.

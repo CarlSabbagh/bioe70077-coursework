@@ -69,7 +69,7 @@ def matching_configs(condition, algorithm, task):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--condition", help="default, tuning, tuned, ablation_noreplay, pilot")
+    parser.add_argument("--condition", help="default, tuning, tuned, ablation_noreplay, ablation_noreplay_tuned, pilot")
     parser.add_argument("--algorithm", choices=["reinforce", "a2c"])
     parser.add_argument("--task", help="part of the task name, e.g. albuterol or JNK3")
     parser.add_argument("--list", action="store_true", help="show the runs and stop")

@@ -784,3 +784,75 @@ DECIDED AND FIXED BEFORE THE RUNS, so neither outcome can be chosen after seeing
 
 These four runs are additional to the 129 logged before this addendum and are declared
 here, dated, rather than absorbed into an earlier count.
+
+### 12.6 Addendum, 22 December 2026: the replay ablation is extended to the tuned condition
+
+DECLARED AND ITS READING FIXED BEFORE THE RUNS, so neither outcome can be chosen after
+seeing it. Written and committed before any run of this condition exists.
+
+WHY. Section 12.1 declares the experience-replay confound and Section 12.2 declares an
+ablation that measures it. That ablation was specified at ACEGEN's shipped settings,
+where the learning rate is 1e-4, and it measures the confound there as +0.0752 (95% CI
++0.0427 to +0.1052). The headline comparison of this study is not in that condition. It is
+in the tuned condition, where the selected configuration t07 carries a learning rate of
+7.53e-4 and REINFORCE leads A2C by 0.2048 (95% CI 0.1526 to 0.2559). Section 9.6 of the
+paper reports that every tuned REINFORCE seed reaches that lead with exactly one distinct
+Bemis-Murcko scaffold in its top 100 and 3,001 +- 289 valid unique molecules of a 10,000
+budget, against 9,402 to 9,522 for the same algorithm at the shipped settings. Scaffold
+collapse of that kind is what the replay mechanism of Section 12.1 does when its updates
+are large: each update is partly a weighted maximum-likelihood step back towards the
+highest-scoring molecules found so far, and a larger step size makes that pull stronger.
+
+So the study currently names a mechanism for its headline result, supports it with
+behavioural evidence, and measures the mechanism only at the settings where it is weakest.
+Criterion 4's top band asks that alternative explanations be TESTED. This is the test, and
+it was missing.
+
+THE CONDITION. Five runs, `reinforce_albuterol_ablation_noreplay_tuned_s101` to `_s105`,
+condition `ablation_noreplay_tuned`. Each configuration is derived by
+`scripts/make_configs.py` from the tuned configuration it ablates, read from disk, so that
+exactly one key differs: `experience_replay` is false. The task, the arm, the five
+reported seeds, the selected configuration t07, its four tuned hyperparameters and the
+10,000-molecule budget are all unchanged. No budget is altered, no hyperparameter is
+re-selected, and no tuning is repeated, so Section 4's matching holds. A2C needs no
+counterpart, because `a2c.py` has no replay to turn off.
+
+WHAT IS AND IS NOT BEING ADDED. This adds no hypothesis. Section 2 is untouched and
+remains as committed on 16 December. The ablation of Section 12.2 already exists and is
+already declared; this extends it to the second of the two conditions the study reports,
+which is the condition the paper's headline is drawn from. The run_ids, the condition name
+and this subsection are committed before the first run so that the sequence is in the git
+history.
+
+THE READING, fixed in advance. Let d be the tuned REINFORCE mean minus the tuned no-replay
+REINFORCE mean, with a 95% stratified bootstrap interval over the five seeds, computed by
+`scripts/make_figures.py` and by nothing else, as every other interval in this study is.
+
+1. If the interval on d excludes zero and the tuned no-replay mean falls within the
+   interval of the tuned A2C mean, then the REINFORCE lead under matched tuning is
+   attributable to experience replay rather than to the policy-gradient update, and the
+   paper reports that the apparent advantage of REINFORCE under equal tuning is produced
+   by a component A2C does not have. This would be reported as the study's principal
+   finding about the tuned condition, alongside, and not in place of, the equivalence
+   result on JNK3.
+2. If the interval on d excludes zero but the tuned no-replay mean remains above the
+   tuned A2C interval, then replay accounts for part of the lead and not all of it. The
+   paper reports the measured share and states plainly that the remainder is unexplained.
+3. If the interval on d contains zero, then replay does not account for the lead at the
+   tuned settings even though it accounts for 0.0752 at the shipped settings, and the
+   behavioural explanation of Section 9.6 does not survive this test. The paper says so,
+   the Discussion is written accordingly, and Section 9.6's mechanism is reported as not
+   supported in the tuned condition.
+
+In every one of the three cases the ablation stays out of the headline table and supports
+no reproduction claim, exactly as the default-settings ablation does. No value in Tables 1
+to 3 comes from this condition and none can change because of it.
+
+A FOURTH OUTCOME, which must not be mistaken for the third: if these runs collapse onto a
+single scaffold as the tuned condition does, the collapse is not caused by replay and the
+explanation must be sought in the learning rate alone. The behavioural comparison of
+`scripts/behavioural_overlap.py` is run on this condition for that reason, and its
+scaffold counts are reported beside the scores whatever the scores show.
+
+These five runs are additional to the 133 logged before this addendum and are declared
+here, dated, rather than absorbed into an earlier count.
