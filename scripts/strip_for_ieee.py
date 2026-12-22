@@ -48,7 +48,19 @@ def main() -> None:
     for number in dropped:
         text = drop_table(text, number)
 
-    text = re.sub(r"^(#{2,3}) (\d+(\.\d+)?)\.? ", r"\1 ", text, flags=re.M)
+    # The level-1 heading is the paper's title, which the template already sets through
+    # \\title, so it is removed rather than becoming a section of its own. Everything else
+    # is promoted one level: without this, "## 9. Results" reaches pandoc as a level-2
+    # heading and becomes a \\subsection, so IEEEtran labelled the whole paper with
+    # subsection letters ("L. Conclusion") and subsubsection numbers ("7) Compute").
+    #
+    # The numbers written in the headings are KEPT. The body text cross-references more
+    # than a hundred sections by those numbers ("Section 9.1", "Section 7.6"), and
+    # IEEEtran's own Roman numerals do not spell them. Automatic numbering is therefore
+    # switched off in paper/ieee_template.tex with \\setcounter{secnumdepth}{0}, and the
+    # number a reader sees is the one the cross-reference names.
+    text = re.sub(r"^# [^\n]*\n+", "", text, count=1, flags=re.M)
+    text = re.sub(r"^#(#{1,3}) ", r"\1 ", text, flags=re.M)
     text = re.sub(r"\n{3,}", "\n\n", text)
     open(TARGET, "w").write(text)
 

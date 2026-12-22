@@ -1630,3 +1630,138 @@ further prose comes out. The decision about what else moves is Carl's.
 - Config: configs/reinforce_jnk3_repeat2_s901.yaml
 - Result: complete. Top-10 AUC: 0.759135. Wall clock: 2022.4 s. <what you noticed>
 - Problems / what did not work: <fill in>
+### 21 December 2026, three defects in the LaTeX conversion, found by reading the compiled PDF
+
+The first compile that included Results 9.11 was 13 pages against a maximum of 12. Reading
+the PDF rather than only the page number showed three faults in
+`scripts/fix_tables_for_ieee.py`, all of them costing space and two of them costing marks.
+
+- WIDTH. pandoc sizes every table column as a fraction of `\columnwidth`, because it
+  assumes a one-column document. Inside a `table*` in IEEEtran's two columns the width
+  available is `\textwidth`, about twice that, so all five tables were typeset at half
+  their width and every cell wrapped over four or five lines. The script already intended
+  to make this substitution, but applied it only to the regular expression's first group,
+  which the non-greedy match had reduced to the two characters `@{`: the real column
+  specification sat in the second group and was never touched. A fix that is never
+  exercised is not a fix.
+- THE BOTTOM RULE. pandoc puts `\bottomrule` inside longtable's `\endlastfoot`, which
+  precedes the body rows. Stripping the longtable markers left that rule directly under
+  the header and left every table with no rule at its foot. Visible in the PDF.
+- THE CAPTIONS. The captions are bold paragraphs in the Markdown, so pandoc left them in
+  the running text. The floats then moved to the top of a page and the captions stayed
+  behind: page 7 of the compiled PDF carries three tables with no caption above any of
+  them. Each caption is now moved inside its own float. It is set as text rather than
+  through `\caption`, so that the hand-written numbering is kept and does not clash with
+  IEEEtran's Roman numerals, which the body text does not use.
+
+Also corrected in `paper/paper.md`: Table 1's caption read "Top-10 AUC Published values",
+a dropped phrase; Tables 4 and 5 restated the reporting convention that the head of
+Section 9 already states, and now point at it.
+
+LESSON, worth keeping beside the one from `verify.py` earlier today: the page count alone
+would have sent me to cut prose. Looking at the page showed that a third of it was
+whitespace beside half-width tables. Measure the artefact, not the summary of it.
+
+### 21 December 2026, the section numbering in the compiled paper did not match its own cross-references
+
+Found by reading the 12-page compile rather than counting it. Two further faults:
+
+- EVERY HEADING WAS ONE LEVEL TOO DEEP. `paper.md` opens with a level-1 heading carrying
+  the title, which the template already sets through `\title`, so pandoc made that the only
+  `\section` and demoted everything else. IEEEtran then labelled the paper's fifteen
+  elements with subsection letters and their subsections with subsubsection numbers: the
+  Conclusion appeared as "L. Conclusion" and Section 9.7 as "7) Compute". The body text
+  cross-references sections by number more than a hundred times, so a marker following
+  "see Section 9.1" found no Section 9.1 anywhere in the document. The level-1 title line
+  is now dropped and every other heading promoted.
+- THE NUMBERS WERE BEING STRIPPED FROM THE HEADINGS, which is backwards. IEEEtran numbers
+  sections with Roman numerals, which do not spell "9.1". The numbers written in the
+  headings are now kept and automatic numbering is switched off with
+  `\setcounter{secnumdepth}{0}`, so the number a reader sees is the number the
+  cross-reference names.
+- Also: two file paths in Section 9.6 were wider than a column and printed on top of the
+  other column on page 7. `scripts/fix_texttt_for_ieee.py` now inserts break opportunities
+  inside long monospace strings. It uses `\allowbreak`, which prints nothing, rather than
+  hyphenation, which would put a hyphen inside a path or inside the commit hash. Shortening
+  them was not an option: the hash is a mandatory item of Criterion 2 and must appear whole.
+
+### 21 December 2026, the three figures compiled into the paper for the first time
+
+Until now the figures existed as PDFs in `figures/` and were referenced only by caption in
+`paper/paper.md`. No compile had ever contained one, so every page count taken so far,
+including the 13 and the 12, excluded them. Their cost was an estimate of about one page
+and was never measured.
+
+- `paper/paper.md` now carries an image reference above each of the three figure captions:
+  Figure 1 is `fig1_headline.pdf`, Figure 2 is `fig3_ablation.pdf` and Figure 3 is
+  `fig1_headline_jnk3.pdf`. The two sensitivity figures remain supplementary.
+- `scripts/fix_figures_for_ieee.py` wraps each image and the caption paragraph below it in
+  a single-column `figure` float, the caption set as text rather than through `\caption`
+  for the same reason as the tables: the body text cites "Figure 1", not IEEEtran's own
+  numbering.
+- `\graphicspath{{figures/}{./}}` is set in the template, and the include calls carry a
+  file name with no folder, so the PDFs can be uploaded to Overleaf beside `main.tex`
+  without recreating the repository's layout.
+
+### 21 December 2026, numbers were being cut off the page, and two intervals were wrong
+
+The first compile containing the figures was 13 pages, so the figures cost one page, as
+estimated. Reading that PDF found something worse than the page count.
+
+- NUMBERS WERE MISSING FROM THE RENDERED PAPER. Five indented display blocks in Sections
+  9.2, 9.4, 9.8 and 9.9 set their numbers in monospace at 58 to 70 characters wide. The
+  column holds about 38. The overflow was not wrapped, it was clipped: in the right-hand
+  column of page 6, "A2C minus REINFORCE = +0.0252, 95% CI -0.0258 to" simply ended, with
+  the upper bound of the confidence interval off the edge of the paper. All five blocks are
+  now ordinary prose, which fixes the clipping, reads better and is shorter.
+- ONE INTERVAL IN SECTION 9.8 WAS STALE. It gave the JNK3 default difference as -0.0785,
+  95% CI -0.1050 to -0.0573. That was computed before the bootstrap defect of 8edca289,
+  where the differences block and the equivalence block drew separate samples for the same
+  quantity. `scripts/make_figures.py --task jnk3` gives -0.0785 [-0.1044, -0.0577], which
+  Section 9.9 already used. The paper therefore carried two different intervals for one
+  quantity, five sections apart. Corrected to the current value.
+- ONE INTERVAL HAD NO SOURCE AT ALL. Section 9.4 states the difference between A2C with
+  prefetching restored and REINFORCE at its default settings as +0.0252, 95% CI -0.0258 to
+  +0.0767. No entry for that comparison existed in `make_figures.py`, so the interval was
+  not audited and could not be reproduced, against the standing rule that every interval in
+  the paper is read from that script and from nothing else. The comparison has been added
+  to the script and the paper now gives its output, +0.0252 [-0.0255, +0.0773].
+  The entry is appended LAST in the differences table on purpose: the bootstrap draws from
+  one advancing generator, so inserting it anywhere above would have shifted every interval
+  printed after it. Checked by diffing the script's output before and after: the only
+  change is the new line.
+
+LESSON, the third of the day: each of these was found by looking at the compiled page.
+None of them is visible in the Markdown, and `verify.py` passes on all 129 runs throughout.
+
+### 21 December 2026, the length pass
+
+The compile that included the figures was 13 pages, but page 13 carried only 143 words of
+references, so the paper stood about 150 words over 12 rather than three pages over. With
+Methodology 7.2, Discussion 10.1 and 10.2 and the Conclusion still to write at roughly
+1,200 words, the space to find is about 1,350 words, not the 2,500 first estimated. Sizing
+the cut against the measurement rather than the page number is what kept criterion-bearing
+text in the paper.
+
+- TIGHTENED, with no theme, citation, contribution or limitation dropped: Related work
+  (six themes and all twenty references kept), Limitations (all eleven items kept), the
+  Introduction (all six contributions kept), Experimental design, and the compute and
+  failure paragraphs of Results. The per-run wall clocks of the anomalous tuned block now
+  point at Table S7 instead of being listed twice.
+- STRUCTURAL, and an improvement rather than a sacrifice: the two reproduction tables were
+  merged into one Table 1 carrying both objectives, and the two condition tables into one
+  Table 2 carrying both objectives. The study's design is a contrasting pair, so the pair
+  belongs in one table where a reader can see it; it also removes two full-width floats and
+  their captions. The paper now has Tables 1 to 3. Every number is unchanged and every
+  cross-reference was re-checked: nothing in the paper now names a Table 4 or a Table 5.
+  The old-number map at the head of `docs/supplementary_tables.md` says explicitly that it
+  maps to the numbering before 19 December, so it cannot be read against the new one.
+
+### 21 December 2026, figure height
+
+The compile after the length pass was 12 pages with about 200 words of space left on page
+12, against roughly 1,200 words still to write in Methodology 7.2, Discussion 10.1 and
+10.2 and the Conclusion. The figures were drawn at 3.5 by 2.6 inches; they are simple
+point-and-interval plots and do not need that height, so they are now 3.5 by 2.15. Nothing
+in them changed but the aspect ratio, type sizes included, and all three were regenerated
+and looked at. This buys a fraction of a page and costs nothing.

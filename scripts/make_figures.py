@@ -247,6 +247,13 @@ def report(runs):
         "replay on - off, REINFORCE": (("default", "reinforce"),
                                        ("ablation_noreplay", "reinforce")),
         "prefetch on - off, A2C": (("diag_prefetch", "a2c"), ("default", "a2c")),
+        # Appended LAST on purpose. The bootstrap draws from one advancing generator, so
+        # inserting a row anywhere above would shift every interval printed after it.
+        # Section 9.4 states this comparison, which had no entry here and so no audited
+        # interval, against the standing rule that every interval in the paper is read
+        # from this script and from nothing else.
+        "A2C prefetch on - REINFORCE default": (("diag_prefetch", "a2c"),
+                                                ("default", "reinforce")),
     }.items():
         if left not in cells or right not in cells:
             continue
@@ -293,7 +300,7 @@ def figure_headline(cells, path):
     rng = np.random.default_rng(BOOTSTRAP_SEED)
     conditions = [c for c in ("default", "tuned")
                   if any((c, a) in cells for a in ARM_LABEL)]
-    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    fig, ax = plt.subplots(figsize=(3.5, 2.15))
     offsets = {"reinforce": -0.11, "a2c": 0.11}
 
     for arm in ("reinforce", "a2c"):
@@ -349,7 +356,7 @@ def figure_headline(cells, path):
 
 def figure_sensitivity(cells, runs, path):
     """Figure 2. The eight tuning configurations per arm, ordered by score."""
-    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    fig, ax = plt.subplots(figsize=(3.5, 2.15))
     drawn = False
     for arm in ("reinforce", "a2c"):
         trials = sorted({r["trial_id"] for r in runs
@@ -417,7 +424,7 @@ def figure_ablation(cells, path):
         return False
     if not bars:
         return False
-    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    fig, ax = plt.subplots(figsize=(3.5, 2.15))
     for i, (label, key) in enumerate(bars):
         mean, low, high = bootstrap(cells[key][0], rng)
         arm = key[1]
