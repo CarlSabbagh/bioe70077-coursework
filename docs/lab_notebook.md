@@ -1845,3 +1845,38 @@ There, reading the compiled PDF rather than its page number showed that a page o
 overlength was a formatting bug. Here, reading the marking bands rather than the run index
 showed that a complete experiment was an incomplete argument. The index reconciled to the
 design in both cases. The design was what was short.
+
+### reinforce_albuterol_ablation_noreplay_tuned_s101 - 2026-12-22
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s101.yaml
+- Result: complete. Top-10 AUC: 0.690014. Wall clock: 2089.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_ablation_noreplay_tuned_s102 - 2026-12-22
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s102.yaml
+- Result: complete. Top-10 AUC: 0.544923. Wall clock: 2048.3 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_ablation_noreplay_tuned_s103 - 2026-12-22
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s103.yaml
+- Result: complete. Top-10 AUC: 0.613261. Wall clock: 2529.6 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_ablation_noreplay_tuned_s104 - 2026-12-22
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s104.yaml
+- Result: complete. Top-10 AUC: 0.674707. Wall clock: 226.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_albuterol_ablation_noreplay_tuned_s105 - 2026-12-22
+- What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s105.yaml
+- Result: complete. Top-10 AUC: 0.721885. Wall clock: 294.1 s. <what you noticed>
+- Problems / what did not work: <fill in>

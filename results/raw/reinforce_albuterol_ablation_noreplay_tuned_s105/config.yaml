@@ -1,0 +1,51 @@
+# Declared ablation, NOT a main condition and never in the headline table.
+#
+# Everything equals the TUNED REINFORCE condition except experience_replay,
+# derived from reinforce_albuterol_tuned_s105.yaml so exactly one key differs. The budget is the
+# same 10,000 scored molecules and the same selected configuration t07, so no
+# matched budget is altered and no hyperparameter is re-selected.
+#
+# The question, and the reading of either outcome, are fixed in advance in
+# section 12.6 of docs/experimental_design.md, committed before these runs.
+
+run_id: reinforce_albuterol_ablation_noreplay_tuned_s105
+condition: ablation_noreplay_tuned
+algorithm: reinforce
+task: MolOpt:Albuterol_similarity
+trial_id: t07
+
+# --- ACEGEN passthrough ---
+acegen:
+  seed: 105
+  total_smiles: 10000
+  molscore_mode: single
+  molscore_task: MolOpt:Albuterol_similarity
+  model: gru
+  num_envs: 32
+  lr: 0.000753
+  eps: 1.84e-08
+  weight_decay: 0.0
+  experience_replay: false
+  replay_buffer_size: 100
+  replay_batch_size: 10
+
+# --- matched budget declaration ---
+budget:
+  total_smiles: 10000
+  tuning_trials: 8
+  tuned_hyperparameters: 4
+  per_trial_budget: 10000
+  sampler: stratified random search (Latin hypercube), draw recorded in configs/tuning/draw_seed7.yaml
+  sampler_seed: 7
+
+# --- provenance ---
+provenance:
+  acegen_commit: 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
+  repo_commit: ''
+  hardware: ''
+  torch: 2.11.0
+  torchrl: 0.11.1
+  tensordict: 0.11.0
+  rdkit: 2026.9.1
+  python: 3.11.15
+  acegen_version: '1.1'
