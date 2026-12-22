@@ -144,7 +144,7 @@ def compute_report(rows):
 
     print(f"\nMeasured wall clock, {TASK_LABEL[TASK]}. Every logged run, failed runs "
           f"included in\nthe count and the total; the median is over completed runs only.")
-    print(f"{'condition':<20}{'arm':<11}{'runs':>5}{'failed':>7}  {'median/run':>12}"
+    print(f"{"condition":<24}{"arm":<11}{'runs':>5}{'failed':>7}  {'median/run':>12}"
           f"{'block total':>13}")
     total_s, total_n = 0.0, 0
     for key in order:
@@ -207,13 +207,13 @@ def report(runs):
 
     print(f"{METRIC}, {TASK_LABEL[TASK]}, mean with 95% stratified bootstrap")
     print(f"interval over seeds, {RESAMPLES} resamples, seed {BOOTSTRAP_SEED}.\n")
-    print(f"{'condition':<20}{'arm':<11}{'n':>3}  {'mean':>8}{'low':>9}{'high':>9}"
+    print(f"{"condition":<24}{"arm":<11}{'n':>3}  {'mean':>8}{'low':>9}{'high':>9}"
           f"{'sd':>8}")
     for key in order:
         values, _ = cells[key]
         mean, low, high = bootstrap(values, rng)
         sd = values.std(ddof=1) if len(values) > 1 else float("nan")
-        print(f"{key[0]:<20}{ARM_LABEL[key[1]]:<11}{len(values):>3}  "
+        print(f"{key[0]:<24}{ARM_LABEL[key[1]]:<11}{len(values):>3}  "
               f"{mean:>8.4f}{low:>9.4f}{high:>9.4f}{sd:>8.4f}")
 
     # Criterion 3's match rule, from docs/reproduction_target.md: a cell reproduces
@@ -239,6 +239,18 @@ def report(runs):
     # second bootstrap sample and printed a second, slightly different interval for
     # the same number in the same output, which is exactly the traceability friction
     # Criterion 5 marks.
+    #
+    # WARNING, learned on 22 December 2026. These differences share the generator that
+    # draws the cell table above, so they move when a CELL is added, not only when a
+    # difference is added. Appending the tuned ablation as the last condition left the
+    # cell table byte-identical and still shifted every difference below it in the
+    # third and fourth decimal, because the new cell draws before this block. Nothing
+    # here is wrong: one seeded pass, deterministic and reproducible. But if you add a
+    # condition, EVERY difference in the paper must be re-read from this script, and
+    # the published bounds will differ in the last decimal even where the data behind
+    # them is untouched. Giving this block its own generator would fix that and would
+    # itself move every difference once, including the JNK3 equivalence bounds, so it
+    # was not done while the paper was being finished.
     differences = {}
     for label, (left, right) in {
         "A2C - REINFORCE, default": (("default", "a2c"), ("default", "reinforce")),
