@@ -40,6 +40,16 @@ PAIRS = {
     "a2c_albuterol_repeatprefetch": (
         "A2C does NOT repeat with ACEGEN's prefetching on: this is the negative control "
         "and the two runs are expected to differ", False),
+    # Declared in Section 8.4 of docs/experimental_design.md, 21 December 2026. The three
+    # pairs above are all on the Apple M4, so determinism was evidenced for the
+    # Albuterol_similarity half of the study and for no run of the JNK3 half, which
+    # carries the equivalence test. These two pairs are the same check on the cluster.
+    "reinforce_jnk3_repeat": (
+        "REINFORCE repeats exactly on the cluster as well as on the Apple M4, which "
+        "extends the repeatability claim to the machine the JNK3 half was run on", True),
+    "a2c_jnk3_repeat": (
+        "A2C repeats exactly on the cluster with prefetching off, which is how every "
+        "reported JNK3 run was made", True),
 }
 
 

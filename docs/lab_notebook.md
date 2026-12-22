@@ -1605,31 +1605,31 @@ further prose comes out. The decision about what else moves is Carl's.
 
 ### a2c_jnk3_repeat1_s901 - 2026-12-21
 - What: one a2c run on MolOpt:JNK3, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: Fourth step of the JNK3 gate in Section 8.2 of the experimental design, defined in Section 8.4. Section 9.5's repeatability claim was established on the Apple M4 and determinism does not transfer between processors, so the JNK3 half of the study, which carries the equivalence test, had no determinism evidence. Shipped settings, seed 901, prefetching off, so nothing differs from a default run but the seed.
 - Config: configs/a2c_jnk3_repeat1_s901.yaml
-- Result: complete. Top-10 AUC: 0.663970. Wall clock: 10863.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.663970. Wall clock: 10863.5 s. Byte-identical to repeat2 at all 10,000 generation positions.
+- Problems / what did not work: None. Took 10,863.5 s against repeat2's 4,698.4 s for identical output, a factor of 2.31, so wall clock on this shared cluster does not measure the work done.
 
 ### a2c_jnk3_repeat2_s901 - 2026-12-21
 - What: one a2c run on MolOpt:JNK3, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: Fourth step of the JNK3 gate in Section 8.2 of the experimental design, defined in Section 8.4. Section 9.5's repeatability claim was established on the Apple M4 and determinism does not transfer between processors, so the JNK3 half of the study, which carries the equivalence test, had no determinism evidence. Shipped settings, seed 901, prefetching off, so nothing differs from a default run but the seed.
 - Config: configs/a2c_jnk3_repeat2_s901.yaml
-- Result: complete. Top-10 AUC: 0.663970. Wall clock: 4698.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.663970. Wall clock: 4698.4 s. Byte-identical to repeat1 at all 10,000 generation positions.
+- Problems / what did not work: None.
 
 ### reinforce_jnk3_repeat1_s901 - 2026-12-21
 - What: one reinforce run on MolOpt:JNK3, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: Fourth step of the JNK3 gate in Section 8.2 of the experimental design, defined in Section 8.4. Section 9.5's repeatability claim was established on the Apple M4 and determinism does not transfer between processors, so the JNK3 half of the study, which carries the equivalence test, had no determinism evidence. Shipped settings, seed 901, prefetching off, so nothing differs from a default run but the seed.
 - Config: configs/reinforce_jnk3_repeat1_s901.yaml
-- Result: complete. Top-10 AUC: 0.759135. Wall clock: 1623.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.759135. Wall clock: 1623.5 s. Byte-identical to repeat2 at all 10,090 generation positions.
+- Problems / what did not work: None.
 
 ### reinforce_jnk3_repeat2_s901 - 2026-12-21
 - What: one reinforce run on MolOpt:JNK3, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: Fourth step of the JNK3 gate in Section 8.2 of the experimental design, defined in Section 8.4. Section 9.5's repeatability claim was established on the Apple M4 and determinism does not transfer between processors, so the JNK3 half of the study, which carries the equivalence test, had no determinism evidence. Shipped settings, seed 901, prefetching off, so nothing differs from a default run but the seed.
 - Config: configs/reinforce_jnk3_repeat2_s901.yaml
-- Result: complete. Top-10 AUC: 0.759135. Wall clock: 2022.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.759135. Wall clock: 2022.4 s. Byte-identical to repeat1 at all 10,090 generation positions.
+- Problems / what did not work: None.
 ### 21 December 2026, three defects in the LaTeX conversion, found by reading the compiled PDF
 
 The first compile that included Results 9.11 was 13 pages against a maximum of 12. Reading
@@ -1765,3 +1765,43 @@ The compile after the length pass was 12 pages with about 200 words of space lef
 point-and-interval plots and do not need that height, so they are now 3.5 by 2.15. Nothing
 in them changed but the aspect ratio, type sizes included, and all three were regenerated
 and looked at. This buys a fraction of a page and costs nothing.
+
+### 22 December 2026, the cluster repeatability pair: the last declared condition has run
+
+Jobs 277203 to 277206, submitted as a serial chain on 21 December at 16:25 UTC and all four
+complete by the morning of the 22nd. These were the one condition the 21 December audit
+found declared and never executed: Section 8.2 asks for a same-seed pair on the cluster,
+because the repeatability claim of Results 9.5 was established on the Apple M4 and
+determinism does not transfer between processors. Four runs rather than the one pair
+Section 8.2 asks for, because the JNK3 equivalence test rests on both arms and a
+REINFORCE-only pair would leave the A2C half unevidenced on that machine.
+
+Both pairs agree at every position: REINFORCE 10,090 of 10,090, A2C 10,000 of 10,000. Both
+were pre-stated as identical in Section 8.4, which also fixed in advance what a
+disagreement would have meant, so neither reading could be chosen after seeing the numbers.
+Determinism from the recorded seed now holds on both machines and for both arms.
+
+`scripts/check_repeatability.py` had no entry for either pair, so the check it exists to
+perform would have reported three pairs and silently ignored the two new ones. Two entries
+added, with the claim each pair demonstrates and its pre-stated expectation, exactly as the
+three Albuterol pairs carry. It now reports five of five as expected. Worth recording
+because it is the same shape of fault as the `behavioural_overlap.py` naming bug of
+21 December: a script written for one half of the study and not extended when the second
+half arrived.
+
+One thing was found that was not being looked for. The two A2C runs produced byte-identical
+molecule sequences in 10,863.5 s and 4,698.4 s, a factor of 2.31 for a computation that
+differs in nothing at all. That is direct evidence, from a controlled pair rather than from
+inference, that wall clock on this shared cluster is an unreliable measure of work done,
+and it bears on the unexplained twenty-fold anomaly reported as item 9 of the Limitations.
+One sentence added to Results 9.5 and the two times recorded with Table S2.
+
+Paper and supplementary updated: the conditional paragraph in Results 9.5 replaced with the
+measured outcome; Methodology 7.5 corrected from three pairs to five; the run_id count in
+9.5 from six to ten; Table S2 extended with the two cluster pairs and a machine column;
+Table S8 and the JNK3 compute paragraph of Results 9.7 updated from 58 runs and 57.81 hours
+to 62 runs and 63.15 hours, with the two new blocks listed. `scripts/verify.py` passes on
+all 133 logged runs.
+
+With this, every condition declared anywhere in the experimental design has been executed
+and reported. The remaining work on the paper is writing.

@@ -52,26 +52,35 @@ and batch size are shown; Adam's epsilon and the weight decay are in
 | Range | | | 0.4016 | 0.2476 |
 
 
-**Table S2. Repeatability at seed 901, Albuterol_similarity, 10,000-molecule budget.**
-Each pair is the same configuration run twice under two run_ids. Agreement is the number
-of generation positions at which the two runs produced the same molecule, over the
-positions the shorter run reached. The third pair is a negative control: with ACEGEN's
+**Table S2. Repeatability at seed 901, both tasks and both machines, 10,000-molecule
+budget.** Each pair is the same configuration run twice under two run_ids. Agreement is
+the number of generation positions at which the two runs produced the same molecule, over
+the positions the shorter run reached. The third pair is a negative control: with ACEGEN's
 asynchronous mini-batch prefetching restored, the two runs are expected to differ, and
-the check is informative only because it detects that difference.
+the check is informative only because it detects that difference. The first three pairs
+were run on the Apple M4 and the last two on the cluster of Section 7.6, because
+determinism does not transfer between processors.
 
-| Pair | Expected | Molecules | Agreement | Result |
-|---|---|---|---|---|
-| REINFORCE, seed applied | identical | 10,108 and 10,108 | 10,108 of 10,108 (100.00%) | identical |
-| A2C, prefetching off | identical | 10,012 and 10,012 | 10,012 of 10,012 (100.00%) | identical |
-| A2C, prefetching restored (control) | different | 10,015 and 10,000 | 16 of 10,000 (0.16%) | different |
+| Pair | Machine | Expected | Molecules | Agreement | Result |
+|---|---|---|---|---|---|
+| REINFORCE, Albuterol_similarity, seed applied | Apple M4 | identical | 10,108 and 10,108 | 10,108 of 10,108 (100.00%) | identical |
+| A2C, Albuterol_similarity, prefetching off | Apple M4 | identical | 10,012 and 10,012 | 10,012 of 10,012 (100.00%) | identical |
+| A2C, Albuterol_similarity, prefetching restored (control) | Apple M4 | different | 10,015 and 10,000 | 16 of 10,000 (0.16%) | different |
+| REINFORCE, JNK3, seed applied | cluster | identical | 10,090 and 10,090 | 10,090 of 10,090 (100.00%) | identical |
+| A2C, JNK3, prefetching off | cluster | identical | 10,000 and 10,000 | 10,000 of 10,000 (100.00%) | identical |
 
 Run_ids, in table order: `reinforce_albuterol_repeat1_s901` and
 `reinforce_albuterol_repeat2_s901`; `a2c_albuterol_repeat1b_s901` and
 `a2c_albuterol_repeat2_s901`; `a2c_albuterol_repeatprefetch1_s901` and
-`a2c_albuterol_repeatprefetch2_s901`. In the control pair the first disagreement occurs at
-generation position 17. A seventh run, `a2c_albuterol_repeat1_s901`, failed before
-generating any molecule and is reported in Section 9.1 of the paper with the other
-executed runs; its run_id is retained and the retry carries the suffix `b`.
+`a2c_albuterol_repeatprefetch2_s901`; `reinforce_jnk3_repeat1_s901` and
+`reinforce_jnk3_repeat2_s901`; `a2c_jnk3_repeat1_s901` and `a2c_jnk3_repeat2_s901`. In
+the control pair the first disagreement occurs at generation position 17. A further run,
+`a2c_albuterol_repeat1_s901`, failed before generating any molecule and is reported in
+Section 9.1 of the paper with the other executed runs; its run_id is retained and the
+retry carries the suffix `b`. The two JNK3 pairs are declared in Section 8.4 of the
+experimental design, which fixed the reading of either outcome before they were
+submitted. The two A2C runs of the JNK3 pair took 10,863.5 s and 4,698.4 s for byte-identical
+output.
 
 
 **Table S3. Agreement between runs, Albuterol_similarity, default condition.** Jaccard
@@ -148,7 +157,7 @@ in the block total.
 
 
 **Table S8. Measured wall clock, JNK3, Imperial College London CX3, x86_64 CPU, four
-cores and 16 GB per job.** All 58 logged runs, from `results/run_index.csv`, of which 54
+cores and 16 GB per job.** All 62 logged runs, from `results/run_index.csv`, of which 58
 completed and four failed. Failed runs are counted in the run count and in the block
 total; medians are over the completed runs of a block. The pilot runs used a seed outside
 every reported set and are listed for completeness. Produced by
@@ -164,7 +173,9 @@ every reported set and are listed for completeness. Produced by
 | A2C tuning, 8 configurations by 2 seeds | 17 | 1 | 4597.9 s | 21.33 h |
 | REINFORCE pilot | 1 | 0 | 2860.9 s | 0.79 h |
 | A2C pilot | 1 | 0 | 6183.4 s | 1.72 h |
-| Total | 58 | 4 | | 57.81 h |
+| REINFORCE repeatability pair | 2 | 0 | 1823.0 s | 1.01 h |
+| A2C repeatability pair | 2 | 0 | 7780.9 s | 4.32 h |
+| Total | 62 | 4 | | 63.15 h |
 
 A tuning block holds more than sixteen runs because four runs failed for the reason given
 in Section 7.7 of the paper and were resubmitted under new run_ids. Both the spent run

@@ -382,3 +382,16 @@ PDF, tightened Related work, Limitations, the Introduction, Experimental design 
 of Results without dropping a theme, citation, contribution or limitation, and merged the
 two reproduction tables and the two condition tables so that each carries both objectives.
 No reported value changed. I compile the document and check the result.
+
+### The cluster repeatability pair, 22 December 2026
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), through Claude Code in this repository.
+Purpose: I submitted and ran the four cluster runs. Claude then found that
+`scripts/check_repeatability.py` had no entry for either new pair and would have ignored
+them, added the two entries with their pre-stated expectations, and ran the check. Claude
+replaced the conditional paragraph in Results 9.5 with the measured outcome, corrected the
+pair count in Methodology 7.5 and the run_id count in 9.5, extended Table S2 with the two
+cluster pairs, and updated Table S8 and the JNK3 compute paragraph for the four additional
+runs. Claude also wrote the dated lab notebook entry for the block and filled the factual
+lines of the four per-run stubs. Every number comes from `results/run_index.csv` and from
+the script's own output; I ran the runs and I check the values.
