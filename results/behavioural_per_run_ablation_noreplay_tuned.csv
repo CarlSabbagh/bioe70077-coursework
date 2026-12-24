@@ -1,0 +1,6 @@
+run_id,algorithm,seed,valid_unique,top_molecules,scaffolds,internal_diversity,unique_rate_q1,unique_rate_q2,unique_rate_q3,unique_rate_q4
+reinforce_albuterol_ablation_noreplay_tuned_s101,reinforce,101,5745,100,1,0.687640,0.810400,0.421200,0.602800,0.704400
+reinforce_albuterol_ablation_noreplay_tuned_s102,reinforce,102,4629,100,4,0.624815,0.836400,0.464800,0.338400,0.338400
+reinforce_albuterol_ablation_noreplay_tuned_s103,reinforce,103,3794,100,1,0.673909,0.606000,0.403200,0.432800,0.235200
+reinforce_albuterol_ablation_noreplay_tuned_s104,reinforce,104,2940,100,4,0.716092,0.774000,0.088800,0.158000,0.359600
+reinforce_albuterol_ablation_noreplay_tuned_s105,reinforce,105,4330,100,6,0.717068,0.767600,0.627200,0.432000,0.416000
