@@ -1905,3 +1905,17 @@ one in all five, while shutting new generation down.
 
 What did not work: nothing failed. The script needed no modification for a single-arm
 condition, which was checked by reading it before the run rather than after.
+
+## 24 December 2026, the tuned replay ablation is extended to JNK3
+
+What was prepared: five configs, `reinforce_jnk3_ablation_noreplay_tuned_s101` to `_s105`,
+derived by `scripts/make_configs.py` from the tuned JNK3 configs so that only
+`experience_replay` differs, checked by diffing one against its source. Design section
+12.7 was written and committed before any of them was submitted.
+
+Why: the Albuterol ablation of 22 December found replay worth 0.2698 at the tuned
+settings. The design is a contrasting pair of tasks, so an ablation on one half invites
+the question whether the confound is general or task-specific. It also tests, rather than
+asserts, the account of the widest cell in the study.
+
+What happened: <fill in once the five runs are complete>

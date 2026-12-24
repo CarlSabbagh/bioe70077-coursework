@@ -856,3 +856,85 @@ scaffold counts are reported beside the scores whatever the scores show.
 
 These five runs are additional to the 133 logged before this addendum and are declared
 here, dated, rather than absorbed into an earlier count.
+
+### 12.7 Addendum, 24 December 2026: the tuned replay ablation is extended to JNK3
+
+DECLARED AND ITS READING FIXED BEFORE THE RUNS, so no outcome can be chosen after seeing
+it. Written and committed before any run of this condition exists. It follows Section
+12.6 in form and reasoning and is a second instance of the same ablation, not a new
+experiment.
+
+WHY. Section 12.6's ablation was run on Albuterol_similarity on 22 December. It found
+that experience replay is worth 0.2698 (95% CI 0.2177 to 0.3297) at the tuned settings,
+against 0.0752 at the shipped settings, and that with replay removed the two arms are not
+separable. The design of this study is a contrasting pair of tasks, declared in Section 5
+and used throughout to separate what is general from what is task-specific. An ablation
+performed on one half of that pair invites the obvious question, and the Albuterol result
+makes the question sharper rather than softer: if the replay contribution scales with the
+step size as Section 12.6 argues, it should do so on JNK3 as well, where the same
+configuration t07 carries the same learning rate of 7.53e-4.
+
+There is a second reason specific to JNK3. Tuned REINFORCE on JNK3 is the widest cell in
+the study, with a standard deviation of 0.1539 across its five seeds, and Section 9.11
+reports that each of those seeds collapses onto a different scaffold where on Albuterol
+all five shared one. The paper currently names that spread as the reason the equivalence
+test at 0.07 is not satisfied, and offers the collapse as its description, without testing
+whether the collapse and the spread go away when the mechanism that produces them is
+removed.
+
+THE CONDITION. Five runs, `reinforce_jnk3_ablation_noreplay_tuned_s101` to `_s105`,
+condition `ablation_noreplay_tuned`, task `jnk3`. Each configuration is derived by
+`scripts/make_configs.py` from `reinforce_jnk3_tuned_s<seed>.yaml`, read from disk, so
+that exactly one key differs: `experience_replay` is false. The arm, the five reported
+seeds, the selected configuration t07, its four tuned hyperparameters and the
+10,000-molecule budget are unchanged. No budget is altered, no hyperparameter is
+re-selected and no tuning is repeated, so Section 4's matching holds. A2C needs no
+counterpart, because `a2c.py` has no replay to turn off. These runs are on Imperial
+College London's CX3, as every JNK3 run in this study is, with prefetching off.
+
+WHAT IS AND IS NOT BEING ADDED. No hypothesis. Section 2 is untouched and remains as
+committed on 16 December. The ablation stays out of every headline table, supports no
+reproduction claim, and enters no comparison in Tables 1 to 3. **It cannot change the
+equivalence result.** That test is computed from the tuned A2C and tuned REINFORCE cells
+on JNK3 and from nothing else, and this condition adds no run to either.
+
+THE READING, fixed in advance. Let d be the tuned REINFORCE mean minus the tuned
+no-replay REINFORCE mean on JNK3, with a 95% stratified bootstrap interval over the five
+seeds, computed by `scripts/make_figures.py` and by nothing else.
+
+1. If the interval on d excludes zero, replay accounts for part of the tuned JNK3 score,
+   and the paper reports the measured amount beside Albuterol's 0.2698. The two values
+   together say whether the confound is general or task-specific, which is what the
+   contrasting pair exists to answer.
+2. If the interval on d contains zero, replay does not account for the tuned JNK3 score
+   even though it accounts for 0.2698 on Albuterol. The paper reports the confound as
+   task-specific and Section 12.6's mechanism as supported on one task of two, which is a
+   weaker claim than the one the Albuterol result alone would license. This outcome is
+   reported as prominently as the first.
+3. The comparison between the tuned no-replay REINFORCE mean and the tuned A2C mean is
+   reported in both cases, as the Albuterol counterpart is, with its interval and without
+   any claim that does not follow from it.
+
+ON THE SPREAD, and this is a limit stated before the data rather than after. The standard
+deviation of five values carries no useful interval, so no inference is drawn from any
+change in it. The no-replay standard deviation is reported beside the tuned 0.1539 as a
+description of the five runs, and the paper makes no claim that replay does or does not
+cause the instability on the strength of that comparison alone.
+
+THE BEHAVIOURAL LAYER is run on this condition with
+`scripts/behavioural_overlap.py --condition ablation_noreplay_tuned --task jnk3`, whatever
+the scores show, as it was on the Albuterol counterpart. On Albuterol it found that
+removing replay restores exploration and destroys the between-seed agreement but does not
+restore scaffold breadth within a run. Whether JNK3 repeats that split is the question,
+and it is asked here before the answer is known.
+
+ONE KNOWN CONSEQUENCE FOR THE FIGURES, declared so that it is not discovered as a
+discrepancy. `scripts/make_figures.py` draws its cells and its differences from one
+advancing pseudorandom generator, so adding a cell to the JNK3 table moves the endpoints
+of the JNK3 differences below it in the third and fourth decimal place. No point estimate
+and no verdict can move, because neither uses the generator. The JNK3 endpoints quoted in
+the paper are requoted from the script after these runs land, and the equivalence verdict
+is restated from the requoted interval.
+
+These five runs are additional to the 138 logged before this addendum and are declared
+here, dated, rather than absorbed into an earlier count.

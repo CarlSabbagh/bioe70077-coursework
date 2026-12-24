@@ -421,3 +421,14 @@ comparison, wrote the paragraph appended to Results 9.6, Table S12 in
 `docs/supplementary_tables.md`, and the lab notebook entry for the day. Every value in
 those three comes from the script's own output or from the committed CSVs; none was
 estimated. The script itself was written earlier and is disclosed above.
+
+## The JNK3 tuned replay ablation, declared 24 December 2026
+
+Claude Opus 5, via Claude Code (Anthropic, https://claude.ai/code), in the project thread
+for this coursework. Claude proposed extending the tuned replay ablation to JNK3, wrote
+section 12.7 of `docs/experimental_design.md` with the reading of every outcome fixed
+before the runs, and generalised the config generator in `scripts/make_configs.py` so the
+five JNK3 configurations are derived from the tuned JNK3 configurations on disk and
+exactly one key differs. I ran every one of the five runs myself and no number from them
+is reported until it is in `results/run_index.csv`. The decision to run the condition was
+mine.
