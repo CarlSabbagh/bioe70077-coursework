@@ -409,3 +409,15 @@ of all three outcomes before the runs, and added the two comparisons that readin
 `scripts/make_figures.py`, appended last so that no existing interval shifted, which was
 verified by diffing the script's output for both tasks. I run the five runs. No number
 reaches the paper that is not in the run index.
+
+## The behavioural layer on the tuned replay-off condition, 24 December 2026
+
+Claude Opus 5, via Claude Code (Anthropic, https://claude.ai/code), in the project thread
+for this coursework. I ran `scripts/behavioural_overlap.py` on the
+`ablation_noreplay_tuned` condition myself and supplied its output. Claude read the
+already-committed `results/behavioural_per_run[_tuned].csv` and
+`results/behavioural_overlap[_tuned].csv` to recover the default and tuned values for
+comparison, wrote the paragraph appended to Results 9.6, Table S12 in
+`docs/supplementary_tables.md`, and the lab notebook entry for the day. Every value in
+those three comes from the script's own output or from the committed CSVs; none was
+estimated. The script itself was written earlier and is disclosed above.

@@ -264,3 +264,29 @@ lowest-scoring of them fail in opposite ways: `reinforce_jnk3_tuned_s103` scored
 having generated 759 valid unique molecules, its unique-generation rate falling to 0.007
 in the final quarter, while `reinforce_jnk3_tuned_s105` scored 0.5918 with 7,017 valid
 unique molecules confined to a single scaffold.
+
+**Table S12. Behavioural comparison, Albuterol_similarity, REINFORCE only, with the
+tuned replay-off ablation.** The five measures of Table S3 for the same algorithm in
+three conditions: shipped settings with replay on, the tuned configuration t07 with
+replay on, and the tuned configuration with `experience_replay` set to False and nothing
+else changed (Section 9.4, design section 12.6). Five seeds, 101 to 105, in every
+condition, computed from the molecules under `results/raw/` by
+`scripts/behavioural_overlap.py` with no additional runs. Overlap is a Jaccard index over
+the 10 seed pairs of the condition, by Bemis-Murcko scaffold over each run's top 100 by
+score. Internal diversity is the mean pairwise Tanimoto distance on 2048-bit ECFP4
+fingerprints within a run's top 100, so higher is more varied. The unique-generation rate
+is the proportion of generated molecules not previously generated in the same run, over
+the final quarter of the 10,000-molecule budget. Each value is a mean plus or minus one
+standard deviation.
+
+| Measure | Default, replay on | Tuned, replay on | Tuned, replay off |
+|---|---|---|---|
+| Valid unique molecules | 9454 plus or minus 49 | 3001 plus or minus 289 | 4288 plus or minus 1037 |
+| Distinct scaffolds, top 100 | 2.8 plus or minus 2.0 | 1.0 plus or minus 0.0 | 3.2 plus or minus 2.2 |
+| Within-arm overlap, top 100 by scaffold | 0.328 plus or minus 0.250 | 1.000 plus or minus 0.000 | 0.270 plus or minus 0.263 |
+| Internal diversity | 0.630 plus or minus 0.100 | 0.516 plus or minus 0.068 | 0.684 plus or minus 0.038 |
+| Unique-generation rate, final quarter | 0.891 plus or minus 0.022 | 0.095 plus or minus 0.029 | 0.411 plus or minus 0.177 |
+
+Per-run values are in `results/behavioural_per_run_ablation_noreplay_tuned.csv` and every
+run pair in `results/behavioural_overlap_ablation_noreplay_tuned.csv`. The per-seed
+scaffold counts behind the 3.2 are 1, 4, 1, 4 and 6.
