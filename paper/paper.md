@@ -725,6 +725,19 @@ unique molecules is 3001 plus or minus 289, ranging from 2,645 to 3,349, against
 `results/behavioural_per_run[_tuned][_jnk3].csv` and every run pair in
 `results/behavioural_overlap[_tuned][_jnk3].csv`.
 
+The same five measures were computed on the tuned condition with experience replay
+removed (Section 9.4), from the molecules those five runs had already written. Removing
+replay raises the unique-generation rate in the last quarter of the budget from 0.095
+plus or minus 0.029 to 0.411 plus or minus 0.177, internal diversity from 0.516 plus or
+minus 0.068 to 0.684 plus or minus 0.038, and the count of valid unique molecules from
+3001 plus or minus 289 to 4288 plus or minus 1037. The count of distinct scaffolds in the
+top 100 rises from 1.0 plus or minus 0.0 to 3.2 plus or minus 2.2, against 2.8 plus or
+minus 2.0 for the same algorithm at default settings. The within-REINFORCE scaffold
+overlap falls from 1.000 plus or minus 0.000 to 0.270 plus or minus 0.263. Per-run values
+and every run pair are in
+`results/behavioural_[per_run|overlap]_ablation_noreplay_tuned.csv`, and the three
+conditions are set side by side in Table S12 of `docs/supplementary_tables.md`.
+
 For comparison with the published behavioural evidence, ACEGEN's Table 2 reports the
 proportion of unique molecules generated, summed over the 23 MolOpt tasks, as 22.28 plus
 or minus 0.10 for REINFORCE and 18.38 plus or minus 0.50 for A2C. That quantity is the

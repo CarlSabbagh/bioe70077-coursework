@@ -1880,3 +1880,28 @@ design in both cases. The design was what was short.
 - Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s105.yaml
 - Result: complete. Top-10 AUC: 0.721885. Wall clock: 294.1 s. <what you noticed>
 - Problems / what did not work: <fill in>
+
+## 24 December 2026, the behavioural layer on the tuned replay-off condition
+
+What was run: `scripts/behavioural_overlap.py --condition ablation_noreplay_tuned --task
+albuterol`, on the Mac, no new compute, over the five runs logged on 22 December as
+`reinforce_albuterol_ablation_noreplay_tuned_s101` to `_s105`.
+
+Why: design section 12.6 committed to it when the ablation was declared. Results 9.6
+attributes the tuned REINFORCE score to a collapse onto one scaffold with the
+unique-generation rate falling to 0.095. That condition has both a tuned learning rate
+and replay. Until replay is removed and the behaviour measured again, the paper cannot
+say which of the two produces the collapse.
+
+What happened: the collapse is partly replay and partly not, and the split is clean.
+Removing replay restores exploration (final-quarter unique rate 0.095 to 0.411, internal
+diversity 0.516 to 0.684, valid unique molecules 3001 to 4288) and destroys the agreement
+between seeds (within-REINFORCE scaffold overlap 1.000 plus or minus 0.000 to 0.270 plus
+or minus 0.263). It does not restore scaffold breadth within a run: 3.2 plus or minus 2.2
+distinct scaffolds, which is the default condition's 2.8 plus or minus 2.0. So narrow
+scaffold focus is a property of REINFORCE on this objective at either learning rate, and
+what replay adds at the tuned rate is driving every seed to exactly one scaffold, the same
+one in all five, while shutting new generation down.
+
+What did not work: nothing failed. The script needed no modification for a single-arm
+condition, which was checked by reading it before the run rather than after.
