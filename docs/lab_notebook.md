@@ -1918,7 +1918,26 @@ settings. The design is a contrasting pair of tasks, so an ablation on one half 
 the question whether the confound is general or task-specific. It also tests, rather than
 asserts, the account of the widest cell in the study.
 
-What happened: <fill in once the five runs are complete>
+What happened: PBS jobs 310896 to 310900, submitted 24 December 14:23 UTC, all five
+complete by the 25th. Removing replay lowered the mean from 0.7660 to 0.5283, a difference
+of -0.2377 (95% CI -0.3837 to -0.0866), against -0.2698 on Albuterol. So the confound is
+not task-specific: it is large on both objectives, which is outcome 1 of section 12.7.
+
+The part that differs from Albuterol, and it is the interesting part. On Albuterol,
+removing replay left the two arms not separable (-0.0650, interval containing zero). On
+JNK3 it puts REINFORCE clearly below A2C (-0.1830, 95% CI -0.2769 to -0.0898). So the
+same single change equalises the arms on one objective and reverses them on the other.
+
+What did not work, or rather what did not resolve: the spread. The ablated standard
+deviation is 0.1159 against 0.1539 for the condition it ablates. Section 12.7 said before
+the runs that no inference is drawn from that, and none is. The instability of the tuned
+REINFORCE cell on JNK3 is therefore still unexplained, and removing replay did not make it
+go away. That is recorded here as a thing that did not work rather than left out.
+
+One housekeeping fault found and fixed in the same commit: the wall-clock table in
+make_figures.py still printed its condition column at 20 characters, so the new condition
+name ran into the arm column. The score table had been widened on 22 December and this
+second table had not. Same shape of fault as the two before it.
 
 ### reinforce_jnk3_ablation_noreplay_tuned_s101 - 2026-12-24
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 101, 10000 molecules
