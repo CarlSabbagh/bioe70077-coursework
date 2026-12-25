@@ -918,6 +918,24 @@ correlation with Top-10 AUC is -0.09 for the count of valid unique molecules, +0
 the scaffold count and +0.39 for internal diversity, over five runs. No claim is made that
 the degree of collapse determines the score.
 
+The same five measures were computed on the JNK3 tuned condition with experience replay
+removed (Section 9.9), from the molecules those runs had already written, and the result
+differs from the Albuterol counterpart of Section 9.6 in the one measure that did not
+recover there. The per-run count of distinct scaffolds rises from 39.2 plus or minus 27.8
+to 69.8 plus or minus 30.5, against 83.0 plus or minus 5.2 for the same algorithm at the
+shipped settings, so on this objective removing replay returns most of the scaffold
+breadth that the tuned setting removed. Internal diversity rises from 0.288 plus or minus
+0.088 to 0.656 plus or minus 0.056 and the unique-generation rate in the final quarter from
+0.302 plus or minus 0.320 to 0.602 plus or minus 0.412, with valid unique molecules at 5616
+plus or minus 2197 of the 10,000-molecule budget. Every within-REINFORCE Jaccard index
+remains 0.000 plus or minus 0.000, as it already was with replay on, so on JNK3 there is no
+agreement between seeds for the ablation to remove. The standard deviations of the
+final-quarter rate and of the scaffold count are of the same order as or larger than the
+means they accompany, and no claim rests on either taken alone. Per-run values and every
+run pair are in `results/behavioural_[per_run|overlap]_ablation_noreplay_tuned_jnk3.csv`
+and the three JNK3 conditions are set side by side in Table S13 of
+`docs/supplementary_tables.md`.
+
 ## 10. Discussion
 
 <!-- PARTLY BLOCKED. Under the project rules the judgements and the observations in the

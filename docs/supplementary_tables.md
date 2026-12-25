@@ -291,3 +291,28 @@ standard deviation.
 Per-run values are in `results/behavioural_per_run_ablation_noreplay_tuned.csv` and every
 run pair in `results/behavioural_overlap_ablation_noreplay_tuned.csv`. The per-seed
 scaffold counts behind the 3.2 are 1, 4, 1, 4 and 6.
+
+**Table S13. Behavioural comparison, JNK3, REINFORCE only, with the tuned replay-off
+ablation.** The JNK3 counterpart of Table S12, defined in the same way: the five measures
+for the same algorithm in three conditions, shipped settings with replay on, the tuned
+configuration t07 with replay on, and the tuned configuration with `experience_replay`
+set to False and nothing else changed (Section 9.9, design section 12.7). Five seeds, 101
+to 105, in every condition, computed from the molecules under `results/raw/` by
+`scripts/behavioural_overlap.py` with no additional runs. Each value is a mean plus or
+minus one standard deviation. Several standard deviations here are of the same order as
+or larger than the means they accompany and no claim rests on any single row.
+
+| Measure | Default, replay on | Tuned, replay on | Tuned, replay off |
+|---|---|---|---|
+| Valid unique molecules | 8763 plus or minus 235 | 3677 plus or minus 2250 | 5616 plus or minus 2197 |
+| Distinct scaffolds, top 100 | 83.0 plus or minus 5.2 | 39.2 plus or minus 27.8 | 69.8 plus or minus 30.5 |
+| Within-arm overlap, top 100 by scaffold | 0.040 plus or minus 0.044 | 0.000 plus or minus 0.000 | 0.000 plus or minus 0.000 |
+| Internal diversity | 0.375 plus or minus 0.045 | 0.288 plus or minus 0.088 | 0.656 plus or minus 0.056 |
+| Unique-generation rate, final quarter | 0.805 plus or minus 0.090 | 0.302 plus or minus 0.320 | 0.602 plus or minus 0.412 |
+
+Per-run values are in `results/behavioural_per_run_ablation_noreplay_tuned_jnk3.csv` and
+every run pair in `results/behavioural_overlap_ablation_noreplay_tuned_jnk3.csv`. The
+per-seed scaffold counts behind the 69.8 are 29, 51, 71, 98 and 100, and the valid unique
+counts range from 2,277 to 7,235. Read against Table S12: on Albuterol_similarity the
+measure that did not recover when replay was removed is the per-run scaffold count, and on
+JNK3 it is the one that does.

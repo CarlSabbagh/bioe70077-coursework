@@ -1973,3 +1973,23 @@ second table had not. Same shape of fault as the two before it.
 - Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s105.yaml
 - Result: complete. Top-10 AUC: 0.686850. Wall clock: 1785.5 s. <what you noticed>
 - Problems / what did not work: <fill in>
+
+## 25 December 2026, the behavioural layer on the JNK3 tuned replay ablation
+
+What was run: `scripts/behavioural_overlap.py --condition ablation_noreplay_tuned --task
+jnk3` on the cluster, no new compute, over the five runs logged the same day.
+
+Why: design section 12.7 committed to it, and it asks whether JNK3 repeats the split the
+Albuterol counterpart showed.
+
+What happened: it does not repeat it, and the difference is in the one measure that did
+not recover on Albuterol. Distinct scaffolds per run go from 39.2 plus or minus 27.8 with
+replay to 69.8 plus or minus 30.5 without it, against 83.0 plus or minus 5.2 at the
+shipped settings, so most of the scaffold breadth comes back. Internal diversity 0.288 to
+0.656, final-quarter unique rate 0.302 to 0.602. Within-REINFORCE overlap stays 0.000, as
+it already was, because on JNK3 the seeds never agreed with each other in the first place.
+
+What did not work: nothing failed, but two of these five measures have standard deviations
+as large as or larger than their means (the final-quarter rate at 0.412 on a mean of 0.602,
+the scaffold count at 30.5 on 69.8), so the write-up says explicitly that no claim rests on
+either taken alone.

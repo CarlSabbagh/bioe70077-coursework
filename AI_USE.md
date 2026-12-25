@@ -442,3 +442,11 @@ the five runs on CX3 myself and pushed them. Claude read the five rows from
 and the paragraph at the end of Results 9.9, updated the JNK3 compute figures and Table S8,
 and wrote the notebook entry. No value in any of those was estimated; each is read from
 the run index or printed by the figures script.
+
+## The behavioural layer on the JNK3 tuned replay ablation, 25 December 2026
+
+Claude Opus 5, via Claude Code (Anthropic, https://claude.ai/code). I ran the script on the
+cluster and pushed its two output files. Claude read those files and the already-committed
+JNK3 default and tuned equivalents, wrote the paragraph at the end of Results 9.11, Table
+S13 in `docs/supplementary_tables.md` and the notebook entry. Every value is read from a
+committed CSV; none was estimated.
