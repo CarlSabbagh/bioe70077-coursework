@@ -1,0 +1,11 @@
+run_a,run_b,comparison,shared_top10,top10_jaccard,shared_molecules,molecule_jaccard,shared_scaffolds,scaffold_jaccard
+reinforce_jnk3_ablation_noreplay_tuned_s101,reinforce_jnk3_ablation_noreplay_tuned_s102,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_ablation_noreplay_tuned_s101,reinforce_jnk3_ablation_noreplay_tuned_s103,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_ablation_noreplay_tuned_s101,reinforce_jnk3_ablation_noreplay_tuned_s104,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_ablation_noreplay_tuned_s101,reinforce_jnk3_ablation_noreplay_tuned_s105,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_ablation_noreplay_tuned_s102,reinforce_jnk3_ablation_noreplay_tuned_s103,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_ablation_noreplay_tuned_s102,reinforce_jnk3_ablation_noreplay_tuned_s104,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_ablation_noreplay_tuned_s102,reinforce_jnk3_ablation_noreplay_tuned_s105,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_ablation_noreplay_tuned_s103,reinforce_jnk3_ablation_noreplay_tuned_s104,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_ablation_noreplay_tuned_s103,reinforce_jnk3_ablation_noreplay_tuned_s105,within reinforce,0,0.000000,0,0.000000,0,0.000000
+reinforce_jnk3_ablation_noreplay_tuned_s104,reinforce_jnk3_ablation_noreplay_tuned_s105,within reinforce,0,0.000000,0,0.000000,0,0.000000
