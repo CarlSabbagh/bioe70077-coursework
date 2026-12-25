@@ -478,3 +478,8 @@ no number from them is reported until it is in `results/run_index.csv`.
   `scripts/make_figures.py` running on Python 3.11, fixed the two f-strings that caused
   it, and added `check_script_syntax` to `scripts/verify.py` so it cannot recur. No
   number or figure changed. I ran `verify.py` and `make_figures.py` myself afterwards.
+
+- 2026-12-25, Claude (Anthropic, claude.ai/code): drew `figures/fig7_learning*.pdf` from
+  the two extracted CSVs and checked that every curve's final point and interval equals
+  the value already in the paper. I ran both extractions myself in ACEGEN's environment;
+  Claude did not run them and cannot.

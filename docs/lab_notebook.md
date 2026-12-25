@@ -2160,3 +2160,13 @@ ONE LAYOUT FAULT, caught by looking. A per-panel x label overlapped its neighbou
 single-column width. Replaced with one shared label under both panels. This is the
 third figure in a row where the first render needed a layout fix found by eye and not
 by any check, which is the argument for opening every PDF before it goes in the paper.
+
+The JNK3 half, drawn from the second CSV. All four finals match the paper: 0.7616,
+0.6831, 0.7660, 0.7114, with the same intervals. Descriptively: at shipped settings the
+curves cross near 4,000 molecules and REINFORCE pulls ahead after it, and under matched
+tuning the tuned REINFORCE band is WIDE FROM THE FIRST POINT ON, not only at the end.
+So the instability behind the sd 0.1539 cell is present throughout training rather than
+emerging late. That is new, it is consistent with the behavioural finding that each
+tuned JNK3 seed collapses onto a different scaffold, and it supports reading the
+equivalence failure as spread rather than as a shift. The causal sentence is still
+Carl's to write.
