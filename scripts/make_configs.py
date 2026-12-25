@@ -277,8 +277,12 @@ def main():
                 written += write(CONFIGS / f"{run_id}.yaml", text, args.force)
 
     # 3. The declared ablation: REINFORCE at default settings with replay off.
-    for seed in REPORTED_SEEDS:
-        run_id = f"reinforce_albuterol_ablation_noreplay_s{seed}"
+    # Extended 25 December 2026 to JNK3, declared in section 12.8. With both tasks present
+    # the confound is measured at BOTH step sizes on BOTH objectives, which is what lets
+    # the scaling argument of section 12.6 be tested twice rather than asserted from one.
+    for task, section in (("albuterol", "12.1"), ("jnk3", "12.8")):
+      for seed in REPORTED_SEEDS:
+        run_id = f"reinforce_{task}_ablation_noreplay_s{seed}"
         text = config_text(
             comment=[
                 "Declared ablation, NOT a main condition and never in the headline table.",
@@ -288,11 +292,11 @@ def main():
                 "one would mean writing a new algorithm. Both arms therefore run as shipped",
                 "and the difference is declared. This ablation measures its size instead of",
                 "speculating: everything equals default REINFORCE except experience_replay,",
-                "so exactly one thing changes. See docs/experimental_design.md section 12.1.",
+                f"so exactly one thing changes. See docs/experimental_design.md section {section}.",
             ],
             run_id=run_id, condition="ablation_noreplay", algorithm="reinforce",
-            task="albuterol",
-            acegen=acegen_block("reinforce", "albuterol", seed,
+            task=task,
+            acegen=acegen_block("reinforce", task, seed,
                                 {"experience_replay": False}),
             budget={"total_smiles": BUDGET, "tuning_trials": None,
                     "tuned_hyperparameters": None, "per_trial_budget": None,

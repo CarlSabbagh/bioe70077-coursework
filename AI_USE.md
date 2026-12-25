@@ -450,3 +450,12 @@ cluster and pushed its two output files. Claude read those files and the already
 JNK3 default and tuned equivalents, wrote the paragraph at the end of Results 9.11, Table
 S13 in `docs/supplementary_tables.md` and the notebook entry. Every value is read from a
 committed CSV; none was estimated.
+
+## The JNK3 shipped-settings replay ablation, declared 25 December 2026
+
+Claude Opus 5, via Claude Code (Anthropic, https://claude.ai/code). Claude found the gap by
+tabulating `results/run_index.csv` by task and condition, proposed the condition, wrote
+section 12.8 of `docs/experimental_design.md` with the reading of every outcome fixed before
+the runs, and generalised the default-ablation block of `scripts/make_configs.py` over both
+tasks so the two ablations differ in task and nothing else. I ran the five runs myself and
+no number from them is reported until it is in `results/run_index.csv`.
