@@ -144,7 +144,7 @@ def compute_report(rows):
 
     print(f"\nMeasured wall clock, {TASK_LABEL[TASK]}. Every logged run, failed runs "
           f"included in\nthe count and the total; the median is over completed runs only.")
-    print(f"{"condition":<24}{"arm":<11}{'runs':>5}{'failed':>7}  {'median/run':>12}"
+    print(f"{'condition':<24}{'arm':<11}{'runs':>5}{'failed':>7}  {'median/run':>12}"
           f"{'block total':>13}")
     total_s, total_n = 0.0, 0
     for key in order:
@@ -207,7 +207,7 @@ def report(runs):
 
     print(f"{METRIC}, {TASK_LABEL[TASK]}, mean with 95% stratified bootstrap")
     print(f"interval over seeds, {RESAMPLES} resamples, seed {BOOTSTRAP_SEED}.\n")
-    print(f"{"condition":<24}{"arm":<11}{'n':>3}  {'mean':>8}{'low':>9}{'high':>9}"
+    print(f"{'condition':<24}{'arm':<11}{'n':>3}  {'mean':>8}{'low':>9}{'high':>9}"
           f"{'sd':>8}")
     for key in order:
         values, _ = cells[key]

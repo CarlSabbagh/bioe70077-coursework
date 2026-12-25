@@ -393,6 +393,53 @@ def check_figures():
             fail(f"{p.name}: no script in scripts/ appears to generate it")
 
 
+# The Python this repository must run on. ACEGEN's pinned environment is 3.11, and
+# that is the interpreter every script is executed with on the machines that hold the
+# raw results, so a script that needs anything newer cannot be run by a reader at all.
+MINIMUM_PYTHON = (3, 11)
+
+
+def check_script_syntax():
+    """Every script must parse under the oldest Python this repository supports.
+
+    Found the hard way on 2026-12-25: two print statements in make_figures.py nested
+    double quotes inside a double-quoted f-string, which only Python 3.12 and later
+    accept. The script ran in the agent's 3.13 container and raised SyntaxError on the
+    3.11 interpreter that holds the raw results, so the one script every interval in
+    the paper is read from could not be run on the machine the runs came from. The
+    figures were unaffected, but Criterion 5 asks for reproduction with little effort
+    and a SyntaxError on first use is the opposite of that.
+
+    A plain compile here would test only the interpreter running verify.py, which is
+    the interpreter that hid the fault. So this scans the source instead, for the one
+    construct that separates the two versions.
+    """
+    if sys.version_info[:2] < MINIMUM_PYTHON:
+        notes.append(
+            f"verify.py is running on Python {sys.version_info.major}."
+            f"{sys.version_info.minor}, below the declared minimum "
+            f"{MINIMUM_PYTHON[0]}.{MINIMUM_PYTHON[1]}"
+        )
+    for path in sorted(SCRIPTS.glob("*.py")) + sorted((ROOT / "src").rglob("*.py")):
+        text = path.read_text(errors="ignore")
+        for opener, nested in (('f"', '"'), ("f'", "'")):
+            # An f-string whose expression reuses the delimiting quote: valid from
+            # Python 3.12, a SyntaxError before it.
+            for line_no, line in enumerate(text.splitlines(), 1):
+                start = 0
+                while (i := line.find(opener + "{", start)) != -1:
+                    body = line[i + len(opener) + 1:]
+                    close = body.find("}")
+                    if close != -1 and nested in body[:close]:
+                        fail(
+                            f"{path.relative_to(ROOT)}:{line_no}: an f-string nests "
+                            f"{nested} inside {opener}, which needs Python 3.12. This "
+                            f"repository must run on "
+                            f"{MINIMUM_PYTHON[0]}.{MINIMUM_PYTHON[1]}"
+                        )
+                    start = i + 1
+
+
 def main():
     rows = check_index_exists()
     check_index_header()
@@ -403,6 +450,7 @@ def main():
     check_commit_hash()
     check_requirements_pinned()
     check_figures()
+    check_script_syntax()
 
     print(f"checked {len(rows)} logged run(s)")
     for n in notes:

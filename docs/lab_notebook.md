@@ -2092,3 +2092,46 @@ self-check pass.
 
 WHAT THE FIGURE IS FOR. Limitations item 5 declares that Top-10 AUC at a fixed budget
 rewards reaching a high score fast. The paper asserts it. This draws it.
+
+## 2026-12-25 (evening, third entry): make_figures.py would not run on Python 3.11
+
+WHAT HAPPENED. The learning-curve extraction failed on the Mac with
+`SyntaxError: f-string: expecting '}'`. The fault was not in the new script. It was in
+`scripts/make_figures.py`, at two print statements that nest double quotes inside a
+double-quoted f-string:
+
+    print(f"{"condition":<24}{"arm":<11}{'n':>3}  ...")
+
+Python 3.12 and later accept that. Python 3.11 does not. The agent's container runs
+3.13 and ACEGEN's pinned environment on my Mac runs 3.11, so the script ran in one
+place and raised a SyntaxError in the other. The new scripts import make_figures, so
+they failed too and the fault looked like theirs.
+
+HOW LONG IT HAD BEEN THERE. One instance dates from the 22 December widening of the
+score table and the other from the 25 December widening of the wall-clock table. So the
+single script that every interval in the paper is read from has been unrunnable on the
+machine holding the raw results for three days, and nobody noticed, because every run
+of it in that window happened in the container.
+
+WHAT IT DID NOT AFFECT. No number and no figure. The quotes are a format spec for a
+column heading. After the fix, `make_figures.py` prints exactly the values already in
+the paper (REINFORCE default 0.6903 [0.6629, 0.7133], A2C 0.6863 [0.6616, 0.7162],
+tuned REINFORCE 0.9187 [0.9057, 0.9330], and the rest unchanged).
+
+WHY IT MATTERS ANYWAY. Criterion 5 asks for reproduction with little effort. A marker
+on Python 3.11 would have hit a SyntaxError on the first command in the README.
+
+THE FIX, AND THE GUARD. Both instances rewritten with single quotes. `verify.py` gained
+`check_script_syntax`, which declares the minimum Python as 3.11 and scans every script
+under scripts/ and src/ for an f-string that reuses its own delimiting quote. It cannot
+be a plain compile, because that would test only the interpreter running verify.py,
+which is the interpreter that hid the fault in the first place. The check was tested by
+reintroducing the fault deliberately: it reported
+`scripts/make_figures.py:210 ... which needs Python 3.12` and passed again once
+restored.
+
+THIS IS THE FIFTH INSTANCE OF THE SAME FAMILY OF FAULT and the sharpest: a script
+written and only ever exercised in one environment does not announce that it depends on
+that environment. The lesson recorded on 21 December stands, now with a second half: a
+check only run after a change cannot catch what the change did not touch, and a check
+only run in one place cannot catch what differs between places.
