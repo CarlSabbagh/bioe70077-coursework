@@ -463,6 +463,13 @@ no number from them is reported until it is in `results/run_index.csv`.
 - 2026-12-25, Claude (Anthropic, claude.ai/code): wrote `scripts/make_seed_figures.py`,
   which draws the per-seed, probability-of-improvement and performance-profile figures
   for both tasks from `results/run_index.csv`. No new runs, no new metric: the script
-  calls `make_figures.load()` and plots the Top-10 AUC values already logged. I ran it,
-  inspected every figure, and checked its cell means and intervals against
-  `scripts/make_figures.py`.
+  calls `make_figures.load()` and plots the Top-10 AUC values already logged. Claude ran
+  it and compared its cell means and intervals against `scripts/make_figures.py`; they
+  agree to four decimals on both tasks. I have not yet inspected the figure files.
+
+- 2026-12-25, Claude (Anthropic, claude.ai/code): wrote
+  `scripts/make_learning_curves.py`, which extracts Top-10 AUC against budget for every
+  reported run by calling moleval's own ScoreMetrics, and plots the curves. No new runs.
+  The extraction has NOT been run: it needs ACEGEN's environment, which the agent's
+  container does not have. I run it myself and check that every curve ends at the value
+  already in `results/run_index.csv` before any of it reaches the paper.

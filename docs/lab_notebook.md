@@ -2066,3 +2066,29 @@ STILL OWED: the learning-curve figure (Lab 8 Figure 1). It needs moleval's own
 failed to reproduce the logged value for `reinforce_albuterol_default_s101` (0.655526,
 0.652825 and 0.646712 against a logged 0.64254), and `molscore` will not install in the
 container (`func_timeout` wheel fails). It has to run in ACEGEN's venv on the Mac.
+
+## 2026-12-25 (evening, second entry): the learning-curve script, written not yet run
+
+`scripts/make_learning_curves.py`, the fourth and last of the Lab 8 figures and the
+only one that cannot be built in the agent's container. Zero new compute: it reads
+molecules already under results/raw/.
+
+SPLIT IN TWO ON PURPOSE. `--extract` needs moleval and writes
+results/learning_curve_<task>.csv, which is committed; plotting reads that CSV and runs
+anywhere. Same pattern as behavioural_overlap.py, and for the same reason: the numbers
+have to be traceable to a committed file.
+
+THE METRIC IS NOT REIMPLEMENTED. Each point calls moleval's own ScoreMetrics.top_auc
+with the budget cut to that point, exactly as src/mine/run_experiment.py calls it. A
+curve's last point is therefore the logged value, and --extract refuses to write the
+file if any run disagrees by more than 1e-9. That check exists because three
+hand-written reimplementations were tried earlier today and all three were wrong.
+
+STATUS: WRITTEN, NOT RUN. Neither code path that needs moleval has been executed, so
+there is no figure and no number from this script yet. Both code paths were exercised
+in the container only as far as their error messages, which is not a test of the
+extraction. Nothing from it goes near the paper until I have run it and seen the
+self-check pass.
+
+WHAT THE FIGURE IS FOR. Limitations item 5 declares that Top-10 AUC at a fixed budget
+rewards reaching a high score fast. The paper asserts it. This draws it.
