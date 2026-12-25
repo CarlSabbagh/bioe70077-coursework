@@ -175,7 +175,8 @@ every reported set and are listed for completeness. Produced by
 | A2C pilot | 1 | 0 | 6183.4 s | 1.72 h |
 | REINFORCE repeatability pair | 2 | 0 | 1823.0 s | 1.01 h |
 | A2C repeatability pair | 2 | 0 | 7780.9 s | 4.32 h |
-| Total | 62 | 4 | | 63.15 h |
+| REINFORCE tuned, replay removed | 5 | 0 | 1894.1 s | 2.82 h |
+| Total | 67 | 4 | | 65.97 h |
 
 A tuning block holds more than sixteen runs because four runs failed for the reason given
 in Section 7.7 of the paper and were resubmitted under new run_ids. Both the spent run

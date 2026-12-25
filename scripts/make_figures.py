@@ -157,7 +157,7 @@ def compute_report(rows):
         total_s += block
         total_n += len(rows_here)
         median = f"{float(np.median(done)):.1f} s" if done else "n/a"
-        print(f"{key[0]:<20}{ARM_LABEL.get(key[1], key[1]):<11}{len(rows_here):>5}"
+        print(f"{key[0]:<24}{ARM_LABEL.get(key[1], key[1]):<11}{len(rows_here):>5}"
               f"{failed:>7}  {median:>12}{block / 3600:>12.2f} h")
     print(f"{'Total':<31}{total_n:>5}{'':>7}  {'':>12}{total_s / 3600:>12.2f} h")
 

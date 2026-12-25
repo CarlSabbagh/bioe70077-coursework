@@ -432,3 +432,13 @@ five JNK3 configurations are derived from the tuned JNK3 configurations on disk 
 exactly one key differs. I ran every one of the five runs myself and no number from them
 is reported until it is in `results/run_index.csv`. The decision to run the condition was
 mine.
+
+## The JNK3 tuned replay ablation, reported 25 December 2026
+
+Claude Opus 5, via Claude Code (Anthropic, https://claude.ai/code). I submitted and ran
+the five runs on CX3 myself and pushed them. Claude read the five rows from
+`results/run_index.csv`, requoted every JNK3 interval endpoint from
+`scripts/make_figures.py` as section 12.7 said it would have to, added row four to Table 3
+and the paragraph at the end of Results 9.9, updated the JNK3 compute figures and Table S8,
+and wrote the notebook entry. No value in any of those was estimated; each is read from
+the run index or printed by the figures script.
