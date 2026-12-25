@@ -214,9 +214,10 @@ def draw(cells, path):
             printed.append((label, mf.ARM_LABEL[arm], len(series), mean[0], mean[-1],
                             low[-1], high[-1]))
         ax.set_title(label)
-        ax.set_xlabel("Molecules generated (thousands)")
         ax.margins(x=0.03)
     axes[0].set_ylabel(mf.METRIC)
+    # One label under both panels: per-panel labels overlap at a single column width.
+    fig.supxlabel("Molecules generated (thousands)", y=0.12)
     handles, names = axes[0].get_legend_handles_labels()
     fig.legend(handles, names, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0))
     fig.savefig(path)

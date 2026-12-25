@@ -2135,3 +2135,28 @@ written and only ever exercised in one environment does not announce that it dep
 that environment. The lesson recorded on 21 December stands, now with a second half: a
 check only run after a change cannot catch what the change did not touch, and a check
 only run in one place cannot catch what differs between places.
+
+## 2026-12-25 (evening, fourth entry): the learning curves, extracted and drawn
+
+The Albuterol extraction ran in ACEGEN's environment on the Mac, 20 runs, 20 budgets
+each, 400 rows, and the JNK3 extraction the same. Both reported that every curve ends
+within 1e-9 of its run_index.csv value, so the self-check passed on all 40 runs and no
+curve rests on a reimplementation of the metric.
+
+THE FINAL COLUMN IS THE HEADLINE TABLE. The curves terminate at 0.6903, 0.6863, 0.9187
+and 0.7139 on Albuterol, with final intervals [0.6629, 0.7133], [0.6616, 0.7162],
+[0.9057, 0.9330] and [0.6645, 0.7634]. Those are the numbers already in Results 9.3 and
+9.4, to four decimals, produced here by a different script from a different file. The
+figure is therefore not a separate claim: it is the same measurement drawn against
+budget instead of reported at one point.
+
+WHAT THE ALBUTEROL FIGURE SHOWS, descriptively and with no interpretation, which stays
+Carl's. At shipped settings the two curves run together for the whole budget and cross
+near 8,000 molecules. Under matched tuning they separate within the first 1,000 and the
+separation widens to the end. A2C's tuned curve sits close to its own shipped curve;
+REINFORCE's does not.
+
+ONE LAYOUT FAULT, caught by looking. A per-panel x label overlapped its neighbour at
+single-column width. Replaced with one shared label under both panels. This is the
+third figure in a row where the first render needed a layout fix found by eye and not
+by any check, which is the argument for opening every PDF before it goes in the paper.
