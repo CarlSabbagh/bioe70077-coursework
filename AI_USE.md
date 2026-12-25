@@ -459,3 +459,10 @@ section 12.8 of `docs/experimental_design.md` with the reading of every outcome 
 the runs, and generalised the default-ablation block of `scripts/make_configs.py` over both
 tasks so the two ablations differ in task and nothing else. I ran the five runs myself and
 no number from them is reported until it is in `results/run_index.csv`.
+
+- 2026-12-25, Claude (Anthropic, claude.ai/code): wrote `scripts/make_seed_figures.py`,
+  which draws the per-seed, probability-of-improvement and performance-profile figures
+  for both tasks from `results/run_index.csv`. No new runs, no new metric: the script
+  calls `make_figures.load()` and plots the Top-10 AUC values already logged. I ran it,
+  inspected every figure, and checked its cell means and intervals against
+  `scripts/make_figures.py`.

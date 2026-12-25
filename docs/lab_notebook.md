@@ -2006,3 +2006,63 @@ mechanism on therefore came from one objective of a two-objective design. This c
 the two-by-two.
 
 What happened: <fill in once the five runs are complete>
+
+## 2026-12-25 (evening): three seed-level figures, zero new compute
+
+WHY. The paper has three figures. Lab 8 Part 2 builds eight, and its closing cell says
+the coursework paper needs the same figures made the same way from my own runs.
+Criterion 4 is assessed on "figures and tables that support the comparison" and on
+"uncertainty for every comparison". Three of the four missing figures need nothing but
+results/run_index.csv, which is already logged and verified.
+
+WHAT. `scripts/make_seed_figures.py`, a NEW script, not an extension of
+`make_figures.py`:
+
+- `fig4_seeds[_<task>].pdf`, every reported run as a point beside its condition mean and
+  interval. This is Lab 8 Figure 2. It shows the five values behind each cell, which is
+  what makes the sd 0.1539 JNK3 cell legible instead of merely stated.
+- `fig5_improvement[_<task>].pdf`, P(A2C scores above REINFORCE) over all 25 seed pairs
+  per condition, with a bootstrap interval. Lab 8 Figure 5, from Agarwal et al. 2021,
+  the same paper the design already cites for the intervals.
+- `fig6_profile[_<task>].pdf`, the performance profile: the fraction of an arm's runs
+  above each threshold, with a pointwise band. Lab 8 Figure 4.
+
+WHY A SEPARATE SCRIPT. `make_figures.py` draws every cell and every difference from ONE
+advancing generator, so anything added to it shifts the endpoints of every interval
+below the addition and forces a requote of the paper. That trap has fired twice (22 and
+25 Dec). Every bootstrap in the new script takes a generator of its own, so nothing
+here can move a number already in the paper, and neither can a figure added to it later.
+
+NOT DUPLICATED. The script imports `make_figures` and calls its `load()`, so "a
+completed run of this task with a metric value" is defined in exactly one place. It
+computes no metric: it reads the Top-10 AUC that `src/mine/run_experiment.py` computed
+with MolScore's own function and logged.
+
+CROSS-CHECK THAT MATTERS. Every cell mean and interval the new script prints is
+IDENTICAL to what `make_figures.py` prints, on both tasks, to four decimals. Two
+independently seeded bootstraps over the same five values agreeing to 1e-4 is evidence
+the intervals are not an artefact of one generator's draw order.
+
+WHAT DID NOT WORK, in order, all fixed:
+1. The jitter on fig4 was drawn from the same generator as the bootstraps, which
+   desynchronised the stream from `make_figures.py`. Given its own generator so the two
+   scripts' numbers can be compared at all.
+2. On fig5 the "no difference" note was placed at a fixed data coordinate and floated
+   outside the panel, and a two-row panel at a fixed height was mostly empty. The note
+   now uses axes coordinates and the height scales with the row count.
+3. On fig6 the legend sat on the A2C band inside a panel. Moving it to the other corner
+   put it on the REINFORCE curve. Space is now reserved below the panels.
+
+READ FROM THE FIGURES, nothing new claimed in the paper yet:
+- Albuterol P(A2C > REINFORCE): shipped 0.440 [0.000, 0.800], matched tuning 0.000
+  [0.000, 0.000].
+- JNK3: shipped 0.000 [0.000, 0.000], matched tuning 0.400 [0.000, 0.800].
+The two wide intervals are the point, not a defect. At five seeds a probability of
+improvement is barely constrained, which is an honest companion to the equivalence test
+and supports reading its failure as spread rather than as a shift.
+
+STILL OWED: the learning-curve figure (Lab 8 Figure 1). It needs moleval's own
+`ScoreMetrics`, because three hand-reimplementations of Top-10 AUC from scores.csv all
+failed to reproduce the logged value for `reinforce_albuterol_default_s101` (0.655526,
+0.652825 and 0.646712 against a logged 0.64254), and `molscore` will not install in the
+container (`func_timeout` wheel fails). It has to run in ACEGEN's venv on the Mac.
