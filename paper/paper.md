@@ -1150,7 +1150,10 @@ with our own code, `configs/` with one configuration file for every experiment r
 `scripts/` with everything used to run experiments and generate figures, `results/raw/`
 with the raw results and full logs of every run, `figures/` with the figures as they
 appear in this paper, `requirements.txt` with exact package versions, and a note of
-licence and attribution for reused material.
+licence and attribution for reused material. It also contains
+`docs/run_completeness_audit.md`, which enumerates the full cross product of objective,
+algorithm and condition and gives for every empty cell the reason it is empty, so that the
+completeness of the reported run set can be checked rather than taken on trust.
 
 ACEGEN is not redistributed in the supplementary folder. It is obtained from
 https://github.com/Acellera/acegen-open at the commit given in Section 7.1 and is used
