@@ -1,0 +1,13 @@
+,model,task,step,batch_idx,absolute_time,smiles,valid,valid_score,unique,occurrences,JNK3_pred_proba,raw_JNK3_pred_proba,single,filter,score_time
+3078,reinforce,JNK3,108,0,562.6004493236542,N#Cc1ccc(C2=NNC2)c(-c2cc(C#N)ccc2-c2cccc(F)c2)c1,true,1,true,0,0.08,0.08,0.08,1.0,0.14267230033874512
+3079,reinforce,JNK3,108,1,562.6004493236542,N#Cc1ccc(C2=NNC2)c(-c2cc(C#N)ccc2-c2ccc3cnccc3c2)c1,true,1,false,1,0.25,0.25,0.25,1.0,0.14267230033874512
+3080,reinforce,JNK3,108,2,562.6004493236542,N#Cc1ccc(C2=NNCCS2)c(-c2cc(C#N)ccc2-c2ccc3cnccc3c2)c1,true,1,false,3,0.28,0.28,0.28,1.0,0.14267230033874512
+3081,reinforce,JNK3,108,3,562.6004493236542,c1(-c2ccc3c(cncc3)c2)c(cc(C#N)cc1)c1cc(C#N)ccc12,false,0,true,0,0.0,1e-06,1e-06,1.0,0.14267230033874512
+3082,reinforce,JNK3,108,4,562.6004493236542,N#Cc1cccc(C2NN=C(c3ccc(C#N)cc3-c3cc(C#N)ccc3-c3ccc4ccncc4c3)c3cc(F)ccc32)c1,true,1,true,0,0.33,0.33,0.33,1.0,0.14267230033874512
+3083,reinforce,JNK3,108,5,562.6004493236542,N#Cc1ccc(C2=NNC(c3ccccc3)c3ccc(Cl)cc32)c(-c2cc(C#N)ccc2-c2ccc3ccncc3c2)c1,true,1,false,1,0.27,0.27,0.27,1.0,0.14267230033874512
+3084,reinforce,JNK3,108,6,562.6004493236542,N#Cc1ccc(C2=NNC(c3ccccc3)c3ccc(F)cc32)c(-c2cc(C#N)ccc2-c2ccc3ccncc3c2)c1,true,1,false,1,0.27,0.27,0.27,1.0,0.14267230033874512
+3085,reinforce,JNK3,108,7,562.6004493236542,N#Cc1ccc(C2=NNC(c3ccccc3)c3cccc(Cl)c32)c(-c2cc(C#N)ccc2-c2ccc3ccncc3c2)c1,true,1,false,1,0.26,0.26,0.26,1.0,0.14267230033874512
+3086,reinforce,JNK3,108,8,562.6004493236542,N#Cc1ccc(C2=NNC2)c(-c2cc(C#N)ccc2-c2ccc3ccncc3c2)c1,true,1,false,1,0.32,0.32,0.32,1.0,0.14267230033874512
+3087,reinforce,JNK3,108,9,562.6004493236542,N#Cc1ccc(C2=NNCCS2)c(-c2cc(C#N)ccc2-c2ccc3ccncc3c2)c1,true,1,false,6,0.36,0.36,0.36,1.0,0.14267230033874512
+3088,reinforce,JNK3,108,10,562.6004493236542,N#Cc1ccc(Nc2ccc3cccc(C#N)c3c2)c(-c2cc(C#N)ccc2C2=NNC2)c1,true,1,true,0,0.13,0.13,0.13,1.0,0.14267230033874512
+3089,reinforce,JNK3,108,11,562.6004493236542,N#Cc1ccc(Nc2ccc3ccncc3c2)c(-c2cc(C#N)ccc2C2=NNC2)c1,true,1,true,0,0.18,0.18,0.18,1.0,0.14267230033874512

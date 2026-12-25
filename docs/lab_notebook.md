@@ -1919,3 +1919,38 @@ the question whether the confound is general or task-specific. It also tests, ra
 asserts, the account of the widest cell in the study.
 
 What happened: <fill in once the five runs are complete>
+
+### reinforce_jnk3_ablation_noreplay_tuned_s101 - 2026-12-24
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s101.yaml
+- Result: complete. Top-10 AUC: 0.474560. Wall clock: 1993.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_ablation_noreplay_tuned_s102 - 2026-12-24
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s102.yaml
+- Result: complete. Top-10 AUC: 0.542025. Wall clock: 1894.1 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_ablation_noreplay_tuned_s103 - 2026-12-24
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s103.yaml
+- Result: complete. Top-10 AUC: 0.372825. Wall clock: 1813.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_ablation_noreplay_tuned_s104 - 2026-12-24
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s104.yaml
+- Result: complete. Top-10 AUC: 0.565335. Wall clock: 2673.8 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_ablation_noreplay_tuned_s105 - 2026-12-24
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s105.yaml
+- Result: complete. Top-10 AUC: 0.686850. Wall clock: 1785.5 s. <what you noticed>
+- Problems / what did not work: <fill in>
