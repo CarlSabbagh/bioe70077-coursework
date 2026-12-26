@@ -1149,10 +1149,28 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    implementation has no branch at all. No tuning-parity experiment can therefore
    attribute the published difference to the baseline alone. The ablation measures the
    replay confound at 0.0752 (95 per cent CI 0.0427 to 0.1058) rather than leaving it
-   unquantified, and that is smaller than the published difference of 0.14.
+   unquantified, and that is smaller than the published difference of 0.14. The same
+   comparison of released code found one further difference, in REINFORCE rather than in
+   A2C: the replay buffer's ranking priority is the reward tensor at the
+   publication-era release and its per-molecule maximum at the commit we ran. The
+   reduction at our commit yields the molecule's own score, which is the mechanism
+   Section 7 describes, because the task score is delivered on the terminal token and the
+   scores are non-negative. Whether the earlier form ranked molecules identically is not
+   decided here and no run was performed to decide it. The difference does not touch A2C
+   and so cannot account for a shortfall that falls on A2C alone.
 3. One of the two published cells did not reproduce and the reason is not established.
-   The candidates are bounded and listed in Section 10.1, but none of the remaining ones
-   can be tested on the hardware available.
+   The candidates are bounded and listed in Section 10.1. One of the four has since been
+   eliminated: the scripts of the publication-era release of the source repository were
+   read against the commit we built from, and `a2c.py` differs in two places that are
+   compatibility with a newer version of its reinforcement-learning library, with a
+   byte-identical configuration file, so the A2C objective, advantage estimator and
+   shipped defaults we ran are the published ones. Of the three that remain, two concern
+   software versions that the published work does not state and cannot be installed under
+   the source repository's own lock file. The third, the hardware, is testable on the
+   cluster and was deliberately not tested, because Section 7 fixes the device for every
+   condition of an objective or none and because the shortfall falls on one arm while a
+   device change would move both; that is a choice and not an impossibility.
+   `docs/experimental_design.md` section 12.10 records the comparison.
 4. Eight configurations over four dimensions is a thin search. The sweep selects a
    configuration under an equal budget; it is not an ablation, because every
    configuration varies all four hyperparameters at once. No statement that any single

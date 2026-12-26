@@ -2326,3 +2326,44 @@ asserts the dtype rather than trusting it.
 COST: about 330 words and a fourth table in a paper already at the page limit. Flagged to
 Carl; if the budget forces a cut, Table 4 can move to the supplement and the prose can
 carry the four numbers, which is what the 19 December split did to eight other tables.
+
+## 2026-12-26: the published-era code diff. ZERO new runs. Design 12.5 candidate 4 resolved.
+
+WHY. 12.5 called candidate 4, the ACEGEN commit behind the published table, untestable
+because it "would require the authors to name the commit". That was simply wrong: the
+repository is public and the publication-era release can be read. Post hoc, like 12.9.
+
+HOW. `raw.githubusercontent.com` at tag `1.0` and at `1d3fb41...`. The GitHub API is not
+reachable from this session (access is scoped to my own repository), so commit history
+could not be enumerated and the tag's calendar date could not be read. Tag `1.0` is taken
+as the publication-era release because its own README cites `bou2024acegen` with
+`year={2024}` and carries the exact MolOpt table this study reproduces (0.68 and 0.82 on
+Albuterol_similarity; totals 13.67, 13.60, 15.65, 13.91, 14.27, 14.65, 15.80). That is
+better evidence than a date would have been.
+
+RESULT, and it went the opposite way to the prediction.
+
+- A2C IS CLEAN. `a2c.py` differs in exactly two places, both torchrl compatibility: the
+  GAE import routed through `acegen._compat.make_gae` (which drops `shifted` only when the
+  installed GAE lacks it, and torchrl 0.11.1's GAE declares `shifted: bool = False`, so
+  nothing was dropped), and `critic_coef`/`entropy_coef` renamed to `critic_coeff`/
+  `entropy_coeff` in the `A2CLoss` call, taking values from the same config keys.
+  `config_denovo.yaml` is BYTE-IDENTICAL. So candidate 4 is eliminated for A2C, which is
+  the arm it was invoked to explain. Candidates 1, 2 and 3 remain.
+- REINFORCE IS NOT CLEAN, and that is the finding. `reinforce.py` differs in two places:
+  the `isin` shim, and, not cosmetically, the replay buffer priority, which went from
+  `replay_data.set("priority", reward)` to
+  `replay_data.set("priority", reward.reshape(reward.shape[0], -1).max(dim=-1).values)`.
+  That is inside the hill-climbing component the replay ablations measure. Written up
+  with the bound on what can be claimed: the reduction at our commit gives the molecule's
+  own score, matching the mechanism the paper describes, and whether the earlier form
+  ranked identically is NOT decided, because deciding it would need a run and the stopping
+  rule agreed with Carl this morning forbids one.
+
+ALSO CORRECTED: 12.5 candidate 1 still said a GPU run was impossible because HPC access
+was pending. False since 18 December. It is testable and deliberately untested, and the
+paper now says that rather than claiming it cannot be done.
+
+Written up as design 12.10, and Limitations items 2 and 3 of the paper, both of which
+this check had made untrue. Item 3 had claimed that none of the remaining candidates could
+be tested on the hardware available.

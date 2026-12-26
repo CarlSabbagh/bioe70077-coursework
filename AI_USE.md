@@ -497,3 +497,10 @@ no number from them is reported until it is in `results/run_index.csv`.
   wrote design section 12.9, which declares the analysis as post hoc. No run was executed
   and no reported number changed. The interpretation of the result is mine and is not yet
   written.
+
+- 2026-12-26, Claude (Anthropic, claude.ai/code): compared `scripts/a2c/a2c.py`,
+  `scripts/reinforce/reinforce.py` and their `config_denovo.yaml` files between tag `1.0`
+  and commit `1d3fb41...` of `Acellera/acegen-open`, read from
+  `raw.githubusercontent.com`, and drafted design section 12.10 and the revisions to
+  Limitations items 2 and 3 from what the comparison showed. No run was executed and no
+  reported number changed. I have not yet opened the two files myself.
