@@ -2204,3 +2204,73 @@ emerging late. That is new, it is consistent with the behavioural finding that e
 tuned JNK3 seed collapses onto a different scaffold, and it supports reading the
 equivalence failure as spread rather than as a shift. The causal sentence is still
 Carl's to write.
+
+## 2026-12-26: the JNK3 shipped-settings replay ablation landed
+
+Five runs, `reinforce_jnk3_ablation_noreplay_s101` to `_s105`, PBS 318651 and 318653 to
+318656, all complete, median 1478.2 s, block total 2.08 h. 148 logged runs,
+`scripts/verify.py` passes on all of them. Declared in design section 12.8 and committed
+before the runs existed.
+
+THE RESULT, read against 12.8's three pre-stated outcomes:
+
+    JNK3, REINFORCE, shipped settings, as shipped   0.7616 [0.7434, 0.7873]  sd 0.0286
+    JNK3, REINFORCE, shipped settings, replay OFF   0.7068 [0.6787, 0.7336]  sd 0.0359
+
+d_shipped is -0.0548 [-0.0911, -0.0198]. The interval excludes zero and the magnitude is
+smaller than the tuned -0.2377, so this is OUTCOME 1: the contribution of replay grows
+with the step size on JNK3 as it does on Albuterol_similarity.
+
+    ratio of the two JNK3 values         0.2377 / 0.0548 = 4.3
+    ratio of the two Albuterol values    0.2698 / 0.0752 = 3.6
+
+Same change of learning rate in both cases, 1e-4 to 7.53e-4. The scaling argument of
+section 12.6, which is the strongest mechanistic claim in the paper, is now measured on
+BOTH objectives instead of one. As 12.8 fixed in advance, no interval is placed on either
+ratio and no test of the difference between them is performed.
+
+WHAT DID NOT CHANGE. The equivalence verdict, as 12.8 said it could not: both rows still
+outside the 0.07 margin. No point estimate moved. Albuterol output is byte-identical,
+since the two tasks are computed in separate runs of the script.
+
+WHAT DID CHANGE, as declared. Adding a JNK3 cell shifted every JNK3 difference endpoint
+in the third and fourth decimal through the shared generator in `make_figures.py`. All
+six requoted in the paper: default difference -0.1045/-0.0580, tuned -0.1736/+0.0692,
+tuned minus default REINFORCE -0.1178/+0.1251 and A2C +0.0036/+0.0509, the tuned replay
+ablation -0.3821/-0.0836, and the ablated-versus-A2C comparison -0.2750/-0.0896. The
+`ablation_noreplay_tuned` cell interval is unchanged. Grepped afterwards for every old
+bound; none remains.
+
+JNK3 compute is now 72 runs, 68 complete, 68.05 h.
+
+## 2026-12-26: THE SSH FAILURE THAT COST SIXTEEN HOURS, and a diagnosis I got wrong
+
+The five runs finished on the night of the 25th and could not be read until midday on the
+26th, because `ssh` to CX3 closed instantly at port 22 with no password prompt, four times
+across sixteen hours, on both hostnames.
+
+MY FIRST DIAGNOSIS WAS WRONG. I read the sequence (it worked, then one "Permission
+denied", then no prompt at all) as Imperial's sshd refusing the source address after
+failed password attempts, and drafted an ICT ticket on that basis. Recorded here because
+the brief asks for what did not work, and a confident wrong diagnosis is worth more in a
+notebook than a silent correction.
+
+WHAT ACTUALLY SETTLED IT was one command, `ssh -v`, which should have been the first
+thing run rather than the fifth retry. It printed `kex_exchange_identification: Connection
+closed by remote host`: the connection dies before either side announces its SSH version,
+so authentication never arises and no account or password explanation is possible. The
+closing address, 100.64.1.1, is Zscaler's own synthetic range and not Imperial's.
+
+THE CAUSE was a lapsed Zscaler Private Access session. Quitting Zscaler, reopening it and
+re-authenticating fixed it at once.
+
+THE REAL GAP, which is ours and not the VPN's: nothing pushes from the cluster by itself.
+`run_experiment.py` and `submit_block.py` contain no `git push` and the PBS scripts set no
+`#PBS -m ae`, so a completed run is invisible until someone can ssh in. Five finished runs
+sat unreadable for sixteen hours for that reason alone. If any further cluster block is
+ever submitted, add both first.
+
+A SECOND, SMALLER SNAG on the way in: the cluster's `git pull` needed `--no-rebase`, and
+then conflicted in `docs/lab_notebook.md`, which both the cluster and the agent append to.
+Resolved by keeping both sides and deleting only the conflict markers. No result file was
+involved and the merged notebook was checked for stray markers afterwards.

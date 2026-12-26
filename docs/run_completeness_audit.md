@@ -52,12 +52,16 @@ Conditions are those declared in `docs/experimental_design.md` sections 5, 8.2, 
   objective or for none. A device change applied to one condition is admissible only as a
   declared diagnostic outside the headline, which is what the prefetch diagnostic is.
 
-## The two cells still open on the date of writing
+## The one cell still open
 
-1. **JNK3, replay removed, shipped settings.** Declared in section 12.8 and submitted on
-   25 December. Until those five rows are in the index, the row above reads 5 for the
-   configurations that exist and not for runs performed.
-2. **JNK3, prefetching restored.** Not declared. The diagnostic was performed on
+**CLOSED 26 December: JNK3, replay removed, shipped settings.** Declared in section 12.8,
+submitted 25 December, and all five runs are logged and complete. Every count in the table
+above is now runs performed, not configurations that exist. The index holds 148 runs and
+`scripts/verify.py` passes on all of them. With that cell filled, the contribution of
+experience replay is measured at both step sizes on both objectives, which is the
+two-by-two the scaling argument of section 12.6 needs.
+
+1. **JNK3, prefetching restored.** Not declared. The diagnostic was performed on
    Albuterol_similarity, where it eliminated the reproducibility fix as the explanation of
    the A2C shortfall (+0.0291, 95% CI -0.0245 to +0.0829). The code path it tests is the
    same in both objectives, so the elimination is argued to transfer; that argument is

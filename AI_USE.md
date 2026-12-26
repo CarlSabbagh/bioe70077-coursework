@@ -483,3 +483,10 @@ no number from them is reported until it is in `results/run_index.csv`.
   the two extracted CSVs and checked that every curve's final point and interval equals
   the value already in the paper. I ran both extractions myself in ACEGEN's environment;
   Claude did not run them and cannot.
+
+- 2026-12-26, Claude (Anthropic, claude.ai/code): read the five JNK3 shipped-settings
+  ablation runs I had executed on CX3, applied the reading fixed in advance in design
+  section 12.8, requoted the six JNK3 difference intervals that the new cell shifted, and
+  wrote the result into Results 9.9, Table 3, Table S8 and the run completeness audit. It
+  also diagnosed the Zscaler failure that had made the cluster unreachable. Every number
+  comes from `scripts/make_figures.py` run on the logged index.

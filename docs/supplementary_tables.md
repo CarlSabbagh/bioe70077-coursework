@@ -176,7 +176,8 @@ every reported set and are listed for completeness. Produced by
 | REINFORCE repeatability pair | 2 | 0 | 1823.0 s | 1.01 h |
 | A2C repeatability pair | 2 | 0 | 7780.9 s | 4.32 h |
 | REINFORCE tuned, replay removed | 5 | 0 | 1894.1 s | 2.82 h |
-| Total | 67 | 4 | | 65.97 h |
+| REINFORCE, replay removed | 5 | 0 | 1478.2 s | 2.08 h |
+| Total | 72 | 4 | | 68.05 h |
 
 A tuning block holds more than sixteen runs because four runs failed for the reason given
 in Section 7.7 of the paper and were resubmitted under new run_ids. Both the spent run
