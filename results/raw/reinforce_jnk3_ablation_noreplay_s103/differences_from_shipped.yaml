@@ -1,0 +1,9 @@
+experience_replay:
+  shipped: true
+  this_run: false
+molscore_task:
+  shipped: MolOpt:Albuterol_similarity
+  this_run: MolOpt:JNK3
+seed:
+  shipped: 101
+  this_run: 103

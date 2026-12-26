@@ -2006,3 +2006,38 @@ mechanism on therefore came from one objective of a two-objective design. This c
 the two-by-two.
 
 What happened: <fill in once the five runs are complete>
+
+### reinforce_jnk3_ablation_noreplay_s101 - 2026-12-25
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_s101.yaml
+- Result: complete. Top-10 AUC: 0.739290. Wall clock: 1478.2 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_ablation_noreplay_s102 - 2026-12-25
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_s102.yaml
+- Result: complete. Top-10 AUC: 0.745370. Wall clock: 1529.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_ablation_noreplay_s103 - 2026-12-25
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_s103.yaml
+- Result: complete. Top-10 AUC: 0.704910. Wall clock: 1705.3 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_ablation_noreplay_s104 - 2026-12-25
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_s104.yaml
+- Result: complete. Top-10 AUC: 0.661900. Wall clock: 1376.9 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### reinforce_jnk3_ablation_noreplay_s105 - 2026-12-25
+- What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/reinforce_jnk3_ablation_noreplay_s105.yaml
+- Result: complete. Top-10 AUC: 0.682480. Wall clock: 1394.7 s. <what you noticed>
+- Problems / what did not work: <fill in>
