@@ -2041,3 +2041,166 @@ What happened: <fill in once the five runs are complete>
 - Config: configs/reinforce_jnk3_ablation_noreplay_s105.yaml
 - Result: complete. Top-10 AUC: 0.682480. Wall clock: 1394.7 s. <what you noticed>
 - Problems / what did not work: <fill in>
+## 2026-12-25 (evening): three seed-level figures, zero new compute
+
+WHY. The paper has three figures. Lab 8 Part 2 builds eight, and its closing cell says
+the coursework paper needs the same figures made the same way from my own runs.
+Criterion 4 is assessed on "figures and tables that support the comparison" and on
+"uncertainty for every comparison". Three of the four missing figures need nothing but
+results/run_index.csv, which is already logged and verified.
+
+WHAT. `scripts/make_seed_figures.py`, a NEW script, not an extension of
+`make_figures.py`:
+
+- `fig4_seeds[_<task>].pdf`, every reported run as a point beside its condition mean and
+  interval. This is Lab 8 Figure 2. It shows the five values behind each cell, which is
+  what makes the sd 0.1539 JNK3 cell legible instead of merely stated.
+- `fig5_improvement[_<task>].pdf`, P(A2C scores above REINFORCE) over all 25 seed pairs
+  per condition, with a bootstrap interval. Lab 8 Figure 5, from Agarwal et al. 2021,
+  the same paper the design already cites for the intervals.
+- `fig6_profile[_<task>].pdf`, the performance profile: the fraction of an arm's runs
+  above each threshold, with a pointwise band. Lab 8 Figure 4.
+
+WHY A SEPARATE SCRIPT. `make_figures.py` draws every cell and every difference from ONE
+advancing generator, so anything added to it shifts the endpoints of every interval
+below the addition and forces a requote of the paper. That trap has fired twice (22 and
+25 Dec). Every bootstrap in the new script takes a generator of its own, so nothing
+here can move a number already in the paper, and neither can a figure added to it later.
+
+NOT DUPLICATED. The script imports `make_figures` and calls its `load()`, so "a
+completed run of this task with a metric value" is defined in exactly one place. It
+computes no metric: it reads the Top-10 AUC that `src/mine/run_experiment.py` computed
+with MolScore's own function and logged.
+
+CROSS-CHECK THAT MATTERS. Every cell mean and interval the new script prints is
+IDENTICAL to what `make_figures.py` prints, on both tasks, to four decimals. Two
+independently seeded bootstraps over the same five values agreeing to 1e-4 is evidence
+the intervals are not an artefact of one generator's draw order.
+
+WHAT DID NOT WORK, in order, all fixed:
+1. The jitter on fig4 was drawn from the same generator as the bootstraps, which
+   desynchronised the stream from `make_figures.py`. Given its own generator so the two
+   scripts' numbers can be compared at all.
+2. On fig5 the "no difference" note was placed at a fixed data coordinate and floated
+   outside the panel, and a two-row panel at a fixed height was mostly empty. The note
+   now uses axes coordinates and the height scales with the row count.
+3. On fig6 the legend sat on the A2C band inside a panel. Moving it to the other corner
+   put it on the REINFORCE curve. Space is now reserved below the panels.
+
+READ FROM THE FIGURES, nothing new claimed in the paper yet:
+- Albuterol P(A2C > REINFORCE): shipped 0.440 [0.000, 0.800], matched tuning 0.000
+  [0.000, 0.000].
+- JNK3: shipped 0.000 [0.000, 0.000], matched tuning 0.400 [0.000, 0.800].
+The two wide intervals are the point, not a defect. At five seeds a probability of
+improvement is barely constrained, which is an honest companion to the equivalence test
+and supports reading its failure as spread rather than as a shift.
+
+STILL OWED: the learning-curve figure (Lab 8 Figure 1). It needs moleval's own
+`ScoreMetrics`, because three hand-reimplementations of Top-10 AUC from scores.csv all
+failed to reproduce the logged value for `reinforce_albuterol_default_s101` (0.655526,
+0.652825 and 0.646712 against a logged 0.64254), and `molscore` will not install in the
+container (`func_timeout` wheel fails). It has to run in ACEGEN's venv on the Mac.
+
+## 2026-12-25 (evening, second entry): the learning-curve script, written not yet run
+
+`scripts/make_learning_curves.py`, the fourth and last of the Lab 8 figures and the
+only one that cannot be built in the agent's container. Zero new compute: it reads
+molecules already under results/raw/.
+
+SPLIT IN TWO ON PURPOSE. `--extract` needs moleval and writes
+results/learning_curve_<task>.csv, which is committed; plotting reads that CSV and runs
+anywhere. Same pattern as behavioural_overlap.py, and for the same reason: the numbers
+have to be traceable to a committed file.
+
+THE METRIC IS NOT REIMPLEMENTED. Each point calls moleval's own ScoreMetrics.top_auc
+with the budget cut to that point, exactly as src/mine/run_experiment.py calls it. A
+curve's last point is therefore the logged value, and --extract refuses to write the
+file if any run disagrees by more than 1e-9. That check exists because three
+hand-written reimplementations were tried earlier today and all three were wrong.
+
+STATUS: WRITTEN, NOT RUN. Neither code path that needs moleval has been executed, so
+there is no figure and no number from this script yet. Both code paths were exercised
+in the container only as far as their error messages, which is not a test of the
+extraction. Nothing from it goes near the paper until I have run it and seen the
+self-check pass.
+
+WHAT THE FIGURE IS FOR. Limitations item 5 declares that Top-10 AUC at a fixed budget
+rewards reaching a high score fast. The paper asserts it. This draws it.
+
+## 2026-12-25 (evening, third entry): make_figures.py would not run on Python 3.11
+
+WHAT HAPPENED. The learning-curve extraction failed on the Mac with
+`SyntaxError: f-string: expecting '}'`. The fault was not in the new script. It was in
+`scripts/make_figures.py`, at two print statements that nest double quotes inside a
+double-quoted f-string:
+
+    print(f"{"condition":<24}{"arm":<11}{'n':>3}  ...")
+
+Python 3.12 and later accept that. Python 3.11 does not. The agent's container runs
+3.13 and ACEGEN's pinned environment on my Mac runs 3.11, so the script ran in one
+place and raised a SyntaxError in the other. The new scripts import make_figures, so
+they failed too and the fault looked like theirs.
+
+HOW LONG IT HAD BEEN THERE. One instance dates from the 22 December widening of the
+score table and the other from the 25 December widening of the wall-clock table. So the
+single script that every interval in the paper is read from has been unrunnable on the
+machine holding the raw results for three days, and nobody noticed, because every run
+of it in that window happened in the container.
+
+WHAT IT DID NOT AFFECT. No number and no figure. The quotes are a format spec for a
+column heading. After the fix, `make_figures.py` prints exactly the values already in
+the paper (REINFORCE default 0.6903 [0.6629, 0.7133], A2C 0.6863 [0.6616, 0.7162],
+tuned REINFORCE 0.9187 [0.9057, 0.9330], and the rest unchanged).
+
+WHY IT MATTERS ANYWAY. Criterion 5 asks for reproduction with little effort. A marker
+on Python 3.11 would have hit a SyntaxError on the first command in the README.
+
+THE FIX, AND THE GUARD. Both instances rewritten with single quotes. `verify.py` gained
+`check_script_syntax`, which declares the minimum Python as 3.11 and scans every script
+under scripts/ and src/ for an f-string that reuses its own delimiting quote. It cannot
+be a plain compile, because that would test only the interpreter running verify.py,
+which is the interpreter that hid the fault in the first place. The check was tested by
+reintroducing the fault deliberately: it reported
+`scripts/make_figures.py:210 ... which needs Python 3.12` and passed again once
+restored.
+
+THIS IS THE FIFTH INSTANCE OF THE SAME FAMILY OF FAULT and the sharpest: a script
+written and only ever exercised in one environment does not announce that it depends on
+that environment. The lesson recorded on 21 December stands, now with a second half: a
+check only run after a change cannot catch what the change did not touch, and a check
+only run in one place cannot catch what differs between places.
+
+## 2026-12-25 (evening, fourth entry): the learning curves, extracted and drawn
+
+The Albuterol extraction ran in ACEGEN's environment on the Mac, 20 runs, 20 budgets
+each, 400 rows, and the JNK3 extraction the same. Both reported that every curve ends
+within 1e-9 of its run_index.csv value, so the self-check passed on all 40 runs and no
+curve rests on a reimplementation of the metric.
+
+THE FINAL COLUMN IS THE HEADLINE TABLE. The curves terminate at 0.6903, 0.6863, 0.9187
+and 0.7139 on Albuterol, with final intervals [0.6629, 0.7133], [0.6616, 0.7162],
+[0.9057, 0.9330] and [0.6645, 0.7634]. Those are the numbers already in Results 9.3 and
+9.4, to four decimals, produced here by a different script from a different file. The
+figure is therefore not a separate claim: it is the same measurement drawn against
+budget instead of reported at one point.
+
+WHAT THE ALBUTEROL FIGURE SHOWS, descriptively and with no interpretation, which stays
+Carl's. At shipped settings the two curves run together for the whole budget and cross
+near 8,000 molecules. Under matched tuning they separate within the first 1,000 and the
+separation widens to the end. A2C's tuned curve sits close to its own shipped curve;
+REINFORCE's does not.
+
+ONE LAYOUT FAULT, caught by looking. A per-panel x label overlapped its neighbour at
+single-column width. Replaced with one shared label under both panels. This is the
+third figure in a row where the first render needed a layout fix found by eye and not
+by any check, which is the argument for opening every PDF before it goes in the paper.
+
+The JNK3 half, drawn from the second CSV. All four finals match the paper: 0.7616,
+0.6831, 0.7660, 0.7114, with the same intervals. Descriptively: at shipped settings the
+curves cross near 4,000 molecules and REINFORCE pulls ahead after it, and under matched
+tuning the tuned REINFORCE band is WIDE FROM THE FIRST POINT ON, not only at the end.
+So the instability behind the sd 0.1539 cell is present throughout training rather than
+emerging late. That is new, it is consistent with the behavioural finding that each
+tuned JNK3 seed collapses onto a different scaffold, and it supports reading the
+equivalence failure as spread rather than as a shift. The causal sentence is still
+Carl's to write.
