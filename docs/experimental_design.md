@@ -1045,3 +1045,82 @@ and is why it says so twice.
 3. Whatever the matched-tuning outcome, the shipped-settings rows are read the same way
    and reported even where they complicate the paper's account, because a robustness
    check that is reported only where it is convenient is not one.
+
+### 12.10 Addendum, 26 December 2026: candidate 4 was not untestable, and it is now tested
+
+Section 12.5 lists four candidates for the A2C shortfall and says of candidate 4, the
+ACEGEN commit behind the published numbers, that establishing it "would require the
+authors to name the commit". That was wrong. The repository is public, so the scripts at
+the publication-era release can be read and compared with the ones we ran. No run is
+involved and nothing in the index changes. Done on 26 December, after the results were
+known, and recorded as a post hoc check for the same reason section 12.9 is.
+
+TWO CORRECTIONS TO 12.5 ITSELF, which is not edited, as sections 2, 10 and 12.5 are not
+rewritten after results land:
+
+- Candidate 1 says a GPU run is impossible because "the HPC that would provide one is
+  pending access". That stopped being true on 18 December, when CX3 access began working.
+  The candidate is testable and is deliberately not tested: section 8.2 fixes CPU for
+  every condition of an objective or none, so a GPU run can only ever be a declared
+  diagnostic outside the headline, and the prediction on the record is that it would not
+  explain a shortfall that falls on both objectives and on one arm only. That is a choice,
+  not an impossibility, and the paper now says so in those words.
+- Candidate 4 is settled below for A2C and is replaced by a different, smaller difference
+  in the other arm.
+
+WHICH RELEASE STANDS FOR THE PUBLISHED NUMBERS. Tag `1.0` of `Acellera/acegen-open`. Its
+own README cites `bou2024acegen` with `year={2024}` and carries the MolOpt table this
+study reproduces, Albuterol_similarity REINFORCE 0.68 and A2C 0.82, totals 13.67, 13.60,
+15.65, 13.91, 14.27, 14.65 and 15.80. The tag's calendar date could not be read from here,
+so the claim rests on the release publishing the paper's own table, which is the stronger
+evidence anyway. Files were read from `raw.githubusercontent.com` at that tag and at
+`1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`.
+
+**A2C: CANDIDATE 4 IS ELIMINATED BY INSPECTION.** `scripts/a2c/a2c.py` differs between the
+two in exactly two places, and `scripts/a2c/config_denovo.yaml` is byte-identical, so every
+shipped default is the published one.
+
+1. The GAE import is routed through `acegen._compat.make_gae`. That wrapper drops the
+   `shifted` argument only when the installed `GAE` does not accept it. Our runs used
+   torchrl 0.11.1, whose `GAE.__init__` declares `shifted: bool = False`
+   (`torchrl/objectives/value/advantages.py`, the class at line 1258 and the parameter at
+   1354 in the v0.11.1 tag), so nothing was dropped and the advantage estimator is the
+   published one.
+2. `critic_coef` and `entropy_coef` became `critic_coeff` and `entropy_coeff` in the
+   `A2CLoss` call, following a rename in torchrl. Both take their values from the same
+   configuration keys, so the objective is parameterised identically.
+
+Both are compatibility with a newer torchrl, not changes to the algorithm. The A2C
+shortfall cannot be attributed to the ACEGEN commit, and candidates 1, 2 and 3 remain.
+
+**REINFORCE: A DIFFERENCE WAS FOUND, AND IT IS IN THE ARM THAT LEADS.** This was not what
+the check was looking for, which is why it is reported. `scripts/reinforce/reinforce.py`
+also differs in two places. The first is the same kind of shim, `isin` imported from
+`acegen._compat`. The second is not cosmetic. At tag `1.0`:
+
+    replay_data.set("priority", reward)
+
+and at the commit we ran:
+
+    replay_data.set("priority", reward.reshape(reward.shape[0], -1).max(dim=-1).values)
+
+The priority is what the replay buffer's `MaxValueWriter` ranks molecules by, so this is
+inside the hill-climbing component that the replay ablations measure at 0.0752 and 0.2698
+on Albuterol_similarity and at 0.0548 and 0.2377 on JNK3.
+
+WHAT CAN AND CANNOT BE SAID. `reward` here is `("next", "reward")` over a whole sampled
+batch, so it carries a time dimension; the change reduces it to one value per molecule by
+taking the maximum over that dimension. The task score is delivered on the terminal token
+and MolScore scores are non-negative, so that maximum is the molecule's own score, which is
+what section 3 says the buffer keeps. Whether the unreduced form at tag `1.0` ranked
+molecules identically under the torchrl of its day cannot be decided by reading the code,
+and it is not decided here: no run was performed to find out, and under the stopping rule
+of 26 December none will be. The honest statement, and the one the paper makes, is that
+our REINFORCE arm and the publication-era one differ in how the replay priority is reduced
+to a scalar, that the reduction at our commit matches the mechanism the paper describes,
+and that the effect of the earlier form is untested.
+
+This difference favours neither direction a priori and does not touch A2C, so it cannot
+explain a shortfall that falls on A2C alone. It is reported because a reader comparing the
+published code with ours would find it, and because Criterion 3 asks for every difference
+from the published result to be explained rather than for the convenient ones.
