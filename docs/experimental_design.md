@@ -997,3 +997,51 @@ reported as two measured numbers side by side.
 
 These five runs are additional to the 143 logged before this addendum and are declared
 here, dated, rather than absorbed into an earlier count.
+
+### 12.9 Addendum, 26 December 2026: a robustness check on the reporting convention
+
+DECLARED HONESTLY AS POST HOC. Unlike sections 12.6, 12.7 and 12.8, this analysis was
+chosen AFTER the headline results were known. It is written down here, dated, with that
+stated plainly, because the alternative is an analysis that appears in the paper with no
+record of when it was decided. No hypothesis is added or changed. Section 2 remains as
+committed on 16 December. No run is executed: the check reads molecules already logged
+under `results/raw/` for runs already in `results/run_index.csv`.
+
+WHY. Limitations item 5 declares that Top-10 AUC at a fixed budget rewards reaching a
+high score early, not only reaching it. That declared property is load-bearing. The
+behavioural account of the tuned REINFORCE lead in Section 9.6 is that hill-climbing
+replay at a large step size converges early and then stops exploring, which is precisely
+the behaviour a budget-integrated metric rewards. The paper states the property and does
+not test it. Criterion 4's top band asks for analysis that tests alternative explanations
+rather than considering them.
+
+THE SECOND SUMMARY, defined once and computed by `scripts/metric_robustness.py` and by
+nothing else: within each run's own budget, the rows of its `scores.csv` whose `valid`
+and `unique` columns are true, the ten largest values of the endpoint column named by
+that run's own MolScore configuration, averaged. It is the END STATE of the same run over
+the same molecules, where Top-10 AUC is the area under the path to it. The filtering,
+budget and endpoint are the same in both.
+
+WHAT IT IS NOT. It is not the published metric, it replaces no reported number, and no
+cell of Table 1 or Table 2 changes. ACEGEN's Table 1 reports Top-10 AUC and every
+headline number in this paper remains Top-10 AUC. The second summary is reported beside
+the first and only as a robustness check on the reporting convention.
+
+WHAT IS NOT COMPARED. The published values are Top-10 AUC. An end-state mean computed
+here is a different quantity, so it is never compared with a published number, however
+close the two happen to fall. Any such coincidence is recorded as a coincidence.
+
+THE READING. Fixed here before the result is written into the paper, though after the
+numbers were seen, which is the respect in which this section is weaker than 12.6 to 12.8
+and is why it says so twice.
+
+1. If the between-arm difference under matched tuning is smaller in magnitude under the
+   end-state summary than under Top-10 AUC, part of the reported difference is a timing
+   effect rather than a difference in what the two arms finally found, and the paper says
+   so with both numbers given.
+2. If it is the same or larger, the reported difference is not an artefact of the
+   budget-integrated metric, Limitations item 5 is shown not to bite here, and the
+   behavioural account must stand on the behavioural evidence alone.
+3. Whatever the matched-tuning outcome, the shipped-settings rows are read the same way
+   and reported even where they complicate the paper's account, because a robustness
+   check that is reported only where it is convenient is not one.
