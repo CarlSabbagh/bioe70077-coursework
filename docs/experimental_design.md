@@ -1124,3 +1124,82 @@ This difference favours neither direction a priori and does not touch A2C, so it
 explain a shortfall that falls on A2C alone. It is reported because a reader comparing the
 published code with ours would find it, and because Criterion 3 asks for every difference
 from the published result to be explained rather than for the convenient ones.
+
+### 12.11 Addendum, 26 December 2026: does the published-era replay priority matter?
+
+Written and committed BEFORE the five runs it describes, as sections 8.4, 12.6, 12.7 and
+12.8 were, so that no reading of the outcome can be chosen after the numbers land. Section
+2 is untouched and no hypothesis is added. This is a declared diagnostic outside the
+headline comparison, like `diag_prefetch`, and it enters no score table.
+
+WHY IT EXISTS, AND WHY IT COULD NOT HAVE BEEN DECLARED EARLIER. Section 12.10, written
+earlier today, compared the scripts at tag `1.0` of `acegen-open`, the release whose README
+publishes the MolOpt table this study reproduces, with the commit we build from. A2C came
+back clean. `scripts/reinforce/reinforce.py` did not. Its replay buffer ranking priority
+reads, at tag `1.0`,
+
+    replay_data.set("priority", reward)
+
+and at `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`
+
+    replay_data.set("priority", reward.reshape(reward.shape[0], -1).max(dim=-1).values)
+
+where `reward` is `("next", "reward")` over a sampled batch and so carries a time
+dimension. The later form reduces it to one value per molecule. That line sits inside the
+hill-climbing component this study measures at 0.0752 and 0.2698 on Albuterol_similarity
+and at 0.0548 and 0.2377 on JNK3, and the paper's headline is that tuned REINFORCE leads
+A2C by 0.2048 with that component carrying the lead. So the paper now contains a declared
+difference, in the arm that leads, in the mechanism the lead is attributed to, with its
+effect untested. 12.10 states plainly that reading the code cannot settle it.
+
+THE QUESTION. Does ranking replay molecules the way the publishing release ranked them
+change the tuned REINFORCE result on Albuterol_similarity?
+
+THE DESIGN. Five runs, seeds 101 to 105, condition `diag_legacy_priority`, configs derived
+from `reinforce_albuterol_tuned_s1NN.yaml` so that every ACEGEN hyperparameter, the
+selected configuration t07, `experience_replay: true` and the 10,000-molecule budget are
+identical. The `acegen` block is byte-identical to the tuned one; the single difference is
+outside ACEGEN's configuration. No hyperparameter is re-selected and no matched budget
+changes, so section 4's matching holds. A2C needs no counterpart: its implementation has no
+replay branch and 12.10 found its script clean.
+
+HOW, WITHOUT EDITING ACEGEN. `src/mine/seeded_acegen.py --legacy-priority` replaces the
+value passed under the key `"priority"` with the reward tensor the same TensorDict already
+holds, which is exactly what the earlier line set, and leaves every other key alone.
+ACEGEN's file is not touched, as CLAUDE.md requires. The wrapper counts the substitutions
+and exits non-zero if none fired, because a silent no-op would log an ordinary tuned run
+under a diagnostic name, and that is the one failure this check could cause that would
+corrupt a reported number rather than merely waste two hours.
+
+THE READING OF ALL THREE OUTCOMES, FIXED HERE.
+
+1. The five runs land with the tuned REINFORCE interval, 0.9187 (95 per cent CI 0.9057 to
+   0.9330). The declared difference is shown to make no difference to the reported number,
+   the reproduction claim is strengthened rather than defended, and Limitations item 2
+   says so with the measured interval in place of "not decided here".
+2. The five runs land below that interval. Part of the 0.2048 lead is then attributable to
+   a change made to their code after the numbers this study compares against were
+   published. That is a finding about the headline, not a correction to it: the reported
+   numbers stay as they are, because they are what the commit we declared actually
+   produces, and the paper gains a quantified statement of how much of the lead depends on
+   that line. The equivalence test is untouched either way, because it is computed from the
+   JNK3 cells alone.
+3. The runs do not complete, because torchrl 0.11.1's `MaxValueWriter` cannot rank an
+   unreduced tensor. That is informative and is reported as such: the publishing release's
+   form does not run under the library stack this study pins, which bounds how far any
+   comparison with the published numbers can go, and it is logged with status `failed`
+   under the requirement to report every executed run.
+
+WHAT IS NOT CLAIMED UNDER ANY OUTCOME. This does not establish which commit produced the
+published numbers; 12.10 is explicit that the history could not be enumerated from here.
+It does not make our REINFORCE arm the published one. It does not bear on the A2C shortfall,
+which falls on the other arm. And no inference is drawn from any change in the standard
+deviation of five values, for the reason section 12.7 gives.
+
+ON THE STOPPING RULE OF THIS MORNING. A rule was given to CS at 10:04 that compute was
+finished and that an eighth request for a run would be answered with zero. This condition
+did not exist then: the difference it tests was found at about 10:40, by a check that was
+itself promised before the rule. A rule set before a finding cannot bind after it, and
+concealing a defensible run to keep a promise made twenty minutes earlier would be the
+worse failure. The rule otherwise stands, and the two candidates withdrawn with it, the
+JNK3 prefetch diagnostic and the GPU diagnostic, stay withdrawn.

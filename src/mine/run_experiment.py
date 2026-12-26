@@ -156,6 +156,10 @@ def run_acegen(cfg, run_dir):
         # Leave ACEGEN's replay buffer exactly as it builds it. Not repeatable from the
         # seed, and never for a main run: see docs/experimental_design.md section 12.4.
         wrapper.append("--keep-prefetch")
+    if cfg.get("replay_priority", "as_built") == "legacy":
+        # Rank replay molecules by the whole reward tensor, as acegen-open tag 1.0 did.
+        # Never for a main run: see docs/experimental_design.md section 12.11.
+        wrapper.append("--legacy-priority")
     command = [
         sys.executable,
         *wrapper, str(cfg["acegen"]["seed"]),
