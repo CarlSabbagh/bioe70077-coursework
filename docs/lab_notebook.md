@@ -2367,3 +2367,43 @@ paper now says that rather than claiming it cannot be done.
 Written up as design 12.10, and Limitations items 2 and 3 of the paper, both of which
 this check had made untrue. Item 3 had claimed that none of the remaining candidates could
 be tested on the hardware available.
+
+## 2026-12-26: the legacy replay priority diagnostic. OUTCOME 3. Five runs NOT needed.
+
+WHY IT EXISTED. Design 12.10, earlier today, found REINFORCE's replay buffer priority
+differs between tag 1.0 of acegen-open (the release publishing the MolOpt table) and our
+commit: the whole reward tensor there, its per-molecule maximum here. That is inside the
+hill-climbing component the 0.2048 Albuterol headline is attributed to, so the paper had a
+declared difference, in the arm that leads, in the mechanism the lead rests on, untested.
+Declared as 12.11 with all three outcomes fixed in writing and committed (00e66b50) before
+anything ran, and with the honest note that it breaks the stopping rule given at 10:04,
+because the difference it tests was found at about 10:40.
+
+WHAT I RAN. The smoke run only: `reinforce_albuterol_diag_legacy_priority_s101`, 256
+molecules, `--smoke-dir ~/smoke_legacy_priority`, so nothing touched this repository's
+index or notebook. The standing rule that no long block starts before a smoke passes is
+what saved the block.
+
+WHAT HAPPENED. `legacy replay priority used for 1 buffer writes`, so the substitution fired
+and this is a real property of the earlier form. Then torchrl raised on the first buffer
+write, in `samplers.py` lines 630 and 632: priority of shape [32, 200, 1] against an index
+of shape [32]. `PrioritizedSampler.update_priority` wants one priority per stored item.
+
+WHAT IT MEANS. Outcome 3, pre-stated. The per-molecule reduction at our commit is FORCED by
+the library stack we pin, not chosen: REINFORCE with experience_replay true cannot run
+without it. So the difference is compatibility with a newer torchrl, the same class as the
+two in a2c.py, and the headline cannot be attributed to a post-publication code change.
+What it does NOT establish, and must never be written as if it did: whether the earlier form
+worked under the 2024 torchrl that produced the published table. 12.5 candidate 2 records
+that a 2024 stack cannot be installed under ACEGEN's lock file at this commit.
+
+THE ANOMALY WORTH REMEMBERING. The harness reported 41.6 minutes of wall clock for a run
+that raised after about seven seconds, so roughly forty minutes went on teardown after the
+traceback, probably MolScore's server. Five runs would have spent three hours failing. Read
+the wall clock of any run that raises inside the training loop as teardown, not compute.
+Second unexplained wall-clock observation in the study, after the tuned Albuterol block.
+
+WHAT DID NOT WORK, for the brief's Section 7: the diagnostic as designed, five runs, was
+unnecessary, and the thing it was built to measure turned out to be unmeasurable at this
+stack rather than measurable and small. The five configs stay in configs/ so the check
+reproduces.

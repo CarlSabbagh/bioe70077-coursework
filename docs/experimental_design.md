@@ -1203,3 +1203,52 @@ itself promised before the rule. A rule set before a finding cannot bind after i
 concealing a defensible run to keep a promise made twenty minutes earlier would be the
 worse failure. The rule otherwise stands, and the two candidates withdrawn with it, the
 JNK3 prefetch diagnostic and the GPU diagnostic, stay withdrawn.
+
+#### 12.11 outcome, 26 December 2026: OUTCOME 3, settled by the smoke run alone
+
+The reading was fixed above before any run existed, and outcome 3 is the one that fired.
+The five runs were NOT executed and are not needed. The condition's five configs stay in
+`configs/` so that the check is reproducible, and no row reaches `results/run_index.csv`.
+
+WHAT WAS RUN. One smoke run, `reinforce_albuterol_diag_legacy_priority_s101`, 256
+molecules, with `--smoke-dir` outside the repository, so by the harness's own design it
+touches neither the index nor the notebook in this repository. The standing rule that no
+long block starts before a short smoke passes is what caught this, and it cost about two
+minutes of compute instead of five runs. The wrapper reported `legacy replay priority used
+for 1 buffer writes`, so the substitution did fire and the result is a property of the
+earlier form rather than of a no-op.
+
+WHAT HAPPENED. The first write to the replay buffer raised, inside torchrl itself, at
+`torchrl/data/replay_buffers/samplers.py` line 630 and then 632:
+
+    RuntimeError: priority should be a number or an iterable of the same length as
+    index. Got priority of shape torch.Size([32, 200, 1]) and index torch.Size([32]).
+
+`PrioritizedSampler.update_priority` requires one priority per stored item. The earlier
+form passes the whole reward tensor, which here is 32 molecules by 200 tokens by 1, and
+torchrl 0.11.1 rejects it before a single molecule is stored.
+
+WHAT THIS ESTABLISHES, AND IT IS BETTER THAN EITHER OF THE OTHER TWO OUTCOMES. The
+reduction to one value per molecule at the commit we build from is not an algorithmic
+choice that could have gone the other way. It is forced: under the library stack this study
+pins, REINFORCE with `experience_replay: true` cannot run at all without it. So the
+difference 12.10 found belongs to the same class as the two differences in `a2c.py`,
+compatibility with a newer torchrl, and not to the class of changes that alter what the
+algorithm does. The 0.2048 headline on Albuterol_similarity cannot be attributed to a
+post-publication change in their code, because no run of this arm at this stack could have
+been produced any other way.
+
+WHAT IT DOES NOT ESTABLISH, and the paper says so. Whether the earlier form functioned
+under the 2024-era torchrl that produced the published table is not decided here and
+cannot be: section 12.5 candidate 2 records that a 2024 stack cannot be installed under
+ACEGEN's own lock file at this commit. The finding is about our stack, not theirs. It is
+also confined to REINFORCE and bears on the A2C shortfall not at all.
+
+ONE ANOMALY, RECORDED BECAUSE IT WOULD HAVE COST HOURS. The harness reported a wall clock
+of 41.6 minutes for a run that raised after about seven seconds at 32 of 256 molecules, so
+the process sat for roughly forty minutes after the traceback, most likely in MolScore's
+server teardown. No number from a smoke run reaches the paper, so nothing is affected, but
+five runs would have spent over three hours failing rather than ten minutes. The wall-clock
+figure for any run that raises inside the training loop should be read as teardown time and
+not as compute, and this is the second unexplained wall-clock observation in the study after
+the tuned Albuterol block.

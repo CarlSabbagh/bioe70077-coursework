@@ -1152,11 +1152,15 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    unquantified, and that is smaller than the published difference of 0.14. The same
    comparison of released code found one further difference, in REINFORCE rather than in
    A2C: the replay buffer's ranking priority is the reward tensor at the
-   publication-era release and its per-molecule maximum at the commit we ran. The
-   reduction at our commit yields the molecule's own score, which is the mechanism
-   Section 7 describes, because the task score is delivered on the terminal token and the
-   scores are non-negative. Whether the earlier form ranked molecules identically is not
-   decided here and no run was performed to decide it. The difference does not touch A2C
+   publication-era release and its per-molecule maximum at the commit we ran. That
+   reduction is forced rather than chosen. Running REINFORCE with the earlier form under
+   the library versions this study pins raises inside the replay buffer's sampler on the
+   first write, because it requires one priority per stored item and receives a tensor of
+   32 by 200 by 1, so no run of this arm at this stack could have been produced any other
+   way and the reported difference between the arms cannot be attributed to a change made
+   to the source implementation after the published numbers appeared. Whether the earlier
+   form functioned under the 2024 library versions that produced those numbers is not
+   established, for the reason given in Section 10.1. The difference does not touch A2C
    and so cannot account for a shortfall that falls on A2C alone.
 3. One of the two published cells did not reproduce and the reason is not established.
    The candidates are bounded and listed in Section 10.1. One of the four has since been

@@ -504,3 +504,10 @@ no number from them is reported until it is in `results/run_index.csv`.
   `raw.githubusercontent.com`, and drafted design section 12.10 and the revisions to
   Limitations items 2 and 3 from what the comparison showed. No run was executed and no
   reported number changed. I have not yet opened the two files myself.
+
+- 2026-12-26, Claude (Anthropic, claude.ai/code): wrote design section 12.11, the
+  `--legacy-priority` option of `src/mine/seeded_acegen.py` with its substitution counter
+  and non-zero exit, the five `diag_legacy_priority` configs, and the write-up of the
+  smoke run's outcome. I ran the smoke run myself on my own machine and pasted its output;
+  Claude read that output and did not run anything. No index row was created and no
+  reported number changed.
