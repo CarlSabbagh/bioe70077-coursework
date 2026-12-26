@@ -2274,3 +2274,55 @@ A SECOND, SMALLER SNAG on the way in: the cluster's `git pull` needed `--no-reba
 then conflicted in `docs/lab_notebook.md`, which both the cluster and the agent append to.
 Resolved by keeping both sides and deleting only the conflict markers. No result file was
 involved and the merged notebook was checked for stray markers afterwards.
+
+## 2026-12-26: the metric robustness check. ZERO new runs, and it changes the story.
+
+WHY. Limitations item 5 DECLARED that Top-10 AUC rewards reaching a high score fast and
+never tested it, while the behavioural account of the tuned REINFORCE lead depends on
+exactly that property. Criterion 4's top band asks for alternative explanations TESTED,
+not considered. Declared post hoc and dated in design 12.9, which says in two places that
+it was chosen after the headline results were known, because the honest record of when an
+analysis was decided is worth more than the appearance of pre-registration.
+
+HOW. `scripts/metric_robustness.py`, reading only molecules already under results/raw/
+for runs already in the index. Second summary: within each run's own budget, the rows of
+its scores.csv with `valid` and `unique` true, the ten largest values of the endpoint
+column named by that run's own MolScore config, averaged. End state, where Top-10 AUC is
+the area under the path to it. Same filtering, same budget, same endpoint.
+
+THE RESULT, both halves of it:
+
+    A2C minus REINFORCE        Top-10 AUC                  final top-10 mean
+    Albuterol, shipped         -0.0039 [-0.0384, +0.0354]  -0.0791 [-0.1229, -0.0139]
+    Albuterol, matched tuning  -0.2048 [-0.2548, -0.1526]  -0.0630 [-0.1213, -0.0051]
+    JNK3, shipped              -0.0785 [-0.1045, -0.0580]  -0.1214 [-0.1442, -0.1006]
+    JNK3, matched tuning       -0.0546 [-0.1736, +0.0692]  -0.0076 [-0.1248, +0.1206]
+
+1. THE HEADLINE IS LARGELY A TIMING EFFECT. The tuned Albuterol difference falls from
+   -0.2048 to -0.0630, a factor of 3.3. Tuned REINFORCE's end state is 1.0000 in EVERY
+   ONE of the five seeds, sd 0.0000, and tuned A2C reaches 0.9370 [0.8787, 0.9949]. Both
+   arms reach the top of the objective's range; the AUC difference is accumulated before
+   they get there. That is outcome 1 of 12.9, and it CONFIRMS Limitations item 5 by
+   measurement instead of declaring it.
+2. AND IT CUTS THE OTHER WAY, which is why 12.9 said in advance to report the
+   shipped rows whatever they showed. At shipped settings the arms are NOT
+   indistinguishable under the end-state summary: -0.0791 on Albuterol, where the AUC
+   interval contained zero and this one does not, and -0.1214 on JNK3. So "the published
+   gap is absent at default settings" is SPECIFIC TO TOP-10 AUC on Albuterol. Section 9.1
+   now says so. This complicates the paper's account and goes in for that reason.
+3. NOT CLAIMED, and recorded here so it is not claimed later: the JNK3 tuned end-state
+   difference is -0.0076 against a published -0.01. The published figures are Top-10 AUC
+   and this is a different quantity, so the two are not comparable and the paper says that
+   in those words. It is a coincidence until something makes it more than one.
+
+WRITTEN UP as Results 9.12 with Table 4 (the four difference rows under both summaries)
+and Table S14 (all 40 runs). Limitations item 5 now carries the measurement. The
+interpretation sentence is Carl's and is not written.
+
+A TRAP AVOIDED, from 25 Dec: scores.csv's `valid` and `unique` columns are BOOL, not the
+strings "true"/"false". Comparing against a string selects nothing silently. The script
+asserts the dtype rather than trusting it.
+
+COST: about 330 words and a fourth table in a paper already at the page limit. Flagged to
+Carl; if the budget forces a cut, Table 4 can move to the supplement and the prose can
+carry the four numbers, which is what the 19 December split did to eight other tables.

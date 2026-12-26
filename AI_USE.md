@@ -490,3 +490,10 @@ no number from them is reported until it is in `results/run_index.csv`.
   wrote the result into Results 9.9, Table 3, Table S8 and the run completeness audit. It
   also diagnosed the Zscaler failure that had made the cluster unreachable. Every number
   comes from `scripts/make_figures.py` run on the logged index.
+
+- 2026-12-26, Claude (Anthropic, claude.ai/code): wrote `scripts/metric_robustness.py`,
+  which recomputes a budget-insensitive summary of every reported run from molecules
+  already logged, and drafted Results 9.12, Table 4 and Table S14 from its output. It also
+  wrote design section 12.9, which declares the analysis as post hoc. No run was executed
+  and no reported number changed. The interpretation of the result is mine and is not yet
+  written.

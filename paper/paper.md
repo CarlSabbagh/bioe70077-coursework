@@ -957,6 +957,50 @@ run pair are in `results/behavioural_[per_run|overlap]_ablation_noreplay_tuned_j
 and the three JNK3 conditions are set side by side in Table S13 of
 `docs/supplementary_tables.md`.
 
+### 9.12 Robustness of the reporting convention
+
+Top-10 AUC integrates over the budget, so it rewards reaching a high-scoring set early as
+well as reaching it. To establish what that contributes to the differences above, a second
+summary was computed from the same molecules: the mean score of the ten best valid and
+unique molecules each run produced within its own budget, the end state of the same run
+where Top-10 AUC is the area under the path to it. The filtering, the budget and the
+endpoint are identical under both. This analysis was chosen after the results above were
+known and is declared as such, dated, in section 12.9 of `docs/experimental_design.md`.
+It is not the published metric, it replaces no reported number, and no cell of Table 1 or
+Table 2 changes. Table 4 gives the between-arm difference under both summaries; per-run
+values are Table S14 of `docs/supplementary_tables.md`. Both are produced by
+`scripts/metric_robustness.py` from `results/raw/`.
+
+**Table 4. The difference between the arms under two summaries of the same runs.** A2C
+minus REINFORCE, five seeds per cell, with 95 per cent stratified bootstrap intervals over
+seeds. The Top-10 AUC column is the quantity reported everywhere else in this paper and
+its values are repeated here unchanged from Tables 1 and 2.
+
+| Objective | Condition | Top-10 AUC | Final top-10 mean |
+|---|---|---|---|
+| Albuterol_similarity | Shipped settings | -0.0039 [-0.0384, +0.0354] | -0.0791 [-0.1229, -0.0139] |
+| Albuterol_similarity | Matched tuning | -0.2048 [-0.2548, -0.1526] | -0.0630 [-0.1213, -0.0051] |
+| JNK3 | Shipped settings | -0.0785 [-0.1045, -0.0580] | -0.1214 [-0.1442, -0.1006] |
+| JNK3 | Matched tuning | -0.0546 [-0.1736, +0.0692] | -0.0076 [-0.1248, +0.1206] |
+
+Under matched tuning on Albuterol_similarity the difference is -0.2048 by Top-10 AUC and
+-0.0630 by the end-state summary, a factor of 3.3. The tuned REINFORCE end-state value is
+1.0000 in each of the five seeds, with a standard deviation of 0.0000, and the tuned A2C
+value is 0.9370 [0.8787, 0.9949]: both arms reach the top of this objective's range, and
+the Top-10 AUC difference between them is accumulated before they do.
+
+The shipped-settings rows move in the other direction. On Albuterol_similarity the
+difference is -0.0039 by Top-10 AUC, whose interval contains zero, and -0.0791 by the
+end-state summary, whose interval does not. On JNK3 it is -0.0785 and -0.1214, both
+excluding zero. The statement in Section 9.1 that the arms are not separable at the
+shipped settings is therefore specific to Top-10 AUC on Albuterol_similarity and does not
+hold under the end-state summary.
+
+Under matched tuning on JNK3 the end-state difference is -0.0076 with an interval from
+-0.1248 to +0.1206. No comparison is drawn between that value and the published -0.01,
+because the published figures are Top-10 AUC and the two quantities are not the same
+measurement.
+
 ## 10. Discussion
 
 <!-- PARTLY BLOCKED. Under the project rules the judgements and the observations in the
@@ -1115,7 +1159,12 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    one caused the variation in Sections 9.3 and 9.10 follows from this design.
 5. Top-10 AUC at a fixed budget measures how quickly a high-scoring set is reached. The
    pilot run was still improving at the cutoff, so this study compares speed under a
-   budget rather than converged performance.
+   budget rather than converged performance. Section 9.12 measures what that contributes:
+   under matched tuning on Albuterol_similarity the difference between the arms falls from
+   -0.2048 to -0.0630 when the same runs are summarised by their end state instead, so a
+   majority of the reported difference on that objective is accumulated before both arms
+   reach the top of the range. The same check makes the shipped-settings difference larger
+   rather than smaller on both objectives.
 6. The behavioural comparison in Sections 9.6 and 9.11 is an observation, not a test. No
    significance test is applied, several standard deviations are of the same order as
    their means, and the measures are not independent. They also disagree across the two

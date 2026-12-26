@@ -317,3 +317,55 @@ per-seed scaffold counts behind the 69.8 are 29, 51, 71, 98 and 100, and the val
 counts range from 2,277 to 7,235. Read against Table S12: on Albuterol_similarity the
 measure that did not recover when replay was removed is the per-run scaffold count, and on
 JNK3 it is the one that does.
+
+## Table S14. Both summaries for every reported run of the headline conditions
+
+Top-10 AUC is the logged value from `results/run_index.csv`. The final top-10 mean
+is the mean score of the ten best valid and unique molecules within the same run's
+own budget, computed by `scripts/metric_robustness.py` from `results/raw/`. The
+last column is how many valid unique molecules the run produced within that budget,
+out of the rows it scored. Declared post hoc in section 12.9 of
+`docs/experimental_design.md`. See Section 9.12 and Table 4 of the paper.
+
+| Objective | run_id | Condition | Arm | Seed | Top-10 AUC | Final top-10 mean | Valid unique in budget |
+|---|---|---|---|---|---|---|---|
+| Albuterol_similarity | `a2c_albuterol_default_s101` | Shipped settings | A2C | 101 | 0.6550 | 0.8489 | 9633 |
+| Albuterol_similarity | `a2c_albuterol_default_s102` | Shipped settings | A2C | 102 | 0.7420 | 0.8858 | 9652 |
+| Albuterol_similarity | `a2c_albuterol_default_s103` | Shipped settings | A2C | 103 | 0.6602 | 0.9005 | 9614 |
+| Albuterol_similarity | `a2c_albuterol_default_s104` | Shipped settings | A2C | 104 | 0.6970 | 0.8785 | 9603 |
+| Albuterol_similarity | `a2c_albuterol_default_s105` | Shipped settings | A2C | 105 | 0.6774 | 0.8833 | 9638 |
+| Albuterol_similarity | `reinforce_albuterol_default_s101` | Shipped settings | REINFORCE | 101 | 0.6425 | 0.8351 | 9419 |
+| Albuterol_similarity | `reinforce_albuterol_default_s102` | Shipped settings | REINFORCE | 102 | 0.7139 | 1.0000 | 9442 |
+| Albuterol_similarity | `reinforce_albuterol_default_s103` | Shipped settings | REINFORCE | 103 | 0.7047 | 0.9981 | 9486 |
+| Albuterol_similarity | `reinforce_albuterol_default_s104` | Shipped settings | REINFORCE | 104 | 0.7171 | 0.9895 | 9402 |
+| Albuterol_similarity | `reinforce_albuterol_default_s105` | Shipped settings | REINFORCE | 105 | 0.6731 | 0.9696 | 9522 |
+| Albuterol_similarity | `a2c_albuterol_tuned_s101` | Matched tuning | A2C | 101 | 0.7142 | 0.9914 | 9399 |
+| Albuterol_similarity | `a2c_albuterol_tuned_s102` | Matched tuning | A2C | 102 | 0.6436 | 0.8538 | 9512 |
+| Albuterol_similarity | `a2c_albuterol_tuned_s103` | Matched tuning | A2C | 103 | 0.7933 | 0.9941 | 8922 |
+| Albuterol_similarity | `a2c_albuterol_tuned_s104` | Matched tuning | A2C | 104 | 0.6604 | 0.8485 | 9530 |
+| Albuterol_similarity | `a2c_albuterol_tuned_s105` | Matched tuning | A2C | 105 | 0.7580 | 0.9974 | 9406 |
+| Albuterol_similarity | `reinforce_albuterol_tuned_s101` | Matched tuning | REINFORCE | 101 | 0.9430 | 1.0000 | 2846 |
+| Albuterol_similarity | `reinforce_albuterol_tuned_s102` | Matched tuning | REINFORCE | 102 | 0.9134 | 1.0000 | 2927 |
+| Albuterol_similarity | `reinforce_albuterol_tuned_s103` | Matched tuning | REINFORCE | 103 | 0.9066 | 1.0000 | 3238 |
+| Albuterol_similarity | `reinforce_albuterol_tuned_s104` | Matched tuning | REINFORCE | 104 | 0.9010 | 1.0000 | 3349 |
+| Albuterol_similarity | `reinforce_albuterol_tuned_s105` | Matched tuning | REINFORCE | 105 | 0.9296 | 1.0000 | 2645 |
+| JNK3 | `a2c_jnk3_default_s101` | Shipped settings | A2C | 101 | 0.6936 | 0.8280 | 9453 |
+| JNK3 | `a2c_jnk3_default_s102` | Shipped settings | A2C | 102 | 0.6889 | 0.8330 | 9404 |
+| JNK3 | `a2c_jnk3_default_s103` | Shipped settings | A2C | 103 | 0.6807 | 0.8200 | 9447 |
+| JNK3 | `a2c_jnk3_default_s104` | Shipped settings | A2C | 104 | 0.6877 | 0.7850 | 9415 |
+| JNK3 | `a2c_jnk3_default_s105` | Shipped settings | A2C | 105 | 0.6643 | 0.8150 | 9441 |
+| JNK3 | `reinforce_jnk3_default_s101` | Shipped settings | REINFORCE | 101 | 0.7566 | 0.9170 | 8871 |
+| JNK3 | `reinforce_jnk3_default_s102` | Shipped settings | REINFORCE | 102 | 0.7484 | 0.9270 | 8711 |
+| JNK3 | `reinforce_jnk3_default_s103` | Shipped settings | REINFORCE | 103 | 0.8099 | 0.9600 | 8416 |
+| JNK3 | `reinforce_jnk3_default_s104` | Shipped settings | REINFORCE | 104 | 0.7346 | 0.9240 | 8764 |
+| JNK3 | `reinforce_jnk3_default_s105` | Shipped settings | REINFORCE | 105 | 0.7583 | 0.9600 | 9055 |
+| JNK3 | `a2c_jnk3_tuned_s101` | Matched tuning | A2C | 101 | 0.7353 | 0.8730 | 9401 |
+| JNK3 | `a2c_jnk3_tuned_s102` | Matched tuning | A2C | 102 | 0.7283 | 0.8230 | 9267 |
+| JNK3 | `a2c_jnk3_tuned_s103` | Matched tuning | A2C | 103 | 0.7306 | 0.8990 | 9351 |
+| JNK3 | `a2c_jnk3_tuned_s104` | Matched tuning | A2C | 104 | 0.6730 | 0.8020 | 9368 |
+| JNK3 | `a2c_jnk3_tuned_s105` | Matched tuning | A2C | 105 | 0.6895 | 0.8070 | 9278 |
+| JNK3 | `reinforce_jnk3_tuned_s101` | Matched tuning | REINFORCE | 101 | 0.8306 | 0.9320 | 3012 |
+| JNK3 | `reinforce_jnk3_tuned_s102` | Matched tuning | REINFORCE | 102 | 0.8809 | 0.9660 | 3565 |
+| JNK3 | `reinforce_jnk3_tuned_s103` | Matched tuning | REINFORCE | 103 | 0.6099 | 0.6410 | 759 |
+| JNK3 | `reinforce_jnk3_tuned_s104` | Matched tuning | REINFORCE | 104 | 0.9167 | 0.9710 | 4034 |
+| JNK3 | `reinforce_jnk3_tuned_s105` | Matched tuning | REINFORCE | 105 | 0.5918 | 0.7320 | 7017 |
