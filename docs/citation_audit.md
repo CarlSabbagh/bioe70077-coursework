@@ -13,28 +13,35 @@ Every entry below was retrieved on 19 December 2026 through the OpenAlex connect
 its bibliographic record read, which satisfies check 1 and most of check 2. Check 3 is
 CS's and cannot be delegated. Tick each row only after opening the source.
 
+On 27 December 2026 the sentences citing these entries were read against their sources
+again. All twenty references exist. Seven sentences did not say what their source says and
+are corrected in the paper; the correction is recorded in the row of the entry concerned,
+with where it was read. Four entries were corrected. **Nothing below is ticked**, because
+retrieval is not verification and check 3 remains CS's. The claims marked as read against
+a full text or an abstract on 27 December were read by an assistant, not by CS.
+
 | # | Short form | Where cited | What the sentence claims it says | Opened | Checks 1-3 |
 |---|---|---|---|---|---|
 | 1 | Bou et al. 2024, ACEGEN | 5, 6.1, 7.3, 9.x, 10.3 | Source paper; a TorchRL toolkit benchmarked against published generative algorithms; Table 1 totals; Table 2 unique proportions | yes, 15 Dec | Table 1 confirmed by CS 15 Dec; Table 2 still to confirm |
 | 2 | acegen-open repository | 5, 7.1, 7.3 | MIT licence; the commit the work was built from | yes | hash recorded in CLAUDE.md and README |
 | 3 | Olivecrona et al. 2017, REINVENT | 5, 6.1 | Tunes a sequence generative model by augmented episodic likelihood; D2 case study | | |
-| 4 | Thomas et al. 2022, Augmented Hill-Climb | 6.1, 10.3 | Benchmarks REINFORCE, REINVENT 1 and 2, hill-climbing and best-agent reminder on docking tasks | | |
+| 4 | Thomas et al. 2022, Augmented Hill-Climb | 6.1, 10.3 | Benchmarks REINFORCE, REINVENT 1 and 2, hill-climbing and best-agent reminder across six tasks of varying difficulty, one a docking objective; AHC optimises docking score more efficiently at every sigma but collapses to fewer unique molecules, which a diversity filter rescues | | Full text read from PMC9531503 on 27 Dec. The earlier wording "on docking objectives" and "trades breadth for speed" was WRONG and is corrected in 6.1 and 10.3. The six-task set is Experiment 4 of five; Experiments 1 and 2 are docking and compare AHC with REINVENT only. Check 3 is still CS's |
 | 5 | Thomas et al. 2024, MolScore | 6.2, 7.3 | Re-implements GuacaMol, MOSES and MolOpt in one scoring framework | | |
-| 6 | Gao et al. 2022, PMO/MolOpt | 5, 6.2, 7.3 | 23 tasks, 25 algorithms, a 10,000-query budget; most state-of-the-art methods do not beat their predecessors under it | | |
+| 6 | Gao et al. 2022, PMO/MolOpt | 5, 6.2, 6.6, 7.3 | 23 tasks, 25 algorithms, a 10,000-query budget; most state-of-the-art methods do not beat their predecessors under it; the best hyperparameters were in every case not a method's defaults, and re-tuning is needed when the tasks or environment change | | PDF read 27 Dec from papers/2206.12411v2.pdf: "25 methods across 23" tasks, the quoted phrase at p. 11, the re-tuning conclusion in the closing recommendations. The Introduction no longer cites it for "the standard means", which it does not support |
 | 7 | Brown et al. 2019, GuacaMol | 6.2 | A standardised benchmark covering distribution fidelity, novelty and optimisation | | |
 | 8 | Bemis and Murcko 1996 | 6.2, 9.6, 10.3 | Ring, linker, framework and side-chain decomposition; 1,179 frameworks among 5,120 drugs | | |
 | 9 | Williams 1992 | 6.3, 7.2 | Introduces REINFORCE; analyses the reinforcement baseline; Section 8.3 carries the competing prediction | retrieved 9 Dec in this project | RE-READ Section 8.3 before accepting the Section 6.3 sentence |
 | 10 | Mnih et al. 2016, A3C | 6.3 | Asynchronous actor-critic surpassed the Atari state of the art on one multi-core CPU | | |
 | 11 | Schulman et al. 2017, PPO | 6.3, 8.2 | A clipped surrogate objective permitting several epochs per sample | | CONFIRM whether to cite the arXiv preprint or a later version |
-| 12 | Engstrom et al. 2020 | 6.4, 10.3 | Code-level optimizations account for most of PPO's gain over TRPO | | Retrieved as arXiv:2005.12729; an ICLR 2020 version is likely. Confirm the venue |
+| 12 | Engstrom et al. 2020 | 6.4, 10.3 | Code-level optimizations account for most of PPO's gain over TRPO | | SETTLED 27 Dec: the ICLR 2020 version exists under the shorter title "Implementation Matters in Deep RL" (OpenAlex W2995894173, openreview r1etN1rtPB). The entry now cites it. The claim matches the arXiv abstract verbatim |
 | 13 | Henderson et al. 2018 | 6.4, 10.3 | Non-determinism plus intrinsic variance makes deep RL results hard to interpret | | |
-| 14 | Andrychowicz et al. 2020 | 6.4, 10.3 | Over 50 implementation choices, 250,000 agents, five environments; published descriptions and implementations diverge | | Retrieved as arXiv:2006.05990; confirm whether to cite the conference version |
-| 15 | Adkins, Bowling and White 2024 | 6.5, 10.3 | Small hyperparameter changes produce large performance changes; no accepted way to characterise the interactions | | |
+| 14 | Andrychowicz et al. 2021 | 6.4, 10.3 | Over 50 implementation choices, 250,000 agents, five environments; published descriptions and implementations diverge | | SETTLED 27 Dec: the ICLR 2021 version is titled "What Matters for On-Policy Deep Actor-Critic Methods? A Large-Scale Study" (OpenAlex W3120947768, openreview nIAxjsniDzg). The entry now cites it |
+| 15 | Adkins, Bowling and White 2024 | 6.5, 6.6, 10.3 | Small hyperparameter changes produce large performance changes; no accepted way to characterise the interactions; some reported improvements may reflect increased reliance on tuning | | Abstract read 27 Dec: every clause of the 6.5 and 10.3 sentences appears in it. NeurIPS 37, pp. 124820-124842, doi 10.52202/079017-3964. The old 6.6 wording "hyperparameters rarely matched across the methods compared" was NOT supported and is replaced |
 | 16 | Agarwal et al. 2021, rliable | 6.5, 8.4 | Point estimates ignore uncertainty from finite runs; recommends interval estimates and robust aggregates | | |
 | 17 | rliable repository | 6.5, 8.4 | The library the bootstrap procedure follows | | |
-| 18 | Patterson et al. 2023 | 6.5, 10.3 | How to design RL experiments: performance measures, variation, hyperparameters, experimenter bias | | Retrieved as arXiv:2304.01315 |
+| 18 | Patterson et al. 2023 | 6.5, 10.3 | How to design RL experiments: performance measures, variation, hyperparameters, experimenter bias | | Claim matches the arXiv abstract verbatim. OPEN FOR CS: a JMLR version is reported to exist as 25(318), 1-63, 2024. OpenAlex holds only the preprint and jmlr.org is unreachable from this session, so the entry still cites arXiv:2304.01315. Confirm at jmlr.org and update if it exists |
 | 19 | Wong, Siah and Lo 2019 | 5 | Most candidates entering clinical development do not reach approval | | Cited qualitatively only. Its Tables 1 and 2 were corrected after publication, so no figure from it is quoted |
-| 20 | Wong, Siah and Lo 2018, corrigendum | 5, 15 | The correction to Tables 1 and 2 of [19] | | |
+| 20 | Wong, Siah and Lo 2019, corrigendum | 5, 15 | The correction to Tables 1 and 2 of [19] | | Dated 2018 in the entry against volume 20(2), which is the 2019 issue, so [19] and [20] disagreed on the year of one volume. Corrected 27 Dec to 2019 with the advance access date of 14 November 2018, both from the OpenAlex record |
 
 ## Sources named in the paper's own comments but NOT yet retrieved
 

@@ -2450,3 +2450,69 @@ once more, because this pass found four and was not looking for them.
 Table S7's medians are over completed runs only, as its own note says. A first attempt
 computed them over every run with a wall clock, which moved two medians; corrected before
 committing.
+
+## 2026-12-27: the citation pass, seven sentences and four entries corrected
+
+WHY. Criterion 2 fails outright on an inaccurate citation, so every sentence carrying a
+reference was read against its source. All twenty references exist. No new citation was
+added.
+
+WHAT WAS WRONG, worst first.
+
+1. The Introduction said the two shipped configurations differ in weight decay. They do
+   not. At commit 1d3fb41, `weight_decay` is 0.0 in both `scripts/reinforce/config_denovo.yaml`
+   and `scripts/a2c/config_denovo.yaml`, and `lr` is 0.0001 in both. What differs among the
+   four shared hyperparameters is `eps`, 1e-08 against 1e-06, and `num_envs`, 128 against 16.
+   Read back from the repository at the commit. The sentence now says which two are equal.
+2. Section 6.6 said no equivalent audit exists. Too strong. Gao et al. tuned most of their
+   25 methods and report that the best setting was in every case not the default suggested
+   by a method's original paper, concluding that re-tuning is necessary whenever the tasks
+   or environment change. The claim is narrowed to ACEGEN's REINFORCE against its A2C, and
+   Gao now carries Criterion 1's documented limitation, which is a stronger position than
+   the overclaim was.
+3. Section 10.3 omitted ACEGEN's own replay ablation. Their Table 4 reports 13.21 plus or
+   minus 0.07 without experience replay against 13.67 plus or minus 0.07 with it, no reward
+   shaping or likelihood penalty in either case, which is the configuration behind the
+   REINFORCE row of their Table 1. That is 0.46 over 23 objectives, 0.020 per objective
+   averaged, against 0.0752 and 0.0548 measured here. Read from
+   `papers/ci4c00895.pdf`. The source paper measured the same component and this study's
+   two objectives sit above its average by factors of 3.8 and 2.7, which fits the published
+   advantage concentrating in some objectives and not others.
+4. Sections 6.1 and 10.3 said Thomas et al. benchmarked the strategies on docking
+   objectives and reported that the hill-climbing family trades breadth for speed. Read in
+   full from PMC9531503: the strategy benchmark is Experiment 4 of five and used six tasks
+   of varying difficulty, one of which is docking; Experiments 1 and 2 are docking and
+   compare AHC with REINVENT alone. No general breadth-for-speed trade is stated. What the
+   paper does report, in the caption of its Figure 3, is that AHC optimises docking score
+   more efficiently at every sigma tested but undergoes increased mode collapse through a
+   drop in uniqueness, which a diversity filter rescues. That is a closer mechanism for
+   Section 9.6 than the sentence it replaces.
+5. The Introduction cited Gao for "reinforcement learning is the standard means". It
+   benchmarks many method families and does not say that. Narrowed.
+6. Section 6.6 cited Adkins for hyperparameters "rarely matched across the methods
+   compared". The abstract supports sensitivity and reliance on tuning, not matching.
+   Replaced with their own stronger finding, that some reported improvements may reflect
+   increased reliance on tuning.
+7. Section 6.4 said the discrepancy here is the case Henderson et al. describe. Their
+   variability is across seeds and baselines, not a re-run of an author's own code against
+   its published number. Narrowed to the reproducibility problem rather than the case.
+
+ENTRY FIXES. [12] now cites the ICLR 2020 version under its shorter title; [14] the ICLR
+2021 version, whose title differs from the preprint's; [15] gains pages 124820-124842 and
+its DOI; [20] moves from 2018 to 2019 with the advance access date, because it was dated
+against volume 20(2), the 2019 issue, while [19] of the same volume said 2019. The author
+of [1], [4] and [5] publishes as Morgan Thomas, so "M. C. Thomas" became "M. Thomas" in
+three places.
+
+WHAT DID NOT RESOLVE. [18] is reported to have a JMLR version, 25(318), 1-63, 2024.
+OpenAlex holds only the preprint and jmlr.org is not reachable from this session, so the
+entry still cites arXiv:2304.01315, which is accurate rather than ideal. Left in the audit
+document as an open item.
+
+COST. The paper grew by 343 words to 12,313, against about 9,600 for twelve pages. The
+10.3 addition and the Gao paragraph earn that: one is Criterion 4's comparison with the
+literature and the other is Criterion 1's documented limitation. The page limit is settled
+by the structural decision, not by these.
+
+NOTHING WAS TICKED in docs/citation_audit.md. Retrieval is not verification and check 3
+stays CS's.

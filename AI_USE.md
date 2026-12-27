@@ -518,3 +518,17 @@ no number from them is reported until it is in `results/run_index.csv`.
   supplementary document. It also found and corrected four stale run totals by checking the
   paper against `results/run_index.csv`, and regenerated Tables S7 and S8 from that file. No
   run was executed. I have not yet re-read the trimmed sections.
+
+- 2026-12-27, Claude (Anthropic, claude.ai/code), with the OpenAlex connector
+  (OurResearch, openalex.org), the alphaXiv connector (alphaXiv, alphaxiv.org), the Lacuna
+  Research connector (Tiptree Systems), the PubMed connector (NCBI, ncbi.nlm.nih.gov), web
+  search, and the `research-desk:citation-check` skill: read every sentence of the paper
+  that carries a reference against the source it cites. Seven sentences did not say what
+  their source says and were corrected by the assistant, and four bibliography entries
+  were corrected. The sources were read as follows: Thomas et al. 2022 in full from PubMed
+  Central (PMC9531503); Gao et al. 2022 and Bou et al. 2024 in full from the PDFs in the
+  project knowledge base; Adkins et al. 2024, Engstrom et al. 2020, Andrychowicz et al.
+  2021, Henderson et al. 2018, Patterson et al. 2023 and Wong et al. 2019 through their
+  OpenAlex records. No row of `docs/citation_audit.md` was ticked by the assistant.
+  Retrieval by a tool is not verification, and check 3 of that document, that each source
+  says what the citing sentence says it does, remains CS's own and is not recorded as done.
