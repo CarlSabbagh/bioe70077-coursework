@@ -134,8 +134,8 @@ generated sequence in each quarter of the 10,000-molecule budget.
 | Unique-generation rate, quarter 4 | 0.095 plus or minus 0.029 | 0.929 plus or minus 0.090 |
 
 
-**Table S7. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 71 logged
-runs, from `results/run_index.csv`, of which 70 completed and one failed. One block is
+**Table S7. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 76 logged
+runs, from `results/run_index.csv`, of which 75 completed and one failed. One block is
 excluded from per-run timing claims and the reason is given below the table. Medians
 are over the completed runs of a block; the failed run is counted in the run count and
 in the block total.
@@ -147,17 +147,18 @@ in the block total.
 | REINFORCE tuning, 8 configurations by 2 seeds | 16 | 274.7 s | 1.45 h |
 | A2C tuning, 8 configurations by 2 seeds | 16 | 597.5 s | 2.90 h |
 | REINFORCE ablation, replay removed | 5 | 125.6 s | 0.18 h |
+| REINFORCE ablation, replay removed, tuned | 5 | 2048.3 s | 2.00 h |
 | A2C diagnostic, prefetching restored | 5 | 829.5 s | 1.15 h |
-| Pilots | 2 | | 0.28 h |
+| Pilots | 2 |  | 0.28 h |
 | REINFORCE tuned | 5 | 5740.8 s | 6.63 h |
 | A2C tuned | 5 | 513.5 s | 7.38 h |
-| REINFORCE repeatability check, seed 901 | 2 | 171.7 s | 0.10 h |
+| REINFORCE repeatability check, seed 901 | 2 | 171.6 s | 0.10 h |
 | A2C repeatability check, seed 901 | 5 | 897.2 s | 1.22 h |
-| Total | 71 | | 22.66 h |
+| Total | 76 | | 24.66 h |
 
 
 **Table S8. Measured wall clock, JNK3, Imperial College London CX3, x86_64 CPU, four
-cores and 16 GB per job.** All 62 logged runs, from `results/run_index.csv`, of which 58
+cores and 16 GB per job.** All 72 logged runs, from `results/run_index.csv`, of which 68
 completed and four failed. Failed runs are counted in the run count and in the block
 total; medians are over the completed runs of a block. The pilot runs used a seed outside
 every reported set and are listed for completeness. Produced by
@@ -369,3 +370,18 @@ out of the rows it scored. Declared post hoc in section 12.9 of
 | JNK3 | `reinforce_jnk3_tuned_s103` | Matched tuning | REINFORCE | 103 | 0.6099 | 0.6410 | 759 |
 | JNK3 | `reinforce_jnk3_tuned_s104` | Matched tuning | REINFORCE | 104 | 0.9167 | 0.9710 | 4034 |
 | JNK3 | `reinforce_jnk3_tuned_s105` | Matched tuning | REINFORCE | 105 | 0.5918 | 0.7320 | 7017 |
+
+## Table S15. The difference between the arms under two summaries of the same runs
+
+A2C minus REINFORCE, five seeds per cell, with 95 per cent stratified bootstrap intervals
+over seeds. The Top-10 AUC column is the quantity reported everywhere else in the paper and
+its values are repeated here unchanged from Tables 1 and 2. Moved from the paper, where it
+was Table 4, for the page limit; Section 9.12 carries its values in prose.
+
+| Objective | Condition | Top-10 AUC | Final top-10 mean |
+|---|---|---|---|
+| Albuterol_similarity | Shipped settings | -0.0039 [-0.0384, +0.0354] | -0.0791 [-0.1229, -0.0139] |
+| Albuterol_similarity | Matched tuning | -0.2048 [-0.2548, -0.1526] | -0.0630 [-0.1213, -0.0051] |
+| JNK3 | Shipped settings | -0.0785 [-0.1045, -0.0580] | -0.1214 [-0.1442, -0.1006] |
+| JNK3 | Matched tuning | -0.0546 [-0.1736, +0.0692] | -0.0076 [-0.1248, +0.1206] |
+

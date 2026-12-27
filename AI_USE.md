@@ -511,3 +511,10 @@ no number from them is reported until it is in `results/run_index.csv`.
   smoke run's outcome. I ran the smoke run myself on my own machine and pasted its output;
   Claude read that output and did not run anything. No index row was created and no
   reported number changed.
+
+- 2026-12-27, Claude (Anthropic, claude.ai/code): measured the page-limit shortfall, wrote
+  `docs/page_limit_cut_plan.md`, and applied the trim it calls safe to Limitations, Results
+  9.4, 9.5, 9.8 and 9.12, Methodology 7.6 and the Introduction, moving Table 4 to the
+  supplementary document. It also found and corrected four stale run totals by checking the
+  paper against `results/run_index.csv`, and regenerated Tables S7 and S8 from that file. No
+  run was executed. I have not yet re-read the trimmed sections.

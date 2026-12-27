@@ -2407,3 +2407,46 @@ WHAT DID NOT WORK, for the brief's Section 7: the diagnostic as designed, five r
 unnecessary, and the thing it was built to measure turned out to be unmeasurable at this
 stack rather than measurable and small. The five configs stay in configs/ so the check
 reproduces.
+
+## 2026-12-27: the safe trim, and four stale run totals found while doing it
+
+WHY. The paper measured 12,456 stripped words against roughly 9,600 for twelve pages, with
+four sections still unwritten. Carl asked for whatever needed no decision from him, so this
+is the trim only; the structural decision in `docs/page_limit_cut_plan.md` is still his.
+
+WHAT WAS CUT, 476 words in total, no claim and no number removed from the record:
+Limitations items 2, 3 and 5, which had grown by about 600 words on 26 December when the
+three new checks were written into them; Results 9.12, compressed with its Table 4 moved to
+the supplementary document as Table S15; Results 9.4, 9.5 and 9.8 and Methodology 7.6,
+tightened where they repeated a table or another section; Introduction contribution 6 and
+the summary sentence.
+
+HONEST CORRECTION TO MY OWN ESTIMATE. The cut plan put the safe trim at 2,000 to 2,600
+words. It delivered 476. The prose was already tight, so compressing a section yields
+10 to 15 per cent and not the third the plan assumed. The structural decision therefore
+carries almost all of the roughly 4,000 words, not about half of it, and the plan has been
+corrected to say so.
+
+FOUR STALE RUN TOTALS, found by reading the paper against the index rather than by looking
+for them, and all four would have been visible to a marker who opened `run_index.csv`:
+
+- Section 9.8 said 58 JNK3 runs with 54 completed, in the same subsection whose compute
+  paragraph said 72 and 68. Corrected to 72 and 68.
+- Section 8.7 said 58 JNK3 runs. Corrected, and the two replay ablations and the
+  repeatability pair are now named in the list.
+- Section 9.7 said all 71 Albuterol runs took 22.66 h with 70 completed. The index gives
+  **76 runs, 75 completed, 24.66 h**. The tuned replay ablation of 22 December was never
+  added. Corrected, and Limitations item 9 with it.
+- Table S7 was missing that whole block and its header said 71 and 70. Regenerated from the
+  index. Table S8's header still said 62 logged and 58 completed although its rows and total
+  had been updated on 26 December; corrected to 72 and 68.
+
+LESSON, and it is the fourth of its kind: a total that is written once and not derived
+goes stale the next time a block lands. Tables S7 and S8 are now regenerated from
+`results/run_index.csv`, but the sentences in 9.7, 9.8 and 8.7 are still hand-written
+numbers. Before submission every count in the paper must be checked against the index
+once more, because this pass found four and was not looking for them.
+
+Table S7's medians are over completed runs only, as its own note says. A first attempt
+computed them over every run with a wall clock, which moved two medians; corrected before
+committing.

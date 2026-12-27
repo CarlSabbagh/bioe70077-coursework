@@ -132,22 +132,19 @@ Our contributions are:
    two explanations were given opposite predictions in advance, and the control task
    returned the pattern assigned in advance to the environmental explanation: A2C short of
    its published value on both objectives, REINFORCE inside its interval on both.
-6. A behavioural comparison showing what the score does not. At default settings, where
-   the two arms are not separable by Top-10 AUC, their highest-scoring molecules agree
-   with each other less than seeds of either arm agree among themselves, and REINFORCE's
-   top 100 occupy 2.8 plus or minus 2.0 distinct scaffolds against A2C's 17.4 plus or
-   minus 6.6. At the tuned settings, where REINFORCE leads by 0.2048, all five REINFORCE
-   seeds reach their top 100 on one scaffold and generate 3001 plus or minus 289 valid
-   unique molecules of a 10,000 budget. On JNK3 the same collapse sends each seed to a
-   different chemistry, with a within-arm scaffold agreement of 0.000 against 1.000 on
-   Albuterol_similarity, so the collapse is a property of the algorithm on an objective
-   rather than of the algorithm, and it is the behaviour behind the widest cell we report.
+6. A behavioural comparison showing what the score does not. Where the two arms are not
+   separable by Top-10 AUC their highest-scoring molecules agree with each other less than
+   seeds of either arm agree among themselves, and where REINFORCE leads by 0.2048 under
+   matched tuning all five of its seeds reach their top 100 on a single scaffold. On JNK3
+   the same collapse sends each seed to a different chemistry, so it is a property of the
+   algorithm on an objective rather than of the algorithm, and it is the behaviour behind
+   the widest cell we report.
 
 In summary, the published advantage of A2C over REINFORCE on Albuterol_similarity was not
 present in our runs at the published settings; after matched tuning REINFORCE led by
-0.2048 (95 per cent CI 0.1526 to 0.2548) on that objective while every REINFORCE seed
-reached its top 100 on a single scaffold; and on the JNK3 control REINFORCE again
-reproduced its published value while A2C again fell short of its own, by 0.0569.
+0.2048 (95 per cent CI 0.1526 to 0.2548) on that objective; and on the JNK3 control
+REINFORCE again reproduced its published value while A2C again fell short of its own, by
+0.0569.
 
 <!-- FAILURE MODE 10 CHECK, re-run 19 December after the JNK3 default condition landed.
 Contributions 1 to 4 and 6 are delivered by the Results below. Contribution 5 is now
@@ -373,24 +370,22 @@ that half of the study could not be run locally at all.
 ACEGEN uses a graphics processing unit where one is available and a central processing
 unit otherwise. No GPU was used for either task, which was a decision and not a
 constraint: the JNK3 reward is computed by a separate scoring process on the CPU, and the
-ratio of A2C to REINFORCE wall clock in the two pilot runs of each task, 2.16 on JNK3
-against 4.71 on Albuterol_similarity at equal molecule budgets, is consistent with the
-scoring process rather than the policy network dominating the JNK3 wall clock. Those are
-single runs at a pilot seed, reported as the measurement that informed the hardware
-decision and not as a result.
+ratio of A2C to REINFORCE wall clock in the two pilot runs, 2.16 on JNK3 against 4.71 on
+Albuterol_similarity at equal molecule budgets, is consistent with the scoring process
+rather than the policy network dominating the JNK3 wall clock. Those are single runs at a
+pilot seed and inform the decision rather than reporting a result.
 
-Two consequences hold throughout. Within each task both algorithms ran on identical
-hardware, so no comparison between the arms is confounded by the machine. No claim here
-compares wall clock across the two tasks, and Section 9.7 reports each task's compute
-separately with its machine named. The limitation that follows, that a difference in score
-between the tasks cannot be separated from the difference in machine, is Section 11 item 8.
+Within each task both algorithms ran on identical hardware, so no comparison between the
+arms is confounded by the machine, and no claim here compares wall clock across the two
+tasks. Section 9.7 reports each task's compute separately with its machine named, and the
+limitation that follows is Section 11 item 8.
 
-The software versions recorded for every run are identical on both machines: torch
-2.11.0, torchrl 0.11.1, tensordict 0.11.0, rdkit 2026.9.1 and Python 3.11.15, with ACEGEN
-1.1 at the commit given in Section 7.1. The version check in the harness refuses to start
-a run whose installed versions differ from those its configuration records, and it
-refused once on the cluster until the Python patch version was brought into line.
-Measured compute is reported in Section 8.6.
+The software versions recorded for every run are identical on both machines: torch 2.11.0,
+torchrl 0.11.1, tensordict 0.11.0, rdkit 2026.9.1 and Python 3.11.15, with ACEGEN 1.1 at
+the commit given in Section 7.1. The harness refuses to start a run whose installed
+versions differ from those its configuration records, and it refused once on the cluster
+until the Python patch version was brought into line. Measured compute is reported in
+Section 8.6.
 
 ### 7.7 The JNK3 scoring server, and one declared difference
 
@@ -505,9 +500,10 @@ runs, is given in Section 9.7.
 
 The JNK3 half was executed after the Albuterol_similarity half, on the cluster described
 in Section 7.6, because its scoring model requires package versions with no build for the
-processor used locally. Fifty-eight JNK3 runs have been executed: two pilot runs at a
+processor used locally. Seventy-two JNK3 runs have been executed: two pilot runs at a
 seed outside every reported set, the five-seed default and tuned conditions for both
-algorithms, and the tuning sweep. The default condition is reported in Section 9.8, the
+algorithms, the tuning sweep, the two replay ablations of Section 9.4 and a repeatability
+pair. The default condition is reported in Section 9.8, the
 tuned condition and the equivalence test in Section 9.9, and the sweep in Section 9.10.
 Four tuning runs failed for the reason given in Section 7.7 and were resubmitted under
 new run_ids, so every one of the eight sampled configurations has both of its tuning
@@ -606,12 +602,10 @@ with the five-seed values in Tables 1 and 2.
 ### 9.4 Ablation: experience replay
 
 Figure 2 and Table 3 give the four ablations and the diagnostic. Rows one and two are at
-otherwise default settings on Albuterol_similarity; rows three and four repeat the replay
-ablation in the tuned condition, which is where Section 9.3's headline difference arises,
-on Albuterol_similarity and on JNK3 respectively; row five is the shipped-settings replay
-ablation on JNK3, which completes the two-by-two of objective against step size. Figure 2
-draws the Albuterol rows only; the two JNK3 rows are reported in Table 3 and in
-Section 9.9.
+otherwise default settings on Albuterol_similarity, rows three and four repeat the replay
+ablation in the tuned condition on each objective, and row five is the shipped-settings
+replay ablation on JNK3, which completes the two-by-two of objective against step size.
+Figure 2 draws the Albuterol rows only.
 
 ![](figures/fig3_ablation.pdf)
 
@@ -626,9 +620,7 @@ condition in exactly one respect. Higher is better. Generated by
 
 **Table 3. Declared ablations and diagnostic, both objectives.** Reported as stated at
 the head of Section 9. Each row differs from its reference condition in exactly one
-respect: the configurations of rows three and four are derived from those of tuned
-REINFORCE on each objective and row five from ACEGEN's shipped REINFORCE settings for
-JNK3, so in each case only `experience_replay` differs. Rows one to three are on
+respect, so in each ablation only `experience_replay` differs. Rows one to three are on
 Albuterol_similarity and rows four and five on JNK3. No row enters Table 1 or Table 2.
 
 | Condition | Differs from | Top-10 AUC | Difference from reference |
@@ -643,25 +635,22 @@ With ACEGEN's prefetching restored for A2C and REINFORCE at its default settings
 difference between the arms is +0.0252 (95 per cent CI -0.0258 to +0.0770).
 
 Removing experience replay from the tuned REINFORCE configuration lowered the mean by
-0.2698 (95 per cent CI 0.2177 to 0.3297). The whole difference between the arms under
-matched tuning is 0.2048 (0.1526 to 0.2548), so the contribution of experience replay at
-these settings is larger than the difference it would have to carry. With replay removed,
-tuned REINFORCE scored 0.6490 [0.5940, 0.6997] against tuned A2C's 0.7139 [0.6645,
-0.7634], a difference of -0.0650 (95 per cent CI -0.1426 to +0.0066), which does not
-exclude zero. The two arms are therefore not separable in the tuned condition once replay
-is removed, as they are not separable in the default condition, where the difference is
--0.0039 (-0.0384 to +0.0354).
+0.2698 (95 per cent CI 0.2177 to 0.3297), which is larger than the 0.2048 (0.1526 to
+0.2548) difference between the arms it would have to carry. With replay removed, the arms
+differ by -0.0650 (95 per cent CI -0.1426 to +0.0066), which does not exclude zero, so
+they are not separable in the tuned condition once replay is removed, as they are not
+separable in the default condition, where the difference is -0.0039 (-0.0384 to +0.0354).
 
 The same component contributed 0.0752 (0.0427 to 0.1058) at the shipped settings and
 0.2698 (0.2177 to 0.3297) at the tuned settings, a difference of a factor of 3.6 between
 two conditions whose only relevant change is the selected learning rate, 7.53e-4 against a
-shipped 1e-4. Section 12.6 of the experimental design states the reading of this condition
-and was committed before the five runs were executed. The outcome falls between the first
-and second readings it fixes: the interval on the contribution of replay excludes zero, as
-the first reading requires, while the mean with replay removed falls 0.0155 below the
-lower bound of the tuned A2C interval rather than inside it. The claim supported is
-therefore that the REINFORCE lead under matched tuning does not survive the removal of
-experience replay, and not that A2C leads once it is removed.
+shipped 1e-4. Section 12.6 of the experimental design fixed the reading of this condition
+before the runs were executed, and the outcome falls between the first two readings it
+states: the interval on the contribution of replay excludes zero, while the mean with
+replay removed falls 0.0155 below the lower bound of the tuned A2C interval rather than
+inside it. The claim supported is therefore that the REINFORCE lead under matched tuning
+does not survive the removal of experience replay, and not that A2C leads once it is
+removed.
 
 ### 9.5 Repeatability
 
@@ -670,30 +659,25 @@ same seed, compared position by position in generation order. Scores are not com
 because two runs that differ would differ in score by chance and a score comparison would
 carry no information about determinism.
 
-Three pairs were run at seed 901 on the Apple M4. REINFORCE with the seed applied agreed at 10,108 of
-10,108 positions, and A2C with prefetching off at 10,012 of 10,012, both of which were
+Three pairs were run at seed 901 on the Apple M4. REINFORCE with the seed applied agreed
+at 10,108 of 10,108 positions and A2C with prefetching off at 10,012 of 10,012, both
 pre-stated as identical. The third pair is a negative control: with ACEGEN's asynchronous
-mini-batch prefetching restored, the two runs were pre-stated as expected to differ, and
-they agreed at 16 of 10,000 positions. The check is informative only because it detects
-that difference. The full table is Table S2 of `docs/supplementary_tables.md`.
-
-
-The ten run_ids and the position of the first disagreement in the control pair are given
-with Table S2.
+mini-batch prefetching restored, the two runs were pre-stated as expected to differ and
+agreed at 16 of 10,000 positions. The check is informative only because it detects that
+difference. Determinism does not transfer between processors, so two further pairs, one
+per arm, were run at the same seed on the cluster of Section 7.6, where every JNK3 run was
+executed. Both agreed at every position, 10,090 of 10,090 and 10,000 of 10,000, each
+pre-stated as identical in Section 8.4 of the experimental design, which also fixed the
+reading of a disagreement before the runs were submitted. Determinism from the recorded
+seed therefore holds on both machines and for both arms. Table S2 of
+`docs/supplementary_tables.md` gives the five pairs, the ten run_ids and the position of
+the control pair's first disagreement.
 
 Every run reported in Sections 9.1 to 9.4 was produced with the seed applied and
 prefetching off, so each is repeatable from its recorded seed. The five runs of the
 diagnostic condition in Section 9.4 were produced with prefetching restored and are
-therefore not repeatable from their seed, by construction; this is stated in the
-condition's configuration files and in Section 12.4 of the experimental design.
-
-Those three pairs were executed on the Apple M4 and determinism does not transfer between
-processors, so two further pairs, one per arm, were run at the same seed on the cluster of
-Section 7.6, where every JNK3 run was executed. Both agreed at every position: REINFORCE
-at 10,090 of 10,090 and A2C at 10,000 of 10,000, each pre-stated as identical in Section
-8.4 of the experimental design, which also fixed the reading of a disagreement before the
-runs were submitted. Determinism from the recorded seed therefore holds on both machines
-and for both arms.
+therefore not repeatable from their seed, by construction, as their configuration files
+and Section 12.4 of the experimental design state.
 
 The two A2C runs of that pair generated byte-identical molecule sequences in 10,863.5 s
 and 4,698.4 s respectively, a factor of 2.31 for a computation that differs in nothing.
@@ -760,8 +744,8 @@ and, for the scaffold count and internal diversity, restricted to the top 100.
 
 ### 9.7 Compute
 
-All 71 logged runs took 22.66 hours of processor time in total on one Apple M4 CPU, of
-which 70 completed and one failed; the failed run is counted in the total. Median per-run
+All 76 logged runs took 24.66 hours of processor time in total on one Apple M4 CPU, of
+which 75 completed and one failed; the failed run is counted in the total. Median per-run
 times ranged from 125.6 s for the REINFORCE ablation block to 5740.8 s for the REINFORCE
 tuned block. The per-block run counts, medians and totals are Table S7 of `docs/supplementary_tables.md`.
 
@@ -785,13 +769,12 @@ JNK3 half arrived later. Once the JNK3 tuned condition has been run, Section 9 i
 reorganised by task in one pass, so that each task's reproduction, tuning and behavioural
 results sit together. Deferring that avoids renumbering every table twice. -->
 
-Fifty-eight runs were executed on JNK3 and all are logged in `results/run_index.csv`.
-Fifty-four completed. Four failed, all in the tuning sweep: `a2c_jnk3_tune_t07_s201`,
+Seventy-two runs were executed on JNK3 and all are logged in `results/run_index.csv`.
+Sixty-eight completed. Four failed, all in the tuning sweep: `a2c_jnk3_tune_t07_s201`,
 `reinforce_jnk3_tune_t06_s201`, `reinforce_jnk3_tune_t07_s202` and
 `reinforce_jnk3_tune_t08_s202`. Each lost the MolScore scoring server it was querying,
-part way through its budget, when another job on the same node exited; the mechanism is
-in Section 7.7 and in the laboratory notebook. They are retained with status `failed`.
-No value reported here depends on them.
+part way through its budget, by the mechanism in Section 7.7. They are retained with
+status `failed` and no value reported here depends on them.
 
 Figure 3 shows the default condition on JNK3 against the published values; its rows are
 the lower half of Table 1.
@@ -820,21 +803,16 @@ not a test of that claim. That test is Section 9.9.
 The 72 logged JNK3 runs took 68.05 hours in total on CX3, with four cores and 16 GB per
 job, of which 68 completed and four failed; the failed runs are counted in the total.
 Median per-run times ranged from 1552.0 s for the REINFORCE default block to 7780.9 s for
-the two-run A2C repeatability pair. The per-block breakdown is Table S8 of `docs/supplementary_tables.md`. It is reported
-separately from the Albuterol_similarity compute and is not compared with it, because the
-two tasks ran on different
-machines.
+the two-run A2C repeatability pair, broken down per block in Table S8 of
+`docs/supplementary_tables.md`. It is reported separately from the Albuterol_similarity
+compute and not compared with it, because the two tasks ran on different machines.
 
 
 No ratio of A2C to REINFORCE wall clock is computed from this table. Two of the five A2C
-default runs, `a2c_jnk3_default_s101` and `a2c_jnk3_default_s102`, were placed on the
-same compute node by the scheduler and, as their own logs record, queried one scoring
-server process between them. Their scores are unaffected, because the server evaluates
-one fixed model file with fixed fingerprint settings and returns a value per molecule
-independently of which client asked, so two clients receive what two servers would have
-returned. Their wall clocks are in Table S8 and carry no timing claim, for the reason in
-Section 7.7. The first of them is the median A2C default run, which is why the ratio
-quoted in Section 7.6 is taken instead from the two pilot runs, which ran alone on their
+default runs, `a2c_jnk3_default_s101` and `a2c_jnk3_default_s102`, shared one scoring
+server by the mechanism of Section 7.7: their scores are unaffected and their wall clocks
+carry no timing claim. The first of them is the median A2C default run, which is why the
+ratio quoted in Section 7.6 is taken from the two pilot runs, which ran alone on their
 nodes.
 
 ### 9.9 JNK3 under matched tuning, and the equivalence test
@@ -960,46 +938,31 @@ and the three JNK3 conditions are set side by side in Table S13 of
 ### 9.12 Robustness of the reporting convention
 
 Top-10 AUC integrates over the budget, so it rewards reaching a high-scoring set early as
-well as reaching it. To establish what that contributes to the differences above, a second
-summary was computed from the same molecules: the mean score of the ten best valid and
-unique molecules each run produced within its own budget, the end state of the same run
-where Top-10 AUC is the area under the path to it. The filtering, the budget and the
-endpoint are identical under both. This analysis was chosen after the results above were
-known and is declared as such, dated, in section 12.9 of `docs/experimental_design.md`.
-It is not the published metric, it replaces no reported number, and no cell of Table 1 or
-Table 2 changes. Table 4 gives the between-arm difference under both summaries; per-run
-values are Table S14 of `docs/supplementary_tables.md`. Both are produced by
-`scripts/metric_robustness.py` from `results/raw/`.
+well as reaching it. To establish what that contributes, a second summary was computed from
+the same molecules: the mean score of the ten best valid and unique molecules each run
+produced within its own budget, the end state of the same run where Top-10 AUC is the area
+under the path to it. The filtering, the budget and the endpoint are identical under both.
+This analysis was chosen after the results above were known and is declared as such, dated,
+in section 12.9 of `docs/experimental_design.md`. It is not the published metric, it
+replaces no reported number, and no cell of Table 1 or Table 2 changes. Table S14 of
+`docs/supplementary_tables.md` gives both summaries for all forty runs, from
+`scripts/metric_robustness.py`.
 
-**Table 4. The difference between the arms under two summaries of the same runs.** A2C
-minus REINFORCE, five seeds per cell, with 95 per cent stratified bootstrap intervals over
-seeds. The Top-10 AUC column is the quantity reported everywhere else in this paper and
-its values are repeated here unchanged from Tables 1 and 2.
-
-| Objective | Condition | Top-10 AUC | Final top-10 mean |
-|---|---|---|---|
-| Albuterol_similarity | Shipped settings | -0.0039 [-0.0384, +0.0354] | -0.0791 [-0.1229, -0.0139] |
-| Albuterol_similarity | Matched tuning | -0.2048 [-0.2548, -0.1526] | -0.0630 [-0.1213, -0.0051] |
-| JNK3 | Shipped settings | -0.0785 [-0.1045, -0.0580] | -0.1214 [-0.1442, -0.1006] |
-| JNK3 | Matched tuning | -0.0546 [-0.1736, +0.0692] | -0.0076 [-0.1248, +0.1206] |
-
-Under matched tuning on Albuterol_similarity the difference is -0.2048 by Top-10 AUC and
--0.0630 by the end-state summary, a factor of 3.3. The tuned REINFORCE end-state value is
-1.0000 in each of the five seeds, with a standard deviation of 0.0000, and the tuned A2C
-value is 0.9370 [0.8787, 0.9949]: both arms reach the top of this objective's range, and
-the Top-10 AUC difference between them is accumulated before they do.
+Under matched tuning on Albuterol_similarity the difference between the arms is -0.2048 by
+Top-10 AUC and -0.0630 (95 per cent CI -0.1213 to -0.0051) by the end-state summary, a
+factor of 3.3. The tuned REINFORCE end-state value is 1.0000 in each of the five seeds, and
+the tuned A2C value is 0.9370 (95 per cent CI 0.8787 to 0.9949): both arms reach the top of
+this objective's range, and the Top-10 AUC difference between them is accumulated before
+they do. Under matched tuning on JNK3 the end-state difference is -0.0076 (95 per cent CI
+-0.1248 to +0.1206); no comparison is drawn with the published -0.01, because the published
+figures are Top-10 AUC and the two quantities are not the same measurement.
 
 The shipped-settings rows move in the other direction. On Albuterol_similarity the
-difference is -0.0039 by Top-10 AUC, whose interval contains zero, and -0.0791 by the
-end-state summary, whose interval does not. On JNK3 it is -0.0785 and -0.1214, both
-excluding zero. The statement in Section 9.1 that the arms are not separable at the
-shipped settings is therefore specific to Top-10 AUC on Albuterol_similarity and does not
-hold under the end-state summary.
-
-Under matched tuning on JNK3 the end-state difference is -0.0076 with an interval from
--0.1248 to +0.1206. No comparison is drawn between that value and the published -0.01,
-because the published figures are Top-10 AUC and the two quantities are not the same
-measurement.
+difference is -0.0039 by Top-10 AUC, whose interval contains zero, and -0.0791 (95 per cent
+CI -0.1229 to -0.0139) by the end-state summary, whose interval does not. On JNK3 it is
+-0.0785 and -0.1214 (95 per cent CI -0.1442 to -0.1006), both excluding zero. The statement
+in Section 9.1 that the arms are not separable at the shipped settings is therefore specific
+to Top-10 AUC on Albuterol_similarity.
 
 ## 10. Discussion
 
@@ -1149,32 +1112,27 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    implementation has no branch at all. No tuning-parity experiment can therefore
    attribute the published difference to the baseline alone. The ablation measures the
    replay confound at 0.0752 (95 per cent CI 0.0427 to 0.1058) rather than leaving it
-   unquantified, and that is smaller than the published difference of 0.14. The same
-   comparison of released code found one further difference, in REINFORCE rather than in
-   A2C: the replay buffer's ranking priority is the reward tensor at the
-   publication-era release and its per-molecule maximum at the commit we ran. That
-   reduction is forced rather than chosen. Running REINFORCE with the earlier form under
-   the library versions this study pins raises inside the replay buffer's sampler on the
-   first write, because it requires one priority per stored item and receives a tensor of
-   32 by 200 by 1, so no run of this arm at this stack could have been produced any other
-   way and the reported difference between the arms cannot be attributed to a change made
-   to the source implementation after the published numbers appeared. Whether the earlier
-   form functioned under the 2024 library versions that produced those numbers is not
-   established, for the reason given in Section 10.1. The difference does not touch A2C
-   and so cannot account for a shortfall that falls on A2C alone.
+   unquantified, and that is smaller than the published difference of 0.14. Reading the
+   released code against the commit we ran found one further difference, in REINFORCE and
+   not in A2C: the replay buffer's ranking priority is the reward tensor at the
+   publication-era release and its per-molecule maximum here. That reduction is forced and
+   not chosen, because the earlier form raises inside the sampler on the first write under
+   the library versions this study pins, so no run of this arm could have been produced
+   any other way and the reported difference cannot be attributed to a change made to the
+   source implementation after the published numbers appeared. Whether the earlier form
+   functioned under the 2024 versions that produced those numbers is not established.
+   `docs/experimental_design.md` sections 12.10 and 12.11 record both comparisons.
 3. One of the two published cells did not reproduce and the reason is not established.
-   The candidates are bounded and listed in Section 10.1. One of the four has since been
-   eliminated: the scripts of the publication-era release of the source repository were
-   read against the commit we built from, and `a2c.py` differs in two places that are
-   compatibility with a newer version of its reinforcement-learning library, with a
-   byte-identical configuration file, so the A2C objective, advantage estimator and
-   shipped defaults we ran are the published ones. Of the three that remain, two concern
-   software versions that the published work does not state and cannot be installed under
-   the source repository's own lock file. The third, the hardware, is testable on the
-   cluster and was deliberately not tested, because Section 7 fixes the device for every
-   condition of an objective or none and because the shortfall falls on one arm while a
-   device change would move both; that is a choice and not an impossibility.
-   `docs/experimental_design.md` section 12.10 records the comparison.
+   The candidates are bounded and listed in Section 10.1. One of the four is eliminated:
+   `a2c.py` differs from the publication-era release in two places that are compatibility
+   with a newer version of its reinforcement-learning library, with a byte-identical
+   configuration file, so the A2C objective, advantage estimator and shipped defaults we
+   ran are the published ones. Of the three that remain, two concern software versions the
+   published work does not state and which cannot be installed under the source
+   repository's own lock file. The third, the hardware, is testable on the cluster and was
+   deliberately not tested, because Section 7 fixes the device for every condition of an
+   objective or none while the shortfall falls on one arm; that is a choice, not an
+   impossibility.
 4. Eight configurations over four dimensions is a thin search. The sweep selects a
    configuration under an equal budget; it is not an ablation, because every
    configuration varies all four hyperparameters at once. No statement that any single
@@ -1183,10 +1141,9 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    pilot run was still improving at the cutoff, so this study compares speed under a
    budget rather than converged performance. Section 9.12 measures what that contributes:
    under matched tuning on Albuterol_similarity the difference between the arms falls from
-   -0.2048 to -0.0630 when the same runs are summarised by their end state instead, so a
-   majority of the reported difference on that objective is accumulated before both arms
-   reach the top of the range. The same check makes the shipped-settings difference larger
-   rather than smaller on both objectives.
+   -0.2048 to -0.0630 when the same runs are summarised by their end state, so most of the
+   reported difference there is accumulated before both arms reach the top of the range.
+   The same check makes the shipped-settings difference larger on both objectives.
 6. The behavioural comparison in Sections 9.6 and 9.11 is an observation, not a test. No
    significance test is applied, several standard deviations are of the same order as
    their means, and the measures are not independent. They also disagree across the two
@@ -1206,7 +1163,7 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    two tasks cannot be separated from the difference in machine. Software versions were
    identical on both. Nothing here separates an effect of the algorithms from an effect
    of the environment common to both.
-9. Wall clock for ten of the 71 Albuterol_similarity runs is anomalous by a factor of
+9. Wall clock for ten of the 76 Albuterol_similarity runs is anomalous by a factor of
    about 20 relative to the same configurations elsewhere, and the cause is not
    established. Those runs are excluded from timing claims but their scores are retained,
    because they agree with the same configurations at other seeds.

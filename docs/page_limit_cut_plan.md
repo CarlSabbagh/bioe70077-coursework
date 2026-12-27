@@ -84,8 +84,12 @@ Each of these shortens prose around a claim the paper keeps.
 | 9.1, 9.2, 8.2, 8.3, 7.5, Abstract | 1,484 | 1,300 | 184 | Tightening. |
 | **Total** | | | **~1,863** | |
 
-Rounded up with the smaller sections, the safe trim is about **2,000 to 2,600 words**. It
-leaves roughly **1,400 to 2,000 still to find**.
+**MEASURED, 27 December: the safe trim delivered 476 words, not 2,000 to 2,600.** The
+estimate above was wrong and is left in place rather than quietly corrected. Compressing
+prose that is already tight yields 10 to 15 per cent of a section, not a third, so the
+table's targets were not reachable without cutting claims. The paper now stands at 11,980
+words. The structural decision below therefore carries almost all of the roughly 4,000
+words rather than about half of it.
 
 ## The decision, and it is mine to make
 
