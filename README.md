@@ -167,13 +167,53 @@ $PY scripts/behavioural_overlap.py --condition default
 It writes `results/behavioural_overlap.csv`, one row per run pair, and
 `results/behavioural_per_run.csv`, one row per run.
 
-Add `--list` to any `run_sweep.py` command to see what it would run without running it.
-Every command is resumable: a run already in the index is skipped.
+**The JNK3 half, on the cluster.** JNK3 cannot be scored on Apple silicon, so these runs
+were submitted on Imperial College London's CX3 through PBS. `scripts/submit_block.py`
+imports `run_sweep.py`'s filtering, so the laptop and the cluster cannot disagree about
+what is still to run, and submits one job per matching configuration:
+
+```
+python scripts/submit_block.py --condition default --task JNK3
+python scripts/submit_block.py --condition tuning  --task JNK3
+python scripts/select_tuned_config.py --algorithm reinforce --task jnk3 --write
+python scripts/select_tuned_config.py --algorithm a2c       --task jnk3 --write
+python scripts/submit_block.py --condition tuned   --task JNK3
+python scripts/submit_block.py --condition ablation_noreplay       --task JNK3
+python scripts/submit_block.py --condition ablation_noreplay_tuned --task JNK3
+python scripts/submit_block.py --condition repeat_check --task JNK3
+```
+
+A single configuration can be run directly with
+`qsub -v CONFIG=configs/<name>.yaml hpc/run_config.pbs`, and `hpc/smoke.pbs` runs a short
+job that proves the environment before a block is submitted. The cluster environment, the
+pinned package versions and the reason the jobs are CPU-only are in `docs/hpc.md`. The
+JNK3 scoring environment must be built on the login node before any job is submitted,
+because it is created on first use.
+
+**The behavioural comparison on JNK3**, which performs no runs:
+
+```
+$PY scripts/behavioural_overlap.py --condition default --task jnk3
+```
+
+**The budget-insensitive summary of Results 9.12**, which also performs no runs:
+
+```
+$PY scripts/metric_robustness.py
+```
+
+Add `--list` to any `run_sweep.py` or `submit_block.py` command to see what it would run
+without running it. Every command is resumable: a run already in the index is skipped.
 
 ## 7. Expected runtime and the hardware it was measured on
 
-Measured on an Apple M4 with 16 GB of memory under macOS 15.6, trained on the CPU, from
-the wall-clock column of `results/run_index.csv`.
+The study ran on two machines, because JNK3 cannot be scored on Apple silicon. Within each
+objective both arms ran on identical hardware, so no comparison reported in the paper
+crosses machines. Every figure below comes from the wall-clock column of
+`results/run_index.csv`; medians are over the completed runs of a block and a failed run
+is counted in the run count and in the block total.
+
+**Albuterol_similarity: Apple M4, 16 GB, macOS 15.6, trained on the CPU.**
 
 | Block | Runs | Median per run | Block total |
 |---|---|---|---|
@@ -181,23 +221,44 @@ the wall-clock column of `results/run_index.csv`.
 | A2C default | 5 | 855 s | 1.17 h |
 | REINFORCE tuning | 16 | 275 s | 1.45 h |
 | A2C tuning | 16 | 598 s | 2.90 h |
-| REINFORCE ablation | 5 | 126 s | 0.18 h |
-| A2C diagnostic | 5 | 830 s | 1.15 h |
+| REINFORCE ablation, replay removed | 5 | 126 s | 0.18 h |
+| REINFORCE ablation, replay removed, tuned | 5 | 2048 s | 2.00 h |
+| A2C diagnostic, prefetching restored | 5 | 830 s | 1.15 h |
 | REINFORCE tuned | 5 | 5741 s | 6.63 h |
 | A2C tuned | 5 | 514 s | 7.38 h |
-| REINFORCE repeatability check, seed 901 | 2 | 171.7 s | 0.10 h |
-| A2C repeatability check, seed 901 | 5 | 897.3 s | 1.22 h |
-| Albuterol total, 71 logged runs | | | 22.66 h |
+| REINFORCE repeatability check, seed 901 | 2 | 172 s | 0.10 h |
+| A2C repeatability check, seed 901 | 5 | 897 s | 1.22 h |
+| Pilots | 2 | 498 s | 0.28 h |
+| Albuterol total, 76 logged runs, 75 complete | | | 24.66 h |
 
-A2C takes longer than REINFORCE for the same molecule budget because ACEGEN ships it at
-16 molecules per batch against REINFORCE's 128, so an equal molecule budget is not an
-equal wall clock.
+**JNK3: Imperial College London CX3, x86_64, four cores and 16 GB per job, CPU only.**
 
-The tuned block is anomalous and is excluded from per-run timing claims: the same
-configuration took 290 s per run in the tuning sweep and a median of 5741 s per run in
-the tuned block. The scores in that block agree with the same configurations at the
-tuning seeds. The cause is not established and is recorded as unknown in
-`docs/experimental_design.md` section 8 and in `docs/lab_notebook.md`.
+| Block | Runs | Median per run | Block total |
+|---|---|---|---|
+| REINFORCE default | 5 | 1552 s | 2.73 h |
+| A2C default | 5 | 5603 s | 8.36 h |
+| REINFORCE tuning | 19 | 2258 s | 12.43 h |
+| A2C tuning | 17 | 4598 s | 21.33 h |
+| REINFORCE ablation, replay removed | 5 | 1478 s | 2.08 h |
+| REINFORCE ablation, replay removed, tuned | 5 | 1894 s | 2.82 h |
+| REINFORCE tuned | 5 | 2461 s | 4.05 h |
+| A2C tuned | 5 | 4516 s | 6.41 h |
+| REINFORCE repeatability check, seed 901 | 2 | 1823 s | 1.01 h |
+| A2C repeatability check, seed 901 | 2 | 7781 s | 4.32 h |
+| Pilots | 2 | 4522 s | 2.51 h |
+| JNK3 total, 72 logged runs, 68 complete | | | 68.05 h |
+
+A2C takes longer than REINFORCE at the same molecule budget. ACEGEN ships A2C at 16
+molecules per batch against REINFORCE's 128, so an equal molecule budget is not an equal
+wall clock.
+
+Two blocks are excluded from per-run timing claims. The Albuterol tuned block is
+anomalous: the same configuration took 290 s per run in the tuning sweep and a median of
+5741 s per run in the tuned block, while the scores agree with the same configurations at
+the tuning seeds. The cause is not established and is recorded as unknown in
+`docs/experimental_design.md` section 8 and in `docs/lab_notebook.md`. On the cluster,
+wall clock varies by a factor of 2.31 between same-seed runs that differ in nothing, so
+cluster wall clock measures contention as much as work.
 
 ## 8. Regenerating every figure and table
 
@@ -235,16 +296,25 @@ reads the generated molecules rather than the index:
   REINFORCE's experience replay, for which A2C's implementation has no branch at all.
   The replay ablation measures the size of that confound rather than leaving it
   unquantified.
-- One of the two published Albuterol cells did not reproduce on this hardware and the
-  reason is not established. The candidates are bounded in
-  `docs/experimental_design.md` section 12.5 and none of the remaining ones can be
-  tested on the hardware available.
+- The published A2C cell did not reproduce on either objective and the reason is not
+  established. The candidates are bounded in `docs/experimental_design.md` section 12.5.
+  Two have been tested and eliminated, the asynchronous batch collection by the
+  prefetching diagnostic and the published-era source code by a file-level comparison
+  against tag `1.0` of acegen-open, recorded in section 12.10. Of those left, the GPU
+  candidate is testable on the cluster and was deliberately not tested, for the reason
+  given in section 12.5, and the 2024 library stack cannot be installed under ACEGEN's
+  own lock file at this commit.
 - Eight configurations over four dimensions is a thin search, and every configuration
   varies all four at once, so no claim about any single hyperparameter can be made from
   it.
-- All runs were executed on one machine in one software environment.
-- At the time of writing, no JNK3 run exists, so the control half of the study is not
-  present.
+- Each objective was executed on one machine in one software environment, and the two
+  objectives on different machines, so a difference between objectives cannot be
+  separated from a difference between machines. Within an objective both arms ran on
+  identical hardware, so no reported comparison crosses machines.
+- The matched-tuning half of the hypothesis is tested on Albuterol_similarity alone. JNK3
+  carries the reproduction at shipped settings, the equivalence test under matched tuning
+  and the replay ablation at both step sizes, but its tuning sweep was not repeated at a
+  second budget.
 
 ## 10. Generative AI and collaboration
 

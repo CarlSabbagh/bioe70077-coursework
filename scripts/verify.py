@@ -22,7 +22,11 @@ RAW = ROOT / "results" / "raw"
 CONFIGS = ROOT / "configs"
 FIGURES = ROOT / "figures"
 SCRIPTS = ROOT / "scripts"
-PROSE = [ROOT / "paper" / "paper.md", ROOT / "docs" / "supplementary_tables.md"]
+PROSE = [
+    ROOT / "paper" / "paper.md",
+    ROOT / "docs" / "supplementary_tables.md",
+    ROOT / "README.md",
+]
 REQUIREMENTS = ROOT / "requirements.txt"
 
 failures = []
@@ -397,6 +401,15 @@ def check_reported_counts(rows):
             secs = sum(float(r["wall_clock_s"]) for r in block_rows if r["wall_clock_s"])
             hours.add(round(secs / 3600, 2))
             legal.add(len(block_rows))
+        # A table may group a condition across both arms, as the pilot rows of Table S7
+        # and of the README's runtime tables do, so a per-condition total is legal too.
+        conditions = {}
+        for r in task_rows:
+            conditions.setdefault(r["condition"], []).append(r)
+        for cond_rows in conditions.values():
+            secs = sum(float(r["wall_clock_s"]) for r in cond_rows if r["wall_clock_s"])
+            hours.add(round(secs / 3600, 2))
+            legal.add(len(cond_rows))
     # Spelled-out counts appear in the Results prose, e.g. "Seventy-two runs".
     words = {
         "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
@@ -487,6 +500,16 @@ def check_figures():
             candidates.append(head + "{tag}")
         if not any(c in script_text for c in candidates):
             fail(f"{p.name}: no script in scripts/ appears to generate it")
+
+    # Every figure shipped in the supplementary folder must have somewhere that says what
+    # it shows. Eleven of the fourteen were named nowhere on 27 December, so a marker
+    # opening figures/ found output that nothing explained. The paper embeds its own
+    # three by path; the rest are catalogued in docs/supplementary_tables.md.
+    prose = " ".join(f.read_text(errors="ignore") for f in PROSE if f.exists())
+    for p in figs:
+        if p.name not in prose:
+            fail(f"{p.name}: in figures/ but named in neither the paper nor the "
+                 f"supplementary document, so nothing says what it shows")
 
 
 # The Python this repository must run on. ACEGEN's pinned environment is 3.11, and
