@@ -2565,3 +2565,39 @@ WHAT THE AUDIT DID NOT FIND. No result is reported without uncertainty. No figur
 is unreferenced. No bitmap figure. Both uses of "consistent with" are correct and no
 hedges are stacked. Contributions 1 to 6 are all delivered by the Results. The paper grew
 6 words, to 12,319.
+
+## 2026-12-27, afternoon: figure accounting, README regeneration, supplementary build
+
+No runs. Four housekeeping items against Criterion 5, none of which changed a
+reported number.
+
+The figure gap was the real finding. `figures/` held fourteen PDFs and only three
+appear in the paper. The other eleven were referenced in no document at all, so
+anyone opening the supplementary folder would have found eleven files that nothing
+explains. Nine are now catalogued as Figures S3 to S11 with self-contained
+descriptions, and the two that were already described (S1, S2) now name their files.
+`scripts/verify.py` refuses any future figure that is not named in the paper or the
+supplementary document, so this cannot recur silently.
+
+WHAT DID NOT WORK, and it is the same error class as the stale run totals. Adding
+`README.md` to the verifier's prose list immediately failed on the README's own
+runtime table, which still said 71 logged runs and 22.66 hours. That makes EIGHT
+stale totals from this one error class, and the hand pass on the morning of the 27th
+had reported the first four as closed. A number written once and not derived from
+the index goes stale the next time a block lands; only the derived check catches it.
+
+The supplementary builder found a missing mandatory item on its first run. Part 5 of
+the brief lists "a note of licence and attribution for any reused material" and no
+such file existed; the README carried the attribution but not as the required note.
+`LICENCE_AND_ATTRIBUTION.md` now carries it in full. The licence for my own code is
+left as my decision and is flagged in the file, since the repository currently grants
+no reuse rights at all.
+
+The zip is 104 MB, driven by 45,328 CSV files under `results/raw/`. ACEGEN is
+deliberately not bundled, which Part 5 directs for large public material. Whether
+104 MB can be uploaded is not yet checked.
+
+Option A was prepared as a draft in `docs/drafts/` rather than applied to the paper.
+It saves 690 words, not the 975 the cut plan estimated. Writing it out is what showed
+why: the numbers it would have had to drop are load-bearing in the Introduction's
+contribution 6, Discussion 10.3 and Limitations item 6.

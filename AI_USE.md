@@ -541,3 +541,28 @@ no number from them is reported until it is in `results/run_index.csv`.
   extended `scripts/verify.py` with `check_reported_counts`, which derives the legal run
   counts and compute totals from `results/run_index.csv` and refuses any other number in
   the prose. It found two stale totals that a hand pass the same morning had missed.
+
+## 2026-12-27, afternoon: figure accounting, README regeneration, supplementary builder
+
+Claude Code (Anthropic, https://claude.ai/code), model Opus 5, in the coursework
+repository.
+
+The assistant regenerated README Section 7 from `results/run_index.csv` for both
+machines, added the JNK3 cluster commands to Section 6, corrected four statements in
+Section 9 that the December work had made untrue, catalogued nine previously
+unreferenced figures as S3 to S11 in `docs/supplementary_tables.md`, extended
+`scripts/verify.py` with figure accounting and with the README in its checked prose,
+and wrote `scripts/make_supplementary.py` and `LICENCE_AND_ATTRIBUTION.md`.
+
+Two things were found by code rather than by reading, and both are recorded as such:
+two further stale run totals in the README, caught by the derived count check, and
+the absence of the licence and attribution note, caught by the supplementary builder
+refusing to produce a zip without it. The licence decision itself is left to CS and
+is marked outstanding in that file.
+
+`docs/drafts/option_a_compressed_behavioural.md` was prepared as a draft only. It has
+not been applied to `paper/paper.md` and carries its own measured word saving rather
+than the earlier estimate.
+
+No run was executed, no reported number changed, and no row of
+`docs/citation_audit.md` was ticked.
