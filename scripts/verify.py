@@ -22,6 +22,7 @@ RAW = ROOT / "results" / "raw"
 CONFIGS = ROOT / "configs"
 FIGURES = ROOT / "figures"
 SCRIPTS = ROOT / "scripts"
+PROSE = [ROOT / "paper" / "paper.md", ROOT / "docs" / "supplementary_tables.md"]
 REQUIREMENTS = ROOT / "requirements.txt"
 
 failures = []
@@ -359,6 +360,101 @@ def check_requirements_pinned():
         )
 
 
+def check_reported_counts(rows):
+    """Every run count and compute total stated in prose must match the index.
+
+    Four stale totals were found by hand on 27 December: Results 9.7, 9.8 and 8.7 and
+    Tables S7 and S8 each carried a count from before a later block landed. A total that
+    is written once and never derived goes stale the next time a run is logged, and a
+    marker who opens results/run_index.csv sees it. This check derives the legal values
+    from the index and refuses any other number in the positions where a total is stated.
+    """
+    legal = {len(rows)}
+    hours = set()
+    by_task = {}
+    for r in rows:
+        by_task.setdefault(r["task"], []).append(r)
+    for task, task_rows in by_task.items():
+        complete = [r for r in task_rows if r["status"] == "complete"]
+        failed = [r for r in task_rows if r["status"] == "failed"]
+        legal.update({len(task_rows), len(complete), len(failed)})
+        secs = sum(float(r["wall_clock_s"]) for r in task_rows if r["wall_clock_s"])
+        hours.add(round(secs / 3600, 2))
+    # The headline cells of Tables 1 and 2 are the "default" and "tuned" conditions, and
+    # the prose states their joint count, e.g. "all forty runs" in Results 9.12. Derive it
+    # rather than hard-code it, so it moves if a seed or an arm ever does.
+    headline = [r for r in rows if r["condition"] in ("default", "tuned")]
+    legal.add(len(headline))
+    for task in by_task:
+        legal.add(len([r for r in headline if r["task"] == task]))
+
+    # A block total is legal too: the prose quotes per-block hours in Tables S7 and S8.
+    for task_rows in by_task.values():
+        blocks = {}
+        for r in task_rows:
+            blocks.setdefault((r["condition"], r["algorithm"]), []).append(r)
+        for block_rows in blocks.values():
+            secs = sum(float(r["wall_clock_s"]) for r in block_rows if r["wall_clock_s"])
+            hours.add(round(secs / 3600, 2))
+            legal.add(len(block_rows))
+    # Spelled-out counts appear in the Results prose, e.g. "Seventy-two runs".
+    words = {
+        "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+        "eight": 8, "nine": 9, "ten": 10,
+    }
+    tens = {
+        "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
+        "seventy": 70, "eighty": 80, "ninety": 90,
+    }
+
+    def spelled(word):
+        word = word.lower().replace("-", " ")
+        if word in words:
+            return words[word]
+        bits = word.split()
+        if bits[0] in tens:
+            return tens[bits[0]] + (words.get(bits[1], 0) if len(bits) > 1 else 0)
+        return None
+
+    count_pat = re.compile(
+        r"([A-Za-z-]+|[\d,]+)\s+(?:logged\s+)?runs?\b|"
+        r"([A-Za-z-]+|[\d,]+)\s+runs?\s+(?:were\s+executed|have\s+been\s+executed)",
+        re.I,
+    )
+    hour_pat = re.compile(r"([\d.]+)\s*h(?:ours)?\b")
+    for path in PROSE:
+        if not path.exists():
+            continue
+        text = path.read_text(errors="ignore")
+        for m in count_pat.finditer(text):
+            token = m.group(1) or m.group(2)
+            if token is None:
+                continue
+            value = None
+            if re.fullmatch(r"[\d,]+", token):
+                value = int(token.replace(",", ""))
+            else:
+                value = spelled(token)
+            if value is None or value <= 10:
+                # "five seeds", "two runs of one condition" and the like are design
+                # statements, not totals, and are checked by the design integrity rules.
+                continue
+            if value not in legal:
+                fail(
+                    f"{path.name}: states {value} runs, which is not a count the index "
+                    f"supports. Legal counts now: {sorted(legal)}"
+                )
+        for m in hour_pat.finditer(text):
+            value = round(float(m.group(1)), 2)
+            if value < 1:
+                continue
+            if value not in hours:
+                fail(
+                    f"{path.name}: states {value} h of compute, which is not a total the "
+                    f"index supports. Legal totals now: {sorted(hours)}"
+                )
+
+
 def check_figures():
     if not FIGURES.exists():
         return
@@ -451,6 +547,7 @@ def main():
     check_requirements_pinned()
     check_figures()
     check_script_syntax()
+    check_reported_counts(rows)
 
     print(f"checked {len(rows)} logged run(s)")
     for n in notes:

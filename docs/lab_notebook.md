@@ -2516,3 +2516,52 @@ by the structural decision, not by these.
 
 NOTHING WAS TICKED in docs/citation_audit.md. Retrieval is not verification and check 3
 stays CS's.
+
+## 2026-12-27: criteria audit, and a verifier check that found two more stale totals
+
+WHY. Carl asked for the paper to be compared against each criterion's top band and the
+fifteen failure modes, and for whatever needs no judgement from him to be adjusted.
+
+WHAT WAS FIXED, none of it needing a judgement.
+
+1. Nine references to the source paper's tables read as "ACEGEN's Table 1" and
+   "ACEGEN's own Table 2" while this paper has its own Tables 1, 2 and 3. Three of the
+   nine are inside figure captions, where failure mode 15 asks for a self-contained
+   caption and the collision is worst. All nine now read "Table 1 of [1]" and so on.
+2. Failure mode 3, interpretation in Results: Section 9.7 said A2C is slower "because
+   ACEGEN ships it at 16 molecules per batch". That explains why a number is what it is,
+   which the section's own stated rule forbids. Split into the fact and the configuration.
+3. The Abstract said 71 logged experiments on the Albuterol_similarity objective. It is
+   148 on two objectives. The Abstract is still a placeholder to be rewritten last, but a
+   stale count is a number error and was corrected now.
+4. The note on element 2 still said the repository is PRIVATE. It has been public since
+   21 December. Corrected, and the note now states the real decision Carl faces: public
+   satisfies element 2's working link, but the marking page says not to publish before
+   marking and paper/paper.md is in that public repository.
+
+THE VERIFIER GAP, which is the substantive part. `scripts/verify.py` checked the index,
+matched budgets, the commit hash, pinned requirements, figure formats and script syntax,
+but nothing checked that a count stated in prose matches the index. That is the error
+class that has now recurred SIX times. `check_reported_counts` derives the legal counts
+and compute totals from `results/run_index.csv` (per task, per block, per status, plus the
+joint count of the headline default and tuned cells) and refuses any other number in the
+positions where a total is stated, in `paper/paper.md` and `docs/supplementary_tables.md`.
+Spelled-out numerals are parsed, because the Results prose writes "Seventy-two runs".
+
+IT PAID FOR ITSELF ON ITS FIRST RUN. Two stale totals survived this morning's hand pass:
+
+- Section 8 said wall clock "over the 71 logged runs" for the Albuterol half. 76.
+- Section 9.1 said "Seventy-one runs were executed on Albuterol_similarity ... Seventy
+  completed." Spelled out, so grepping for digits could never have found it. 76 and 75.
+
+So the morning's correction of four was incomplete and I said it was done. The check, not
+another reading, is what closed it. Any further block must re-run verify.py before the
+paper is quoted.
+
+Counts remaining legal: 148 in total, Albuterol 76 with 75 complete, JNK3 72 with 68
+complete, 40 across the headline default and tuned cells, 24.66 h and 68.05 h.
+
+WHAT THE AUDIT DID NOT FIND. No result is reported without uncertainty. No figure or table
+is unreferenced. No bitmap figure. Both uses of "consistent with" are correct and no
+hedges are stacked. Contributions 1 to 6 are all delivered by the Results. The paper grew
+6 words, to 12,319.

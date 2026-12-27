@@ -31,10 +31,13 @@ to the task actually covered. -->
 Carl Sabbagh. CID: TO BE FILLED BY CS.
 Code repository: https://github.com/CarlSabbagh/bioe70077-coursework
 
-<!-- TWO ACTIONS FOR CS, both hard-fail adjacent. (1) The CID. (2) The repository is
-PRIVATE. "A working link to the online code repository" means a marker must be able to
-open it. Either make it public at submission or confirm the markers are added as
-collaborators; the supplementary zip alone does not satisfy element 2. -->
+<!-- TWO ACTIONS FOR CS, both hard-fail adjacent. (1) The CID. (2) The repository has
+been PUBLIC since 21 December, which satisfies "a working link to the online code
+repository" for element 2, but the marking page also says not to publish, post or submit
+the paper anywhere before it has been marked, and paper/paper.md is in that public
+repository. CS decides: make it private until marking and add the markers as
+collaborators, or keep it public. The supplementary zip alone does not satisfy
+element 2. -->
 
 ## 3. Abstract
 
@@ -53,8 +56,8 @@ two algorithms may reflect the settings rather than the algorithms. We asked whe
 advantage that Advantage Actor-Critic (A2C) holds over REINFORCE in the published ACEGEN
 benchmark survives when both algorithms receive an identical tuning budget over the
 hyperparameters their implementations share. Using ACEGEN unchanged except for two
-declared reproducibility fixes, we ran 71 logged experiments on the
-Albuterol_similarity objective of the MolOpt benchmark at a fixed budget of 10,000
+declared reproducibility fixes, we ran 148 logged experiments on two objectives of the
+MolOpt benchmark, Albuterol_similarity and JNK3, at a fixed budget of 10,000
 scored molecules, five seeds per condition, with 95 per cent stratified bootstrap
 confidence intervals over seeds. At the published default settings we reproduced the
 REINFORCE result, 0.6903 plus or minus 0.0318 against a published 0.68 plus or minus
@@ -219,7 +222,7 @@ Mnih et al. introduced asynchronous variants of four standard algorithms and rep
 the asynchronous actor-critic variant surpassed the state of the art on Atari while
 training on a single multi-core processor [10]. Schulman et al. proposed proximal policy
 optimization, which limits the size of a policy update through a surrogate objective [11].
-These are the two remedies for REINFORCE that the module teaches and that ACEGEN's Table 1
+These are the two remedies for REINFORCE that the module teaches and that Table 1 of [1]
 ranks above it. The second is excluded here for the two reasons in Section 8.2.
 
 ### 6.4 Implementation choices against algorithmic ones
@@ -335,7 +338,7 @@ rediscovery of albuterol itself.
 
 The reported metric is the area under the curve of the mean score of the top 10
 molecules, abbreviated Top-10 AUC, evaluated over a fixed budget of 10,000 scored
-molecules. This is the metric ACEGEN's Table 1 reports [1], as stated in that table's
+molecules. This is the metric Table 1 of [1] reports, as stated in that table's
 caption; the ACEGEN repository README [2] refers to a top-100 variant, and where the two
 disagree we follow the paper. Because the budget is fixed and the curve is cumulative,
 Top-10 AUC on this objective measures how quickly a high-scoring set is reached rather
@@ -505,7 +508,7 @@ paper appears unless it traces to a row in that index.
 
 ### 8.6 Compute
 
-Measured wall clock for the Albuterol_similarity half of the study, over the 71 logged
+Measured wall clock for the Albuterol_similarity half of the study, over the 76 logged
 runs, is given in Section 9.7.
 
 ### 8.7 JNK3
@@ -536,8 +539,8 @@ mean over five seeds plus or minus one standard deviation, with a 95 per cent st
 bootstrap confidence interval over seeds in brackets. Differences are reported with the
 bootstrap interval on the difference.
 
-Seventy-one runs were executed on Albuterol_similarity and all are logged in
-`results/run_index.csv`. Seventy completed. One, `a2c_albuterol_repeat1_s901`, failed
+Seventy-six runs were executed on Albuterol_similarity and all are logged in
+`results/run_index.csv`. Seventy-five completed. One, `a2c_albuterol_repeat1_s901`, failed
 before generating a molecule when a package import did not resolve after the installed
 copy of ACEGEN was moved; it is retained with status `failed`, its cause is in the
 laboratory notebook, and the retry carries a separate run_id. No reported value depends
@@ -555,13 +558,13 @@ Albuterol_similarity rows are discussed here and the JNK3 rows in Section 9.8.
 (dimensionless) for both algorithms at ACEGEN's shipped settings and after the matched
 tuning protocol of Section 8.3. Filled markers are our five-seed means with 95 per cent
 stratified bootstrap intervals over seeds; open markers at the shipped settings are the
-published means with their standard deviations, from ACEGEN's Table 1. Circles are
+published means with their standard deviations, from Table 1 of [1]. Circles are
 REINFORCE, squares are A2C. Higher is better. Generated by `scripts/make_figures.py`
 from `results/run_index.csv`.
 
 **Table 1. Reproduction of ACEGEN's published results on both objectives.** Top-10 AUC,
 reported as stated at the head of Section 9; published values are the mean and standard
-deviation over five seeds as reported in ACEGEN's Table 1. A cell counts as reproduced when
+deviation over five seeds as reported in Table 1 of [1]. A cell counts as reproduced when
 the published mean falls inside our interval, a rule fixed before the runs in
 `docs/reproduction_target.md`. The JNK3 rows are discussed in Section 9.8.
 
@@ -748,7 +751,7 @@ and every run pair are in
 `results/behavioural_[per_run|overlap]_ablation_noreplay_tuned.csv`, and the three
 conditions are set side by side in Table S12 of `docs/supplementary_tables.md`.
 
-For comparison with the published behavioural evidence, ACEGEN's Table 2 reports the
+For comparison with the published behavioural evidence, Table 2 of [1] reports the
 proportion of unique molecules generated, summed over the 23 MolOpt tasks, as 22.28 plus
 or minus 0.10 for REINFORCE and 18.38 plus or minus 0.50 for A2C. That quantity is the
 whole-run unique proportion over all tasks; the quantities reported here are per-task
@@ -762,7 +765,7 @@ times ranged from 125.6 s for the REINFORCE ablation block to 5740.8 s for the R
 tuned block. The per-block run counts, medians and totals are Table S7 of `docs/supplementary_tables.md`.
 
 
-A2C is slower than REINFORCE for the same molecule budget because ACEGEN ships it at 16
+A2C is slower than REINFORCE at the same molecule budget. ACEGEN ships A2C at 16
 molecules per batch against REINFORCE's 128, so an equal molecule budget is not an equal
 wall clock.
 
@@ -796,7 +799,7 @@ the lower half of Table 1.
 **Figure 3. JNK3 at shipped settings, with the published values.** Top-10 AUC
 (dimensionless) for both algorithms at ACEGEN's shipped settings. Filled markers are our
 five-seed means with 95 per cent stratified bootstrap intervals over seeds; open markers
-are the published means with their standard deviations, from ACEGEN's Table 1. Circles
+are the published means with their standard deviations, from Table 1 of [1]. Circles
 are REINFORCE, squares are A2C. Higher is better. Generated by
 `scripts/make_figures.py --task jnk3` from `results/run_index.csv`; the underlying
 run_ids are listed in Section 13.
@@ -1051,11 +1054,11 @@ item 2 records that at least six differences separate the two implementations co
 here, of which the experience replay buffer is the one this study measures, and
 Section 9.4 puts its contribution at 0.0752 (95 per cent confidence interval 0.0427 to
 0.1058) on Albuterol_similarity and Section 9.9 at 0.0548 (0.0198 to 0.0911) on JNK3,
-both at shipped settings. ACEGEN's own Table 4 ablates the same component over all 23
+both at shipped settings. Table 4 of [1] ablates the same component over all 23
 objectives, reporting a total Top-10 AUC of 13.21 plus or minus 0.07 without experience
 replay against 13.67 plus or minus 0.07 with it and with no reward shaping or sequence
 likelihood penalty in either case, which is the configuration behind the REINFORCE row of
-its Table 1 [1]. That is an increment of 0.46 over 23 objectives, or 0.020 per objective
+Table 1 of [1]. That is an increment of 0.46 over 23 objectives, or 0.020 per objective
 averaged, so the two objectives measured here sit above the published average by factors
 of 3.8 and 2.7. The direction agrees with the source paper and the size is larger on this
 pair, which is consistent with the published advantage concentrating in some objectives
@@ -1069,7 +1072,7 @@ implementations. They are recorded in Section 11 item 2 as a count, and the enum
 belongs in Section 7.2, which is still blocked on the explain-back. Once 7.2 is written,
 change this cross-reference to point at it. -->
 
-The one finding with a partial counterpart is behavioural. ACEGEN's own Table 2 reports
+The one finding with a partial counterpart is behavioural. Table 2 of [1] reports
 the proportion of unique molecules summed over 23 objectives as 22.28 plus or minus 0.10
 for REINFORCE and 18.38 plus or minus 0.50 for A2C [1], so the published results already
 show REINFORCE generating more distinct molecules than A2C while trailing it by 0.60 in

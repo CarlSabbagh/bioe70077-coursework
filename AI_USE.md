@@ -532,3 +532,12 @@ no number from them is reported until it is in `results/run_index.csv`.
   OpenAlex records. No row of `docs/citation_audit.md` was ticked by the assistant.
   Retrieval by a tool is not verification, and check 3 of that document, that each source
   says what the citing sentence says it does, remains CS's own and is not recorded as done.
+
+- 2026-12-27, Claude (Anthropic, claude.ai/code): compared the paper against the twenty
+  band descriptors in `marking_bands_verbatim.md` and the fifteen failure modes in
+  `paper_requirements_reference.md`, and applied the corrections that needed no judgement
+  from me: nine table references disambiguated from this paper's own tables, one causal
+  clause removed from Results, and three stale statements corrected. The assistant also
+  extended `scripts/verify.py` with `check_reported_counts`, which derives the legal run
+  counts and compute totals from `results/run_index.csv` and refuses any other number in
+  the prose. It found two stale totals that a hand pass the same morning had missed.
