@@ -2601,3 +2601,29 @@ Option A was prepared as a draft in `docs/drafts/` rather than applied to the pa
 It saves 690 words, not the 975 the cut plan estimated. Writing it out is what showed
 why: the numbers it would have had to drop are load-bearing in the Introduction's
 contribution 6, Discussion 10.3 and Limitations item 6.
+
+## 2026-12-29: statistical reporting checked against the brief
+
+No runs. CS asked whether the results use every statistical method he needs.
+
+Checked Part 3 element 9 and Part 4 of `paper_requirements_reference.md`, the Criterion 3
+and 4 band descriptors, and what the scripts compute. The brief requires uncertainty
+alongside every comparison, five or more seeds or interval estimates, matched budgets and
+reported compute. It requires no significance test, no p-value and no power analysis, and
+the module's own reporting convention is a mean with its spread rather than a test.
+Every score row in the paper carries a mean, a standard deviation and a 95 per cent
+interval, and every difference carries an interval, so the requirement is met.
+
+Three omissions found, all in how the method was described rather than in what was
+computed. Two are fixed in this commit: the interval type was not named as a percentile
+interval, and the difference intervals did not say that each condition's seeds are
+resampled independently rather than as matched pairs. The third was the bootstrap seed,
+20261216, which appeared in no submitted document at all, so nothing explained why the
+intervals reproduce to the digit.
+
+The open one is for CS to judge: probability of improvement is computed and drawn by
+`make_seed_figures.py` and catalogued as a supplementary figure, but the paper's prose
+never mentions it. On JNK3 it is 0.400 with an interval of 0.000 to 0.800, which is a
+non-parametric companion to the equivalence test and supports reading that test's failure
+as spread rather than a shift. Adding it costs prose at the page limit, so it is his call
+and it produces a sentence, which belongs in the Claude project rather than here.

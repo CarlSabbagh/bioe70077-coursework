@@ -566,3 +566,13 @@ than the earlier estimate.
 
 No run was executed, no reported number changed, and no row of
 `docs/citation_audit.md` was ticked.
+
+## 2026-12-29: statistical reporting check
+
+Claude Code (Anthropic, https://claude.ai/code), model Opus 5, in the coursework
+repository. The assistant checked the brief's reporting requirements and the Criterion 3
+and 4 descriptors against what `scripts/make_figures.py` and `scripts/make_seed_figures.py`
+compute, and amended Section 8.4 of the paper with the interval type, the unpaired
+difference resampling and the bootstrap seed. No value was recomputed and no reported
+number changed. The judgement about whether probability of improvement earns prose in a
+paper at the page limit was left to CS.
