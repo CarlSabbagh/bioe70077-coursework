@@ -483,8 +483,13 @@ counterpart for any of them.
 ### 8.4 Conditions, seeds and repeats
 
 Five seeds, 101 to 105, were used for every reported condition. Uncertainty is a 95 per
-cent stratified bootstrap confidence interval over seeds, resampling with replacement
-10,000 times, following the rliable library. The two tasks are reported separately and
+cent stratified bootstrap percentile confidence interval over seeds, resampling with
+replacement 10,000 times, following the rliable library. The interval on a difference
+between two conditions is formed by resampling each condition's seeds independently
+rather than as matched pairs, which is the more conservative of the two and does not
+assume that a seed means the same thing in two algorithms that draw different numbers of
+random values. The generator is seeded at 20261216, recorded in
+`scripts/make_figures.py`, so every interval in this paper reproduces to the digit. The two tasks are reported separately and
 not aggregated into an interquartile mean, which over two tasks and five seeds would
 discard four of ten runs.
 
