@@ -2750,3 +2750,33 @@ unaffected: all of them share that prior. The old item 12 is now 13.
 
 COST: 13,106 to 13,263 stripped words, 157 for all three. The two reformulations saved most
 of what the straightforward versions would have spent.
+
+## 29 December 2026, afternoon. The paper compiled, and a column overflow that the word count could not show
+
+No run. CS asked to see the paper and to know what Overleaf still needs.
+
+A LaTeX distribution was installed in the assistant's container (texlive-latex-base,
+texlive-latex-extra, texlive-publishers, texlive-fonts-recommended) and
+`paper/build/paper.tex` was compiled there, so the page count comes from the rendered PDF
+rather than from an estimate. **The paper is 15 pages against a binary limit of 6 to 12.**
+References occupy the last page and a third of the one before it.
+
+WHAT DID NOT WORK, and it would have reached a marker. The first compile reported two
+overfull horizontal boxes, 164.8 pt and 137.3 pt past the column edge, in Sections 9.6 and
+9.11. Both are the file paths of the form
+`results/behavioural_[per_run|overlap]_ablation_noreplay_tuned.csv`.
+`scripts/fix_texttt_for_ieee.py` exists precisely to break such paths, and it had reported
+making fourteen strings breakable, so the error class looked closed. Its pattern for the
+inside of a `\texttt` group admitted pandoc's `{[}` and `{]}` but not the empty brace group
+of a control word, and pandoc writes the vertical bar as `\textbar{}`. Those two paths
+therefore never matched the pattern at all and were left as single unbreakable boxes
+printing over the facing column. The pattern now admits an empty group, a lookbehind keeps
+a control word from being split into an undefined command, and the rebuild reports sixteen
+strings rather than fourteen. **The recompile has zero overfull boxes and zero undefined
+references, and the wrapped paths were confirmed by eye on the rendered page.**
+
+The lesson is the one from 21 December restated: a script that reports a count of what it
+fixed does not thereby report that nothing was left. Only the compiler says that, and only
+the rendered page says it is legible.
+
+The compiled PDF and an Overleaf bundle (main.tex plus the three figures) were given to CS.

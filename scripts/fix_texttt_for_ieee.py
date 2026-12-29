@@ -46,8 +46,11 @@ def main() -> None:
         count += 1
         return "\\texttt{" + soften(inner) + "}"
 
-    # \texttt groups in this document contain no nested braces except pandoc's {[} and {]}.
-    source = re.sub(r"\\texttt\{((?:[^{}]|\{[\[\]]\})*)\}", one, source)
+    # \texttt groups here contain no nested braces except pandoc's {[}, {]} and the empty
+    # group of a control word such as \textbar{}. Leaving that last case out of the
+    # pattern is what let two paths containing \textbar{} overflow the column by 164pt
+    # and 137pt in the 29 December 2026 compile, printing over the facing column.
+    source = re.sub(r"\\texttt\{((?:[^{}]|\{[\[\]]?\})*)\}", one, source)
     open(PATH, "w").write(source)
     print(f"made {count} long monospace string(s) breakable")
 

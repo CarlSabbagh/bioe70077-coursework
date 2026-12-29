@@ -629,3 +629,11 @@ its own first version of the summary script, which recomputed intervals that the
 with the paper's in the third and fourth decimal.
 
 No run was executed and no previously reported value changed.
+
+CS asked to see the compiled paper. The assistant installed a TeX Live distribution in its
+own container, compiled `paper/build/paper.tex` to PDF there, read the page count from the
+rendered document and inspected rendered pages for clipped or overprinted text. It then
+corrected `scripts/fix_texttt_for_ieee.py`, whose pattern did not cover file paths
+containing a vertical bar, which had been printing past the column edge. Tool: pdflatex
+(TeX Live, https://tug.org/texlive/), for compilation and page counting only. No run was
+executed, no reported value changed, and no prose of the paper was edited.
