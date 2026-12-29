@@ -613,3 +613,19 @@ clause added is recorded for CS to re-check in `docs/citation_audit.md`, where n
 ticked. The decisions the audit identifies as judgements, including whether to add per-cell
 medians, whether to declare the missing calibration baseline, and the claim sentence itself,
 were left to CS.
+
+## 2026-12-29, late afternoon: the three Lab 8 decisions
+
+Claude Code (Anthropic, https://claude.ai/code), model Opus 5, in the coursework repository.
+
+CS delegated three judgement calls with the instruction to do what is best against the
+criteria. The assistant added `scripts/make_cell_summary.py` and Table S17 (per-cell median,
+worst and best seed), a sentence at the head of Section 9 recording that no reported cell
+lost a run, and Limitations item 12 declaring the absence of a calibration baseline.
+
+Two of the three were implemented in a different form from the one proposed, for reasons
+recorded in the laboratory notebook, including a defect the assistant created and caught in
+its own first version of the summary script, which recomputed intervals that then disagreed
+with the paper's in the third and fourth decimal.
+
+No run was executed and no previously reported value changed.

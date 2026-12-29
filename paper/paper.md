@@ -557,7 +557,10 @@ computed from results/run_index.csv; per-seed values are in that file. -->
 All values below are Top-10 AUC at a budget of 10,000 scored molecules, reported as the
 mean over five seeds plus or minus one standard deviation, with a 95 per cent stratified
 bootstrap confidence interval over seeds in brackets. Differences are reported with the
-bootstrap interval on the difference.
+bootstrap interval on the difference. Table S17 of `docs/supplementary_tables.md` adds the
+median and the seed and value of the worst and best run of every cell below. Every run of
+every reported condition completed: the five failures in the index belong to the tuning and
+repeatability conditions, which supply no reported value.
 
 Seventy-six runs were executed on Albuterol_similarity and all are logged in
 `results/run_index.csv`. Seventy-five completed. One, `a2c_albuterol_repeat1_s901`, failed
@@ -1259,7 +1262,15 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    spread of five runs rather than as a calibrated 95 per cent statement, and the
    equivalence verdict of Section 9.9, which turns on whether an interval lies inside a
    margin, inherits that approximation.
-12. Four of the 72 JNK3 runs failed when a scoring server they did not own was closed
+12. No calibration baseline is reported. Every comparison here is between the two arms or
+   against the published values, and no run establishes what Top-10 AUC an untrained or
+   randomly initialised generator reaches on either objective, so a reader cannot place the
+   absolute values on a scale of their own. Patterson et al. argue for such baselines for
+   that reason [18]. The pretrained prior that every run starts from would be the natural
+   one, and scoring it without training would be a further run, which the compute closure
+   recorded in `docs/run_completeness_audit.md` does not admit. The comparisons reported are
+   unaffected, because all of them are between conditions that share that prior.
+13. Four of the 72 JNK3 runs failed when a scoring server they did not own was closed
    under them, as Section 7.7 describes, and two further runs that completed had shared a
    server with each other. No score is affected, for the reason given there, but the wall
    clock of a run that shared a server is not interpretable and is excluded from timing

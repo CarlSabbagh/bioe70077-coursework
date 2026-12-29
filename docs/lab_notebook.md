@@ -2711,3 +2711,42 @@ item, which could not be settled because jmlr.org is unreachable from a session.
 rows for [13] and [18] record every clause added today and are not ticked.
 
 COST: 12,785 to 13,106 stripped words. Every addition above makes the page limit worse.
+
+## 2026-12-29, late afternoon: the three Lab 8 decisions, taken
+
+CS delegated the three judgement calls from `docs/lab8_compliance_audit.md` with the
+instruction to do whatever is best against the criteria. All three are done, two of them in
+a different form from the one offered, for reasons that are the point of the entry.
+
+**1. The median and the worst and best seed: done, but as Table S17, not as columns of
+Tables 1 and 2.** Widening the two headline tables in a two-column layout would have made
+cells that already read "0.6903 plus or minus 0.0318 [0.6629, 0.7133]" unreadable, and the
+paper is over its page limit. A supplementary table answers Lab 8's Table 2 in full and costs
+the main text one sentence. `scripts/make_cell_summary.py` generates it from the index.
+
+**A defect was created and caught inside that script.** Its first version recomputed the mean
+and the 95 per cent interval, and the endpoints came out different from the paper's in the
+third and fourth decimal: JNK3 shipped REINFORCE as [0.7434, 0.7870] against the paper's
+[0.7434, 0.7873], and tuned replay-off JNK3 as [0.4405, 0.6154] against [0.4356, 0.6201].
+Cause: `make_figures.py` draws every cell from one advancing generator, and this script
+visited the cells in a different order, so the draws differed. That is the same class of
+defect found and fixed in `make_figures.py` on 21 December, and two documents of one study
+disagreeing about an interval is worse than the gap the table was filling. **The script now
+prints no mean and no interval at all**, only the standard deviation, which involves no
+random draw and lets a reader match each row to its row of Tables 1 to 3. Every one of the
+thirteen standard deviations matches.
+
+**2. The failure count: done as a sentence, not a column.** Lab 8's ablation table counts
+runs that failed. Here the column would have been thirteen zeros. The index was checked
+instead: all five failures are in the tuning and repeatability conditions and **no reported
+cell lost a run**. That is now stated once at the head of Section 9 and once in Table S17,
+which is more informative than a zero column and costs a quarter of the words.
+
+**3. The calibration baseline: declared, as Limitations item 12.** Nothing in the study says
+what Top-10 AUC an untrained generator reaches, so a reader cannot place the absolute values
+on a scale. The prior would be the natural baseline and scoring it is a run, which the
+compute closure does not admit. The item says so and says why the reported comparisons are
+unaffected: all of them share that prior. The old item 12 is now 13.
+
+COST: 13,106 to 13,263 stripped words, 157 for all three. The two reformulations saved most
+of what the straightforward versions would have spent.
