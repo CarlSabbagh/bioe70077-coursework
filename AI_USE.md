@@ -576,3 +576,21 @@ compute, and amended Section 8.4 of the paper with the interval type, the unpair
 difference resampling and the bootstrap seed. No value was recomputed and no reported
 number changed. The judgement about whether probability of improvement earns prose in a
 paper at the page limit was left to CS.
+
+## 2026-12-29, later: supplementary figure cross-references and Results 9.13
+
+Claude Code (Anthropic, https://claude.ai/code), model Opus 5, in the coursework
+repository, with alphaXiv (alphaXiv, https://www.alphaxiv.org) used once to read the full
+text of arXiv:2108.13264.
+
+The assistant found that nine of the eleven supplementary figures were referenced nowhere
+in the paper's main text, added a reference to each from the section whose claim it
+supports, wrote Results 9.13 reporting probability of improvement and performance profiles
+with values requoted from `scripts/make_seed_figures.py`, amended the Related Work
+paragraph on Agarwal et al. with the run-count range and interval form stated in that
+paper, and made the caption of Figure S7 factual.
+
+No run was executed and no previously reported value changed. The widened claim about
+Agarwal et al. is recorded as unverified in `docs/citation_audit.md` and awaits CS opening
+that paper himself. No reading of what the probability of improvement means for the
+equivalence test was written; that paragraph remains his.

@@ -258,11 +258,16 @@ characterising these interactions [15]. Sections 9.3 and 9.10 report a measureme
 quantity for the four hyperparameters the two implementations share.
 
 Agarwal et al. argued that point estimates of aggregate performance ignore the uncertainty
-implied by a finite number of runs, and advocated interval estimates and more robust
-aggregate statistics, releasing the rliable library [16, 17]. This study follows that
-recommendation in the form stated in Section 8.4 and departs from it in one respect that
-Section 8.4 declares and justifies: it does not aggregate the two tasks into an
-interquartile mean. Patterson et al. set out how to design reinforcement learning
+implied by a finite number of runs, and advocated interval estimates, performance profiles
+and more robust aggregate statistics, releasing the rliable library [16, 17]. Their
+recommendations are presented as a practical solution applicable with three to ten runs per
+task, and they validate stratified bootstrap intervals, the percentile form among them, at
+a varying number of runs. The five seeds per condition reported here therefore sit inside
+the range those tools are offered for, which is the ground on which this study reports
+intervals rather than more runs. This study follows that recommendation in the form stated
+in Section 8.4 and departs from it in one respect that Section 8.4 declares and justifies:
+it does not aggregate the two tasks into an interquartile mean, a statistic proposed for
+aggregating across a task suite. Patterson et al. set out how to design reinforcement learning
 experiments, covering the statistical assumptions behind common performance measures, how
 to characterise performance variation, and how to handle hyperparameters and experimenter
 bias [18]. The pre-registration in Section 10.4, and the decision not to restate the
@@ -491,7 +496,9 @@ assume that a seed means the same thing in two algorithms that draw different nu
 random values. The generator is seeded at 20261216, recorded in
 `scripts/make_figures.py`, so every interval in this paper reproduces to the digit. The two tasks are reported separately and
 not aggregated into an interquartile mean, which over two tasks and five seeds would
-discard four of ten runs.
+discard four of ten runs. Figures S4 and S5 of `docs/supplementary_tables.md` plot every
+reported run of each task as a point beside its condition's mean and interval, so the five
+values behind every cell below are visible rather than summarised.
 
 Six conditions sit outside the headline comparison and are declared as such: an
 ablation that removes REINFORCE's experience replay at otherwise default settings on each
@@ -605,6 +612,10 @@ sampler seed. The JNK3 rows are discussed in Section 9.9.
 Matched tuning raised REINFORCE by 0.2285 (95 per cent CI +0.2015 to +0.2584) and A2C by
 0.0276 (-0.0291 to +0.0844). The difference between the arms is -0.0039 (-0.0384 to
 +0.0354) at the shipped settings and -0.2048 (-0.2548 to -0.1526) after matched tuning.
+Figures S10 and S11 give the same measurement against molecule budget for all four cells of
+each task, each point computed by calling the benchmark's own Top-10 AUC function with the
+budget cut to that point, so the interval at the final budget is the interval tabulated
+here.
 
 ### 9.3 Sensitivity to the four shared hyperparameters
 
@@ -670,7 +681,8 @@ states: the interval on the contribution of replay excludes zero, while the mean
 replay removed falls 0.0155 below the lower bound of the tuned A2C interval rather than
 inside it. The claim supported is therefore that the REINFORCE lead under matched tuning
 does not survive the removal of experience replay, and not that A2C leads once it is
-removed.
+removed. Figure S3 is the JNK3 counterpart of Figure 2, showing both ablation rows of that
+objective beside tuned A2C.
 
 ### 9.5 Repeatability
 
@@ -983,6 +995,25 @@ CI -0.1229 to -0.0139) by the end-state summary, whose interval does not. On JNK
 -0.0785 and -0.1214 (95 per cent CI -0.1442 to -0.1006), both excluding zero. The statement
 in Section 9.1 that the arms are not separable at the shipped settings is therefore specific
 to Top-10 AUC on Albuterol_similarity.
+
+### 9.13 Probability of improvement and performance profiles
+
+Every difference reported above compares two means. Two further summaries of the same forty
+runs, both from Agarwal et al. [16, 17] and computed by `scripts/make_seed_figures.py`, do
+not. The probability of improvement is the fraction of the twenty-five pairs that can be
+formed by taking one run from each arm in which the A2C run scores higher, with a bootstrap
+interval drawn as in Section 8.4. The performance profile is the fraction of each arm's runs
+whose Top-10 AUC exceeds a threshold, across all thresholds. Neither introduces a new
+measurement or replaces a reported number. Figures S6 to S9 of
+`docs/supplementary_tables.md` plot both for both objectives.
+
+On Albuterol_similarity the probability of improvement is 0.440 (95 per cent CI 0.000 to
+0.800) at the shipped settings and 0.000 (0.000 to 0.000) under matched tuning. On JNK3 it
+is 0.000 (0.000 to 0.000) at the shipped settings and 0.400 (0.000 to 0.800) under matched
+tuning. The two conditions at 0.000, in which no A2C run of the five exceeds any REINFORCE
+run, are the two whose Top-10 AUC difference has an interval excluding zero: matched tuning
+on Albuterol_similarity and the shipped settings on JNK3. In the other two the interval on
+this quantity runs from 0.000 to 0.800 at five runs per arm.
 
 ## 10. Discussion
 

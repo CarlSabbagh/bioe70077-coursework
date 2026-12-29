@@ -2627,3 +2627,40 @@ never mentions it. On JNK3 it is 0.400 with an interval of 0.000 to 0.800, which
 non-parametric companion to the equivalence test and supports reading that test's failure
 as spread rather than a shift. Adding it costs prose at the page limit, so it is his call
 and it produces a sentence, which belongs in the Claude project rather than here.
+
+## 2026-12-29, later: the figures behind the statistical choices are now reachable
+
+No runs. CS asked that the paper show the figures justifying its statistical methods.
+
+A check found that **nine of the eleven supplementary figures were referenced nowhere in
+the paper's main text**. Only S1 and S2 were. So a reader of the paper saw three figures
+and no sign of the evidence behind the uncertainty reporting: the per-seed plots, the
+probability of improvement, the performance profiles, the learning curves and the JNK3
+ablation figure were all invisible unless the supplementary document was opened and read
+in full. Every one is now referenced from the section whose claim it supports: S4 and S5
+from 8.4, S3 from 9.4, S10 and S11 from 9.2, and S6 to S9 from the new 9.13.
+
+Results **9.13** reports probability of improvement and performance profiles, in the same
+factual register as 9.12 and with no reading of what they mean. Requoted from
+`make_seed_figures.py` rather than from any earlier note: Albuterol 0.440 [0.000, 0.800]
+shipped and 0.000 [0.000, 0.000] tuned; JNK3 0.000 [0.000, 0.000] shipped and 0.400
+[0.000, 0.800] tuned. **The two conditions at 0.000 are exactly the two whose Top-10 AUC
+difference excludes zero**, which is a clean cross-check of the headline by a statistic
+that uses no means at all.
+
+The seed-count defence is now in the paper and it turned out to be stronger than expected.
+Agarwal et al. was read in full for this: their recommendations are offered as "a practical
+solution that is easily applicable with 3-10 runs per task", Table 1 is captioned "easily
+applicable with a handful of runs", and Figure 6 validates stratified bootstrap intervals
+including the percentile form at a varying number of runs. **Five seeds is inside the range
+the methodology's own authors state**, so the Related Work paragraph now says so rather
+than leaving the count undefended. The claim this widens is recorded in
+`docs/citation_audit.md` for CS to re-check; it is not ticked.
+
+Also corrected: the caption of Figure S7 said "which is the point: the ordering of the arms
+is barely constrained by five runs", which is interpretation in a place meant to be
+factual. It now states the interval and points at 9.13.
+
+COST, stated plainly rather than offset: the paper went from 12,389 to 12,785 stripped
+words, 396 more, in a paper that already owes a cut. Nothing here reduces that cut and the
+page limit is unchanged.
