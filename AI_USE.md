@@ -594,3 +594,22 @@ No run was executed and no previously reported value changed. The widened claim 
 Agarwal et al. is recorded as unverified in `docs/citation_audit.md` and awaits CS opening
 that paper himself. No reading of what the probability of improvement means for the
 equivalence test was written; that paragraph remains his.
+
+## 2026-12-29, afternoon: Lab 8 and reporting-paper compliance audit
+
+Claude Code (Anthropic, https://claude.ai/code), model Opus 5, in the coursework repository,
+with alphaXiv (alphaXiv, https://www.alphaxiv.org) used to read the full text of
+arXiv:2304.01315 (Patterson et al.) and arXiv:1709.06560 (Henderson et al.).
+
+The assistant read Lab 8 in full from the uploaded notebook, audited the paper against its
+twelve sections and against the three reporting papers, wrote
+`docs/lab8_compliance_audit.md`, added `scripts/make_settings_table.py` and Table S16,
+amended Sections 8.3 and 8.4 and Limitations items 10 and 11, and corrected reference [18]
+to the venue CS supplied from the module reading list.
+
+No run was executed and no previously reported value changed. No claim about any of the
+three papers was written without reading the supporting wording in this session, and every
+clause added is recorded for CS to re-check in `docs/citation_audit.md`, where nothing is
+ticked. The decisions the audit identifies as judgements, including whether to add per-cell
+medians, whether to declare the missing calibration baseline, and the claim sentence itself,
+were left to CS.

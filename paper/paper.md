@@ -472,7 +472,11 @@ random search over a Latin hypercube under sampler seed 7, recorded in
 `configs/tuning/draw_seed7.yaml`, and applied to both arms. Each was evaluated at two
 tuning seeds, 201 and 202, disjoint from the five seeds reported, and the configuration
 with the higher mean was selected. Selection on the reported seeds would bias that choice
-upwards, which is why the tuning seeds are kept separate.
+upwards, which is why the tuning seeds are kept separate. This is the two-stage procedure
+Patterson et al. describe, in which the selected configuration is re-evaluated on a new set
+of seeds, and which they state gives an unbiased estimate of performance for the
+configuration chosen [18]. Table S16 of `docs/supplementary_tables.md` lists every setting
+of every reported condition beside the shipped value it came from.
 
 One derived setting follows from tuning the batch size. ACEGEN ships A2C with its
 mini-batch size equal to its batch size, so each collected batch produces exactly one
@@ -490,10 +494,14 @@ counterpart for any of them.
 Five seeds, 101 to 105, were used for every reported condition. Uncertainty is a 95 per
 cent stratified bootstrap percentile confidence interval over seeds, resampling with
 replacement 10,000 times, following the rliable library. The interval on a difference
-between two conditions is formed by resampling each condition's seeds independently
-rather than as matched pairs, which is the more conservative of the two and does not
-assume that a seed means the same thing in two algorithms that draw different numbers of
-random values. The generator is seeded at 20261216, recorded in
+between two conditions is formed by resampling each condition's seeds independently rather
+than as matched pairs. Patterson et al. recommend paired comparisons where they apply,
+because pairing removes a nuisance source of variation shared by the two arms at a given
+seed [18]. No such shared source exists here: the scoring function is deterministic and
+identical for both arms, and the two implementations draw different numbers of random
+values at the same seed, REINFORCE collecting 128 molecules per batch as shipped and A2C
+16, so a seed does not index a common condition across the arms. The unpaired interval is
+therefore the one this design admits, and it is the wider of the two. The generator is seeded at 20261216, recorded in
 `scripts/make_figures.py`, so every interval in this paper reproduces to the digit. The two tasks are reported separately and
 not aggregated into an interquartile mean, which over two tasks and five seeds would
 discard four of ten runs. Figures S4 and S5 of `docs/supplementary_tables.md` plot every
@@ -1235,9 +1243,23 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    the declared margin, zero and the published difference alike. Five seeds do not
    separate those readings. The configuration was selected on two tuning seeds, as the
    protocol fixes, so the instability is a property of the selection under this protocol
-   and not of a choice made after seeing these runs. Narrowing the interval would need
-   more seeds in that cell, which is the measurement this study does not have.
-11. Four of the 72 JNK3 runs failed when a scoring server they did not own was closed
+   and not of a choice made after seeing these runs. This is the second drawback Patterson
+   et al. identify in two-stage tuning: the procedure is unbiased for the configuration it
+   selects, but it carries no account of the uncertainty in the selection itself, so a
+   configuration chosen on few seeds may not be the one that performs best on others [18].
+   Henderson et al. report the corresponding effect at this sample size directly: ten runs
+   of one configuration, split into two groups of five, gave distributions that differed
+   significantly from each other [13]. Narrowing the interval would need more seeds in that
+   cell, which is the measurement this study does not have.
+11. The intervals themselves are approximate at this sample size. A percentile bootstrap
+   over five values can only place its endpoints at the observed values, so it cannot
+   extend beyond the range of the five runs, and Patterson et al. show that common interval
+   methods under-cover when the distribution of run performance is skewed or has a long
+   tail [18]. Every interval reported here should therefore be read as a summary of the
+   spread of five runs rather than as a calibrated 95 per cent statement, and the
+   equivalence verdict of Section 9.9, which turns on whether an interval lies inside a
+   margin, inherits that approximation.
+12. Four of the 72 JNK3 runs failed when a scoring server they did not own was closed
    under them, as Section 7.7 describes, and two further runs that completed had shared a
    server with each other. No score is affected, for the reason given there, but the wall
    clock of a run that shared a server is not interpretable and is excluded from timing
@@ -1374,7 +1396,7 @@ Information Processing Systems*, vol. 34, 2021, pp. 29304-29320. arXiv:2108.1326
 https://github.com/google-research/rliable.
 
 [18] A. Patterson, S. Neumann, M. White and A. White, "Empirical Design in Reinforcement
-Learning," arXiv preprint arXiv:2304.01315, 2023.
+Learning," *Journal of Machine Learning Research*, vol. 25, no. 318, pp. 1-63, 2024.
 
 [19] C. H. Wong, K. W. Siah and A. W. Lo, "Estimation of clinical trial success rates and
 related parameters," *Biostatistics*, vol. 20, no. 2, pp. 273-286, 2019.

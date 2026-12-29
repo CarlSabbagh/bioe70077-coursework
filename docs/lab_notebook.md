@@ -2664,3 +2664,50 @@ factual. It now states the interval and points at 9.13.
 COST, stated plainly rather than offset: the paper went from 12,389 to 12,785 stripped
 words, 396 more, in a paper that already owes a cut. Nothing here reduces that cut and the
 page limit is unchanged.
+
+## 2026-12-29, afternoon: the paper audited against Lab 8 and the three reporting papers
+
+No runs. CS asked for the Lab 8 and Lecture 8 material to be studied in detail, every claim
+analysed, and the paper assessed against each one, using Agarwal 2021, Patterson 2024 and
+Henderson 2018.
+
+One correction to the premise, recorded because it changes which file matters: **Lecture 8
+is DDPG**, the method Lab 8 experiments on, and carries nothing about reporting. The
+reporting standard is Lab 8 Part 2's twelve sections. The audit is
+`docs/lab8_compliance_audit.md`.
+
+**The one Lab 8 artefact that was missing entirely was its Table 1**, the settings table
+with one column per source. `scripts/make_settings_table.py` now builds it from the
+committed configs and it is Table S16. It makes the paper's central claim visible in one
+place: of seventeen settings, only `total_smiles` and `model` carry the same value in both
+arms as shipped.
+
+**Patterson's second drawback of two-stage tuning is this study's JNK3 result.** Their
+words: the procedure is unbiased for the configuration it selects but "ignores uncertainty
+during hyperparameter selection", so a configuration chosen on few seeds may not be best on
+others. That is the tuned REINFORCE cell with sd 0.1539, exactly. Limitations item 10 now
+says so and cites them, and cites Henderson's ten runs split into two groups of five, which
+gave significantly different distributions at t = -9.0916, p = 0.0016.
+
+**A limitation the paper had never acknowledged is now item 11**: a percentile bootstrap
+over five values cannot place an endpoint outside the observed range, and Patterson shows
+common interval methods under-cover on skewed distributions. Lab 8 states the same for three
+seeds in its own words. So the intervals are a summary of five runs rather than a calibrated
+95 per cent statement, and the equivalence verdict inherits that.
+
+Also corrected: the unpaired difference interval was justified this morning only as "more
+conservative". Patterson gives the real condition, that pairing removes a nuisance source
+shared at a seed, and no such source exists here, so 8.4 now argues it properly.
+
+**WHAT CANNOT BE DONE, and it is the most interesting thing the lab asks for**: Figure 7,
+whether the critic overestimates. A2C has a critic and the unexplained finding is an A2C
+shortfall, so the diagnostic is pointed straight at the open question. The value estimates
+were never logged, so it needs instrumentation and new A2C runs. Compute is closed at 148.
+It belongs in future work, not in a proxy.
+
+Reference [18] is now the JMLR version, 25(318), 1-63, 2024, because CS supplied the
+citation and link from the module reading list himself. That closes the 27 December open
+item, which could not be settled because jmlr.org is unreachable from a session. The audit
+rows for [13] and [18] record every clause added today and are not ticked.
+
+COST: 12,785 to 13,106 stripped words. Every addition above makes the page limit worse.
