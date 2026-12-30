@@ -262,16 +262,40 @@ cluster wall clock measures contention as much as work.
 
 ## 8. Regenerating every figure and table
 
-Every figure in the paper is produced by one command, from the run index alone:
+The paper's three figures come from two commands. Figures 1 and 3, the headline panels
+for Albuterol_similarity and JNK3, come from the run index alone:
 
     $ACEGEN_DIR/.venv/bin/python scripts/make_figures.py
+    $ACEGEN_DIR/.venv/bin/python scripts/make_figures.py --task jnk3
 
-It writes `figures/fig1_headline.pdf`, `figures/fig2_sensitivity.pdf` and
-`figures/fig3_ablation.pdf`, and prints to the terminal every value it plotted: each
-cell's mean, its 95 per cent stratified bootstrap interval, its standard deviation, the
-differences between conditions with their intervals, and the run_ids behind every cell.
-That printed table is the source of the numbers in the paper's tables, so a figure and
-the text cannot drift apart.
+It writes `figures/fig1_headline.pdf` and `figures/fig1_headline_jnk3.pdf`, which are
+Figures 1 and 3 of the paper, and `figures/fig2_sensitivity.pdf`,
+`figures/fig2_sensitivity_jnk3.pdf` and `figures/fig3_ablation.pdf`, which are Figures S1,
+S2 and S10 of `docs/supplementary_tables.md`. It prints to the terminal every value it
+plotted: each cell's mean, its 95 per cent stratified bootstrap interval, its standard
+deviation, the differences between conditions with their intervals, and the run_ids behind
+every cell. That printed table is the source of the numbers in the paper's tables, so a
+figure and the text cannot drift apart. It is also the ONLY place a bootstrap interval is
+computed: every script here reads its intervals from this output rather than resampling
+again, because the resampling advances one generator and a different visiting order moves
+the endpoints in the third decimal.
+
+Figure 2 of the paper, the learning curves, reads the generated molecules rather than the
+index, so it has a command of its own:
+
+    $ACEGEN_DIR/.venv/bin/python scripts/make_learning_curves.py
+    $ACEGEN_DIR/.venv/bin/python scripts/make_learning_curves.py --task jnk3
+
+It writes `figures/fig7_learning.pdf`, which is Figure 2 of the paper, and
+`figures/fig7_learning_jnk3.pdf`, which is Figure S11. It prints each curve's endpoint,
+which must equal that cell's tabulated Top-10 AUC.
+
+The remaining supplementary figures and tables:
+
+    $ACEGEN_DIR/.venv/bin/python scripts/make_seed_figures.py            # Figures S4, S6, S8
+    $ACEGEN_DIR/.venv/bin/python scripts/make_seed_figures.py --task jnk3 # Figures S5, S7, S9
+    $ACEGEN_DIR/.venv/bin/python scripts/make_settings_table.py          # Table S16
+    $ACEGEN_DIR/.venv/bin/python scripts/make_cell_summary.py            # Table S17
 
 The resampling is seeded (`BOOTSTRAP_SEED` in the script), so the intervals are
 identical on every run and on any machine. The script reads only

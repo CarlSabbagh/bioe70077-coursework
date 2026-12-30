@@ -548,6 +548,51 @@ def _four_dp(text):
     return f"{float(text):.4f}"
 
 
+def check_readme_regenerates_the_paper_figures():
+    """Every figure the paper embeds must be named in the README.
+
+    Part 6 of the brief requires "instructions for regenerating every figure and table
+    from the raw results", and Criterion 5's top band asks that a third party reproduce
+    every reported result WITH LITTLE EFFORT. Those are README obligations: naming a
+    figure in docs/supplementary_tables.md does not discharge them, because the README is
+    the artefact Part 6 names.
+
+    THE DEFECT THIS WOULD HAVE CAUGHT, found by marking the repository on 30 December.
+    When the ablation figure was swapped out of the paper for the learning curves that
+    morning, README section 8 still said that one command writes "fig1_headline.pdf,
+    fig2_sensitivity.pdf and fig3_ablation.pdf". Two of those three were no longer in the
+    paper, the paper's new Figure 2 was absent from the README, and the script that builds
+    it, make_learning_curves.py, was named nowhere in the README at all. A marker
+    following the README could not regenerate Figure 2.
+
+    check_figures() did not catch it: it asks only that a figure have a generating script
+    and be named in SOME document, which was true throughout. This check asks the
+    different question, whether the README can rebuild what the paper prints.
+    """
+    paper = ROOT / "paper" / "paper.md"
+    readme = ROOT / "README.md"
+    if not paper.exists() or not readme.exists():
+        return
+    body = re.sub(r"<!--.*?-->", "", paper.read_text(errors="ignore"), flags=re.S)
+    readme_text = readme.read_text(errors="ignore")
+    embedded = sorted(set(re.findall(r"figures/([A-Za-z0-9_]+\.(?:pdf|svg))", body)))
+    if not embedded:
+        fail("scripts/verify.py found no figure embedded in paper/paper.md, so the README "
+             "regeneration check cannot run")
+        return
+    for name in embedded:
+        stem = Path(name).stem
+        # The stem must stand as a whole token. Without the trailing boundary,
+        # "fig7_learning" is satisfied by "fig7_learning_jnk3.pdf" and the check never
+        # fires; that is the bug this check shipped with for one run on 30 December.
+        named = name in readme_text or re.search(
+            rf"\b{re.escape(stem)}(?![A-Za-z0-9_])", readme_text
+        )
+        if not named:
+            fail(f"{name} is a figure of the paper but is named nowhere in README.md, so a "
+                 f"marker following Part 6 cannot regenerate it")
+
+
 def check_interval_not_reported_as_a_span():
     for path in PROSE:
         if not path.exists():
@@ -635,6 +680,7 @@ def main():
     check_script_syntax()
     check_reported_counts(rows)
     check_interval_not_reported_as_a_span()
+    check_readme_regenerates_the_paper_figures()
 
     print(f"checked {len(rows)} logged run(s)")
     for n in notes:

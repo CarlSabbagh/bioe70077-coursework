@@ -2904,3 +2904,45 @@ leads with, and honesty settles that.
 
 Cost measured, not estimated: 13,437 to 13,548 stripped words, +111. Still 16 pages, zero
 overfull boxes, zero undefined references, verify.py passing on 148.
+
+## 2026-12-30 (third entry) — marked as the module leader would, and it found a defect I made
+
+Carl ran the strict marking skill. Full pass against the verbatim bands, the brief, the
+fifteen elements, Part 5, Part 6 and brief Section 7, on the COMPILED PDF and on the
+repository, not on the Markdown. Report at
+`/mnt/project-files/notes/marking_pass_30dec.md`. Score as it stands 67/100, ceiling 90.
+
+THE ONE NEW DEFECT, AND IT WAS MINE, FROM THIS MORNING. README section 8 claimed one
+command regenerates every figure in the paper and named `fig1_headline.pdf`,
+`fig2_sensitivity.pdf` and `fig3_ablation.pdf`. After commit 2ba0c78b, which swapped the
+ablation figure out of the paper for the learning curves, two of those three were no longer
+in the paper, and the paper's own Figure 2 and the script that builds it,
+`make_learning_curves.py`, were named NOWHERE in the README. Three other generator scripts
+were missing from it too: `make_seed_figures.py` (S4 to S9), `make_settings_table.py` (S16)
+and `make_cell_summary.py` (S17). Part 6 requires instructions for regenerating EVERY figure
+and table, and C5's top band asks for reproduction with little effort, so a marker following
+the README could not rebuild Figure 2. Section 8 now gives all four commands with which
+figure each writes.
+
+WHY NO CHECK CAUGHT IT. `check_figures` asks only that a figure have a generating script and
+be named in SOME document, which stayed true the whole time. The README was never in that
+question. `check_readme_regenerates_the_paper_figures` now refuses any figure the paper
+embeds that the README does not name.
+
+AND THE NEW CHECK SHIPPED WITH A BUG, CAUGHT BY TESTING IT BOTH WAYS. Its first version
+accepted the figure's stem as a substring, so `fig7_learning_jnk3.pdf` satisfied
+`fig7_learning` and deleting the paper's Figure 2 from the README still passed. A check that
+cannot fail is worse than no check, because it is believed. Fixed with a token boundary,
+then re-tested: fails with the right message when Figure 2 is removed, passes when restored,
+and `git diff --stat README.md` confirms the file came back byte-identical.
+
+WHAT THE PASS DID NOT FIND, and it is allowed to say so: no stale total, no dangling
+cross-reference ("Table 4" is "Table 4 of [1]", correctly marked), no bitmap, no figure or
+table unreferenced, no number without a run_id, and nothing regressed against the 29 December
+Lab 8 audit. C1 and C3 are defended clause by clause at 14-20 and need no further work.
+
+THE DECISIVE C2 MEASUREMENT, taken on the rendered body with HTML comments stripped: the
+paper contains ZERO display equations and ZERO module symbols. Every s_t, a_t, r_t, G_t,
+theta, pi, alpha, gamma and A_t in the file sits inside a comment and does not render. C2's
+top band asks for the formulation, the update and every equation explained in words, so it
+cannot be reached until 7.2 exists. That is the largest single move available on the paper.
