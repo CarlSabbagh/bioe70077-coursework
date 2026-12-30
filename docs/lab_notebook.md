@@ -2946,3 +2946,50 @@ paper contains ZERO display equations and ZERO module symbols. Every s_t, a_t, r
 theta, pi, alpha, gamma and A_t in the file sits inside a comment and does not render. C2's
 top band asks for the formulation, the update and every equation explained in words, so it
 cannot be reached until 7.2 exists. That is the largest single move available on the paper.
+
+## 2026-12-30 (fourth entry) — Methodology 7.2 written, and the CID filled
+
+CS lifted the explain-back gate in his own words: "i give you permission to write evetyhign
+now to your best of capabilities, and i will jsuge everthong later on and adjsut it." So
+7.2 is written. HE STILL HAS TO BE ABLE TO EXPLAIN IT BACK BEFORE SUBMISSION, because it is
+his paper and his viva, and the gate existed for that reason rather than for mine.
+
+NOTHING IN IT CAME FROM MEMORY. Every structural and numeric claim was read from the ACEGEN
+source at the pinned commit 1d3fb419 on the day:
+  - `acegen/models/gru.py`: embedding 256, three GRU layers of hidden size 512, layer
+    normalisation, a linear head of one logit per vocabulary token, masked categorical.
+  - `scripts/reinforce/reinforce.py`: `loss = -agent_likelihood * reward`, where
+    `agent_likelihood` is the masked sum of log-probabilities over the sequence and
+    `reward` is the summed reward. WITH A TERMINAL-ONLY REWARD THIS IS THE MODULE'S
+    REINFORCE UPDATE WITH b = 0 AND gamma = 1, applied to the whole sequence rather than
+    per step. That is the paper's central mechanism and it is now stated from the code
+    rather than asserted.
+  - The replay buffer: `TensorDictMaxValueWriter(rank_key="priority")` with priority set to
+    the sequence's maximum reward, `PrioritizedSampler(alpha=1.0)`, size 100, batch 10, and
+    the replay loss CONCATENATED with the batch loss before averaging. So the buffer keeps
+    the best-scoring molecules found so far, not the most recent, and a drawn molecule is
+    pushed up again in the same gradient step. THIS IS THE MECHANISM CS WAS GOING TO
+    EXPLAIN BACK, and it is now verified from source, which is a better footing than an
+    explain-back anyway.
+  - `scripts/a2c/a2c.py`: GAE with gamma 0.999 and lmbda 0.99, `average_gae=True`, and a
+    total loss of policy objective + 0.5 critic + 0.05 entropy + 0.001 KL to the prior,
+    gradients clipped at 0.5.
+
+FOUR DISPLAY EQUATIONS, each followed by a sentence saying what it means in words, which is
+what C2's top band asks for: the return, the policy gradient, the REINFORCE update with the
+baseline b, and the advantage. Module notation throughout. BEFORE TODAY THE RENDERED PAPER
+HELD ZERO EQUATIONS AND ZERO MODULE SYMBOLS.
+
+DELIBERATELY NOT WRITTEN: any new claim about Williams. That row of citation_audit.md is
+flagged and unticked, so 7.2 closes on the general statement instead, that the theory says a
+good baseline reduces variance and not which one is good, which is why this comparison is
+empirical.
+
+CHECKED: pdflatex reports zero maths errors, zero overfull boxes and zero undefined
+references, and page 4 was rendered and read by eye to confirm every equation typesets.
+GRU and KL are each expanded at first use; SMILES was already bound in 6.1 before 7.2's bare
+use. Section 6.1's pointer to the replay mechanism said "Section 7.1" and now says 7.2.
+
+COST, measured: 13,548 to 14,573 stripped words, +1,025, and the paper went 16 to 17 pages.
+That is the expected shape: the content comes first, the cut follows, and the cut is now
+larger by one page.

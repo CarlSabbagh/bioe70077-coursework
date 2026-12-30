@@ -33,7 +33,7 @@ difference is -0.0546 (95 per cent CI -0.1736 to +0.0692) and establishes nothin
 
 ## 2. Author information
 
-Carl Sabbagh. CID: TO BE FILLED BY CS.
+Carl Sabbagh. CID: 02396135.
 Code repository: https://github.com/CarlSabbagh/bioe70077-coursework
 
 <!-- TWO ACTIONS FOR CS, both hard-fail adjacent. (1) The CID. (2) The repository has
@@ -202,7 +202,7 @@ across six tasks of varying difficulty, one of which was a docking objective, an
 Augmented Hill-Climb [4]. That comparison matters here
 for a specific reason: the implementation of REINFORCE whose published result we reproduce
 carries an experience replay buffer over its highest-scoring molecules, which is a
-hill-climbing mechanism rather than a variance reduction, as Section 7.1 sets out. The
+hill-climbing mechanism rather than a variance reduction, as Section 7.2 sets out. The
 strategies that paper separates are therefore not separated in the comparison we audit.
 
 ACEGEN is the source paper of this study [1]. It presents a toolkit for generative drug
@@ -328,30 +328,111 @@ to start a run if `git status` reports that installation as dirty.
 
 ### 7.2 Problem formulation
 
-<!-- BLOCKED, and this is the longest pole in the paper. Criterion 2's top band requires
-the formulation, the update, the assumptions and the known limitations, with every
-equation explained in words, in the module's own notation from Lectures 6 and 7. Under
-the project rules I may not draft theory CS has not explained back to me, and the
-explain-back on the experience replay mechanism is still outstanding.
+<!-- WRITTEN 30 December. Every structural and numeric claim here was read from the ACEGEN
+source at commit 1d3fb419 on the day: `acegen/models/gru.py` for the architecture,
+`scripts/reinforce/reinforce.py` for the loss and the replay buffer,
+`scripts/a2c/a2c.py` for the advantage and the loss terms. The notation and the framing
+follow Lectures 6 and 7. No claim about Williams beyond the one already in Section 6.3 is
+made here, because that row of `docs/citation_audit.md` is flagged and unticked. -->
 
-UNBLOCKED BY: the teach, explain-back, draft loop on Lectures 6 and 7, with CS present.
+A molecule is generated one token at a time, so each run is a sequence of decisions. We
+write $s_t$ for the state at step $t$, the tokens of the partial SMILES string emitted so
+far together with the recurrent state of the network that produced them; $a_t$ for the
+action, the next token drawn from the vocabulary; and $r_t$ for the reward. A molecule is
+one episode, which ends when the end-of-sequence token is drawn or the maximum length is
+reached. The reward is zero at every step but the last, where it is the score Section 7.3
+describes. The discount is written $\gamma$ and the return from a step is the discounted sum
+of the rewards after it,
 
-WHAT THIS SUBSECTION MUST COVER, so the loop has an agenda:
-  - The formulation as a sequential decision problem over SMILES tokens: what s_t, a_t
-    and r_t are, that reward arrives only at the end of a sequence, and whether this is
-    best described as an MDP or a contextual bandit over complete sequences.
-  - The policy pi(a_t | s_t, theta) and the GRU architecture inherited from the prior.
-  - REINFORCE's update, theta <- theta + alpha (G_t - b) grad ln pi(a_t | s_t, theta),
-    with b = 0 as ACEGEN ships it, and what b = 0 costs.
-  - A2C's critic V(s), the advantage A_t, generalised advantage estimation with
-    gamma = 0.999 and lambda = 0.99, the entropy bonus and the
-    Kullback-Leibler (KL) penalty to the prior.
-  - Exploration: for REINFORCE, sampling from the policy plus the replay mechanism; for
-    A2C, sampling plus the entropy bonus.
-  - Assumptions each method depends on, and the limitations already known from the
-    literature, in particular Williams's own statement that the theory offers no basis
-    for choosing a baseline while a good one can greatly improve convergence speed,
-    which is the competing prediction against our hypothesis. -->
+$$
+G_t = r_{t+1} + \gamma\, r_{t+2} + \gamma^2 r_{t+3} + \cdots
+$$
+
+which says that the value of a decision is everything that follows it, with later rewards
+counting less as $\gamma$ falls below one. Because the only non-zero reward arrives at the
+end of the episode, every step of one molecule shares a single outcome, and the problem is
+better described as a bandit over complete sequences than as a control problem with
+intermediate credit assignment. The two arms treat that fact differently, and the
+difference is in their updates below rather than in the environment.
+
+The policy is written $\pi(a_t \mid s_t, \theta)$, the probability of each next token given
+the string so far, where $\theta$ collects every weight of the network. Both arms use the
+same architecture, a pretrained prior inherited unchanged: a 256-dimensional embedding of
+the token, three gated recurrent unit (GRU) layers of 512 hidden units, layer
+normalisation, and a linear head that produces one logit per vocabulary token, from which a
+masked categorical distribution draws the next token. The prior is common to every run
+reported here, so no comparison in this paper is between different architectures.
+
+**REINFORCE.** The objective is the expected return, written $J(\theta)$, and the policy
+gradient of Lecture 6 is
+
+$$
+\nabla_\theta J(\theta) = \mathbb{E}\!\left[\textstyle\sum_t G_t \,
+\nabla_\theta \ln \pi(a_t \mid s_t, \theta)\right],
+$$
+
+which says that each action taken is made more likely in proportion to the return that
+followed it. Subtracting a number $b$ that does not depend on the action leaves this
+expectation unchanged, because the probabilities sum to one and so their gradients sum to
+zero, giving the update
+
+$$
+\theta \leftarrow \theta + \alpha\,(G_t - b)\,
+\nabla_\theta \ln \pi(a_t \mid s_t, \theta),
+$$
+
+in which $\alpha$ is the step size and $b$ is the baseline. The baseline changes the
+variance of the estimate without changing its expected direction, which is the whole reason
+the module teaches it as a remedy.
+
+**ACEGEN's REINFORCE sets $b = 0$.** Its loss at the commit we build from is the
+negative product of the summed log-probability of a sequence and that sequence's summed
+reward, which with a terminal-only reward is the update above with $b = 0$ and $\gamma = 1$,
+applied to the whole sequence rather than to each step. The score is non-negative, so every
+sampled molecule is pushed up and a good molecule is pushed up only more than a poor one,
+rather than a poor one being pushed down. This is the baseline-free case against which A2C's
+learned baseline is the comparison, and it is the reason the arms can differ at all.
+
+**A2C.** The critic is a second network, separate from the actor at ACEGEN's shipped
+setting, that reads the same state and predicts one number, $V(s)$, the return it expects
+from that state. The advantage of a step is its return minus that prediction,
+
+$$
+A_t = G_t - V(s_t),
+$$
+
+which says that a step is judged against what was normal from where it started rather than
+against a fixed number, so the critic supplies a state-dependent baseline in place of
+$b = 0$. ACEGEN forms $A_t$ by generalised advantage estimation with $\gamma = 0.999$ and
+$\lambda = 0.99$, and normalises it across the batch; at $\lambda = 1$ this reduces to the
+expression above. The quantity minimised is the sum of four terms: the policy objective
+weighted by $A_t$, the critic's squared error at a coefficient of 0.5, an entropy bonus at
+0.05 that rewards a less certain policy, and a Kullback-Leibler (KL) penalty at 0.001 against the
+pretrained prior that holds the policy near the distribution it started from. Gradients are
+clipped to a norm of 0.5.
+
+**Exploration.** Both arms explore by sampling from the policy rather than by any separate
+rule. REINFORCE adds its experience replay buffer: the buffer holds 100 molecules, each
+ranked by its score, and a writer that keeps the highest-ranked entries, so the buffer
+retains the best-scoring molecules found so far rather than the most recent. Ten are drawn
+per update with probability proportional to that score, their loss is concatenated with the
+batch's and the two are averaged together, so a molecule already known to score well is
+pushed up again in the same gradient step. As Section 6.1 notes, that is a hill-climbing
+mechanism rather than a variance reduction, and Section 9.4 measures what it is worth. A2C
+has no such component; its entropy bonus works in the opposite direction, against the policy
+becoming certain.
+
+**Assumptions, and limitations known in advance.** Both updates assume the batch they are
+computed on was drawn from the current policy. That holds for the sampled batch and not for
+the replay batch, to which ACEGEN applies no importance-sampling correction, so REINFORCE as
+shipped is not strictly on-policy. The critic assumes that the value of a state can be
+learned from the same data that trains the actor, which with a terminal-only reward means
+predicting a single end-of-sequence score from a partial string. The policy gradient is
+unbiased only in expectation, so both arms depend on the batch being large enough for the
+estimate to be usable, and the two arms do not agree on that size: 128 molecules per batch
+against 16 as shipped. Finally, the theory that motivates a baseline says that a good one
+reduces variance, not which one is good, which is why the comparison this paper makes is
+empirical rather than analytic.
 
 ### 7.3 Reward and the metric
 
