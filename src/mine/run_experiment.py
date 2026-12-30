@@ -151,7 +151,14 @@ def differences_from_shipped(cfg):
 
 def run_acegen(cfg, run_dir):
     """Run ACEGEN's own script. Returns (status, wall-clock seconds)."""
-    wrapper = [str(ROOT / "src/mine/seeded_acegen.py")]
+    if cfg.get("wrapper", "seeded_acegen") == "a2c_with_replay":
+        # Give A2C the hill-climbing replay REINFORCE has: section 12.12. The wrapper
+        # sets the seed and turns prefetching off itself, so it replaces seeded_acegen
+        # rather than nesting inside it, and it reads its two sizes from the
+        # environment so that a2c.py's own config is never altered.
+        wrapper = [str(ROOT / "src/mine/a2c_with_replay.py")]
+    else:
+        wrapper = [str(ROOT / "src/mine/seeded_acegen.py")]
     if cfg.get("prefetch", "off") == "shipped":
         # Leave ACEGEN's replay buffer exactly as it builds it. Not repeatable from the
         # seed, and never for a main run: see docs/experimental_design.md section 12.4.
@@ -178,6 +185,9 @@ def run_acegen(cfg, run_dir):
     # child's PYTHONPATH makes the import work from wherever ACEGEN_DIR now points.
     # It adds a path; it does not modify a single ACEGEN file.
     env = dict(os.environ)
+    if cfg.get("wrapper") == "a2c_with_replay":
+        env["ACEGEN_REPLAY_BUFFER_SIZE"] = str(cfg.get("replay_buffer_size", 100))
+        env["ACEGEN_REPLAY_BATCH_SIZE"] = str(cfg.get("replay_batch_size", 10))
     env["PYTHONPATH"] = os.pathsep.join(
         [str(ACEGEN)] + ([env["PYTHONPATH"]] if env.get("PYTHONPATH") else [])
     )
