@@ -10,6 +10,10 @@ Declared in section 12.12 of docs/experimental_design.md before any run.
 *** the molecule dimension for time. iter_with_replay now rebuilds the time dimension
 *** before calling the critic. The guard at the bottom worked as designed: it refused the
 *** run rather than let an ordinary A2C run be logged under this condition.
+*** PILOT 2 FAILED, 30 December 2026, earlier in the step than pilot 1: torch.cat refused
+*** to join the fresh and replayed batches because the buffer adds two keys of its own,
+*** "priority" and "priority_weight", that a fresh batch does not carry. Both are dropped
+*** now. The guard refused that run too.
 *** Log nothing until a run completes and that guard reports a non-zero count.
 
 WHAT IT DOES
@@ -147,7 +151,24 @@ def _patch_the_buffer_iteration():
                     "replayed molecule cannot be reshaped for the critic. Do not log "
                     "this run."
                 )
+            # The buffer adds two keys of its own that the fresh batch does not carry:
+            # "priority", which this wrapper sets so the max-value writer can rank
+            # molecules by score, and "priority_weight", the importance weight the
+            # prioritised sampler returns. torch.cat checks keys strictly and refuses two
+            # tensordicts that disagree, which is where the pilot of 30 December 2026
+            # failed. Both are the buffer's bookkeeping and not part of a molecule, so
+            # they are dropped. Dropping the importance weight is also what reinforce.py
+            # does: it concatenates the replayed losses with the fresh ones and takes one
+            # mean, with no importance correction.
+            extra = set(replay_batch.keys()) - set(batch.keys())
+            if extra:
+                replay_batch = replay_batch.exclude(*sorted(extra))
             merged = torch.cat([batch, replay_batch], 0)
+            if REPLAY_CONTRIBUTIONS == 0:
+                print(
+                    f"[a2c_with_replay] dropped buffer-only keys {sorted(extra)}",
+                    file=sys.stderr,
+                )
             if REPLAY_CONTRIBUTIONS == 0:
                 print(
                     f"[a2c_with_replay] fresh {tuple(batch.batch_size)} + replayed "
