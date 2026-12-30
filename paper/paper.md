@@ -109,25 +109,32 @@ REINFORCE carries an experience replay buffer where A2C has no such component. O
 four hyperparameters the two configurations share, only the learning rate and the weight
 decay are equal at that commit, both at 0.0001 and 0.0 respectively. A difference measured
 between two algorithms at two different sets of settings cannot be attributed to the
-algorithms alone.
+algorithms alone. That hazard is documented in both literatures this study joins:
+benchmarked generative methods reach their best scores at settings other than the defaults
+their own papers suggest [6], and reported algorithmic improvements in reinforcement
+learning may instead reflect a greater reliance on tuning [15]. Section 6.6 gives both.
 
 The coursework task is therefore the following question. Under an identical tuning
 budget over the hyperparameters the two implementations share, does the published
 Top-10 AUC advantage of A2C over REINFORCE persist? The hypothesis, stated in full in
 Section 8 and fixed before any main run, was that the gap on Albuterol_similarity would
 narrow to 0.07 or less while the gap on the JNK3 control task stayed within 0.07 of
-zero.
+zero. That hypothesis is not revised below. Its premise did not survive the reproduction:
+A2C fell short of its own published value on both objectives while REINFORCE reproduced on
+both, so no published advantage was present at the published settings for matched tuning
+to narrow. What follows therefore reports a failed reproduction of that advantage together
+with the matched-tuning comparison the hypothesis asked for.
 
 Our contributions are:
 
-1. A matched tuning protocol for two algorithms whose shipped configurations differ,
-   in which the set of tuned hyperparameters is not chosen but forced, because only four
-   hyperparameters appear in both implementations, and in which the same eight
-   configurations, drawn once under a recorded sampler seed, are applied to both arms.
-2. A reproduction of ACEGEN's published results on two objectives, Albuterol_similarity
+1. A reproduction of ACEGEN's published results on two objectives, Albuterol_similarity
    and JNK3, at five seeds each with interval estimates. On both objectives the REINFORCE
    cell reproduces and the A2C cell does not, with every difference quantified rather
    than asserted.
+2. A matched tuning protocol for two algorithms whose shipped configurations differ,
+   in which the set of tuned hyperparameters is not chosen but forced, because only four
+   hyperparameters appear in both implementations, and in which the same eight
+   configurations, drawn once under a recorded sampler seed, are applied to both arms.
 3. A measurement of the sensitivity of both algorithms to the four shared
    hyperparameters, showing that Top-10 AUC varies by 0.4016 across eight configurations
    for REINFORCE and 0.2476 for A2C, so the span a single arm covers under tuning

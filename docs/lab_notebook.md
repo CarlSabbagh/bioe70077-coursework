@@ -2867,3 +2867,40 @@ The learning-curve y-axis now carries its units, as Figures 1 and S10 do.
 Checked, not assumed: every curve ends on its tabulated value, 0.6903, 0.6863, 0.9187 and
 0.7139, each inside the interval Table 2 prints for it. 16 pages, zero overfull boxes, zero
 undefined references, verify.py passing on 148. 13,437 stripped words, six fewer than before.
+
+## 2026-12-30 (later) — the framing audited against the five criteria, no runs
+
+CS asked whether the problem as framed is the strongest available for the grade. Three
+findings, all in the Introduction, which is the only place the framing is set.
+
+1. CRITERION 1 ASKS FOR MOTIVATION FROM A DOCUMENTED LIMITATION AND THE INTRODUCTION GAVE
+   REASONING INSTEAD. Its motivating sentence was "A difference measured between two
+   algorithms at two different sets of settings cannot be attributed to the algorithms
+   alone": true, mine, and uncited. The published statements of the same hazard were
+   already in the paper, verified on 27 December, but only in Section 6.6, which a marker
+   reaches after the contributions. Gao et al. [6] and Adkins et al. [15] now carry that
+   sentence in the Introduction. The first version of the edit quoted both sources and
+   restated Gao's design, which duplicated 6.6 nearly verbatim and broke the paper's
+   paraphrase register; it was cut to a paraphrase with the two markers.
+
+2. THE READER LEARNED THE HYPOTHESIS'S PREMISE HAD FAILED ONLY AFTER SIX CONTRIBUTIONS.
+   The question "does the published advantage persist?" is defensible, because the
+   advantage is published whatever our runs show. What was missing was any early statement
+   that it was not present at the published settings. One sentence now says so, directly
+   after the hypothesis, and says what the paper reports instead.
+   THE HYPOTHESIS ITSELF IS UNTOUCHED AND MUST STAY UNTOUCHED. Revising it now would be
+   hypothesising after the result is known. Section 8.1 already handles it correctly.
+
+3. CONTRIBUTION ORDER. Criterion 3's mandatory item is the reproduction of the published
+   result, and the reproduction was contribution 2 behind the tuning protocol. Swapped.
+   Checked first that no prose anywhere in the paper cross-references a numbered
+   contribution; only the failure-mode comment does, and "contributions 1 to 4 and 6"
+   names the same set after the swap, so nothing went stale.
+
+WHAT THE AUDIT DID NOT FIND, and it is allowed to say so: no better problem is available.
+Compute closed at 148 runs, the hypothesis is pre-registered, and the data is what it is.
+The choice was never between problems, only between which of two questions the write-up
+leads with, and honesty settles that.
+
+Cost measured, not estimated: 13,437 to 13,548 stripped words, +111. Still 16 pages, zero
+overfull boxes, zero undefined references, verify.py passing on 148.
