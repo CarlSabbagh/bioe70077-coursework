@@ -1,0 +1,63 @@
+# Declared extension: a2c GIVEN the hill-climbing experience replay that ACEGEN's
+# reinforce.py has and its a2c.py does not, at the tuned step size.
+#
+# Pre-registered in docs/experimental_design.md section 12.12, dated 30 December
+# 2026 and committed before any run of this condition. Every ACEGEN setting below
+# is identical to a2c_albuterol_tuned_s104.yaml, so the only thing that changes
+# between the two conditions is the replay buffer.
+#
+# The replay is NOT a setting of ACEGEN's a2c.py: no such flag exists. It is added
+# by src/mine/a2c_with_replay.py, which patches the classes a2c.py imports and
+# runs ACEGEN's own file unchanged through runpy. No ACEGEN file is edited.
+
+run_id: a2c_albuterol_addreplay_tuned_s104
+condition: addreplay_tuned
+algorithm: a2c
+task: MolOpt:Albuterol_similarity
+trial_id: t04
+
+# --- wrapper selection (not an ACEGEN setting) ---
+wrapper: a2c_with_replay
+replay_buffer_size: 100
+replay_batch_size: 10
+
+# --- ACEGEN passthrough ---
+acegen:
+  seed: 104
+  total_smiles: 10000
+  molscore_mode: single
+  molscore_task: MolOpt:Albuterol_similarity
+  model: gru
+  num_envs: 64
+  lr: 0.000327
+  eps: 3.28e-07
+  weight_decay: 6.89e-07
+  shared_nets: false
+  gamma: 0.999
+  lmbda: 0.99
+  critic_coef: 0.5
+  entropy_coef: 0.05
+  kl_coef: 0.001
+  mini_batch_size: 64
+  max_grad_norm: 0.5
+
+# --- matched budget declaration ---
+budget:
+  total_smiles: 10000
+  tuning_trials: 8
+  tuned_hyperparameters: 4
+  per_trial_budget: 10000
+  sampler: stratified random search (Latin hypercube), draw recorded in configs/tuning/draw_seed7.yaml
+  sampler_seed: 7
+
+# --- provenance ---
+provenance:
+  acegen_commit: 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
+  repo_commit: ''
+  hardware: ''
+  torch: 2.11.0
+  torchrl: 0.11.1
+  tensordict: 0.11.0
+  rdkit: 2026.9.1
+  python: 3.11.15
+  acegen_version: '1.1'
