@@ -637,3 +637,37 @@ corrected `scripts/fix_texttt_for_ieee.py`, whose pattern did not cover file pat
 containing a vertical bar, which had been printing past the column edge. Tool: pdflatex
 (TeX Live, https://tug.org/texlive/), for compilation and page counting only. No run was
 executed, no reported value changed, and no prose of the paper was edited.
+
+## 30 December 2026: the skills audit of the paper
+
+Claude Opus 5, in Claude Code, was asked to audit the paper by running a set of published
+skills in sequence and to report what each found. Nothing in this entry is a run, and no
+reported experimental value changed. Each skill is named with its publisher and licence.
+
+- `research-desk:paper-critique`, `research-desk:related-work`, `research-desk:llm-council`
+  and `research-desk:citation-check` (Anthropic, research-desk plugin). Applied, in order,
+  to the whole draft, to Section 6, to the reading of the JNK3 equivalence result, and to
+  the twenty references.
+- `claude-science:citation-check`, `claude-science:sci-core-figure-style`,
+  `claude-science:sci-core-figure-review` and `claude-science:sci-core-pdf-explore`
+  (Anthropic, claude-science plugin). Used for the retraction and correction check at
+  Crossref, for judging the figure set as a whole, and for reading the compiled PDF.
+- `paper-check` v2.3.0 (Lab Rat, Fatih Cagatay Akyon, MIT). Used only for its terms,
+  notation and formula checks. Its terminology pass reported consistency and was wrong; the
+  error is recorded in the findings file and was corrected.
+- `scientific-critical-thinking` v1.5 (K-Dense Inc., MIT). Applied to Sections 9 to 11. Its
+  figure-generation step, which sends a prompt to a third-party API, was not used.
+- `using-deep-rl`, yzmir-deep-rl pack (tachyon-beep/skillpacks, **CC BY-SA 4.0**). Its
+  `rl-evaluation.md` sheet supplied the ten evaluation faults the experimental design was
+  checked against. Attribution is required by that licence and is given here. Its
+  recommendations of ten to twenty seeds and of an interquartile mean across tasks were
+  **not** adopted; the design is five seeds with per-task intervals and no such aggregate,
+  and the paper's existing justification for that was left unchanged.
+
+The audit produced nineteen findings, recorded outside the submitted paper. The fixes
+applied from it on this date are factual and editorial: a misreported span in Section 9.9,
+five acronyms expanded at first use, two confirmed DOIs added, one inverted sentence in
+Section 9.9, two contributions reworded, a terminology collision on the word "baseline"
+resolved in Section 8.2, a statement in Section 8.4 that scores come from the training
+stream, and roughly fifty words in Section 6.3 introducing A2C. Every judgement that would
+change what the paper claims was left to CS.

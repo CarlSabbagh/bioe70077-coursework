@@ -125,8 +125,8 @@ Our contributions are:
    than asserted.
 3. A measurement of the sensitivity of both algorithms to the four shared
    hyperparameters, showing that Top-10 AUC varies by 0.4016 across eight configurations
-   for REINFORCE and 0.2476 for A2C, which is between 1.8 and 2.9 times the published
-   difference between the two algorithms.
+   for REINFORCE and 0.2476 for A2C, so the span a single arm covers under tuning
+   exceeds the published difference between the arms by a factor of between 1.8 and 2.9.
 4. Declared experiments that test, rather than speculate about, the two candidate
    explanations available on our hardware: an ablation that removes REINFORCE's
    experience replay, performed at the shipped settings and again in the tuned condition
@@ -134,10 +134,13 @@ Our contributions are:
    step sizes on each, and a diagnostic that restores the asynchronous batch collection
    our reproducibility fix removed.
 5. A pre-registered prediction, committed before any JNK3 run, that distinguishes a
-   task-specific from an environmental cause of the A2C shortfall, and its execution. The
-   two explanations were given opposite predictions in advance, and the control task
-   returned the pattern assigned in advance to the environmental explanation: A2C short of
-   its published value on both objectives, REINFORCE inside its interval on both.
+   task-specific cause of the A2C shortfall from one that is not specific to the
+   objective, and its execution. The two explanations were given opposite predictions in
+   advance, and the control task returned the pattern assigned in advance to the
+   objective-independent class: A2C short of its published value on both objectives,
+   REINFORCE inside its interval on both. Which cause within that class is not identified,
+   and Section 10.1 records what the reproduction of REINFORCE in the same environment
+   rules out.
 6. A behavioural comparison showing what the score does not. Where the two arms are not
    separable by Top-10 AUC their highest-scoring molecules agree with each other less than
    seeds of either arm agree among themselves, and where REINFORCE leads by 0.2048 under
@@ -176,7 +179,8 @@ docs/citation_audit.md. -->
 
 ### 6.1 Reinforcement learning for de novo molecular design
 
-Generative models of molecules written as SMILES strings are tuned towards a design
+Generative models of molecules written as simplified molecular-input line-entry system
+(SMILES) strings are tuned towards a design
 objective by reinforcement learning. Olivecrona et al. introduced the approach this study
 inherits, tuning a sequence-based generative model through an augmented episodic
 likelihood and demonstrating it on analogue generation and on activity against the
@@ -219,9 +223,12 @@ this project on 9 December, not on the OpenAlex record alone, which returned no 
 Section 8.3 of that paper carries the counter-prediction recorded in Section 10.3 and
 must be re-read before this sentence is accepted. -->
 Mnih et al. introduced asynchronous variants of four standard algorithms and reported that
-the asynchronous actor-critic variant surpassed the state of the art on Atari while
-training on a single multi-core processor [10]. Schulman et al. proposed proximal policy
-optimization, which limits the size of a policy update through a surrogate objective [11].
+the asynchronous advantage actor-critic variant, A3C, surpassed the state of the art on
+Atari while training on a single multi-core processor [10]. A2C, the synchronous variant of
+that algorithm, is the second arm compared here: its critic supplies the learned
+state-dependent baseline b, formulated in Section 7.2, in place of the b = 0 that ACEGEN's
+REINFORCE implementation uses. Schulman et al. proposed proximal policy optimization (PPO),
+which limits the size of a policy update through a surrogate objective [11].
 These are the two remedies for REINFORCE that the module teaches and that Table 1 of [1]
 ranks above it. The second is excluded here for the two reasons in Section 8.2.
 
@@ -231,7 +238,7 @@ The closest ancestor of this study's question is work asking whether a published
 improvement belongs to the algorithm or to its implementation. Engstrom et al. studied
 code-level optimizations, meaning augmentations found only in implementations or described
 as auxiliary details, and reported that they are responsible for most of PPO's gain in
-cumulative reward over TRPO [12]. Andrychowicz et al. implemented more than fifty such
+cumulative reward over trust region policy optimization, TRPO [12]. Andrychowicz et al. implemented more than fifty such
 choices in one framework and trained over 250,000 agents across five continuous control
 environments, stating as their motivation that design choices are usually not discussed in
 the literature, which produces a discrepancy between published descriptions of algorithms
@@ -325,7 +332,8 @@ WHAT THIS SUBSECTION MUST COVER, so the loop has an agenda:
   - REINFORCE's update, theta <- theta + alpha (G_t - b) grad ln pi(a_t | s_t, theta),
     with b = 0 as ACEGEN ships it, and what b = 0 costs.
   - A2C's critic V(s), the advantage A_t, generalised advantage estimation with
-    gamma = 0.999 and lambda = 0.99, the entropy bonus and the KL penalty to the prior.
+    gamma = 0.999 and lambda = 0.99, the entropy bonus and the
+    Kullback-Leibler (KL) penalty to the prior.
   - Exploration: for REINFORCE, sampling from the policy plus the replay mechanism; for
     A2C, sampling plus the entropy bonus.
   - Assumptions each method depends on, and the limitations already known from the
@@ -440,9 +448,10 @@ Albuterol_similarity narrows by at least half relative to the published 0.14, th
 This statement was committed before any main or tuning run and is not revised in the
 light of the results. Section 10 reports that its premise did not hold.
 
-### 8.2 Baseline, variables and control
+### 8.2 Reference condition, variables and control
 
-The baseline is each algorithm at ACEGEN's own shipped configuration, which is also the
+The reference condition is each algorithm at ACEGEN's own shipped configuration, which is
+also the
 reproduction of the published result; the two are not run twice. The independent
 variables are the algorithm, with two levels, and the tuning condition, with two levels.
 The dependent variable is Top-10 AUC at a budget of 10,000 scored molecules. The control
@@ -454,7 +463,8 @@ A third arm, proximal policy optimization [11], was considered and excluded for 
 reasons, both recorded rather than left implicit. First, the shipped PPO configuration
 sets `experience_replay: True`, a flag whose own comment in the source reads "If True,
 the algorithm is PPO+D", with a replay batch size of 24 and a buffer of 100. Running it
-therefore corresponds to the published PPOD row rather than the published PPO row, and
+therefore corresponds to the published PPOD row, the row ACEGEN reports for that
+variant, rather than the published PPO row, and
 which configuration produced the PPO row is not established from the repository, so an
 arm built on it would not compare against the row it appears to compare against. Second,
 a third arm would add about 20 main runs and 32 matched tuning runs, and its wall clock
@@ -501,7 +511,10 @@ seed [18]. No such shared source exists here: the scoring function is determinis
 identical for both arms, and the two implementations draw different numbers of random
 values at the same seed, REINFORCE collecting 128 molecules per batch as shipped and A2C
 16, so a seed does not index a common condition across the arms. The unpaired interval is
-therefore the one this design admits, and it is the wider of the two. The generator is seeded at 20261216, recorded in
+therefore the one this design admits, and it is the wider of the two. Every score is computed from the molecules a run generates while it is training. No
+held-out evaluation set exists, because the scoring oracle is the design objective itself,
+and the budget, the oracle and this arrangement are identical for both arms. The generator
+is seeded at 20261216, recorded in
 `scripts/make_figures.py`, so every interval in this paper reproduces to the digit. The two tasks are reported separately and
 not aggregated into an interquartile mean, which over two tasks and five seeds would
 discard four of ten runs. Figures S4 and S5 of `docs/supplementary_tables.md` plot every
@@ -875,8 +888,8 @@ difference lies inside plus or minus 0.07. Under matched tuning the difference i
 The point estimate lies inside the declared margin and the interval does not. The claim
 is therefore not supported. The failure is a failure to demonstrate equivalence at 0.07
 and not a demonstration of a difference: the interval also contains zero, and it contains
-the published difference of -0.01. Both readings are excluded by the data as it stands,
-and no stronger statement is made here.
+the published difference of -0.01. Neither equivalence at 0.07 nor a difference is
+established by the data as it stands, and no stronger statement is made here.
 
 The width of that interval is attributable to one cell. The five tuned REINFORCE runs
 have a standard deviation of 0.1539 and span 0.5918 to 0.9167, which is the largest
@@ -1182,9 +1195,9 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
 2. The two algorithms differ as shipped by more than a learned baseline: at least six
    differences separate them, including REINFORCE's experience replay, for which A2C's
    implementation has no branch at all. No tuning-parity experiment can therefore
-   attribute the published difference to the baseline alone. The ablation measures the
-   replay confound at 0.0752 (95 per cent CI 0.0427 to 0.1058) rather than leaving it
-   unquantified, and that is smaller than the published difference of 0.14. Reading the
+   attribute the published difference to the baseline alone. Section 9.4 measures the
+   replay confound rather than leaving it unquantified, and the value there is smaller
+   than the published difference of 0.14. Reading the
    released code against the commit we ran found one further difference, in REINFORCE and
    not in A2C: the replay buffer's ranking priority is the reward tensor at the
    publication-era release and its per-molecule maximum here. That reduction is forced and
@@ -1211,10 +1224,9 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    one caused the variation in Sections 9.3 and 9.10 follows from this design.
 5. Top-10 AUC at a fixed budget measures how quickly a high-scoring set is reached. The
    pilot run was still improving at the cutoff, so this study compares speed under a
-   budget rather than converged performance. Section 9.12 measures what that contributes:
-   under matched tuning on Albuterol_similarity the difference between the arms falls from
-   -0.2048 to -0.0630 when the same runs are summarised by their end state, so most of the
-   reported difference there is accumulated before both arms reach the top of the range.
+   budget rather than converged performance. Section 9.12 measures what that contributes: most of
+   the reported difference under matched tuning on Albuterol_similarity is accumulated
+   before both arms reach the top of the range.
    The same check makes the shipped-settings difference larger on both objectives.
 6. The behavioural comparison in Sections 9.6 and 9.11 is an observation, not a test. No
    significance test is applied, several standard deviations are of the same order as
@@ -1358,7 +1370,7 @@ doi:10.1186/s13321-024-00861-w.
 
 [6] W. Gao, T. Fu, J. Sun and C. W. Coley, "Sample Efficiency Matters: A Benchmark for
 Practical Molecular Optimization," in *Advances in Neural Information Processing
-Systems*, vol. 35, 2022, pp. 21342-21357. arXiv:2206.12411.
+Systems*, vol. 35, 2022, pp. 21342-21357. doi: 10.52202/068431-1551. arXiv:2206.12411.
 
 [7] N. Brown, M. Fiscato, M. H. S. Segler and A. C. Vaucher, "GuacaMol: Benchmarking
 Models for de Novo Molecular Design," *Journal of Chemical Information and Modeling*,
@@ -1387,7 +1399,8 @@ https://openreview.net/forum?id=r1etN1rtPB. Also arXiv:2005.12729.
 
 [13] P. Henderson, R. Islam, P. Bachman, J. Pineau, D. Precup and D. Meger, "Deep
 Reinforcement Learning that Matters," in *Proceedings of the AAAI Conference on
-Artificial Intelligence*, vol. 32, no. 1, 2018, pp. 3207-3214. arXiv:1709.06560.
+Artificial Intelligence*, vol. 32, no. 1, 2018, pp. 3207-3214.
+doi: 10.1609/aaai.v32i1.11694. arXiv:1709.06560.
 
 [14] M. Andrychowicz, A. Raichuk, P. Stanczyk, M. Orsini, S. Girgin, R. Marinier,
 L. Hussenot, M. Geist, O. Pietquin, M. Michalski, S. Gelly and O. Bachem, "What Matters
