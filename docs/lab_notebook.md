@@ -3154,3 +3154,43 @@ replayed batch ever reached a gradient step, so a run that silently did nothing 
 the index under this condition.
 
 Nothing in the paper has changed. Compute stands at 148 logged runs and verify.py passes.
+
+## 30 December 2026, evening: the first A2C-with-replay pilot failed
+
+**What was run.** A 256-molecule pilot of the `a2c_with_replay` wrapper on
+MolOpt:Albuterol_similarity, seed 101, at the tuned settings, outside the run index because
+it is a smoke test and carries no reportable metric. Command and full output in the thread.
+
+**Why.** The condition pre-registered in design section 12.12 needs code that has never been
+executed. The rule since 17 December is that no long run starts before a short smoke run
+passes, and this is why.
+
+**What happened.** Two things, in order.
+
+First, twenty-two minutes of apparent hang with the process at 0.0 per cent CPU and no
+output. `sample` on the process showed 3,459 of 4,311 samples in `read` and 848 in `__mmap`,
+loading `libtorch.dylib` and `_C.cpython-311-darwin.so` from the iCloud Desktop folder. It
+was not a hang: the virtual environment lives inside iCloud and PyTorch's native libraries
+were being pulled down on a cold cache, the same cost recorded on 17 December for a cold
+`git status`. It is paid once. A later open file was `pytest_cov-7.1.0.dist-info/
+entry_points.txt`, so Hydra's plugin discovery was walking the entry points of every
+installed package, thousands of small reads at iCloud latency, which is why it took so long
+rather than merely long.
+
+Second, the run itself reached a gradient step and failed inside torchrl's advantage
+estimator with `RuntimeError: Tensors must have same number of dimensions: got 1 and 2`,
+raised at `_call_value_nets`. The replayed batch carries its trajectory outside the batch
+size once it has been through a buffer, so the estimator mistook the molecule dimension for
+time. Diagnosis and fix are in design 12.12's addendum.
+
+**What it proved that was worth the run.** The guard at the foot of the wrapper fired and
+printed `FAILED: no replayed batch ever entered a gradient step`, exiting non-zero, so a run
+in which the patch did nothing cannot be logged under this condition by mistake. The buffer
+extension, the deduplication and the per-molecule priority all worked: the failure is at the
+critic call and nowhere earlier.
+
+**What it forced.** A second declaration that section 12.12 had not made, on which set the
+advantage is standardised over. Written into the design document before any logged run.
+
+**State.** Wrapper corrected, not yet run. No run of this condition is logged. verify.py:
+148 runs, all checks passed.

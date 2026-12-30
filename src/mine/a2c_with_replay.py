@@ -3,10 +3,14 @@
 Written by Claude Code (Anthropic) at Carl Sabbagh's request, 30 December 2026.
 Declared in section 12.12 of docs/experimental_design.md before any run.
 
-*** UNTESTED. It has never been executed, because ACEGEN is not installed in the
-*** container this was written in. Only its syntax has been checked. The pilot run
-*** declared in design 12.12 exists to make it work. Log nothing until a run completes
-*** and the assertion at the bottom has fired.
+*** PILOT 1 FAILED, 30 December 2026, and this is the corrected version, itself not yet
+*** run. The first pilot reached a gradient step and raised inside torchrl's GAE at
+*** _call_value_nets: "Tensors must have same number of dimensions: got 1 and 2". The
+*** sampled replay batch carries the trajectory outside its batch size, so GAE mistook
+*** the molecule dimension for time. iter_with_replay now rebuilds the time dimension
+*** before calling the critic. The guard at the bottom worked as designed: it refused the
+*** run rather than let an ordinary A2C run be logged under this condition.
+*** Log nothing until a run completes and that guard reports a non-zero count.
 
 WHAT IT DOES
 
@@ -71,6 +75,9 @@ LIVE_GAE = None
 
 REPLAY_BUFFER = None
 
+# Steps per molecule, read off a2c.py's own collected batch at the first extend.
+TIME_STEPS = None
+
 # Read from the environment rather than from hydra, so that a2c.py's own config is
 # untouched and the wrapper cannot silently change a shipped setting.
 BUFFER_SIZE = int(os.environ.get("ACEGEN_REPLAY_BUFFER_SIZE", "100"))
@@ -134,10 +141,47 @@ def _patch_the_buffer_iteration():
                     "a2c_replay_design.md forbids reusing the stored advantage. "
                     "Do not log this run."
                 )
+            if TIME_STEPS is None:
+                raise RuntimeError(
+                    "the collected batch's trajectory length was never captured, so a "
+                    "replayed molecule cannot be reshaped for the critic. Do not log "
+                    "this run."
+                )
+            merged = torch.cat([batch, replay_batch], 0)
+            if REPLAY_CONTRIBUTIONS == 0:
+                print(
+                    f"[a2c_with_replay] fresh {tuple(batch.batch_size)} + replayed "
+                    f"{tuple(replay_batch.batch_size)} -> merged "
+                    f"{tuple(merged.batch_size)}, time steps {TIME_STEPS}",
+                    file=sys.stderr,
+                )
+            # GAE needs the trajectory dimension in the batch size and marked as time.
+            # a2c.py calls it on the collector's output, which is [num_envs, time] with
+            # that name set; by the time the buffer gives a mini-batch back the time
+            # dimension has moved out of the batch size, and GAE then mistakes the
+            # molecule dimension for time and fails inside _call_value_nets. The pilot of
+            # 30 December 2026 failed there. A shallow clone shares the same tensors, so
+            # this reshapes the view and copies nothing.
+            shaped = merged.clone(False)
+            shaped.batch_size = [merged.batch_size[0], TIME_STEPS]
+            shaped = shaped.refine_names(..., "time")
             with torch.no_grad():
-                replay_batch = LIVE_GAE(replay_batch)
+                shaped = LIVE_GAE(shaped)
+            # GAE is built with average_gae=True, which standardises the advantage over
+            # whatever batch it is given. Recomputing on the REPLAYED MOLECULES ALONE
+            # would centre ten uniformly high-scoring molecules on zero and erase the very
+            # signal the hill climber exists to supply, so fresh and replayed molecules
+            # are standardised together, as reinforce.py concatenates the two sets of
+            # losses before averaging them. The fresh molecules' advantages therefore
+            # differ from ordinary A2C's by the normalising statistics of ten extra
+            # molecules; their ordering is unchanged. Declared in design section 12.12.
+            for key in (
+                LIVE_GAE.tensor_keys.advantage,
+                LIVE_GAE.tensor_keys.value_target,
+            ):
+                merged.set(key, shaped.get(key))
             REPLAY_CONTRIBUTIONS += 1
-            yield torch.cat([batch, replay_batch], 0)
+            yield merged
 
     def extend_and_fill_the_hill_climber(self, data, *args, **kwargs):
         """After a2c.py loads its on-policy batch, add the same molecules to the climber.
@@ -145,7 +189,9 @@ def _patch_the_buffer_iteration():
         Deduplicated by "action" and ranked by reward, as reinforce.py does.
         """
         result = original_extend(self, data, *args, **kwargs)
-        global REPLAY_BUFFER
+        global REPLAY_BUFFER, TIME_STEPS
+        if TIME_STEPS is None and len(data.batch_size) == 2:
+            TIME_STEPS = int(data.batch_size[1])
         if REPLAY_BUFFER is self:
             return result
         if REPLAY_BUFFER is None:

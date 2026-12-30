@@ -1355,3 +1355,61 @@ so and the scaling claim stays REINFORCE-only.
 
 Matched budgets hold as everywhere else: one thing changes, and identically in every
 condition in which it appears.
+
+#### THE FIRST PILOT, 30 December 2026, 21:06: FAILED, and what it forced
+
+The 256-molecule pilot declared above was run on the Mac and failed. It is reported here
+because the brief requires every run reported, including the ones that did not work, and
+because the failure forced a second declaration that the first version of this section did
+not make.
+
+What happened. The wrapper reached a gradient step and raised inside torchrl's generalised
+advantage estimator, at `_call_value_nets`:
+
+    RuntimeError: Tensors must have same number of dimensions: got 1 and 2
+
+The cause is a shape convention, not the mechanism. ACEGEN's `a2c.py` calls the advantage
+module on the collector's own output, whose batch size is `[num_envs, time]` with the last
+dimension marked as time. It then extends the on-policy buffer with that data, and
+`LazyTensorStorage` stores one molecule per slot, so the trajectory dimension leaves the
+batch size: a mini-batch comes back with batch size `[mini_batch_size]` and tensors of shape
+`[mini_batch_size, time, ...]`. A2C never notices, because its advantage was computed before
+the data entered the buffer. This condition is the first in the study to call the advantage
+module on a batch taken out of a buffer, and on such a batch the estimator takes its
+unmarked-time path, mistakes the molecule dimension for time, and fails. The guard at the
+foot of the wrapper then refused the run rather than let an ordinary A2C run be logged under
+this condition, which is what it was written for.
+
+The fix rebuilds the time dimension on a shallow view of the batch, which shares the same
+tensors, before the critic is called. No ACEGEN file is touched by it.
+
+#### THE SECOND DESIGN DECISION, which the pilot forced into the open
+
+`a2c.py` builds its advantage module with `average_gae=True`, which standardises the
+advantage over whatever batch it is given. Section 12.12 above fixed that a replayed
+molecule's advantage is recomputed with the live critic; it did not say over which set it is
+standardised, and the two readings are not equivalent.
+
+Standardising the REPLAYED MOLECULES ALONE centres ten uniformly high-scoring molecules on
+zero mean. The hill climber exists to push the policy back towards molecules already known
+to score well, and that reading would erase the level that carries the push while leaving
+the machinery in place. A null result obtained that way would be an artefact of this
+implementation and not a fact about A2C, and it would be indistinguishable from the real
+thing in the numbers.
+
+So fresh and replayed molecules are standardised TOGETHER, on one scale. This is the closer
+analogue of `reinforce.py`, which concatenates the two sets of per-molecule losses and takes
+one mean over both, so the two sets are on a common scale by construction.
+
+The cost is declared rather than hidden. The fresh molecules' advantages in this condition
+differ from ordinary A2C's by the normalising statistics of ten extra molecules. Their
+ordering within the fresh batch is unchanged, and the perturbation is the same in every
+update rather than varying with the condition, but it is a second difference between this
+condition and tuned A2C, and any reading of the result carries it. It is therefore reported
+in the Limitations alongside the result, not only here.
+
+#### WHAT THIS DOES NOT CHANGE
+
+The prediction, the four outcomes and their readings as fixed above stand unaltered. Both
+changes recorded here are implementation decisions made before any run of this condition was
+logged, and the run index holds no run of it at the time of writing.
