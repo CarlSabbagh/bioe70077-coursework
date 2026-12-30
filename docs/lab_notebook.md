@@ -2838,3 +2838,32 @@ have passed and the shipped difference is neither removed nor shown to persist. 
 of those figures is arithmetic on values already in Tables 1 and 2.
 
 Cost, measured: 13,388 to 13,440 stripped words, net +52. Still 16 pages.
+
+## 2026-12-30 — the paper's figure set gains a second chart type, no runs
+
+CS asked whether the paper has enough figures and said it looked like only one type. He was
+right. All three main-text figures were a dot with an error bar on a categorical axis, so the
+paper showed one idea three times. The variety already existed, but every other type sat in
+the supplement: a ranked-configuration plot, per-seed strips, probability of improvement,
+performance profiles and learning curves.
+
+The swap, which costs no pages. The Albuterol_similarity learning curves, previously Figure
+S10, become Figure 2 of the paper in Section 9.2, where the text already pointed at them. The
+ablation figure leaves the paper and takes S10's slot in the supplement, so no existing
+S-number moved and no cross-reference went stale. The ablation figure drew four values that
+Table 3 already gives with means, standard deviations and intervals, so nothing left the
+record; the learning curves show the training, which no table can and which no main-text
+figure showed. Lab 8 Part 2 builds learning curves as its own Figure 1.
+
+A DEFECT FOUND BY LOOKING AT THE RENDERED PAGE, not by any check. Figure 1's caption still
+read "Matched tuning does not favour A2C on Albuterol_similarity" while the plot above it had
+already been corrected to "A2C's published result does not reproduce; matched tuning puts
+REINFORCE ahead". The figure contradicted its own caption. Corrected. The title, the in-plot
+title and the caption are now the same claim. This is the second time in two days that
+reading the compiled page found something no script did.
+
+The learning-curve y-axis now carries its units, as Figures 1 and S10 do.
+
+Checked, not assumed: every curve ends on its tabulated value, 0.6903, 0.6863, 0.9187 and
+0.7139, each inside the interval Table 2 prints for it. 16 pages, zero overfull boxes, zero
+undefined references, verify.py passing on 148. 13,437 stripped words, six fewer than before.

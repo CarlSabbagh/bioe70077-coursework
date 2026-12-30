@@ -215,7 +215,7 @@ def draw(cells, path):
                             low[-1], high[-1]))
         ax.set_title(label)
         ax.margins(x=0.03)
-    axes[0].set_ylabel(mf.METRIC)
+    axes[0].set_ylabel(f"{mf.METRIC} (dimensionless)")  # units on every axis, as fig1 and fig3 carry them
     # One label under both panels: per-panel labels overlap at a single column width.
     fig.supxlabel("Molecules generated (thousands)", y=0.12)
     handles, names = axes[0].get_legend_handles_labels()

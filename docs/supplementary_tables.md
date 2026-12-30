@@ -466,21 +466,21 @@ nothing explains. Each is a PDF generated from `results/raw/` and `results/run_i
 named. Figures S4 to S9 come from a script that seeds its own bootstrap separately from
 `make_figures.py`, and every cell mean and interval it draws agrees with that script to
 four decimal places on both objectives, so no interval in the paper is an artefact of one
-generator's draw order. Figures S10 and S11 end within 1e-9 of each run's
-`run_index.csv` value on all forty reported runs. Figure S3 is drawn by `make_figures.py`
-itself, which is the source of every interval in the paper.
+generator's draw order. Figure 2 of the paper and Figure S11 end within 1e-9 of each run's
+`run_index.csv` value on all forty reported runs. Figures S3 and S10 are drawn by
+`make_figures.py` itself, which is the source of every interval in the paper.
 
 | # | File | Script | What it shows |
 |---|---|---|---|
-| S3 | `fig3_ablation_jnk3.pdf` | `make_figures.py --task jnk3` | The JNK3 counterpart of Figure 2: REINFORCE with and without experience replay at both step sizes, beside tuned A2C, means with 95 per cent bootstrap intervals over five seeds. |
+| S3 | `fig3_ablation_jnk3.pdf` | `make_figures.py --task jnk3` | The JNK3 counterpart of Figure S10: REINFORCE with and without experience replay at both step sizes, beside tuned A2C, means with 95 per cent bootstrap intervals over five seeds. |
 | S4 | `fig4_seeds.pdf` | `make_seed_figures.py` | Every reported Albuterol_similarity run as one point beside its condition's mean and interval, so the five values behind each cell are visible rather than summarised. |
 | S5 | `fig4_seeds_jnk3.pdf` | `make_seed_figures.py --task jnk3` | The same for JNK3, where it makes the widest cell in the study legible: tuned REINFORCE, standard deviation 0.1539. |
 | S6 | `fig5_improvement.pdf` | `make_seed_figures.py` | The probability that a randomly drawn A2C run exceeds a randomly drawn REINFORCE run on Albuterol_similarity, by condition, with bootstrap intervals. A non-parametric companion to the equivalence test. |
 | S7 | `fig5_improvement_jnk3.pdf` | `make_seed_figures.py --task jnk3` | The same for JNK3. At five runs per arm the intervals reach from 0.000 to 0.800. Reported in Section 9.13. |
 | S8 | `fig6_profile.pdf` | `make_seed_figures.py` | The performance profile for Albuterol_similarity: the fraction of runs of each arm whose Top-10 AUC exceeds a threshold, across all thresholds. |
 | S9 | `fig6_profile_jnk3.pdf` | `make_seed_figures.py --task jnk3` | The same for JNK3. |
-| S10 | `fig7_learning.pdf` | `make_learning_curves.py` | Top-10 AUC against molecule budget for all four Albuterol_similarity cells, each point computed by calling MolScore's own `top_auc` with the budget cut to that point, with 95 per cent bootstrap bands over five seeds. Every curve ends within 1e-9 of its `run_index.csv` value. |
-| S11 | `fig7_learning_jnk3.pdf` | `make_learning_curves.py --task jnk3` | The same for JNK3, where the tuned REINFORCE band is wide from the first point rather than widening late. |
+| S10 | `fig3_ablation.pdf` | `make_figures.py` | The Albuterol_similarity ablations and the diagnostic: REINFORCE with experience replay disabled and as shipped, and A2C as shipped and with ACEGEN's own batch prefetching restored, each a five-seed mean with its 95 per cent bootstrap interval, against a dashed line at the published A2C value of 0.82. Every value it draws is also in Table 3 of the paper. Moved here on 30 December when Figure 2 of the paper became the learning curves. |
+| S11 | `fig7_learning_jnk3.pdf` | `make_learning_curves.py --task jnk3` | Top-10 AUC against molecule budget for all four JNK3 cells, built as Figure 2 of the paper is, with 95 per cent bootstrap bands over five seeds. The tuned REINFORCE band is wide from the first point rather than widening late. Every curve ends within 1e-9 of its `run_index.csv` value. |
 
 `fig1_headline_jnk3.pdf` and `fig2_sensitivity_jnk3.pdf` are not listed again here: the
 first is Figure 3 of the paper and the second is Figure S2 above.
