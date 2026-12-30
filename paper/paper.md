@@ -1,4 +1,4 @@
-# Matched hyperparameter tuning removes the published advantage of A2C over REINFORCE in generative molecular design
+# A2C's published advantage over REINFORCE does not reproduce in generative molecular design, and matched tuning puts REINFORCE ahead on one of two objectives
 
 <!--
 ELEMENT ORDER. The fifteen numbered sections below are the fifteen required elements
@@ -18,13 +18,18 @@ not the submitted artefact.
 
 ## 1. Title
 
-Matched hyperparameter tuning removes the published advantage of A2C over REINFORCE in
-generative molecular design.
+A2C's published advantage over REINFORCE does not reproduce in generative molecular
+design, and matched tuning puts REINFORCE ahead on one of two objectives.
 
 <!-- Names the method (matched tuning, A2C, REINFORCE), the application (generative
-molecular design) and the contribution (the advantage does not survive). Revisit once
-JNK3 exists: if the control runs, "in generative molecular design" may need narrowing
-to the task actually covered. -->
+molecular design) and the contribution. CHANGED 30 December. The earlier title,
+"Matched hyperparameter tuning removes the published advantage of A2C over REINFORCE",
+named a cause the Results do not support: Section 9.1 gives the difference at the shipped
+settings as -0.0039 (95 per cent CI -0.0384 to +0.0354), with A2C at 0.6863 against a
+published 0.82, so the advantage was already absent before any tuning, because A2C did not
+reproduce. The revisit that this comment asked for once JNK3 existed is also done: the
+second clause is now qualified to one of the two objectives, since the tuned JNK3
+difference is -0.0546 (95 per cent CI -0.1736 to +0.0692) and establishes nothing. -->
 
 ## 2. Author information
 

@@ -358,8 +358,20 @@ def figure_headline(cells, path):
     # The title must be true of what is actually drawn. With only the default
     # condition on the panel, a claim about matched tuning would assert a
     # comparison that this task has not yet run.
+    # It must also be true of THIS task. The earlier single string, "Matched
+    # tuning does not favour A2C", was drawn on both panels and named the wrong
+    # cause: Section 9.1 shows the published advantage was already absent at the
+    # shipped settings, before any tuning, because A2C did not reproduce. On JNK3
+    # the tuned difference is nominally in A2C's favour and is not established,
+    # so "does not favour A2C" was not true of that panel at all.
+    TUNED_TITLE = {
+        "albuterol": "A2C's published result does not reproduce;\n"
+                     "matched tuning puts REINFORCE ahead",
+        "jnk3": "A2C's published result does not reproduce;\n"
+                "matched tuning does not separate the arms",
+    }
     if "tuned" in conditions:
-        ax.set_title("Matched tuning does not favour A2C")
+        ax.set_title(TUNED_TITLE[TASK])
     else:
         ax.set_title(f"{TASK_LABEL[TASK]} at shipped settings, with the published values")
     ax.set_xlim(-0.45, len(conditions) - 0.20)

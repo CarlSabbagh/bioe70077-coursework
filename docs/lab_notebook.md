@@ -2794,3 +2794,24 @@ strengthens the instability argument the subsection makes. No reported score, in
 verdict changes. Every other range in the paper was checked by the same test and 9.9 was the
 only instance. What did not work: nothing was run; this was a reading error of mine from an
 earlier session, not a defect in the harness.
+
+## 2026-12-30 — title and Figure 1 corrected, no runs
+
+CS chose to change both on a decision card. The old title, "Matched hyperparameter tuning
+removes the published advantage of A2C over REINFORCE in generative molecular design",
+named a cause the Results do not support: Section 9.1 gives the shipped-settings difference
+as -0.0039 (95 per cent CI -0.0384 to +0.0354) with A2C at 0.6863 against a published 0.82,
+so the advantage was absent before any tuning, because A2C did not reproduce. Figure 1
+carried the same claim as an in-plot title, and carried it on the JNK3 panel too, where the
+tuned difference is nominally in A2C's favour, so it was not even true of what was drawn.
+
+Both are now task-specific and true of their panels. `make_figures.py` was re-run for both
+tasks and every headline value reproduces exactly (0.9187, 0.2048 [0.1526, 0.2548], 0.6863,
+-0.0039 on Albuterol_similarity; 0.7660 and 0.1539 on JNK3), so no interval moved. Both
+rendered panels were inspected at 200 dpi: the two-line titles fit, nothing is clipped.
+
+What did not work, and it is worth recording: the paper is sitting exactly on a page
+boundary. It compiled to 15 pages at 13,380 stripped words this morning and to 16 at
+13,390, so the ten words the title added cost a whole page. A shorter title was tried and
+returned 16 as well, which confirms the boundary rather than the title is the cause. The
+cut still owed is now about 3,500 words, not 3,000.
