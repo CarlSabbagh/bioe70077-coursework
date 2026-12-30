@@ -671,3 +671,44 @@ Section 9.9, two contributions reworded, a terminology collision on the word "ba
 resolved in Section 8.2, a statement in Section 8.4 that scores come from the training
 stream, and roughly fifty words in Section 6.3 introducing A2C. Every judgement that would
 change what the paper claims was left to CS.
+
+## 30 December 2026, afternoon: the four unwritten sections, the page cut, two marking passes
+
+Claude Opus 5, in Claude Code, was asked by CS to write the sections that were still empty
+and to bring the paper inside the page limit. Nothing in this entry is a run, and no
+reported experimental value changed. Every number written into these sections was taken
+from a value already in `results/run_index.csv` or already in the paper.
+
+Written by the model, from evidence already in the repository, for CS to judge and revise:
+
+- **Methodology 7.2, the problem formulation.** Four display equations in the module's
+  notation, each explained in words. The replay mechanism described in it was read from the
+  ACEGEN source at the pinned commit `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`, not from
+  memory: the `TensorDictMaxValueWriter` ranked on each sequence's maximum reward, the ten
+  sequences drawn per update, and the concatenation of their loss with the batch's.
+- **Discussion 10.1, 10.2 and the closing reading of 10.4.** The candidate shapes were the
+  model's; the evidence was already assembled and quoted in place in the draft. 10.1 names
+  three surviving candidates and states that the cause is not identified. 10.2 attributes
+  the REINFORCE lead to experience replay rather than to the algorithm, on the strength of
+  the ablation in Table S28.
+- **The Conclusion and the Abstract.** The Abstract was written last and holds no value not
+  already in the body.
+
+- **`anthropic-skills:bioe70077-strict-marker`** (written in this project for this
+  coursework, no external publisher). Run twice: once on the sixteen-page build and once on
+  the twelve-page build at commit `2ca66a89`. It scores against the verbatim band
+  descriptors and reports its evidence; it launches no experiment and recomputes no value
+  from `results/raw/`. Its findings on this date were the three stale cross-references
+  listed below and the measurement that the rendered paper previously contained no display
+  equations.
+
+The page cut from eighteen pages to twelve removed no logged result. Five Results
+subsections, the hyperparameter sweep, the scoring-server section, one figure and one table
+moved to `docs/supplementary_tables.md`; the means and intervals that the paper's own claims
+rest on were restored into the prose of Sections 9.4 and 9.9. Three cross-references left
+pointing at objects that had moved, and were repaired. Every candidate cut was compiled and
+measured rather than estimated.
+
+`verify.py` passed on all 148 logged runs at each step, and gained one check on this date:
+a point estimate stated outside its own confidence interval is refused. That check was
+tested against a real defect in both directions before it was trusted.
