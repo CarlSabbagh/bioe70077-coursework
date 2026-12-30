@@ -1252,3 +1252,106 @@ five runs would have spent over three hours failing rather than ten minutes. The
 figure for any run that raises inside the training loop should be read as teardown time and
 not as compute, and this is the second unexplained wall-clock observation in the study after
 the tuned Albuterol block.
+
+### 12.12 Addendum, 30 December 2026: experience replay is GIVEN to A2C
+
+Written and committed before any run of this block, as 12.6 to 12.11 were.
+
+#### Why this is not the ablation that was rejected
+
+On 25 December, "ablating A2C's replay" was rejected with the reason that no such branch
+exists. That rejection stands and this is its converse. A2C cannot have replay taken away,
+because it has none. It can be GIVEN the replay REINFORCE has, and that experiment has never
+been proposed before.
+
+#### The gap
+
+Sections 12.1, 12.6, 12.7 and 12.8 measure what experience replay is worth by REMOVING it
+from REINFORCE: both objectives, both step sizes, four cells. Nothing in the study has ever
+ADDED it to A2C. So the claim that the matched-tuning difference is carried by an auxiliary
+component rather than by the learned baseline rests on subtraction alone, and its symmetric
+test has not been done.
+
+Verified at commit `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5` before writing this section:
+all 34 `a2c_*` configs are silent on `experience_replay` and the A2C passthrough has no such
+key; `scripts/a2c/a2c.py` builds a `TensorDictReplayBuffer` only as an on-policy mini-batch
+sampler with `SamplerWithoutReplacement`, with no `TensorDictMaxValueWriter`, no `priority`
+rank key and no `experience_replay` flag; `scripts/reinforce/reinforce.py` has all four plus
+the deduplication by `action`.
+
+#### The prediction, fixed before the runs
+
+Under matched tuning and an equal molecule budget, A2C given ACEGEN's hill-climbing
+experience replay reaches a Top-10 AUC whose 95 per cent interval overlaps that of tuned
+REINFORCE with replay, on both objectives.
+
+This does not replace the hypothesis in section 2, which is about the two algorithms as
+ACEGEN ships and tunes them. It is a separate prediction about a condition ACEGEN never
+defined, and the paper reports it as an extension.
+
+#### What is added, precisely
+
+All five properties of REINFORCE's buffer, or the comparison is void: a
+`TensorDictMaxValueWriter` ranked on `priority`, so the buffer holds the best-scoring
+molecules rather than the most recent; a `PrioritizedSampler(alpha=1.0, beta=1.0)`, so a
+molecule is drawn in proportion to its score; `priority` taken from `("next", "reward")` as
+one value per molecule; deduplication of the incoming batch against the buffer by `action`;
+and equal per-molecule weighting of replayed and fresh molecules in the averaged loss.
+
+`src/mine/a2c_with_replay.py` does this by patching the classes `a2c.py` imports and then
+running ACEGEN's file unchanged through `runpy`, as `src/mine/seeded_acegen.py` does. No
+ACEGEN file is edited.
+
+#### THE DESIGN DECISION, declared because ACEGEN never defined this condition
+
+REINFORCE's loss needs only the return. A2C's loss needs an advantage, and a replayed
+molecule's advantage was computed under an older policy and an older critic. Two choices
+exist and they are not equivalent.
+
+(a) Recompute the advantage for the replayed batch with the live critic before taking its
+loss. (b) Reuse the stored advantage.
+
+**This design selects (a).** The experiment asks what A2C does when given the same hill
+climber, not what it does when given a hill climber and a stale critic. Under (b) the critic
+loss would be computed against a target the value function has already moved away from, so
+the mechanism would be confounded with a second defect and no outcome could be attributed.
+The choice is stated in the paper's methodology, not left in the code.
+
+#### The reading of every outcome, fixed in advance
+
+Let D be A2C-with-replay minus REINFORCE-with-replay at the tuned settings, per task.
+
+1. Both intervals on D contain zero, on both objectives. The prediction holds: the component
+   carries the difference and the learned baseline does not.
+2. D excludes zero in A2C's favour on either objective. The learned baseline does help once
+   both arms have the same auxiliary component. **This CONTRADICTS the reading in Discussion
+   10.2 and is reported as a contradiction, not absorbed into it.**
+3. D excludes zero in REINFORCE's favour on either objective. The component and the algorithm
+   interact, and the claim narrows to the interaction and is written as narrower.
+4. A2C with replay fails to train or diverges. Reported as a negative result with its logs.
+   The mechanism would then be specific to the on-policy REINFORCE update, which is itself a
+   finding and bears on the choice of (a) above.
+
+No outcome may be reinterpreted afterwards. The prediction above is the one the paper cites.
+
+#### The runs, and the pilot that comes first
+
+A pilot of 256 molecules on Albuterol_similarity runs first and is NOT logged in the index,
+following the precedent of section 12.11, where a smoke run settled a whole block before the
+budget was spent. Its only purpose is to make the wrapper work: the wrapper has never been
+executed, and it exits non-zero if no replayed batch ever reached a gradient step, so a run
+that silently did nothing cannot be logged under this condition.
+
+Then ten runs: both objectives, the tuned step size, seeds 101 to 105, 10,000 molecules,
+every other setting identical to the corresponding tuned A2C condition. Measured from the
+index, the tuned A2C blocks took 7.4 hours for five runs on Albuterol_similarity and 6.4 for
+five on JNK3, so this block is about fourteen hours before the replay loss is added.
+
+Ten further runs at ACEGEN's shipped step size follow if the clock allows. They are declared
+here so that running them is not a later decision: replay's contribution to REINFORCE scaled
+with the step size by 3.6 on Albuterol_similarity and 4.3 on JNK3, and whether the same
+scaling appears for A2C is mechanism evidence either way. If they are not run, the paper says
+so and the scaling claim stays REINFORCE-only.
+
+Matched budgets hold as everywhere else: one thing changes, and identically in every
+condition in which it appears.

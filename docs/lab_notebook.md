@@ -3116,3 +3116,41 @@ following the reference landed on a row that did not carry the label they were l
 The column is now "Figure" and each cell reads "Figure S3". No number changed.
 
 Paper 10,857 words, 12 pages, zero overfull boxes, verify.py passing on 148 runs.
+
+## 2026-12-30 (eighth entry) — A NINTH RUN BLOCK, and the rule has moved again
+
+**NAMING THE NEW FACT FIRST, as the stopping rule requires: CS has made publication a goal in
+its own right and intends to submit a paper the module leader can approve as publishable.**
+The 148-run closure was set when the grade was the only goal. Generality is load-bearing for
+publication in a way no band descriptor made it. So the rule has moved, and CS moved it.
+
+**THE GAP, verified from the ACEGEN source before anything was written: A2C has never been
+given experience replay, and cannot be without new code.** All 34 `a2c_*` configs are silent
+on it; `a2c.py` uses a replay buffer only as an on-policy mini-batch sampler, with no
+`TensorDictMaxValueWriter`, no `priority` rank key and no `experience_replay` flag;
+`reinforce.py` has all four. So the mechanism claim rests on SUBTRACTION alone: replay has
+been removed from REINFORCE four times and never added to A2C. The symmetric test is the
+first thing a referee asks for.
+
+This is NOT the item rejected on 25 December. That rejection was of ABLATING A2C's replay, on
+the ground that no such branch exists, and it stands. This is the converse.
+
+Design section 12.12 is written and committed BEFORE any run, as 12.6 to 12.11 were. It fixes
+the prediction, the twenty runs, the pilot, and the reading of all four outcomes including
+outcome 2, which would CONTRADICT Discussion 10.2 and must be reported as a contradiction.
+
+**A BUG IN MY OWN WRAPPER, CAUGHT BEFORE IT COST A RUN.** The first draft set the replay
+priority as `set("priority", reward)`, copied from the tag 1.0 file I had been reading for
+the diff. That is the publication-era form and it RAISES under torchrl 0.11.1: the smoke run
+of 26 December failed on exactly that line, which is what design 12.11 records. Corrected to
+the per-molecule maximum the current commit uses, with the reason in a comment so it cannot
+be reverted by someone reading the same old file. **The lesson: the two ACEGEN versions in
+/tmp/acegen-diff differ in the lines this project cares about most, and the file named for
+tag 1.0 is the one that does not run here.**
+
+THE WRAPPER HAS NEVER BEEN EXECUTED. ACEGEN is not installed in this container, so only its
+syntax is checked, on Python 3.11. The pilot exists to make it work. It exits non-zero if no
+replayed batch ever reached a gradient step, so a run that silently did nothing cannot reach
+the index under this condition.
+
+Nothing in the paper has changed. Compute stands at 148 logged runs and verify.py passes.
