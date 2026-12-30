@@ -593,6 +593,51 @@ def check_readme_regenerates_the_paper_figures():
                  f"marker following Part 6 cannot regenerate it")
 
 
+def check_point_estimate_lies_inside_its_interval():
+    """A value must lie inside the interval reported alongside it.
+
+    NINTH RECURRENCE OF THE HAND-WRITTEN-NUMBER CLASS, 30 December. Discussion 10.2 was
+    drafted with "replay is worth 0.2698 (0.2177 to 0.2597)" where Sections 9.4 and 9.6
+    give 0.2177 to 0.3297. One bound was right and one was wrong, and it still read as an
+    interval, so nothing looked odd.
+
+    TWO EARLIER VERSIONS OF THIS CHECK WERE WRONG, and both were found by testing the check
+    against the defect instead of trusting it. The first compared prose against table rows
+    only, and the correct interval lives in prose while the one table row carrying it states
+    it negated, so there was nothing to match and the defect passed. The second flagged any
+    two intervals in a document sharing exactly one bound, which fired on unrelated ranges
+    that happen to start at 0.0.
+
+    The rule that works needs no cross-reference at all: 0.2698 is not inside
+    [0.2177, 0.2597]. A reported value that falls outside its own interval is wrong on its
+    face, whatever any other sentence says. That catches the mistyped bound whenever the
+    slip moves a bound past the estimate, which is the usual case, and it catches a
+    mistyped estimate too.
+    """
+    ESTIMATE_THEN_INTERVAL = re.compile(
+        r"([+-]?\d*\.\d+)"
+        r"(?:\s+plus or minus\s+[+-]?\d*\.\d+)?"
+        r"\s*(?:\(|\[)\s*(?:95 per cent\s+)?(?:CI|confidence interval)?\s*"
+        r"([+-]?\d*\.\d+)\s*(?:,|to)\s*([+-]?\d*\.\d+)\s*(?:\)|\])"
+    )
+    for path in PROSE:
+        if not path.exists():
+            continue
+        text = re.sub(r"<!--.*?-->", "", path.read_text(errors="ignore"), flags=re.S)
+        text = re.sub(r"\s+", " ", text)
+        for m in ESTIMATE_THEN_INTERVAL.finditer(text):
+            est, lo, hi = (float(g) for g in m.groups())
+            if lo > hi:
+                lo, hi = hi, lo
+            # A difference may be quoted with its sign stripped beside a negated interval,
+            # as "replay is worth 0.2698" against a table row of -0.3297 to -0.2177, so the
+            # magnitude is compared when the signs disagree.
+            inside = lo <= est <= hi or lo <= -est <= hi
+            if not inside:
+                fail(f"{path.name}: {m.group(0).strip()} reports a value outside the "
+                     f"interval given with it, so one of the three numbers is mistyped")
+
+
 def check_interval_not_reported_as_a_span():
     for path in PROSE:
         if not path.exists():
@@ -681,6 +726,7 @@ def main():
     check_reported_counts(rows)
     check_interval_not_reported_as_a_span()
     check_readme_regenerates_the_paper_figures()
+    check_point_estimate_lies_inside_its_interval()
 
     print(f"checked {len(rows)} logged run(s)")
     for n in notes:

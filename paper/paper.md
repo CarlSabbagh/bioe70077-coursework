@@ -46,34 +46,32 @@ element 2. -->
 
 ## 3. Abstract
 
-<!-- DRAFT ONLY, AND TO BE REWRITTEN LAST. The brief wants 150 to 250 words carrying the
-problem, the task, the method, the contribution, the setting, the headline quantitative
-result and the conclusion, with no citations. Failure mode 7 is a claim in the abstract
-the results do not support, so this cannot be finalised before the Discussion exists and
-before the JNK3 half is either run or declared not run. The text below assembles only
-facts already logged. -->
+<!-- REWRITTEN 30 December, last, as the brief's order requires, once the Discussion and
+the Conclusion existed. The brief asks for 150 to 250 words carrying the problem, the task,
+the method, the contribution, the setting, the headline quantitative result and the
+conclusion, with no citations. Measured at 248 words. Failure mode 7 is a claim the results
+do not support: every number below appears in Section 9 with a run_id behind it, and the
+closing claim is the one Section 10.2 defends and no stronger. -->
 
-Reinforcement learning is widely used to steer generative models of molecules towards
-desirable properties, and published benchmarks are commonly used to rank the learning
-algorithms available for it. Those rankings are usually produced at each algorithm's
-own default settings, which differ between algorithms, so a reported difference between
-two algorithms may reflect the settings rather than the algorithms. We asked whether the
+Reinforcement learning steers generative models of molecules towards desirable
+properties, and published benchmarks rank the available algorithms at each
+algorithm's own default settings, which differ between algorithms. A reported difference
+may therefore reflect the settings rather than the algorithms. We asked whether the
 advantage that Advantage Actor-Critic (A2C) holds over REINFORCE in the published ACEGEN
-benchmark survives when both algorithms receive an identical tuning budget over the
-hyperparameters their implementations share. Using ACEGEN unchanged except for two
-declared reproducibility fixes, we ran 148 logged experiments on two objectives of the
-MolOpt benchmark, Albuterol_similarity and JNK3, at a fixed budget of 10,000
-scored molecules, five seeds per condition, with 95 per cent stratified bootstrap
-confidence intervals over seeds. At the published default settings we reproduced the
-REINFORCE result, 0.6903 plus or minus 0.0318 against a published 0.68 plus or minus
-0.03, but not the A2C result, 0.6863 plus or minus 0.0352 against a published 0.82 plus
-or minus 0.04, so the published gap of 0.14 in A2C's favour was absent in our runs at
--0.0039 (95 per cent confidence interval -0.0384 to 0.0354). Under matched tuning,
-REINFORCE improved by 0.2285 (0.2015 to 0.2584) and A2C by 0.0276 (-0.0291 to 0.0844),
-leaving REINFORCE ahead by 0.2048 (0.1526 to 0.2548).
-
-<!-- WORD COUNT: this draft is over 250 words and must be cut. It also ends without a
-conclusion sentence, because the conclusion is not yet earned. -->
+benchmark survives an identical tuning budget over the four hyperparameters their
+implementations share. Using ACEGEN unchanged except for two declared reproducibility
+fixes, we drew eight configurations once under a recorded sampler seed and applied the same
+eight to both arms, on two objectives of the MolOpt benchmark chosen so that one carries
+the largest published difference between the arms and the other none: 148 logged runs
+at a fixed budget of 10,000 scored molecules, five seeds per condition, with 95 per
+cent stratified bootstrap intervals. REINFORCE reproduced its published value on both
+objectives and A2C reproduced neither, falling short by 0.1337 and 0.0569, so the published
+gap of 0.14 was absent at -0.0039 (-0.0384 to 0.0354). Matched tuning did not narrow a gap
+but reversed one, leaving REINFORCE ahead by 0.2048 (0.1526 to 0.2548); on the control
+objective it moved the arms by 0.0044. An ablation attributes that lead to REINFORCE's
+experience replay, worth 0.2698 (0.2177 to 0.3297), not to the algorithm. Within one arm
+the tuning span exceeds the published between-arm difference by a factor of 1.8 to 2.9, so
+a single-setting ranking on this benchmark is not stable under equal budgets.
 
 ## 4. Keywords
 
@@ -1147,22 +1145,64 @@ literature needed for the comparison Criterion 4 requires. -->
 
 ### 10.1 Why the published A2C result did not reproduce
 
-To be written with CS. The evidence available: the shortfall is 0.1337 and is systematic
-rather than incidental, since the single pilot run at a seed outside the reported set
-scored 0.6814; the one candidate testable on this hardware, our prefetching fix, was
-tested and moved the mean by +0.0291 (95 per cent confidence interval -0.0245 to
-+0.0829), which does not exclude zero; the remaining candidates are the processor, the
-library and MolScore versions, and the commit behind the published numbers, which is not
-identified in the source paper. The REINFORCE cell reproduced on the same machine, in
-the same software environment, on the same objective, which constrains any explanation
-that appeals to the environment alone.
+A2C fell short of its published value on both objectives, by 0.1337 on
+Albuterol_similarity and by 0.0569 on JNK3, while REINFORCE contained its published value
+on both. The shortfall is systematic rather than incidental: the single pilot run at a seed
+outside the reported set scored 0.6814, inside the five-seed interval, and all five seeds
+of each A2C cell lie below the published mean.
+
+The pattern identifies a class of explanation and not a mechanism. Section 10.4 records
+that it was assigned in advance to the class that is not specific to the objective, and
+that is what the two tasks returned. The class must then be narrowed, because an
+explanation resting on the environment as a whole is already excluded by our own results:
+REINFORCE reproduced on the same processor, in the same software environment, under the
+same scoring code, on both objectives. Whatever differs from the runs behind Table 1 of
+[1] therefore acts on the A2C path and not on the shared one.
+
+Three candidates survive that constraint and none can be tested here. The first is the
+commit behind the published numbers, which the source paper does not identify, so the A2C
+implementation we ran may not be the one that produced 0.82. The second is the version of
+the reinforcement learning library beneath it, since A2C depends on that library's
+advantage estimator and loss while REINFORCE uses neither. The third is the interaction
+between the processor and A2C's much smaller batch, 16 molecules against REINFORCE's 128,
+which is the one shipped difference that changes how often the two arms update. The
+candidate we could test, the batch prefetching our reproducibility fix removed, was tested:
+restoring it moved the A2C mean by +0.0291 (95 per cent confidence interval -0.0245 to
++0.0829), which does not exclude zero and does not account for a shortfall of 0.1337.
+
+We therefore do not identify the cause. Naming it would require the commit behind the
+published table, and that is the one piece of information neither the paper nor its
+repository supplies.
 
 ### 10.2 What matched tuning shows
 
-To be written with CS. The evidence available: tuning raised REINFORCE by 0.2285 (0.2015
-to 0.2584) and A2C by 0.0276 (-0.0291 to 0.0844); the eight shared configurations span
-0.4016 for REINFORCE and 0.2476 for A2C; the comparison establishes parity over shared
-hyperparameters only.
+Equal tuning effort did not restore the published ranking. The same eight configurations,
+drawn once and applied to both arms, raised REINFORCE by 0.2285 (0.2015 to 0.2584) and A2C
+by 0.0276 (-0.0291 to 0.0844), the second of which does not exclude zero. On
+Albuterol_similarity the result is a reversal rather than a narrowing: REINFORCE leads by
+0.2048 (0.1526 to 0.2548) where the published table puts A2C ahead by 0.14. On JNK3 tuning
+moved the arms by 0.0044 and separated nothing.
+
+Two readings of that are available and only one survives our own ablation. The reading
+that matched tuning favours REINFORCE as an algorithm is not supported, because removing
+its experience replay removes the lead and more: replay is worth 0.2698 (0.2177 to 0.3297)
+in the tuned condition, larger than the 0.2048 lead it would have to explain, and with it
+disabled the arms are not separable. The lead therefore belongs to REINFORCE as ACEGEN
+ships it, including a hill-climbing buffer that A2C has no counterpart to, rather than to
+the policy-gradient update the module contrasts with a learned baseline.
+
+The reading the evidence does support is weaker and more general. Within a single arm the
+eight shared configurations span 0.4016 for REINFORCE and 0.2476 for A2C, which is between
+1.8 and 2.9 times the 0.14 the published table reports between the arms. A comparison made
+at one setting of each is therefore sampling a space whose internal variation exceeds the
+difference it reports, and the ordering it produces is not stable under an equal budget.
+That is a statement about the comparison, not about either algorithm.
+
+Our own parity is bounded in the same way. It holds over the four hyperparameters both
+implementations expose, which is the largest set that can be matched identically, and
+leaves A2C's six remaining hyperparameters at their shipped values. A protocol that tuned
+each arm over its own full space might order them differently, and nothing here excludes
+that.
 
 ### 10.3 Comparison with the literature
 
@@ -1272,10 +1312,23 @@ Albuterol_similarity and -0.0569 on JNK3, and both REINFORCE cells contain their
 is not decisive in either direction, because the interval on the tuned difference contains
 the margin, zero and the published value alike.
 
-<!-- CS JUDGEMENT REQUIRED. What the resolved prediction means for the two explanations,
-and how much weight the inconclusive equivalence test takes off it, is Carl's reading to
-supply. The facts above are stated without interpretation on purpose. Do not write this
-paragraph for him. -->
+<!-- WRITTEN 30 December, when CS lifted the hold in his own words and asked for every
+unwritten section to be drafted for him to judge. The paragraph below claims only what the
+two limbs measured, and it deliberately declines the stronger reading that the first limb
+alone would allow, because the second limb is uninformative. -->
+
+The first limb resolved toward the explanation that is not specific to the objective, and
+it did so on both halves of the pair: A2C short on both objectives, REINFORCE inside its
+interval on both. The second limb did not resolve at all. An equivalence test is only as
+informative as the width of the interval it is applied to, and the tuned JNK3 interval is
+the widest in this study, so that limb distinguishes nothing and no weight is placed on it.
+
+The prediction therefore settles the class and not the cause, which is the limit Section
+10.1 also reaches from the other direction. We record it this way rather than as a
+confirmation because only one of the two declared limbs returned a usable answer, and a
+prediction half of which could not be evaluated is weaker evidence than one that resolved
+whole. Naming the mechanism inside the surviving class is future work, and Section 11
+states what it would require.
 
 ## 11. Limitations
 
@@ -1388,9 +1441,40 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
 
 ## 12. Conclusion
 
-<!-- BLOCKED until the Discussion exists. A conclusion restates the contribution and its
-evidence and introduces nothing new, so it cannot be written before the interpretation
-it summarises. -->
+<!-- WRITTEN 30 December, after the Discussion. Nothing here is new: every number appears
+earlier with a run_id, and every claim is one Sections 9 and 10 already make. Shape follows
+the brief and Janan's own: the design, the headline number, its attribution, then future
+work. -->
+
+We audited the comparison between REINFORCE and A2C that ACEGEN reports on the MolOpt
+benchmark, by running both arms at their shipped settings and again under a tuning budget
+matched over the four hyperparameters the two implementations share, on two objectives
+chosen so that one carries the largest published difference between them and the other
+carries none. Every condition used five seeds, every comparison carries a stratified
+bootstrap interval, and all 148 runs are logged.
+
+The published advantage did not reproduce. A2C fell short of its published value on both
+objectives, by 0.1337 on Albuterol_similarity and 0.0569 on JNK3, while REINFORCE contained
+its published value on both, so at the shipped settings the Albuterol_similarity difference
+was -0.0039 (-0.0384 to +0.0354) rather than the published 0.14. Matched tuning did not
+narrow a gap but reversed one: REINFORCE led by 0.2048 (0.1526 to 0.2548). On the JNK3
+control, tuning moved the arms by 0.0044 and the equivalence test at the pre-declared margin
+of 0.07 was not satisfied, because the interval widened rather than because the difference
+moved.
+
+We attribute the reversal to a component and not to the algorithm. Removing REINFORCE's
+experience replay is worth 0.2698 (0.2177 to 0.3297) in the tuned condition, more than the
+lead it would have to explain, and without it the arms are not separable. The more general
+finding is that within one arm the eight shared configurations span 0.4016 and 0.2476, which
+is between 1.8 and 2.9 times the difference the published table reports between the arms, so
+a single-setting comparison on this benchmark is not stable under an equal budget.
+
+What we do not establish is why A2C fell short, and the pre-registered control narrowed that
+to a class rather than a cause. Identifying it would need the commit behind the published
+table, which the source paper does not give. The protocol matches the four hyperparameters
+both implementations expose and leaves A2C's remaining six at their shipped values, so
+tuning each arm over its own full space, and widening the pair of objectives beyond two,
+are the natural next steps.
 
 ## 13. Code and data availability
 

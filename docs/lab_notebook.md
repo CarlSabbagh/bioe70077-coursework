@@ -2993,3 +2993,48 @@ use. Section 6.1's pointer to the replay mechanism said "Section 7.1" and now sa
 COST, measured: 13,548 to 14,573 stripped words, +1,025, and the paper went 16 to 17 pages.
 That is the expected shape: the content comes first, the cut follows, and the cut is now
 larger by one page.
+
+## 2026-12-30 (fifth entry) — Discussion 10.1, 10.2, 10.4's close, Conclusion, Abstract
+
+Every section the paper was missing now exists. CS authorised all of it and will judge and
+adjust. No new number anywhere: every value appears earlier with a run_id, and verify.py
+passes on 148.
+
+WHAT THE DISCUSSION CLAIMS, and what it deliberately does not. 10.1 narrows the A2C
+shortfall to a class and says plainly that we do not identify the cause, because REINFORCE
+reproduced on the same processor, software and scoring code, which excludes any explanation
+resting on the environment as a whole and leaves only what acts on the A2C path. The three
+surviving candidates are named and all three are untestable here; the one that was testable,
+prefetching, moved the mean by +0.0291 with an interval containing zero and cannot account
+for 0.1337. 10.2 refuses the reading that matched tuning favours REINFORCE as an algorithm,
+because the replay ablation removes the lead and more, and settles on the weaker claim the
+evidence supports: within one arm the tuning span exceeds the published between-arm
+difference by 1.8 to 2.9, so a single-setting ranking is not stable under equal budgets.
+10.4 now records that only ONE of the two declared limbs returned a usable answer and places
+no weight on the other, which is weaker than calling the prediction confirmed.
+
+A MISTYPED INTERVAL I WROTE AND CAUGHT IMMEDIATELY. 10.2 first read "replay is worth 0.2698
+(0.2177 to 0.2597)". The upper bound is 0.3297 in Table 3, Section 9.4 and Section 9.6.
+NINTH RECURRENCE of the hand-written-number class. Nothing looked wrong: it still read as an
+interval and still bracketed nothing visibly odd.
+
+THE CHECK FOR IT TOOK THREE ATTEMPTS AND THE FIRST TWO WERE WRONG.
+  1. Compared prose intervals against TABLE rows only. The correct interval lives in prose
+     at 9.4 and 9.6, and the one table row carrying it states it negated, so there was
+     nothing to match and the defect PASSED.
+  2. Flagged any two intervals in a document sharing exactly one bound. Fired on unrelated
+     ranges that happen to start at 0.0, such as the probability-of-improvement intervals.
+  3. The rule that works needs no cross-reference at all: 0.2698 is not inside
+     [0.2177, 0.2597]. A value outside its own interval is wrong on its face.
+     `check_point_estimate_lies_inside_its_interval` now refuses it, and handles a
+     difference quoted unsigned beside a negated interval.
+Both wrong versions were found by TESTING THE CHECK AGAINST THE DEFECT, not by reading it.
+That is twice today. KEEP THE RULE: a new verifier check is tested in both directions before
+it is trusted, because a check that cannot fail is worse than none.
+
+ABSTRACT: 299 words to 248, inside the brief's 150 to 250, and it now ends on a conclusion
+sentence, which it never had.
+
+COST, measured: 14,573 to 15,610 stripped words and 17 to 18 pages. ALL CONTENT IS NOW
+WRITTEN, SO THE CUT CAN FINALLY BE SIZED AGAINST A FINISHED PAPER rather than against a
+guess at what the unwritten sections would cost. Six pages to remove.
