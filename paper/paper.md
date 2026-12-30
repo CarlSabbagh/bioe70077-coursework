@@ -879,7 +879,7 @@ the published difference of -0.01. Both readings are excluded by the data as it 
 and no stronger statement is made here.
 
 The width of that interval is attributable to one cell. The five tuned REINFORCE runs
-have a standard deviation of 0.1539 and span 0.6468 to 0.8852, which is the largest
+have a standard deviation of 0.1539 and span 0.5918 to 0.9167, which is the largest
 spread of any cell reported in this paper: five times the A2C cell beside it and thirteen
 times the tightest cell, the A2C default condition at 0.0115. The configuration selected
 for REINFORCE on two tuning seeds is therefore not stable across the five reported seeds

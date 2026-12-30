@@ -2780,3 +2780,17 @@ fixed does not thereby report that nothing was left. Only the compiler says that
 the rendered page says it is legible.
 
 The compiled PDF and an Overleaf bundle (main.tex plus the three figures) were given to CS.
+
+## 2026-12-30 — correction to Results 9.9, no runs
+
+Found while verifying an open item from the skills audit. Section 9.9 reported the tuned
+REINFORCE JNK3 cell as spanning 0.6468 to 0.8852. Those are that cell's 95 per cent
+confidence interval, copied from Table 2, not the span of the five runs. The five runs are
+0.8306, 0.8809, 0.6099, 0.9167, 0.5918, so the span is 0.5918 to 0.9167, which Table S17
+already gave as the worst and best seeds of that cell. The sentence was also self-refuting:
+five values in a range of 0.2384 cannot have a sample standard deviation above 0.1306, and
+the same sentence states 0.1539. Corrected to the true span, which is wider and so
+strengthens the instability argument the subsection makes. No reported score, interval or
+verdict changes. Every other range in the paper was checked by the same test and 9.9 was the
+only instance. What did not work: nothing was run; this was a reading error of mine from an
+earlier session, not a defect in the harness.
