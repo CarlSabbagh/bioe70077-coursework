@@ -720,7 +720,7 @@ same configuration on Albuterol_similarity gave a tuned REINFORCE standard devia
 
 The replay ablation was repeated on JNK3 at both step sizes, each declared in advance in
 sections 12.7 and 12.8 of `docs/experimental_design.md`, and they are rows four and five of
-Table 2. Removing experience replay from the tuned REINFORCE configuration lowered the mean
+Table S28 of the supplement. Removing experience replay from the tuned REINFORCE configuration lowered the mean
 from 0.7660 to 0.5283, a difference of -0.2377 (95 per cent CI -0.3821 to -0.0836), against
 -0.2698 (-0.3297 to -0.2177) for the same single change on Albuterol_similarity; the two
 intervals overlap and neither contains zero. With replay removed, tuned REINFORCE on JNK3

@@ -3092,3 +3092,27 @@ ALSO TRIED AND MEASURED AS WORTHLESS: a4paper in place of letterpaper. IEEEtran 
 same text block, so it gave 14 pages either way. Reverted. The format was already minimal:
 conference IEEEtran is 10 pt two-column, exactly what the brief asks, so there was no free
 space hiding in the layout and the whole cut had to come out of content.
+
+## 2026-12-30 (seventh entry) — THE MARKING RE-RUN ON THE TWELVE-PAGE BUILD
+
+Phase 0 all PASS: 12 pages, fifteen elements present and in order, commit hash cited twice,
+CID filled, abstract 248 words against 150-250, repository reachable, zip builds. The only
+placeholder left in the submitted text is element 13's submission tag, which cannot be
+filled before the tag exists.
+
+THREE STALE REFERENCES THE CUT CREATED, found by a check the verifier does not have: a
+systematic walk of every supplement object the paper cites against the supplement itself.
+  - The paper said the JNK3 replay ablations "are rows four and five of Table 2". The paper
+    has ONE table. That table is Table S28 of the supplement. Now says so.
+  - The supplement said Figure S10's values "are also in Table 3 of the paper". No Table 3.
+  - The supplement said `fig1_headline_jnk3.pdf` "is Figure 3 of the paper". No Figure 3.
+This is the SECOND sweep for stale cross-references after the same cut, and it still found
+three. The first sweep grepped for the patterns I expected; this one compared two documents
+against each other and needed no guess about what to look for. KEEP THE SECOND KIND.
+
+ALSO FIXED, presentation only: the supplement listed nine figures in a table whose first
+column held a bare "S3", "S4" and so on, while the paper cites them as "Figure S3". A marker
+following the reference landed on a row that did not carry the label they were looking for.
+The column is now "Figure" and each cell reads "Figure S3". No number changed.
+
+Paper 10,857 words, 12 pages, zero overfull boxes, verify.py passing on 148 runs.
