@@ -1256,8 +1256,12 @@ own design or outcome establishes. Items needing CS's judgement are marked. -->
    about 20 relative to the same configurations elsewhere, and the cause is not
    established. Those runs are excluded from timing claims but their scores are retained,
    because they agree with the same configurations at other seeds.
-10. The equivalence claim of Section 2 is not supported on JNK3, and the reason is the
-   width of one cell rather than the position of the difference. The five tuned
+10. The equivalence claim of Section 2 is not supported on JNK3. Between the shipped and
+   the tuned condition the difference moved by 0.0239, from -0.0785 to -0.0546, while the
+   width of its interval grew 5.2-fold, from 0.0467 to 0.2428. The tuned half-width is 1.7
+   times the declared margin, so no position of the difference, zero included, could have
+   satisfied the test in this condition, and the difference measured at the shipped
+   settings is neither removed nor shown to persist. The five tuned
    REINFORCE runs have a standard deviation of 0.1539, the largest of any cell reported
    here, so the interval on the tuned difference spans -0.1736 to +0.0692 and contains
    the declared margin, zero and the published difference alike. Five seeds do not

@@ -518,6 +518,69 @@ def check_figures():
 MINIMUM_PYTHON = (3, 11)
 
 
+# A confidence interval and the span of the runs behind it are different quantities,
+# and on 30 December the paper confused them: Section 9.9 reported the tuned REINFORCE
+# cell on JNK3 as spanning 0.6468 to 0.8852, which is that cell's 95 per cent interval
+# copied out of Table 2. The five runs span 0.5918 to 0.9167. The sentence was also
+# self-refuting, because five values inside a range of 0.2384 cannot have a sample
+# standard deviation of 0.1539, but nothing in the repository would have caught it.
+#
+# This is the eighth error of the class "a number written out by hand rather than
+# derived", and a reading has never closed one of them. So the rule is mechanical: a
+# pair of numbers that equals an interval printed in one of the score tables may not be
+# introduced in prose by "span" or "ranging from", because those words describe the
+# runs and not the interval.
+#
+# THE ONE EXEMPTION, and it is deliberate: a sentence whose own subject is the interval
+# may say that the interval spans its endpoints, as Limitations item 10 does. The test
+# for that is the presence of "interval", "confidence" or "CI" in the same sentence,
+# which is a heuristic and not a parse. It can be fooled by a sentence that mentions an
+# interval and then gives a span of runs. That residual case is documented here rather
+# than claimed to be covered.
+INTERVAL_IN_TABLE = re.compile(r"\[\s*([+-]?\d*\.\d+)\s*,\s*([+-]?\d*\.\d+)\s*\]")
+SPAN_IN_PROSE = re.compile(
+    r"\b(spans?|spanning|ranging from|ranged from)\s+"
+    r"([+-]?\d*\.\d+)\s+to\s+([+-]?\d*\.\d+)"
+)
+
+
+def _four_dp(text):
+    return f"{float(text):.4f}"
+
+
+def check_interval_not_reported_as_a_span():
+    for path in PROSE:
+        if not path.exists():
+            continue
+        text = re.sub(r"<!--.*?-->", " ", path.read_text(errors="ignore"), flags=re.S)
+        lines = text.splitlines()
+
+        # Every interval the document prints in a table row. Table rows are the only
+        # place a reported cell's interval appears, so prose that reproduces one of
+        # these pairs is quoting a table whether it says so or not.
+        intervals = set()
+        for line in lines:
+            if line.lstrip().startswith("|"):
+                for low, high in INTERVAL_IN_TABLE.findall(line):
+                    intervals.add((_four_dp(low), _four_dp(high)))
+        if not intervals:
+            continue
+
+        prose = " ".join(line for line in lines if not line.lstrip().startswith("|"))
+        for sentence in re.split(r"(?<=[.;])\s+", prose):
+            if re.search(r"\binterval\b|\bconfidence\b|\bCI\b", sentence):
+                continue
+            for match in SPAN_IN_PROSE.finditer(sentence):
+                pair = (_four_dp(match.group(2)), _four_dp(match.group(3)))
+                if pair in intervals:
+                    fail(
+                        f"{path.name}: \"{match.group(0)}\" gives a pair that is printed "
+                        f"as a confidence interval in a table of the same document. A "
+                        f"confidence interval is not the span of the runs behind it. "
+                        f"Quote the smallest and largest run, or say \"interval\"."
+                    )
+
+
 def check_script_syntax():
     """Every script must parse under the oldest Python this repository supports.
 
@@ -571,6 +634,7 @@ def main():
     check_figures()
     check_script_syntax()
     check_reported_counts(rows)
+    check_interval_not_reported_as_a_span()
 
     print(f"checked {len(rows)} logged run(s)")
     for n in notes:

@@ -2815,3 +2815,26 @@ boundary. It compiled to 15 pages at 13,380 stripped words this morning and to 1
 13,390, so the ten words the title added cost a whole page. A shorter title was tried and
 returned 16 as well, which confirms the boundary rather than the title is the cause. The
 cut still owed is now about 3,500 words, not 3,000.
+
+## 2026-12-30 — a verifier check for the F19 error class, and Limitations item 10
+
+No runs. `verify.py` gains `check_interval_not_reported_as_a_span`, which collects every
+bracketed pair printed in a table row of the paper, the supplementary document or the
+README, and refuses any prose that introduces the same pair with "span", "spans",
+"spanning", "ranging from" or "ranged from". A sentence that names an interval,
+confidence or a CI is exempt, because the interval itself may legitimately be said to span
+its endpoints, as item 10 does. That exemption is a heuristic and not a parse, and the
+comment in the file says so rather than claiming the case is covered.
+
+TESTED BOTH WAYS, which is the part that matters. The original wording was reintroduced
+into Section 9.9 and the check failed with the right message; the corrected wording was
+restored and it passes. A check that has only been seen to pass has not been tested.
+
+Limitations item 10 no longer says the reason "is the width of one cell rather than the
+position of the difference". That is a causal claim and the decomposition does not support
+it: between the shipped and tuned conditions the difference moved 0.0239 while its interval
+widened 5.2-fold, and the tuned half-width is 1.7 times the margin, so no position could
+have passed and the shipped difference is neither removed nor shown to persist. Every one
+of those figures is arithmetic on values already in Tables 1 and 2.
+
+Cost, measured: 13,388 to 13,440 stripped words, net +52. Still 16 pages.
