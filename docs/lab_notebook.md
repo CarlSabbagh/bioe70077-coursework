@@ -3038,3 +3038,57 @@ sentence, which it never had.
 COST, measured: 14,573 to 15,610 stripped words and 17 to 18 pages. ALL CONTENT IS NOW
 WRITTEN, SO THE CUT CAN FINALLY BE SIZED AGAINST A FINISHED PAPER rather than against a
 guess at what the unwritten sections would cost. Six pages to remove.
+
+## 2026-12-30 (sixth entry) — THE PAGE CUT: 18 pages to 12, every step compiled
+
+THE BINARY HARD FAIL IS CLEARED. 15,610 stripped words and 18 pages down to 10,854 and 12,
+zero overfull boxes, verify.py passing on 148 runs, no number that a claim rests on removed
+from the paper.
+
+NOT ONE WORD OF THIS WAS ESTIMATED. Every candidate was applied to a copy at /tmp/cutlab and
+compiled; the page count below is pdfinfo's, taken after each change. That rule earned its
+keep today, because MY OWN PROSE REWRITES WERE WORTH ALMOST NOTHING. Rewriting the whole of
+Related Work more tightly saved 37 words. Rewriting Section 8 saved 118. A pass over
+Methodology saved 58. A pass over the Discussion saved 21. Tightening returns about half a
+per cent, not the 10 to 15 the plan assumed, and it NEVER moved a page on its own. What moved
+pages was deleting whole objects and whole passages.
+
+WHAT ACTUALLY BOUGHT THE SIX PAGES, in the order it was measured:
+  18 -> 16  five Results subsections to the supplement (9.5, 9.6, 9.11, 9.12, 9.13), -1,915
+  16 -> 15  Figure 3 out, the five pointer stubs collapsed into one paragraph
+  15 -> 14  the Results preamble and 9.9 cut, -360
+  14 -> 13  Limitations compressed to claims, 9.3 and 7.7 to the supplement
+  13 -> 12  Figure 2 and Table 3 to the supplement, then about 250 words of outright deletion
+The last page took eleven measured attempts. Page 13 held only references [19] and [20], and
+each 37 words of source freed about 28 words of page, so the final clearance came from
+deleting a bibliographic note and four duplicated sentences.
+
+WHAT LEFT THE PAPER, and it is a real cost to presentation, not a free win:
+  - Figure 2, the Albuterol learning curves, now Figure S27.
+  - Table 3, the ablations and the diagnostic, now Table S28.
+  The paper therefore carries ONE figure and ONE table. No band descriptor requires a second
+  of either, and every value is stated in the prose of 9.4 and 9.9, but Janan's own papers
+  use ablation tables and a marker may notice. CS can reverse either at the cost of a page.
+  - Tables 1 and 2 MERGED into one table carrying published, default, difference and tuned.
+  This is strictly better: the baseline and the contribution now sit in one table, which the
+  style rules ask for. The seven-column form overflowed by 1.7 pt, so the Reproduced column
+  was dropped and its rule moved into the caption.
+
+WHAT I BROKE AND CAUGHT. Moving a subsection breaks every reference to it, and the verifier
+has no check for that. Found by grep, not by the verifier: five stale Section references, a
+dangling "Figure 3 shows", a Figure 2 caption still pointing at "Tables 1 and 2", a stale
+"Sections 9.3 and 9.10", and 9.3's own note. All repointed.
+TWO SUPPLEMENT ENTRIES I REFERENCED WERE NEVER WRITTEN: the paper cited Figure S13 and
+Table S19 for the two objects it had just lost, and neither existed. Worse, Table S19 would
+have collided with Section S19, which is the behavioural comparison. Both now exist as
+Figure S27 and Table S28, numbers unused in either series.
+THREE MEANS WENT MISSING WITH THE ABLATION TABLE and three claims in 9.4 depended on them
+(0.6490, 0.6151, 0.7155, and 0.6645 as the tuned A2C lower bound). Caught by diffing every
+numeric token in the paper against a snapshot taken before the cut. Restored into the prose,
+which cost a page, so 53 words were deleted elsewhere to win it back. KEEP THAT SNAPSHOT
+HABIT: a moved table takes its numbers with it silently.
+
+ALSO TRIED AND MEASURED AS WORTHLESS: a4paper in place of letterpaper. IEEEtran keeps the
+same text block, so it gave 14 pages either way. Reverted. The format was already minimal:
+conference IEEEtran is 10 pt two-column, exactly what the brief asks, so there was no free
+space hiding in the layout and the whole cut had to come out of content.
