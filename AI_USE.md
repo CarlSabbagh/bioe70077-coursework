@@ -712,3 +712,29 @@ measured rather than estimated.
 `verify.py` passed on all 148 logged runs at each step, and gained one check on this date:
 a point estimate stated outside its own confidence interval is refused. That check was
 tested against a real defect in both directions before it was trusted.
+
+### 30 December 2026, evening: the declared extension of design section 12.12
+
+Claude Opus 5, Anthropic, https://claude.ai/code. Purpose: reading ACEGEN's source at the
+pinned commit, writing a wrapper, and writing experiment configuration files.
+
+Reading ACEGEN's `reinforce.py` and `a2c.py` at commit
+`1d3fb4196252dc3ef9042ee73ac58c7c600a36b5` established that the experience replay in
+`reinforce.py` is a hill climber (`TensorDictMaxValueWriter` ranked on reward, a
+`PrioritizedSampler`, deduplication by action) and that `a2c.py` has none of it: its replay
+buffer is an on-policy mini-batch sampler only, and no `experience_replay` flag exists in
+its configuration or in any of the thirty-four A2C configuration files in this repository.
+Claude wrote `docs/experimental_design.md` section 12.12 from that reading, which
+pre-registers the experiment before any run of it, and `src/mine/a2c_with_replay.py`, which
+adds that replay by patching the classes `a2c.py` imports and running ACEGEN's own file
+unchanged through `runpy`, so no inherited file is edited. Claude also added the wrapper
+switch to `src/mine/run_experiment.py` and wrote the ten configuration files for the
+condition.
+
+One defect in that wrapper was found and corrected before it consumed a run: the replay
+priority had been copied from the ACEGEN 1.0 release rather than from the pinned commit, in
+a form that raises under torchrl 0.11.1.
+
+The wrapper has not yet completed a run. No result of this condition is reported anywhere
+in the paper or the supplement at the time of writing, and none will be unless the runs are
+logged in `results/run_index.csv` in the usual way.
