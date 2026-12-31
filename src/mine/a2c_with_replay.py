@@ -14,6 +14,12 @@ Declared in section 12.12 of docs/experimental_design.md before any run.
 *** to join the fresh and replayed batches because the buffer adds two keys of its own,
 *** "priority" and "priority_weight", that a fresh batch does not carry. Both are dropped
 *** now. The guard refused that run too.
+*** PILOT 3 FAILED, 31 December 2026, in torch.cat again: "Tensors must have same number
+*** of dimensions: got 2 and 1". The rank check added after pilot 2 did not catch it
+*** because it compared TOP-LEVEL keys only, so a nested leaf was never looked at. Both
+*** batches are now compared leaf by leaf, nested keys included, and the first mini-batch
+*** prints every leaf's shape in both batches, so a fourth failure names the entry.
+*** The guard refused that run too.
 *** Log nothing until a run completes and that guard reports a non-zero count.
 
 WHAT IT DOES
@@ -167,9 +173,47 @@ def _patch_the_buffer_iteration():
             # they are dropped. Dropping the importance weight is also what reinforce.py
             # does: it concatenates the replayed losses with the fresh ones and takes one
             # mean, with no importance correction.
-            extra = set(replay_batch.keys()) - set(batch.keys())
+            # The pilots of 30 and 31 December 2026 both failed inside torch.cat on an
+            # entry this check never reached: it compared TOP-LEVEL keys only, so a
+            # nested leaf that the climber adds, drops or reshapes was invisible to it.
+            # Both batches are now compared leaf by leaf, nested keys included, and the
+            # first mini-batch prints every leaf's shape in both so that a third failure
+            # names the entry instead of raising inside torch.cat.
+            def _leaf_shapes(td):
+                return {
+                    key: tuple(getattr(td.get(key), "shape", ()))
+                    for key in td.keys(include_nested=True, leaves_only=True)
+                }
+
+            fresh_leaves = _leaf_shapes(batch)
+            replay_leaves = _leaf_shapes(replay_batch)
+            if REPLAY_CONTRIBUTIONS == 0:
+                print(
+                    "[a2c_with_replay] leaf shapes, fresh | replayed:\n"
+                    + "\n".join(
+                        "    {!r}: {} | {}".format(
+                            key,
+                            fresh_leaves.get(key, "absent"),
+                            replay_leaves.get(key, "absent"),
+                        )
+                        for key in sorted(
+                            set(fresh_leaves) | set(replay_leaves), key=repr
+                        )
+                    ),
+                    file=sys.stderr,
+                )
+            extra = set(replay_leaves) - set(fresh_leaves)
             if extra:
-                replay_batch = replay_batch.exclude(*sorted(extra))
+                replay_batch = replay_batch.exclude(*sorted(extra, key=repr))
+                replay_leaves = _leaf_shapes(replay_batch)
+            absent = set(fresh_leaves) - set(replay_leaves)
+            if absent:
+                raise RuntimeError(
+                    "the replayed batch is missing entries the fresh batch carries: "
+                    f"{sorted(absent, key=repr)}. Dropping them from the fresh batch "
+                    "would change ordinary A2C's own update, so the run stops here. "
+                    "Do not log this run."
+                )
             # A second way the two batches disagree. A molecule that has been through the
             # hill climber loses the trajectory dimension on some entries, because the
             # climber stores one molecule per slot while the fresh batch still carries
@@ -177,14 +221,11 @@ def _patch_the_buffer_iteration():
             # of dimensions", which is how the pilot of 31 December 2026 failed. Only
             # bookkeeping entries may be dropped to fix it: anything the loss or the
             # critic reads must match, and a silent drop there would change the update.
-            mismatched = {}
-            for key in batch.keys(include_nested=True, leaves_only=True):
-                fresh_shape = getattr(batch.get(key), "shape", None)
-                replay_shape = getattr(replay_batch.get(key, None), "shape", None)
-                if fresh_shape is None or replay_shape is None:
-                    continue
-                if len(fresh_shape) != len(replay_shape):
-                    mismatched[key] = (tuple(fresh_shape), tuple(replay_shape))
+            mismatched = {
+                key: (fresh_leaves[key], replay_leaves[key])
+                for key in fresh_leaves
+                if len(fresh_leaves[key]) != len(replay_leaves[key])
+            }
             if mismatched:
                 print(
                     "[a2c_with_replay] rank mismatch between the fresh and replayed "
