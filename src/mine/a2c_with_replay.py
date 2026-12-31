@@ -20,6 +20,12 @@ Declared in section 12.12 of docs/experimental_design.md before any run.
 *** batches are now compared leaf by leaf, nested keys included, and the first mini-batch
 *** prints every leaf's shape in both batches, so a fourth failure names the entry.
 *** The guard refused that run too.
+*** PILOT 4 FAILED, 31 December 2026, LATER THAN ANY BEFORE IT. The leaf-by-leaf check
+*** worked: the only disagreement was "index", the sampler's own row number, which is
+*** droppable, and the two batches joined into 74 molecules of 200 steps. It then failed
+*** giving the merged batch its time dimension: "Not all dim names match, got ['time'] and
+*** [None]". The replayed batch is now given that name before the join. The guard refused
+*** that run too.
 *** Log nothing until a run completes and that guard reports a non-zero count.
 
 WHAT IT DOES
@@ -243,6 +249,29 @@ def _patch_the_buffer_iteration():
                     )
                 batch = batch.exclude(*sorted(mismatched))
                 replay_batch = replay_batch.exclude(*sorted(mismatched))
+            # Pilot 4, 31 December 2026: the join itself now succeeds, and the run
+            # then failed where the merged batch is given its time dimension, with
+            # "Not all dim names match, got ['time'] and [None]". The fresh batch
+            # carries the collector's "time" name on its second dimension while the
+            # replayed one carries no names at all, because the climber stores one
+            # molecule per slot. The cat then produced a tensordict whose nested
+            # entries disagree about their names, and any later name assignment raises.
+            # The replayed batch is therefore given the same batch size and the same
+            # dimension name BEFORE the join, nested entries included. No tensor is
+            # changed: every replayed entry already carries its 200 steps, the
+            # trajectory was missing only from the batch size.
+            def _restore_the_time_dimension(td):
+                if len(td.batch_size) >= 2:
+                    return td
+                td = td.clone(False)
+                for key in list(td.keys()):
+                    value = td.get(key)
+                    if hasattr(value, "batch_size"):
+                        td.set(key, _restore_the_time_dimension(value))
+                td.batch_size = [td.batch_size[0], TIME_STEPS]
+                return td.refine_names(..., "time")
+
+            replay_batch = _restore_the_time_dimension(replay_batch)
             merged = torch.cat([batch, replay_batch], 0)
             if REPLAY_CONTRIBUTIONS == 0:
                 print(
@@ -264,7 +293,8 @@ def _patch_the_buffer_iteration():
             # 30 December 2026 failed there. A shallow clone shares the same tensors, so
             # this reshapes the view and copies nothing.
             shaped = merged.clone(False)
-            shaped.batch_size = [merged.batch_size[0], TIME_STEPS]
+            if len(shaped.batch_size) == 1:
+                shaped.batch_size = [shaped.batch_size[0], TIME_STEPS]
             shaped = shaped.refine_names(..., "time")
             with torch.no_grad():
                 shaped = LIVE_GAE(shaped)
