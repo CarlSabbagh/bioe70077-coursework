@@ -420,6 +420,12 @@ def figure_sensitivity(cells, runs, path):
         ax.plot(range(1, len(means) + 1), means, marker=ARM_MARKER[arm],
                 markersize=4, linewidth=1.2, color=ARM_COLOUR[arm],
                 label=ARM_LABEL[arm])
+        # Lab 8 section 2.8 marks the setting that was used on the sensitivity
+        # figure. select_tuned_config.py takes the highest mean over the two tuning
+        # seeds, so the selected configuration is the rightmost point by construction.
+        ax.plot([len(means)], [means[-1]], marker="o", markersize=9,
+                markerfacecolor="none", markeredgecolor=ARM_COLOUR[arm],
+                markeredgewidth=1.0, zorder=5)
         ax.annotate(f"{ARM_LABEL[arm]}\nspread {max(means) - min(means):.2f}",
                     xy=(len(means), means[-1]), xytext=(4, 0),
                     textcoords="offset points", va="center", ha="left",
@@ -434,6 +440,9 @@ def figure_sensitivity(cells, runs, path):
     ax.margins(x=0.22, y=0.12)
     ax.text(0.02, 0.97, "higher = better", transform=ax.transAxes, ha="left",
             va="top", color=META_GREY, fontsize=7)
+    ax.text(0.02, 0.81, "ringed: the selected configuration",
+            transform=ax.transAxes, ha="left", va="top", color=META_GREY,
+            fontsize=7)
     ax.text(0.02, 0.89, "n = 2 tuning seeds per configuration",
             transform=ax.transAxes, ha="left", va="top", color=META_GREY,
             fontsize=7)

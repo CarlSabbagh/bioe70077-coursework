@@ -781,3 +781,27 @@ was recompiled and measured at each step: it is twelve pages with zero overfull 
 space was paid for by compressing passages that restate Section 8.7, Table 1 and Table S8.
 `scripts/verify.py` passes on 148 logged runs; it caught the new figure before it was cited in
 the README, which is the check it was written for.
+
+## 31 December 2026, later: the figure set checked against Lab 8 Part 2's own mechanics
+
+Claude Opus 5, via Claude Code, after Carl asked whether the previous audit had been based on
+Lab 8's stated reasons rather than on the brief's style rules alone. Claude re-read Lab 8 Part
+2 from the notebook at `/mnt/project-files/uploads/hearth/65f73737-0c8d-406b-b666-3d927d993c2d`
+and compared each section's "How it is made" paragraph with the corresponding script. The
+previous audit had not done this and three requirements were unmet.
+
+Section 2.2 specifies a median as well as a mean on the per-seed figure, because its own
+interpretation question is how far low seeds pull one from the other. `scripts/make_seed_figures.py`
+drew only the mean. It now draws the median as a vertical tick; a median needs no random draw,
+so the bootstrap stream is untouched, and the four medians printed match Table S17's, which is
+produced by a different script. Section 2.3 asks a results table to state its number of seeds,
+which Table 1's caption did only for the published values. Section 2.8 marks the setting that
+was used on the sensitivity figure; the selected configuration is the rightmost point by
+construction, since `select_tuned_config.py` takes the highest mean, and it is now ringed and
+noted. Section 2.7 asks for a median in the ablation table, which Table S28 now points at in
+Table S17 rather than restating. A fifth stale cross-reference was found in the supplement,
+still calling the learning curves Figure 2 of the paper.
+
+The mean-to-median gap this surfaced is reported in Section 9.9: the tuned REINFORCE cell on
+JNK3 has a mean 0.0646 below its median, where no other cell of Table 1 differs by more than
+0.0170. Twelve pages, zero overfull boxes, `verify.py` passing on 148 logged runs.

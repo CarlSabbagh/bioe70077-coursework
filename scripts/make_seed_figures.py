@@ -133,13 +133,19 @@ def draw_seeds(cells, path, conditions=None):
                 solid_capstyle="butt", zorder=2)
         ax.plot([mean], [position], marker=mf.ARM_MARKER[arm], markersize=5,
                 color=colour, zorder=4)
+        # Lab 8 section 2.2 draws the median as well as the mean, because its own
+        # interpretation question is how far the low seeds pull one from the other.
+        # A median needs no random draw, so the bootstrap stream is untouched.
+        median = float(np.median(scores))
+        ax.plot([median, median], [position - 0.22, position + 0.22], color=colour,
+                linewidth=1.6, solid_capstyle="butt", zorder=5)
         jitter = jitter_rng.uniform(-0.16, 0.16, size=len(scores))
         ax.plot(scores, position + jitter, linestyle="none", marker="o",
                 markersize=3, markerfacecolor="none", markeredgecolor=colour,
                 markeredgewidth=0.7, alpha=0.75, zorder=3)
         ticks.append(position)
         labels.append(f"{label}, {mf.ARM_LABEL[arm]}")
-        printed.append((label, mf.ARM_LABEL[arm], len(scores), mean, low, high,
+        printed.append((label, mf.ARM_LABEL[arm], len(scores), mean, median, low, high,
                         min(scores), max(scores)))
     ax.set_yticks(ticks)
     ax.set_yticklabels(labels)
@@ -156,10 +162,10 @@ def draw_seeds(cells, path, conditions=None):
     fig.savefig(path)
     plt.close(fig)
     print(f"\n{path.name}: every seed, with the condition mean and its interval")
-    print(f"  {'condition':<22}{'arm':<11}{'n':>3}{'mean':>9}{'low':>9}{'high':>9}"
-          f"{'min':>9}{'max':>9}")
-    for label, arm, n, mean, low, high, lo, hi in printed:
-        print(f"  {label:<22}{arm:<11}{n:>3}{mean:>9.4f}{low:>9.4f}{high:>9.4f}"
+    print(f"  {'condition':<22}{'arm':<11}{'n':>3}{'mean':>9}{'median':>9}{'low':>9}"
+          f"{'high':>9}{'min':>9}{'max':>9}")
+    for label, arm, n, mean, median, low, high, lo, hi in printed:
+        print(f"  {label:<22}{arm:<11}{n:>3}{mean:>9.4f}{median:>9.4f}{low:>9.4f}{high:>9.4f}"
               f"{lo:>9.4f}{hi:>9.4f}")
     return path
 
