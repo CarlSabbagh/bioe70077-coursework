@@ -911,3 +911,17 @@ wrong on the first pass: the failure counts were given as 5 and 4 rather than 1 
 supplementary builder was named `build_supplementary.py` when the file is
 `make_supplementary.py`, the Conclusion was given as 325 words rather than 322, and the
 module notation as 30 occurrences rather than 41. They are corrected in the committed file.
+
+## 31 December 2026, evening: the strict marking pass on the twelve-page build
+
+Claude Opus 5 (Anthropic, https://claude.ai), through Claude Code 2.1.332 (Anthropic,
+https://claude.com/claude-code), ran the `bioe70077-strict-marker` skill (built by me in
+this project, not obtained from a directory) over the compiled PDF and the repository. It
+read the brief PDF, `marking_bands_verbatim.md`, `paper_requirements_reference.md` and
+`coursework_support_site_stages.md` from the knowledge base rather than from memory, and
+re-derived every headline number by re-running `scripts/make_figures.py` on both
+objectives. Three defects were found and corrected: the Abstract attributed to both arms a
+JNK3 tuning effect that is REINFORCE's alone and gave it without its interval; Figure S29
+was cited in no sentence of the paper or the supplement; and a sentence of Section 9.9
+restated a standard deviation that Table 1 already prints. Each change was measured by
+compiling a copy, not estimated. No score, interval or verdict moved.
