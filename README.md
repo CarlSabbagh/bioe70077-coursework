@@ -351,10 +351,12 @@ reads the generated molecules rather than the index:
 
 ## 10. Generative AI and collaboration
 
-Generative AI was used throughout this work and is disclosed in full in `AI_USE.md`,
-which records for each tool its name and version, its publisher, its URL and the part of
-the work it contributed to, and which is appended to as tools are used rather than
-written at the end.
+I used Claude, most recently Claude Opus 5 (Anthropic, https://claude.ai), and Claude
+Code 2.1.332 (Anthropic, https://claude.com/claude-code), to learn the theory, to write
+the experimental harness and the analysis and figure scripts, and to draft and revise the
+paper. Every tool, agent, plugin, connector and skill is disclosed separately in
+`AI_USE.md`, with its name and version, its publisher, its URL and the part of the work it
+contributed to. That file is appended to as tools are used rather than written at the end.
 
 Every experimental result reported in the paper comes from a run performed by the author
 and is traceable to a raw result and a run identifier in `results/run_index.csv`.

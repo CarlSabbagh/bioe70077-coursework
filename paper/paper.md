@@ -1054,7 +1054,8 @@ paper's summary of it and must be reconciled with that file before submission. -
 Generative artificial intelligence was used throughout this work and is disclosed in full
 in `AI_USE.md` in the accompanying repository, which records for each tool its name and
 version, its publisher, its URL, and the part of the work it contributed to. In summary,
-Claude (Anthropic) was used to draft and revise the text of this paper, to write the
+Claude, most recently Claude Opus 5 (Anthropic, https://claude.ai), and Claude Code 2.1.332
+(Anthropic, https://claude.com/claude-code) were used to draft and revise the text of this paper, to write the
 experimental harness, the configuration generator and the analysis scripts under my
 direction, and to compute the summary statistics and confidence intervals reported here
 from my own logged runs.

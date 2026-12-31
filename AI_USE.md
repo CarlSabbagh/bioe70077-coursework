@@ -12,13 +12,17 @@ where obtained, and which part of the work they did.
 
 ## Tools
 
-- Claude <version> (Anthropic, https://claude.ai)
-  Used for: <purpose>
-  First used: <date>
+- Claude, Opus family, most recently Claude Opus 5 (Anthropic, https://claude.ai)
+  Used for: teaching the reinforcement learning theory behind the Methodology, drafting
+  and revising the text of the paper, checking the draft against the marking criteria,
+  and auditing the repository against the coursework brief.
+  First used: 4 December 2026.
+  TO CONFIRM BY CS: the exact model version of the earlier conversations in this
+  project. Only the most recent sessions are recorded as Opus 5.
 
 - Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code)
   Used for: the entries below, one per piece of work.
-  First used: <date>
+  First used: 14 December 2026.
   - 14 December 2026: installed ACEGEN on my Mac and checked it with two 256-molecule
     test runs (REINFORCE and A2C on Albuterol_similarity). These are not results.
   - 14 December 2026: recorded the ACEGEN commit in CLAUDE.md and README.md.
@@ -55,8 +59,9 @@ Fill in version or access date, and the specific part of the work each did.
 
 - OpenAlex (OpenAlex, https://openalex.org)
   Used for: finding papers citing ACEGEN, locating a documented limitation,
-  verifying bibliographic records.
-  First used: <date>
+  verifying bibliographic records. Every entry of `docs/citation_audit.md` was retrieved
+  through it.
+  First used: 19 December 2026, recorded in `docs/lab_notebook.md` that evening.
 
 - alphaXiv (alphaXiv, https://www.alphaxiv.org)
   Used for: full text of arXiv papers; reading the ACEGEN repository's configuration
@@ -67,32 +72,42 @@ Fill in version or access date, and the specific part of the work each did.
   were of the repository's default branch, not of commit 1d3fb41.
   First used: 15 December 2026
 
-- SciSpace (SciSpace, https://typeset.io)
-  Used for: literature search and building a comparison table across papers for
-  Related Work.
-  First used: <date>
+- PubMed (US National Library of Medicine, https://pubmed.ncbi.nlm.nih.gov)
+  Used for: retrieving the full text of Thomas et al. 2022 from PMC9531503 during the
+  citation pass, which corrected two sentences citing it.
+  First used: 27 December 2026.
 
-- Lacuna Research (Tiptree Systems)
+- SciSpace (SciSpace, https://typeset.io)
+  Used for: literature search for Related Work.
+  TO CONFIRM BY CS: whether this was used at all. Nothing in this repository records a
+  result that came from it. A tool listed but not used must be removed from this list.
+
+- Lacuna Research (Tiptree Systems, https://lacuna.run)
   Used for: machine learning literature search on policy gradient tuning sensitivity.
-  First used: <date>
+  TO CONFIRM BY CS: as above.
 
 ## Plugins and skills
 
 - Research Desk (community plugin, obtained from the Claude plugin directory)
   Skills used: citation-check, paper-critique, related-work, research-litnote,
   paper-compare.
-  Used for: <which part of the work>
-  First used: <date>
+  Used for: checking the bibliography's entries against their registries, critiquing
+  complete drafts of the paper against a referee's checklist, and organising Related Work
+  by theme from sources CS supplied. No citation entered the paper from these skills.
+  First used: 27 December 2026.
 
 - Claude Science (Anthropic, obtained from the Claude plugin directory)
   Skills used: sci-core-figure-style, sci-core-figure-review, sci-core-pdf-explore.
-  Used for: <which part of the work>
-  First used: <date>
+  Used for: the figure rules the scripts in `scripts/` were written and audited against,
+  judging the figure set as a whole, and reading long PDFs. No figure was drawn by these
+  skills; every figure comes from a script in this repository.
+  First used: 29 December 2026.
 
 ## Collaboration statement
 
-<Who I worked with, what was shared, what each of us did independently.
-If none, state "No collaboration.">
+No collaboration. This is individual coursework: the coursework task, the experiments,
+the analysis and the written materials are the author's own. Section 10 of `README.md`
+carries the same statement, as the brief's Section 14 requires.
 
 ## Confirmation
 
@@ -857,3 +872,27 @@ verifier reported the file missing.
 positioned against. Every cell comes from `docs/citation_audit.md`, which records where each
 claim was read. Nothing was written from memory of a paper, and the file states at the top
 that no row of the audit is ticked, because opening each source is Carl's check.
+
+## 31 December 2026: the disclosure's own placeholders, and the reproducibility audit
+
+Tool: Claude Code (Anthropic, claude.ai/code), Opus 5.
+
+Two checks against the brief's own text, read from the brief PDF in this session rather
+than from a summary of it.
+
+Section 14. The brief's example form asks for tool name and version, publisher, URL and
+purpose, in the paper's Acknowledgements and in the README. This file carried twelve
+unfilled placeholders, including `Claude <version>` and two tools with no stated purpose,
+and neither the paper nor the README named a tool, a version or a URL inline. The
+placeholders are now filled from dated evidence in this repository where it exists, the
+paper and the README name both Claude tools with their versions and URLs, and what only
+Carl can settle is marked TO CONFIRM BY CS rather than guessed.
+
+Section 7's reproducibility audit, "could someone follow your README and regenerate your
+key figure?". Claude cloned the repository fresh from GitHub at the pushed commit, set the
+one variable the README now defines, and ran every command of Sections 4, 6 and 8 as
+written. All nine figure and table commands ran, and the regenerated values matched Table 1
+of the paper at every digit, interval endpoints included. Three defects were found and
+fixed first: `$ACEGEN_DIR` was used in nine commands and defined nowhere, Section 6
+introduced a second variable in prose, and Section 8 named a Figure 2 and a Figure 3 that
+the paper no longer has.
