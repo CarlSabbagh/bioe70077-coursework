@@ -879,3 +879,49 @@ stated twice and the two cannot drift apart.
 | REINFORCE tuned, experience replay removed | REINFORCE tuned | 0.6490 plus or minus 0.0703 [0.5940, 0.6997] | -0.2698, 95% CI -0.3297 to -0.2177 |
 | REINFORCE tuned, experience replay removed, JNK3 | REINFORCE tuned, JNK3 | 0.5283 plus or minus 0.1159 [0.4356, 0.6201] | -0.2377, 95% CI -0.3821 to -0.0836 |
 | REINFORCE, experience replay removed, JNK3 | REINFORCE default, JNK3 | 0.7068 plus or minus 0.0359 [0.6787, 0.7336] | -0.0548, 95% CI -0.0911 to -0.0198 |
+
+## Section S30. Why proximal policy optimization was not run as a third arm
+
+Summarised in the paper's Section 8.2 and recorded here in full. Two reasons, both fixed
+before any main run.
+
+First, ACEGEN's shipped PPO configuration at the pinned commit sets `experience_replay:
+True`, with a replay batch size of 24 and a buffer of 100. The flag's own comment in the
+source reads "If True, the algorithm is PPO+D". PPO and PPOD are separate rows of the
+published Table 1 of [1], at 14.65 and 15.80, so running the shipped configuration
+corresponds to the PPOD row rather than the PPO row, and which configuration produced the
+published PPO row is not established from the repository.
+
+Second, a third arm would add about 20 main runs and 32 matched tuning runs, roughly 52 in
+all, whose wall clock on this hardware had not been measured when the decision was taken.
+
+The exclusion is a limit on scope, not a result.
+
+## Section S31. Evidence that the scaled study still behaves meaningfully
+
+The paper's Section 8.8 states that this is a scaled reproduction: two of ACEGEN's 23 MolOpt
+objectives rather than all 23. The coursework brief's Section 8 asks a scaled reproduction to
+show evidence that the reduced version still behaves meaningfully. These are the values
+behind the sentence there. They come from `results/learning_curve_albuterol.csv` and
+`results/learning_curve_jnk3.csv`, written by `scripts/make_learning_curves.py --extract`
+from molecules already under `results/raw/`, so they need no run that is not in the index.
+
+| Objective | Condition | Arm | At 500 molecules | Final | Rise |
+|---|---|---|---|---|---|
+| Albuterol_similarity | Shipped settings | REINFORCE | 0.3509 | 0.6903 | +0.3394 |
+| Albuterol_similarity | Shipped settings | A2C | 0.3660 | 0.6863 | +0.3203 |
+| Albuterol_similarity | Matched tuning | REINFORCE | 0.3990 | 0.9187 | +0.5197 |
+| Albuterol_similarity | Matched tuning | A2C | 0.3569 | 0.7139 | +0.3570 |
+| JNK3 | Shipped settings | REINFORCE | 0.2618 | 0.7616 | +0.4998 |
+| JNK3 | Shipped settings | A2C | 0.2931 | 0.6831 | +0.3900 |
+| JNK3 | Matched tuning | REINFORCE | 0.3893 | 0.7660 | +0.3767 |
+| JNK3 | Matched tuning | A2C | 0.2896 | 0.7114 | +0.4218 |
+
+Every cell rises, by between 0.3203 and 0.5197, over the budget. 500 molecules is five per
+cent of the 10,000-molecule budget and the first point of the grid of twenty that
+`make_learning_curves.py` uses.
+
+These early values are NOT a calibration or random baseline and must not be read as one.
+Every run begins from the same pretrained GRU prior, so a value at 500 molecules reflects
+that prior together with whatever the first updates have done, not an untrained generator.
+No run scores the prior alone; that absence is Limitations item 12 of the paper.

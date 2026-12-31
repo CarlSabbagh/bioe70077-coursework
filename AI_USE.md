@@ -805,3 +805,30 @@ still calling the learning curves Figure 2 of the paper.
 The mean-to-median gap this surfaced is reported in Section 9.9: the tuned REINFORCE cell on
 JNK3 has a mean 0.0646 below its median, where no other cell of Table 1 differs by more than
 0.0170. Twelve pages, zero overfull boxes, `verify.py` passing on 148 logged runs.
+
+## 31 December 2026, afternoon: the scale-of-reproduction section the brief asks for
+
+Tool: Claude Code (Anthropic, claude.ai/code), Opus 5, run in a cloud session on this
+repository.
+
+What it did. Checked the paper against Section 8 of the coursework brief, which asks a
+scaled reproduction to state what was reduced and why, to show the same budget was used on
+both conditions, to show evidence that the reduced version still behaves meaningfully, and
+to say how the scale limits the conclusions. The paper made the first, second and fourth
+points in scattered places and never made the third. It added Section 8.8 to the paper and
+Section S31 to the supplement, the latter tabulating the eight reported cells at 500
+molecules and at the full budget, read from the learning-curve CSVs already written from
+logged runs. No run was executed and no number was computed that was not already in
+`results/raw/`.
+
+It also moved the recorded reasons for excluding proximal policy optimization out of the
+paper into Section S30, compressed restatement in Sections 8.2, 8.8, 9 and 9.9 and in the
+Introduction, and reduced the heights of `fig1_headline` and the per-seed figures, to return
+the paper to twelve pages. Every value in every figure was reprinted and compared against
+the previous output before and after the height changes; none moved. Rendering the shorter
+headline figure showed the "n = 5 seeds per cell" note running into the tuned A2C error bar,
+which was fixed by giving the notes a clear strip below the data.
+
+Checked by: `scripts/verify.py` (148 runs, all checks passed), `pdflatex` (12 pages, zero
+overfull boxes), `pdfimages -list` (no raster images in any figure), and inspection of the
+rendered figures at 150 dpi. Carl reviews every sentence and every figure himself.

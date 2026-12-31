@@ -151,11 +151,10 @@ Our contributions are:
    matched tuning all five of its seeds reach their top 100 on a single scaffold, while on
    JNK3 the same collapse sends each seed to a different chemistry.
 
-In summary, the published advantage of A2C over REINFORCE on Albuterol_similarity was not
-present in our runs at the published settings; after matched tuning REINFORCE led by
-0.2048 (95 per cent CI 0.1526 to 0.2548) on that objective; and on the JNK3 control
-REINFORCE again reproduced its published value while A2C again fell short of its own, by
-0.0569.
+In summary, no A2C advantage was present at the published settings on either objective;
+after matched tuning REINFORCE led by 0.2048 (95 per cent CI 0.1526 to 0.2548) on
+Albuterol_similarity, and on the JNK3 control A2C again fell short of its own published
+value, by 0.0569.
 
 <!-- FAILURE MODE 10 CHECK, re-run 19 December after the JNK3 default condition landed.
 Contributions 1 to 4 and 6 are delivered by the Results below. Contribution 5 is now
@@ -469,13 +468,10 @@ difference opened on the control by matched tuning would indicate that the proto
 manufactures differences rather than revealing them.
 
 A third arm, proximal policy optimization [11], was considered and excluded for two
-recorded reasons. The shipped PPO configuration sets `experience_replay: True`, a flag whose
-own comment in the source reads "If True, the algorithm is PPO+D", with a replay batch size
-of 24 and a buffer of 100, so running it corresponds to the published PPOD row rather than
-the published PPO row, and which configuration produced the PPO row is not established from
-the repository. A third arm would also add about 20 main runs and 32 matched tuning runs,
-whose wall clock on this hardware had not been measured when the decision was taken. The
-exclusion is a limit on scope, not a result.
+recorded reasons set out in Section S30 of `docs/supplementary_tables.md`: ACEGEN's shipped
+PPO configuration enables experience replay, which its own comment calls PPO+D, so it
+corresponds to a different published row; and its compute, counted there, had not been
+measured when the decision was taken. The exclusion is a limit on scope, not a result.
 
 ### 8.3 The matched tuning protocol
 
@@ -570,25 +566,32 @@ configurations has both of its tuning seeds and the selection rule of Section 8.
 winner, and the ten runs of the tuned condition were chained one at a time on the scheduler.
 The JNK3 predictions committed in advance are reported in Section 10.4.
 
+### 8.8 Scale of the reproduction
+
+This is a scaled reproduction in one respect: two of ACEGEN's 23 MolOpt objectives rather
+than all 23. Nothing else is reduced, and it applies to every condition of both arms, so
+no comparison here is between unequal budgets. The pair was chosen for the contrast
+of Section 8.2, not for cost, and Section 11 states what two objectives cannot settle. The
+reduced study still behaves meaningfully: at 500 molecules every reported cell scores between
+0.2618 and 0.3990 and every one rises to its final value (Figures S27 and S11, Section S31).
+Those values are not a random baseline, because every run begins from the same prior.
+
 ## 9. Results
 
 All values below are Top-10 AUC at a budget of 10,000 scored molecules, reported as the
 mean over five seeds plus or minus one standard deviation, with a 95 per cent stratified
 bootstrap confidence interval over seeds in brackets. Differences are reported with the
-bootstrap interval on the difference, and Table S17 of `docs/supplementary_tables.md` adds
-the median and the worst and best run of every cell. Seventy-six runs
+bootstrap interval on the difference, and Table S17 adds the median and the worst and best
+run of every cell. Seventy-six runs
 were executed on Albuterol_similarity and all are logged in `results/run_index.csv`;
-seventy-five completed. Every run of every reported condition completed, the five failures
-in the index belonging to the tuning and repeatability conditions, which supply no reported
-value; each is retained with status `failed`, its cause is in the laboratory notebook, and
-its retry carries a separate run_id.
+seventy-five completed. Every run of every reported condition completed; the five failures
+belong to the tuning and repeatability conditions, are retained with status `failed` with
+their cause in the laboratory notebook, and supply no reported value.
 
-Six further analyses are in `docs/supplementary_tables.md` for the page limit, each cited
-below where its claim is used: repeatability (S18), the behavioural comparison at matched
-score on each objective (S19, S20), every comparison recomputed under the repository's
-top-100 convention, which changed no conclusion (S21), probability of improvement, which is
-0.000 for exactly the two conditions whose difference excludes zero (S22), and the
-sensitivity sweep (S26).
+Six further analyses are in `docs/supplementary_tables.md` for space, each cited
+below where its claim is used, among them repeatability (Section S18), the behavioural
+comparison at matched score (Section S19, Section S20), and probability of improvement, which
+is 0.000 for exactly the two conditions whose difference excludes zero (Section S22).
 
 ### 9.1 Reproduction of the published results
 
@@ -705,7 +708,7 @@ supported. The failure is a failure to demonstrate equivalence at 0.07 and not a
 demonstration of a difference: the interval also contains zero, and it contains the
 published difference of -0.01. No stronger statement is made here.
 
-The width of that interval is attributable to one cell, drawn in Figure 2. The tuned
+One cell carries the width of that interval, drawn in Figure 2. The tuned
 REINFORCE standard deviation of Table 1, 0.1539, is five times the A2C cell beside it and
 thirteen times the tightest cell, A2C at the shipped settings, 0.0115. Two low seeds carry
 it: that cell's mean of 0.7660 lies 0.0646 below its median of 0.8306, where no other cell
@@ -722,9 +725,9 @@ the median. Circles are REINFORCE, squares A2C. The ablations are Figure S3. Gen
 `scripts/make_seed_figures.py --task jnk3`.
 
 
-The replay ablation was repeated on JNK3 at both step sizes, each declared in advance in
-sections 12.7 and 12.8 of `docs/experimental_design.md`, and they are rows four and five of
-Table S28 of the supplement. Removing experience replay from the tuned REINFORCE configuration lowered the mean
+The replay ablation was repeated on JNK3 at both step sizes, declared in advance in
+sections 12.7 and 12.8 of `docs/experimental_design.md` and reported as rows four and five
+of Table S28. Removing experience replay from the tuned REINFORCE configuration lowered the mean
 from 0.7660 to 0.5283, a difference of -0.2377 (95 per cent CI -0.3821 to -0.0836), against
 -0.2698 (-0.3297 to -0.2177) for the same single change on Albuterol_similarity; the two
 intervals overlap and neither contains zero. With replay removed, tuned REINFORCE on JNK3
@@ -738,7 +741,7 @@ and is outcome 1 of the three fixed in advance in section 12.8. As stated
 there before these runs, no interval is placed on either ratio and no test of the
 difference between them is performed; the five ablated runs of each block have standard
 deviations of 0.1159 and 0.0359 and no inference is drawn from those. None of these runs
-enters the equivalence test, which is computed from the tuned cells of Table 1 alone.
+enters the equivalence test.
 
 ## 10. Discussion
 
@@ -825,7 +828,7 @@ not.
 
 The first is the size of the hyperparameter effect. Adkins, Bowling and White state that
 small changes in a hyperparameter can produce large changes in performance and that
-different environments require very different settings to reach the performance reported
+different environments require markedly different settings to reach the performance reported
 in the literature [15]. Section S26 measures that effect for the four hyperparameters
 shared by the two implementations: Top-10 AUC ranges by 0.4016 across eight
 configurations for REINFORCE and by 0.2476 for A2C, against a published difference
@@ -943,9 +946,8 @@ numbering, and no claim here depends on reading it.
    differences separate them, including REINFORCE's experience replay, for which A2C has no
    branch at all, so no tuning-parity experiment can attribute the published difference to
    the baseline alone. Section 9.4 measures that confound rather than leaving it
-   unquantified, and the value there is smaller than the published 0.14. One further
-   difference, forced and not chosen, is recorded in `docs/experimental_design.md` sections
-   12.10 and 12.11.
+   unquantified, and the value there is smaller than the published 0.14. One further difference, forced and not chosen, is in
+   `docs/experimental_design.md` sections 12.10 and 12.11.
 3. One of the two published cells did not reproduce and the reason is not established.
    Section 10.1 bounds the candidates, eliminates one of the four, and states why the
    remaining three were not tested.

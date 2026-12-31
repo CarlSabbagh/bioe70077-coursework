@@ -117,7 +117,7 @@ def draw_seeds(cells, path, conditions=None):
         return None
     # Height by row count, as draw_improvement already sets it: a fixed height
     # spreads four rows over the space six need and costs the paper a page.
-    fig, ax = plt.subplots(figsize=(3.5, 0.62 + 0.26 * len(rows)))
+    fig, ax = plt.subplots(figsize=(3.5, 0.48 + 0.26 * len(rows)))
     # Two generators on purpose. The bootstrap stream must not be disturbed by the
     # cosmetic jitter, so that the means and intervals printed here are the same
     # numbers scripts/make_figures.py prints and the paper quotes.

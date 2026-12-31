@@ -320,7 +320,7 @@ def figure_headline(cells, path):
     rng = np.random.default_rng(BOOTSTRAP_SEED)
     conditions = [c for c in ("default", "tuned")
                   if any((c, a) in cells for a in ARM_LABEL)]
-    fig, ax = plt.subplots(figsize=(3.5, 2.15))
+    fig, ax = plt.subplots(figsize=(3.5, 1.92))
     offsets = {"reinforce": -0.11, "a2c": 0.11}
 
     for arm in ("reinforce", "a2c"):
@@ -379,6 +379,11 @@ def figure_headline(cells, path):
         ax.set_title(f"{TASK_LABEL[TASK]} at shipped settings, with the published values")
     ax.set_xlim(-0.45, len(conditions) - 0.20)
     ax.margins(y=0.14)
+    # The two notes sit in a clear strip below the data. Without it the lower one
+    # runs into the tuned A2C error bar at this figure height, which the figure
+    # style rules count as text on data.
+    low, high = ax.get_ylim()
+    ax.set_ylim(low - 0.22 * (high - low), high)
     ax.text(0.02, 0.97, "higher = better", transform=ax.transAxes, ha="left",
             va="top", color=META_GREY, fontsize=7)
     ax.text(0.98, 0.03,
