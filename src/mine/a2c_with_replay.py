@@ -87,6 +87,13 @@ TIME_STEPS = None
 BUFFER_SIZE = int(os.environ.get("ACEGEN_REPLAY_BUFFER_SIZE", "100"))
 REPLAY_BATCH = int(os.environ.get("ACEGEN_REPLAY_BATCH_SIZE", "10"))
 
+# Entries that are the buffer's or the logger's bookkeeping rather than part of the
+# molecule, and so may be dropped when the fresh and replayed batches disagree on their
+# rank. "SMILES" is written by generate_complete_smiles and read by nothing after it in
+# a2c.py; "index" is the sampler's own row number. Neither reaches A2CLoss, the advantage
+# module or the prior. No other key may be dropped.
+DROPPABLE_KEYS = {"SMILES", "index"}
+
 
 class RepeatableReplayBuffer(torchrl.data.TensorDictReplayBuffer):
     """a2c.py's own on-policy sampler, with prefetching off so runs repeat from the seed.
@@ -163,6 +170,38 @@ def _patch_the_buffer_iteration():
             extra = set(replay_batch.keys()) - set(batch.keys())
             if extra:
                 replay_batch = replay_batch.exclude(*sorted(extra))
+            # A second way the two batches disagree. A molecule that has been through the
+            # hill climber loses the trajectory dimension on some entries, because the
+            # climber stores one molecule per slot while the fresh batch still carries
+            # [molecule, step]. torch.cat then refuses with "Tensors must have same number
+            # of dimensions", which is how the pilot of 31 December 2026 failed. Only
+            # bookkeeping entries may be dropped to fix it: anything the loss or the
+            # critic reads must match, and a silent drop there would change the update.
+            mismatched = {}
+            for key in batch.keys(include_nested=True, leaves_only=True):
+                fresh_shape = getattr(batch.get(key), "shape", None)
+                replay_shape = getattr(replay_batch.get(key, None), "shape", None)
+                if fresh_shape is None or replay_shape is None:
+                    continue
+                if len(fresh_shape) != len(replay_shape):
+                    mismatched[key] = (tuple(fresh_shape), tuple(replay_shape))
+            if mismatched:
+                print(
+                    "[a2c_with_replay] rank mismatch between the fresh and replayed "
+                    f"batches: {mismatched}",
+                    file=sys.stderr,
+                )
+                undroppable = [k for k in mismatched if k not in DROPPABLE_KEYS]
+                if undroppable:
+                    raise RuntimeError(
+                        "the fresh and replayed batches disagree on the rank of "
+                        f"{undroppable}, which the loss or the critic reads, so they "
+                        "cannot be joined without changing the update. Shapes: "
+                        f"{ {k: mismatched[k] for k in undroppable} }. Do not log this "
+                        "run."
+                    )
+                batch = batch.exclude(*sorted(mismatched))
+                replay_batch = replay_batch.exclude(*sorted(mismatched))
             merged = torch.cat([batch, replay_batch], 0)
             if REPLAY_CONTRIBUTIONS == 0:
                 print(
