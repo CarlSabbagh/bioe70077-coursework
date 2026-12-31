@@ -72,13 +72,19 @@ git checkout 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5
 uv sync                      # ACEGEN commits a uv.lock; use it
 ```
 
-Then clone this repository anywhere and run everything with that interpreter:
+Then clone this repository anywhere and run everything with that interpreter. Every
+command in this README calls it `$PY`, so set that variable once, in the shell you will
+use:
 
 ```
 git clone https://github.com/CarlSabbagh/bioe70077-coursework
 cd bioe70077-coursework
-~/acegen-open/.venv/bin/python scripts/verify.py
+export PY=~/acegen-open/.venv/bin/python     # every command below uses this
+$PY scripts/verify.py
 ```
+
+`verify.py` is the right first command: it reads the run index, the configs and the
+figures and reports anything that does not hold together. It runs no experiment.
 
 The exact versions recorded for every run reported in the paper are in
 `requirements.txt` and in every row of `results/run_index.csv`:
@@ -115,7 +121,7 @@ Albuterol objective runs on either.
 
 Every run is defined by a committed configuration file in `configs/`, one file per run,
 each naming its seed and every hyperparameter. No experiment is ever run from one-off
-command-line flags. Let `PY=~/acegen-open/.venv/bin/python`.
+command-line flags. The commands use the `$PY` set in Section 4.
 
 **The baseline, which is also the reproduction of the published result.** Five seeds,
 101 to 105, per algorithm, at ACEGEN's shipped settings:
@@ -262,14 +268,15 @@ cluster wall clock measures contention as much as work.
 
 ## 8. Regenerating every figure and table
 
-The paper's three figures come from two commands. Figures 1 and 3, the headline panels
-for Albuterol_similarity and JNK3, come from the run index alone:
+The paper's two figures come from two commands. Figure 1, the headline panel for
+Albuterol_similarity, comes from the run index alone, together with its JNK3 counterpart,
+which is Figure S12 of the supplement:
 
-    $ACEGEN_DIR/.venv/bin/python scripts/make_figures.py
-    $ACEGEN_DIR/.venv/bin/python scripts/make_figures.py --task jnk3
+    $PY scripts/make_figures.py
+    $PY scripts/make_figures.py --task jnk3
 
-It writes `figures/fig1_headline.pdf` and `figures/fig1_headline_jnk3.pdf`, which are
-Figures 1 and 3 of the paper, and `figures/fig2_sensitivity.pdf`,
+It writes `figures/fig1_headline.pdf`, which is Figure 1 of the paper, and
+`figures/fig1_headline_jnk3.pdf`, which is Figure S12, and `figures/fig2_sensitivity.pdf`,
 `figures/fig2_sensitivity_jnk3.pdf` and `figures/fig3_ablation.pdf`, which are Figures S1,
 S2 and S10 of `docs/supplementary_tables.md`. It prints to the terminal every value it
 plotted: each cell's mean, its 95 per cent stratified bootstrap interval, its standard
@@ -280,11 +287,11 @@ computed: every script here reads its intervals from this output rather than res
 again, because the resampling advances one generator and a different visiting order moves
 the endpoints in the third decimal.
 
-Figure 2 of the paper, the learning curves, reads the generated molecules rather than the
-index, so it has a command of its own:
+The learning curves read the generated molecules rather than the index, so they have a
+command of their own:
 
-    $ACEGEN_DIR/.venv/bin/python scripts/make_learning_curves.py
-    $ACEGEN_DIR/.venv/bin/python scripts/make_learning_curves.py --task jnk3
+    $PY scripts/make_learning_curves.py
+    $PY scripts/make_learning_curves.py --task jnk3
 
 It writes `figures/fig7_learning.pdf`, which is Figure S27, and
 `figures/fig7_learning_jnk3.pdf`, which is Figure S11. It prints each curve's endpoint,
@@ -292,12 +299,12 @@ which must equal that cell's tabulated Top-10 AUC.
 
 The remaining supplementary figures and tables:
 
-    $ACEGEN_DIR/.venv/bin/python scripts/make_seed_figures.py            # Figures S4, S6, S8, S29
-    $ACEGEN_DIR/.venv/bin/python scripts/make_seed_figures.py --task jnk3 # Figures S5, S7, S9 and
+    $PY scripts/make_seed_figures.py            # Figures S4, S6, S8, S29
+    $PY scripts/make_seed_figures.py --task jnk3 # Figures S5, S7, S9 and
                                                                           # figures/fig8_equivalence_jnk3.pdf,
                                                                           # Figure 2 of the paper
-    $ACEGEN_DIR/.venv/bin/python scripts/make_settings_table.py          # Table S16
-    $ACEGEN_DIR/.venv/bin/python scripts/make_cell_summary.py            # Table S17
+    $PY scripts/make_settings_table.py          # Table S16
+    $PY scripts/make_cell_summary.py            # Table S17
 
 The resampling is seeded (`BOOTSTRAP_SEED` in the script), so the intervals are
 identical on every run and on any machine. The script reads only
@@ -311,7 +318,7 @@ hand.
 The repeatability check of Section 9.5 of the paper is produced separately, because it
 reads the generated molecules rather than the index:
 
-    $ACEGEN_DIR/.venv/bin/python scripts/check_repeatability.py
+    $PY scripts/check_repeatability.py
 
 ## 9. Known limitations
 
