@@ -738,3 +738,13 @@ a form that raises under torchrl 0.11.1.
 The wrapper has not yet completed a run. No result of this condition is reported anywhere
 in the paper or the supplement at the time of writing, and none will be unless the runs are
 logged in `results/run_index.csv` in the usual way.
+
+**31 December 2026: the learning-curve y-axis.** Claude (Opus 5, Anthropic,
+claude.ai/code) audited `scripts/make_learning_curves.py` against the six rules for a
+learning curve in Lab 8 Part 2, at my request, and found that the figure's y-axis was
+left to autoscale. Rule 4 asks for the whole range of the score, because an axis cut to
+the data makes a small gap look larger than it is. Claude set the limits to the metric's
+full range, as `scripts/make_seed_figures.py` already did, and regenerated
+`figures/fig7_learning.pdf` and `figures/fig7_learning_jnk3.pdf`. No value changed: every
+curve still ends at its `run_index.csv` value and the eight final means and intervals are
+unchanged. No new runs were performed.

@@ -215,6 +215,11 @@ def draw(cells, path):
                             low[-1], high[-1]))
         ax.set_title(label)
         ax.margins(x=0.03)
+    # The whole range of the score, as Lab 8's fourth rule for a learning curve asks:
+    # the reader judges the size of a difference from the axis, and an axis cut to the
+    # data makes a small gap look large. Top-10 AUC is bounded in [0, 1], so 0 to 1 is
+    # the whole range. Same convention as scripts/make_seed_figures.py.
+    axes[0].set_ylim(-0.03, 1.03)
     axes[0].set_ylabel(f"{mf.METRIC} (dimensionless)")  # units on every axis, as fig1 and fig3 carry them
     # One label under both panels: per-panel labels overlap at a single column width.
     fig.supxlabel("Molecules generated (thousands)", y=0.12)
