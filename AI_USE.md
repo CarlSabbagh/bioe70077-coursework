@@ -832,3 +832,28 @@ which was fixed by giving the notes a clear strip below the data.
 Checked by: `scripts/verify.py` (148 runs, all checks passed), `pdflatex` (12 pages, zero
 overfull boxes), `pdfimages -list` (no raster images in any figure), and inspection of the
 rendered figures at 150 dpi. Carl reviews every sentence and every figure himself.
+
+## 31 December 2026: the two artefacts the brief's Section 7 asks for and the repository lacked
+
+Tool: Claude Code (Anthropic, claude.ai/code), Opus 5.
+
+Section 7 of the brief asks the paper to be drafted from an outline listing each section's
+intended claims and the evidence behind each, and asks for a literature comparison table
+with eight named columns. Neither existed. Claude wrote both.
+
+`docs/claim_evidence_map.md`, 60 rows, pairs every claim with the object a reader goes to
+and the rows of `results/run_index.csv` behind it, as `task | condition | algorithm`.
+Declarations, citations and limits are marked as such. It was written from the paper's own
+sentences, read section by section, not from a summary.
+
+`scripts/check_claim_map.py` checks the map against the paper, the supplement and the index:
+every number in a claim must appear in the paper, every section and supplementary object
+named must exist, every run triple must exist in the index. It is wired into
+`scripts/verify.py`. It was tested in both directions: with a wrong number, a wrong section
+and a condition that does not exist, it reported all three; with the file removed, the
+verifier reported the file missing.
+
+`docs/literature_comparison.md` is the eight-column table over the nine papers the study is
+positioned against. Every cell comes from `docs/citation_audit.md`, which records where each
+claim was read. Nothing was written from memory of a paper, and the file states at the top
+that no row of the audit is ticked, because opening each source is Carl's check.

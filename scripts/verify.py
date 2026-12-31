@@ -712,6 +712,25 @@ def check_script_syntax():
                     start = i + 1
 
 
+def check_claim_map():
+    """The brief's claim and evidence listing must still describe the paper.
+
+    docs/claim_evidence_map.md names, for every claim, the number, the section and the
+    rows of the index behind it. scripts/check_claim_map.py checks each of those against
+    the paper, the supplement and the index, so a claim whose evidence moves is caught
+    here rather than at submission.
+    """
+    path = ROOT / "docs" / "claim_evidence_map.md"
+    if not path.exists():
+        failures.append("docs/claim_evidence_map.md is missing; the brief's Section 7 "
+                        "asks for the claim and evidence listing")
+        return
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_claim_map as ccm
+    for problem in ccm.check(verbose=False):
+        failures.append(f"claim_evidence_map.md: {problem}")
+
+
 def main():
     rows = check_index_exists()
     check_index_header()
@@ -727,6 +746,7 @@ def main():
     check_interval_not_reported_as_a_span()
     check_readme_regenerates_the_paper_figures()
     check_point_estimate_lies_inside_its_interval()
+    check_claim_map()
 
     print(f"checked {len(rows)} logged run(s)")
     for n in notes:
