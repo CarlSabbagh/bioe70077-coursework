@@ -896,3 +896,18 @@ of the paper at every digit, interval endpoints included. Three defects were fou
 fixed first: `$ACEGEN_DIR` was used in nine commands and defined nowhere, Section 6
 introduced a second variable in prose, and Section 8 named a Figure 2 and a Figure 3 that
 the paper no longer has.
+
+## 31 December 2026: the compliance audit
+
+Tool: Claude Code (Anthropic, claude.ai/code), Opus 5.
+
+Claude wrote `docs/compliance_audit.md`, which lists every requirement this submission is
+marked against with its status and a command or a file reference the reader can check for
+themselves. Each row says whether it rests on a document read in that session or on an
+earlier recorded pass, and a row that was not checked says so.
+
+Every factual claim the audit makes was re-derived before it was committed, and four were
+wrong on the first pass: the failure counts were given as 5 and 4 rather than 1 and 4, the
+supplementary builder was named `build_supplementary.py` when the file is
+`make_supplementary.py`, the Conclusion was given as 325 words rather than 322, and the
+module notation as 30 occurrences rather than 41. They are corrected in the committed file.
