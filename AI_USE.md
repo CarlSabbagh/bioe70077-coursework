@@ -759,3 +759,25 @@ Claude added the figure pointers to Section 9.2, repointed the eight stale refer
 the supplement's own sections, named the objective in the headline figure's own title,
 and removed a bibliographic note and two duplicated values to keep the paper at twelve
 pages. No run was performed and no reported value changed.
+
+## 31 December 2026, afternoon: the figure-set audit and a second main-text figure
+
+Claude Opus 5, via Claude Code, at Carl's instruction to check which figure types the study
+uses and to prove the figure requirements are met. Claude read every drawing function in
+`scripts/make_figures.py`, `scripts/make_seed_figures.py` and `scripts/make_learning_curves.py`
+line by line, checked the fourteen figure PDFs for vector output with `pdfimages`, and checked
+every axis label against the style rule that asks for units. Three defects were found and
+fixed: `fig6_profile` was the only axis in the set without units on its x-axis; the per-seed
+figure used a fixed height whatever its row count; and `README.md` still called
+`fig7_learning.pdf` Figure 2 of the paper after the 30 December cut moved it to the supplement.
+
+Claude then added a second main-text figure at Carl's instruction that text could be sacrificed
+for figures: a new `draw_seeds` option restricts the per-seed plot to the two conditions the
+JNK3 equivalence test compares, written to `figures/fig8_equivalence_jnk3.pdf` as Figure 2 and
+`fig8_equivalence.pdf` as Figure S29. The four kept rows are drawn in the same order from a
+generator freshly seeded at `BOOTSTRAP_SEED`, so every mean and interval is identical to the
+unrestricted figure and to Table 1; this was confirmed against the printed output. The paper
+was recompiled and measured at each step: it is twelve pages with zero overfull boxes, and the
+space was paid for by compressing passages that restate Section 8.7, Table 1 and Table S8.
+`scripts/verify.py` passes on 148 logged runs; it caught the new figure before it was cited in
+the README, which is the check it was written for.

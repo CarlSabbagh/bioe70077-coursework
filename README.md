@@ -286,14 +286,16 @@ index, so it has a command of its own:
     $ACEGEN_DIR/.venv/bin/python scripts/make_learning_curves.py
     $ACEGEN_DIR/.venv/bin/python scripts/make_learning_curves.py --task jnk3
 
-It writes `figures/fig7_learning.pdf`, which is Figure 2 of the paper, and
+It writes `figures/fig7_learning.pdf`, which is Figure S27, and
 `figures/fig7_learning_jnk3.pdf`, which is Figure S11. It prints each curve's endpoint,
 which must equal that cell's tabulated Top-10 AUC.
 
 The remaining supplementary figures and tables:
 
-    $ACEGEN_DIR/.venv/bin/python scripts/make_seed_figures.py            # Figures S4, S6, S8
-    $ACEGEN_DIR/.venv/bin/python scripts/make_seed_figures.py --task jnk3 # Figures S5, S7, S9
+    $ACEGEN_DIR/.venv/bin/python scripts/make_seed_figures.py            # Figures S4, S6, S8, S29
+    $ACEGEN_DIR/.venv/bin/python scripts/make_seed_figures.py --task jnk3 # Figures S5, S7, S9 and
+                                                                          # figures/fig8_equivalence_jnk3.pdf,
+                                                                          # Figure 2 of the paper
     $ACEGEN_DIR/.venv/bin/python scripts/make_settings_table.py          # Table S16
     $ACEGEN_DIR/.venv/bin/python scripts/make_cell_summary.py            # Table S17
 

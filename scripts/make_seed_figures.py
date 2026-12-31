@@ -103,13 +103,21 @@ def probability_of_improvement(x, y):
 # Figure 4: every seed
 # --------------------------------------------------------------------------
 
-def draw_seeds(cells, path):
-    """Each run as a point, with its condition mean and interval behind it."""
+def draw_seeds(cells, path, conditions=None):
+    """Each run as a point, with its condition mean and interval behind it.
+
+    conditions restricts the rows to those condition keys, in CONDITIONS order, for
+    a figure whose one sentence is about those cells alone. The rows kept are
+    visited in the same order as in the unrestricted figure and the generator is
+    fresh at every call, so a kept row's interval is identical in both figures.
+    """
     rows = [(c, label, arm) for c, label in CONDITIONS for arm in ("reinforce", "a2c")
-            if (c, arm) in cells]
+            if (c, arm) in cells and (conditions is None or c in conditions)]
     if not rows:
         return None
-    fig, ax = plt.subplots(figsize=(3.5, 2.6))
+    # Height by row count, as draw_improvement already sets it: a fixed height
+    # spreads four rows over the space six need and costs the paper a page.
+    fig, ax = plt.subplots(figsize=(3.5, 0.62 + 0.26 * len(rows)))
     # Two generators on purpose. The bootstrap stream must not be disturbed by the
     # cosmetic jitter, so that the means and intervals printed here are the same
     # numbers scripts/make_figures.py prints and the paper quotes.
@@ -137,7 +145,11 @@ def draw_seeds(cells, path):
     ax.set_yticklabels(labels)
     ax.invert_yaxis()
     ax.set_xlabel(f"{mf.METRIC} (dimensionless, 0 to 1)")
-    ax.set_title(f"Every reported run, {mf.TASK_LABEL[mf.TASK]}")
+    # The title must be true of the rows drawn: a restricted figure holds only the
+    # conditions the paper's equivalence test compares, not every reported run.
+    whole = conditions is None
+    ax.set_title(f"{'Every reported run' if whole else 'The two compared conditions'}, "
+                 f"{mf.TASK_LABEL[mf.TASK]}")
     ax.margins(x=0.06, y=0.08)
     ax.text(0.99, 0.02, "higher = better", transform=ax.transAxes, ha="right",
             va="bottom", color=mf.META_GREY, fontsize=7)
@@ -239,7 +251,7 @@ def draw_profile(cells, path, conditions=("default", "tuned")):
                     label=mf.ARM_LABEL[arm])
             printed.append((label, mf.ARM_LABEL[arm], len(scores)))
         ax.set_title(label)
-        ax.set_xlabel(mf.METRIC)
+        ax.set_xlabel(f"{mf.METRIC} (dimensionless)")
         ax.margins(x=0.02)
     axes[0].set_ylabel("Fraction of runs above")
     axes[0].set_ylim(-0.03, 1.03)
@@ -278,6 +290,10 @@ def main():
         draw_seeds(cells, FIGURES / f"fig4_seeds{tag}.pdf"),
         draw_improvement(cells, FIGURES / f"fig5_improvement{tag}.pdf"),
         draw_profile(cells, FIGURES / f"fig6_profile{tag}.pdf"),
+        # The two reported cells alone: the figure the paper's equivalence test
+        # needs, with the ablation rows left to fig3 and the full set to fig4.
+        draw_seeds(cells, FIGURES / f"fig8_equivalence{tag}.pdf",
+                   conditions=("default", "tuned")),
     ]
     written = [p for p in written if p]
 

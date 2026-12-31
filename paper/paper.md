@@ -583,20 +583,18 @@ in the index belonging to the tuning and repeatability conditions, which supply 
 value; each is retained with status `failed`, its cause is in the laboratory notebook, and
 its retry carries a separate run_id.
 
-Six further analyses are in `docs/supplementary_tables.md` rather than here, for the page
-limit, each cited below where its claim is used: repeatability (S18), the
-behavioural comparison at matched score on each objective (S19, S20), the recomputation of
-every comparison under the repository's top-100 convention, which changed no conclusion
-(S21), probability of improvement, which is 0.000 for exactly the two conditions whose Top-10 AUC
-difference excludes zero, so a statistic using no means agrees with the headline (S22), and
-the hyperparameter sensitivity sweep (S26).
+Six further analyses are in `docs/supplementary_tables.md` for the page limit, each cited
+below where its claim is used: repeatability (S18), the behavioural comparison at matched
+score on each objective (S19, S20), every comparison recomputed under the repository's
+top-100 convention, which changed no conclusion (S21), probability of improvement, which is
+0.000 for exactly the two conditions whose difference excludes zero (S22), and the
+sensitivity sweep (S26).
 
 ### 9.1 Reproduction of the published results
 
-Table 1 compares our default condition with the published values on both objectives and
-gives the tuned condition beside them; Figure 1 shows both conditions against those values
-on Albuterol_similarity. The Albuterol_similarity rows are discussed here and in Section
-9.2, and the JNK3 rows in Sections 9.8 and 9.9.
+Table 1 gives the default and tuned conditions beside the published values on both
+objectives, and Figure 1 draws Albuterol_similarity. The JNK3 rows are discussed in
+Sections 9.8 and 9.9.
 
 ![](figures/fig1_headline.pdf)
 
@@ -635,9 +633,9 @@ favour; in our default condition it is -0.0039 (95 per cent CI -0.0384 to +0.035
 Matched tuning raised REINFORCE by 0.2285 (95 per cent CI +0.2015 to +0.2584) and A2C by
 0.0276 (-0.0291 to +0.0844). The difference between the arms is -0.0039 (-0.0384 to
 +0.0354) at the shipped settings and -0.2048 (-0.2548 to -0.1526) after matched tuning.
-Figures S27 and S11 of `docs/supplementary_tables.md` give the same measurement against
-molecule budget for the four cells of each objective, Figures S6 and S7 the probability of
-improvement and Figures S8 and S9 the performance profiles.
+In `docs/supplementary_tables.md`, Figures S27 and S11 give the same measurement against
+molecule budget, Figures S6 and S7 the probability of improvement, and Figures S8 and S9
+the performance profiles.
 
 ### 9.4 Ablation: experience replay
 
@@ -674,11 +672,9 @@ JNK3 half arrived later. Once the JNK3 tuned condition has been run, Section 9 i
 reorganised by task in one pass, so that each task's reproduction, tuning and behavioural
 results sit together. Deferring that avoids renumbering every table twice. -->
 
-Seventy-two runs were executed on JNK3 and all are logged in `results/run_index.csv`;
-sixty-eight completed. The four that failed are all in the tuning sweep, named in the run
-index, each having lost the MolScore scoring server it was querying part way through its
-budget by the mechanism in Section S24 of `docs/supplementary_tables.md`. They are retained
-with status `failed` and no value reported here depends on them.
+Sixty-eight of the seventy-two logged JNK3 runs completed. The four failures are those of
+Section 8.7, all in the tuning sweep, retained with status `failed`; no value reported here
+depends on them.
 
 The lower half of Table 1 gives the default condition on JNK3 against the published values,
 and Figure S12 of `docs/supplementary_tables.md` draws it. The published difference between
@@ -687,12 +683,10 @@ per cent CI -0.1045 to -0.0580). Section 2 states the JNK3 equivalence claim und
 tuning, so the test of it is Section 9.9.
 
 The 72 logged JNK3 runs took 68.05 hours in total on CX3, with four cores and 16 GB per
-job, the four failures counted in the total, with median per-run times from 1552.0 s to
-7780.9 s broken down per block in Table S8 of `docs/supplementary_tables.md`. It is not
-compared with the Albuterol_similarity compute, because the two tasks ran on different
-machines, and no ratio of A2C to REINFORCE wall clock is computed from it, because two of
-the five A2C default runs shared one scoring server and the first of them is the median A2C
-default run.
+job and the four failures counted in, median per-run times from 1552.0 s to 7780.9 s broken
+down per block in Table S8 of `docs/supplementary_tables.md`. No comparison with the
+Albuterol_similarity compute and no ratio of A2C to REINFORCE wall clock is drawn from it,
+for the reasons in Table S8.
 
 ### 9.9 JNK3 under matched tuning, and the equivalence test
 
@@ -711,13 +705,20 @@ demonstration of a difference: the interval also contains zero, and it contains 
 published difference of -0.01. Neither equivalence at 0.07 nor a difference is established
 by the data as it stands, and no stronger statement is made here.
 
-The width of that interval is attributable to one cell. The five tuned REINFORCE runs have
-a standard deviation of 0.1539 and span 0.5918 to 0.9167, the largest spread of any cell
-reported here: five times the A2C cell beside it and thirteen times the tightest cell, the
-A2C default condition at 0.0115. The configuration selected for REINFORCE on two tuning
-seeds is therefore not stable across the five reported seeds on this objective, where the
-same configuration on Albuterol_similarity gave a tuned REINFORCE standard deviation of
-0.0173.
+The width of that interval is attributable to one cell, drawn in Figure 2. The tuned
+REINFORCE standard deviation of Table 1, 0.1539, is five times the A2C cell beside it and
+thirteen times the tightest cell, A2C at the shipped settings, 0.0115. The configuration
+selected on two tuning seeds is therefore not stable across the five reported seeds on this
+objective, where the same configuration on Albuterol_similarity gave 0.0173.
+
+![](figures/fig8_equivalence_jnk3.pdf)
+
+**Figure 2. The JNK3 equivalence test fails on the spread of one cell, not on a shift.**
+Every run of the two compared conditions as an open marker, with each condition's five-seed
+mean and 95 per cent stratified bootstrap interval; circles REINFORCE, squares A2C. The
+tuned REINFORCE runs span 0.5918 to 0.9167. The ablations are Figure S3. Generated by
+`scripts/make_seed_figures.py --task jnk3`.
+
 
 The replay ablation was repeated on JNK3 at both step sizes, each declared in advance in
 sections 12.7 and 12.8 of `docs/experimental_design.md`, and they are rows four and five of
@@ -985,9 +986,8 @@ numbering, and no claim here depends on reading it.
    generator reaches, so a reader cannot place the absolute values on a scale of their own,
    and Patterson et al. argue for such baselines for that reason [18]. The comparisons are
    unaffected, because all are between conditions sharing one prior.
-13. Four of the 72 JNK3 runs failed when a scoring server they did not own was closed under
-   them, and two that completed had shared a server. No score is affected, but the wall clock
-   of a run that shared a server is excluded from timing claims.
+13. The four failed JNK3 runs of Section 8.7, and two that completed on a shared scoring
+   server, affect no score but are excluded from timing claims.
 
 ## 12. Conclusion
 
