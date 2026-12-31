@@ -364,11 +364,14 @@ def figure_headline(cells, path):
     # shipped settings, before any tuning, because A2C did not reproduce. On JNK3
     # the tuned difference is nominally in A2C's favour and is not established,
     # so "does not favour A2C" was not true of that panel at all.
+    # The objective is named in the title as well as the caption. A figure's title is read
+    # out of its page, and neither claim below holds on both objectives, so a title that
+    # names no objective would read as a finding of the study rather than of one task.
     TUNED_TITLE = {
-        "albuterol": "A2C's published result does not reproduce;\n"
-                     "matched tuning puts REINFORCE ahead",
-        "jnk3": "A2C's published result does not reproduce;\n"
-                "matched tuning does not separate the arms",
+        "albuterol": "Albuterol_similarity: A2C does not reproduce,\n"
+                     "and matched tuning puts REINFORCE ahead",
+        "jnk3": "JNK3: A2C does not reproduce, and matched\n"
+                "tuning does not separate the arms",
     }
     if "tuned" in conditions:
         ax.set_title(TUNED_TITLE[TASK])

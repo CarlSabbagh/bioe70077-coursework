@@ -748,3 +748,14 @@ full range, as `scripts/make_seed_figures.py` already did, and regenerated
 `figures/fig7_learning.pdf` and `figures/fig7_learning_jnk3.pdf`. No value changed: every
 curve still ends at its `run_index.csv` value and the eight final means and intervals are
 unchanged. No new runs were performed.
+
+**31 December 2026: the Lab 8 figure audit.** Claude (Opus 5, Anthropic, claude.ai/code)
+read Lab 8 Part 2's twelve sections in full at my request and audited the paper's figure
+set against them. It found that four supplementary figures, the probability of
+improvement and the performance profile on both objectives, were referenced nowhere in
+the paper after the 30 December page cut removed the Results subsection that cited them,
+and that the supplement still pointed at eight paper sections the same cut had deleted.
+Claude added the figure pointers to Section 9.2, repointed the eight stale references to
+the supplement's own sections, named the objective in the headline figure's own title,
+and removed a bibliographic note and two duplicated values to keep the paper at twelve
+pages. No run was performed and no reported value changed.

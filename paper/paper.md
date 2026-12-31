@@ -565,7 +565,7 @@ processor used locally. Seventy-two JNK3 runs have been executed: two pilot runs
 outside every reported set, the five-seed default and tuned conditions for both algorithms,
 the tuning sweep, the two replay ablations of Section 9.4 and a repeatability pair. The
 default condition is reported in Section 9.8, the tuned condition and the equivalence test
-in Section 9.9, and the sweep in Section S26. Four tuning runs failed for the reason given in Section S24 and were resubmitted under new run_ids, so every one of the eight sampled
+in Section 9.9, and the sweep in Section S26 and Figures S1 and S2 there. Four tuning runs failed for the reason given in Section S24 and were resubmitted under new run_ids, so every one of the eight sampled
 configurations has both of its tuning seeds and the selection rule of Section 8.3 admits a
 winner, and the ten runs of the tuned condition were chained one at a time on the scheduler.
 The JNK3 predictions committed in advance are reported in Section 10.4.
@@ -636,7 +636,8 @@ Matched tuning raised REINFORCE by 0.2285 (95 per cent CI +0.2015 to +0.2584) an
 0.0276 (-0.0291 to +0.0844). The difference between the arms is -0.0039 (-0.0384 to
 +0.0354) at the shipped settings and -0.2048 (-0.2548 to -0.1526) after matched tuning.
 Figures S27 and S11 of `docs/supplementary_tables.md` give the same measurement against
-molecule budget for the four cells of each objective.
+molecule budget for the four cells of each objective, Figures S6 and S7 the probability of
+improvement and Figures S8 and S9 the performance profiles.
 
 ### 9.4 Ablation: experience replay
 
@@ -725,12 +726,11 @@ from 0.7660 to 0.5283, a difference of -0.2377 (95 per cent CI -0.3821 to -0.083
 -0.2698 (-0.3297 to -0.2177) for the same single change on Albuterol_similarity; the two
 intervals overlap and neither contains zero. With replay removed, tuned REINFORCE on JNK3
 lies below tuned A2C by -0.1830 (-0.2750 to -0.0896), where the same comparison on
-Albuterol_similarity gave -0.0650 (-0.1426 to +0.0066). Removing replay at the shipped
+Albuterol_similarity in Section 9.4 did not exclude zero. Removing replay at the shipped
 settings lowered the JNK3 mean from 0.7616 to 0.7068, a difference of -0.0548 (-0.0911 to
 -0.0198), which excludes zero and is smaller in magnitude than the -0.2377 at the tuned
-settings; the ratio of the two JNK3 values is 4.3 and of the two Albuterol_similarity
-values, -0.2698 against -0.0752, is 3.6, with the same change of learning rate in both
-cases, from 1e-4 to 7.53e-4. This completes the two-by-two of objective against step size,
+settings; the ratio of the two JNK3 values is 4.3 against the 3.6 of Section 9.4, with the
+same change of learning rate in both cases, from 1e-4 to 7.53e-4. This completes the two-by-two of objective against step size,
 and is outcome 1 of the three fixed in advance in section 12.8. As stated
 there before these runs, no interval is placed on either ratio and no test of the
 difference between them is performed; the five ablated runs of each block have standard
@@ -1150,7 +1150,7 @@ Learning," *Journal of Machine Learning Research*, vol. 25, no. 318, pp. 1-63, 2
 
 [19] C. H. Wong, K. W. Siah and A. W. Lo, "Estimation of clinical trial success rates and
 related parameters," *Biostatistics*, vol. 20, no. 2, pp. 273-286, 2019.
-doi:10.1093/biostatistics/kxx069. No figure from it is quoted here; see [20].
+doi:10.1093/biostatistics/kxx069.
 
 [20] C. H. Wong, K. W. Siah and A. W. Lo, "Corrigendum: Estimation of clinical trial
 success rates and related parameters," *Biostatistics*, vol. 20, no. 2, p. 366, 2019.
