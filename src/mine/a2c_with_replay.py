@@ -26,6 +26,14 @@ Declared in section 12.12 of docs/experimental_design.md before any run.
 *** giving the merged batch its time dimension: "Not all dim names match, got ['time'] and
 *** [None]". The replayed batch is now given that name before the join. The guard refused
 *** that run too.
+*** PILOT 5 COMPLETED, 1 January 2027: 256 of 256 molecules and replay in all 4 of that
+*** budget's gradient steps. The first FULL run then failed at 5,567 of 10,000 molecules,
+*** after 86 good gradient steps, naming the merged batch's time dimension: the fresh and
+*** replayed batches disagree about the names of their NESTED entries and tensordict
+*** refuses to read a stacked entry's names when its members disagree. A short pilot
+*** never reached the iteration where that happens. The wrapper now TELLS GAE which
+*** dimension is time (time_dim = -1, which torchrl reads before any name) and names
+*** nothing itself, so no name is ever read on the path.
 *** Log nothing until a run completes and that guard reports a non-zero count.
 
 WHAT IT DOES
@@ -137,6 +145,17 @@ def _capture_gae():
         original_init(self, *args, **kwargs)
         global LIVE_GAE
         LIVE_GAE = self
+        # torchrl's ValueEstimatorBase._get_time_dim reads self.time_dim FIRST and only
+        # falls back to the tensordict's dimension NAMES when it is None (advantages.py
+        # at tag v0.11.1, lines 414 to 428). Naming the merged batch's time dimension is
+        # what run a2c_albuterol_addreplay_tuned_s101 of 1 January 2027 died of, after 86
+        # good gradient steps: the fresh and replayed batches disagreed about the names
+        # of their NESTED entries and tensordict refuses to read a stacked entry's names
+        # when its members disagree. Saying which dimension is time removes every read of
+        # a name from the path. -1 is the same dimension the names gave on BOTH the
+        # collector's own [molecule, step] batch and the merged [74, step] one, so
+        # a2c.py's own call to this module is unchanged.
+        self.time_dim = -1
 
     GAE.__init__ = init_and_capture
 
@@ -270,7 +289,7 @@ def _patch_the_buffer_iteration():
                     if hasattr(value, "batch_size"):
                         td.set(key, _restore_the_time_dimension(value))
                 td.batch_size = [td.batch_size[0], TIME_STEPS]
-                return td.refine_names(..., "time")
+                return td
 
             replay_batch = _restore_the_time_dimension(replay_batch)
             merged = torch.cat([batch, replay_batch], 0)
@@ -296,7 +315,6 @@ def _patch_the_buffer_iteration():
             shaped = merged.clone(False)
             if len(shaped.batch_size) == 1:
                 shaped.batch_size = [shaped.batch_size[0], TIME_STEPS]
-            shaped = shaped.refine_names(..., "time")
             with torch.no_grad():
                 shaped = LIVE_GAE(shaped)
             # GAE is built with average_gae=True, which standardises the advantage over

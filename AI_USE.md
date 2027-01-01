@@ -943,3 +943,16 @@ the non-zero case.
 
 Every pilot was launched by Carl Sabbagh on his own machine. No number from any of them is
 reported. The commits are 998edcde, 951b77ee and the one that carries this entry.
+
+### 1 January 2027 - Claude Code, the time-dimension fix
+
+Tool: Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code), model Claude Opus 5.
+
+Diagnosed the failure of `a2c_albuterol_addreplay_tuned_s101` from the traceback Carl
+Sabbagh pasted. It read torchrl's own `advantages.py` at tag v0.11.1 from
+https://raw.githubusercontent.com/pytorch/rl/v0.11.1/torchrl/objectives/value/advantages.py
+and found that `ValueEstimatorBase._get_time_dim` reads the estimator's `time_dim`
+attribute before falling back to the tensordict's dimension names, so the wrapper now sets
+that attribute and names nothing. It also wrote the retry configuration
+`a2c_albuterol_addreplay_tuned_s101b.yaml`. The failed run stays in the index. Carl
+Sabbagh launched every run.
