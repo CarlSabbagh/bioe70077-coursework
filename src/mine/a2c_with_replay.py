@@ -232,12 +232,13 @@ def _patch_the_buffer_iteration():
                 for key in fresh_leaves
                 if len(fresh_leaves[key]) != len(replay_leaves[key])
             }
-            if mismatched:
+            if mismatched and REPLAY_CONTRIBUTIONS == 0:
                 print(
                     "[a2c_with_replay] rank mismatch between the fresh and replayed "
                     f"batches: {mismatched}",
                     file=sys.stderr,
                 )
+            if mismatched:
                 undroppable = [k for k in mismatched if k not in DROPPABLE_KEYS]
                 if undroppable:
                     raise RuntimeError(

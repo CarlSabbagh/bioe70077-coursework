@@ -3194,3 +3194,40 @@ advantage is standardised over. Written into the design document before any logg
 
 **State.** Wrapper corrected, not yet run. No run of this condition is logged. verify.py:
 148 runs, all checks passed.
+
+### a2c_with_replay pilots 1 to 5 - 2026-12-30 and 2026-12-31
+
+Smoke runs, not logged in `results/run_index.csv` and not reportable as results: 256
+molecules each, on Albuterol_similarity at the tuned A2C configuration, seed 101, run by
+hand rather than through `run_experiment.py`. They exist to test the wrapper declared in
+design section 12.12, which gives A2C the hill-climbing experience replay that ACEGEN's
+`reinforce.py` has and its `a2c.py` does not.
+
+- What: five pilots of `src/mine/a2c_with_replay.py`.
+- Why: no run of condition `addreplay_tuned` may be launched until a replayed batch has
+  provably entered a gradient step. The wrapper counts those steps and refuses the run
+  when the count is zero.
+- What happened, and all of it went wrong before the last one:
+  1. Failed inside torchrl's GAE at `_call_value_nets`, "Tensors must have same number of
+     dimensions: got 1 and 2". The sampled replay batch carried its trajectory outside the
+     batch size, so GAE mistook the molecule dimension for time.
+  2. Failed earlier, in `torch.cat`: the buffer adds two keys of its own, `priority` and
+     `priority_weight`, that a fresh batch does not carry. Both are bookkeeping and are
+     dropped.
+  3. Failed in `torch.cat` again, "got 2 and 1". The rank check written after pilot 2 did
+     not catch it because it compared top-level keys only, so a nested entry was never
+     looked at. Both batches are now compared leaf by leaf and the first mini-batch prints
+     every entry's shape in both.
+  4. Failed later than any before it. The leaf-by-leaf table showed the two batches agree
+     on every entry except `index`, the sampler's own row number, which is droppable, and
+     they joined into 74 molecules of 200 steps. It then failed marking the time dimension
+     for the critic: "Not all dim names match, got ['time'] and [None]". The fresh batch
+     carries the collector's `time` name and the replayed one carries none.
+  5. COMPLETED. 256 of 256 molecules scored and `hill-climbing replay entered 4 gradient
+     steps`, which is every gradient step the run had at that budget. The replayed batch
+     is now given the same batch size and the same `time` name before the join.
+- The guard refused pilots 1 to 4 in its own words, which is what it exists for. It is now
+  also checked by `run_experiment.py`: a run whose console log does not report a non-zero
+  count is recorded with status `failed`, because such a run is an ordinary A2C run and
+  logging it as `addreplay_tuned` would misdescribe the number.
+- No number from any of these five pilots enters the paper.

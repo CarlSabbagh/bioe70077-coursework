@@ -925,3 +925,21 @@ JNK3 tuning effect that is REINFORCE's alone and gave it without its interval; F
 was cited in no sentence of the paper or the supplement; and a sentence of Section 9.9
 restated a standard deviation that Table 1 already prints. Each change was measured by
 compiling a copy, not estimated. No score, interval or verdict moved.
+
+### 31 December 2026 and 1 January 2027 - Claude Code, debugging the A2C replay wrapper
+
+Tool: Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code), model Claude Opus 5.
+
+What it did. Diagnosed five pilot failures of `src/mine/a2c_with_replay.py` from the
+tracebacks Carl Sabbagh pasted from his own terminal, and wrote the corrections: dropping
+the replay buffer's two bookkeeping keys, comparing the fresh and replayed batches leaf by
+leaf with nested keys included rather than by top-level key alone, printing every entry's
+shape in both batches on the first mini-batch, and giving the replayed batch the
+collector's `time` dimension name before the two are joined. It also added the check in
+`run_experiment.py` that records a replay run as failed when its console log does not
+report a non-zero count of gradient steps that a replayed batch entered, and tested that
+check against four console logs, one real and three constructed, confirming it passes only
+the non-zero case.
+
+Every pilot was launched by Carl Sabbagh on his own machine. No number from any of them is
+reported. The commits are 998edcde, 951b77ee and the one that carries this entry.

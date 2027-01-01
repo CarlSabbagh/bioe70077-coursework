@@ -29,6 +29,7 @@ import csv
 import math
 import os
 import platform
+import re
 import shutil
 import signal
 import subprocess
@@ -207,7 +208,25 @@ def run_acegen(cfg, run_dir):
             process.terminate()
             process.wait()
             status = "aborted"
-    return status, time.time() - start
+    elapsed = time.time() - start
+    if cfg.get("wrapper") == "a2c_with_replay" and status == "complete":
+        # The wrapper can load, run and exit cleanly while contributing nothing: every
+        # pilot from 30 to 31 December 2026 did exactly that. Such a run is an ORDINARY
+        # A2C run, and logging it under condition addreplay_tuned would put a number in
+        # the paper that the condition's name misdescribes. The wrapper counts the
+        # gradient steps a replayed batch entered and prints the count on exit, so the
+        # count is checked here and the run is marked failed when it is absent or zero.
+        console = (run_dir / "console.log").read_text(errors="replace")
+        entered = re.findall(r"hill-climbing replay entered (\d+) gradient steps", console)
+        if not entered or int(entered[-1]) == 0:
+            print(
+                "[run_experiment] the replay wrapper contributed to no gradient step, so "
+                "this is an ordinary A2C run and is recorded as failed, not as "
+                f"{cfg['condition']}.",
+                file=sys.stderr,
+            )
+            status = "failed"
+    return status, elapsed
 
 
 def top_10_auc(run_dir, budget):
