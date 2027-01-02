@@ -867,9 +867,11 @@ Table 1 of the paper. Higher is better.
 
 Moved from the paper on 30 December for the page limit. No value changed. Reported as
 stated at the head of the paper's Section 9. Each row differs from its reference condition
-in exactly one respect, so in each ablation only `experience_replay` differs. Rows one to
-three are on Albuterol_similarity and rows four and five on JNK3. No row enters the paper's
-Table 1. Drawn as Figures S10 and S3. Every cell is five runs; Lab 8's ablation table also
+in exactly one respect, so in each ablation and in the addition only `experience_replay`
+differs. Every row names its objective, and a row that does not is on
+Albuterol_similarity. No row enters the paper's Table 1. The first five are drawn as
+Figures S10 and S3; the addition, which was run after those figures were settled, is in
+neither, and Section S32 below gives it in full. Every cell is five runs; Lab 8's ablation table also
 asks for the median, and Table S17 above gives the median, worst and best seed of each of
 these rows along with every other reported cell, from one script, so that no median is
 stated twice and the two cannot drift apart.
@@ -881,6 +883,7 @@ stated twice and the two cannot drift apart.
 | REINFORCE tuned, experience replay removed | REINFORCE tuned | 0.6490 plus or minus 0.0703 [0.5940, 0.6997] | -0.2698, 95% CI -0.3297 to -0.2177 |
 | REINFORCE tuned, experience replay removed, JNK3 | REINFORCE tuned, JNK3 | 0.5283 plus or minus 0.1159 [0.4356, 0.6201] | -0.2377, 95% CI -0.3821 to -0.0836 |
 | REINFORCE, experience replay removed, JNK3 | REINFORCE default, JNK3 | 0.7068 plus or minus 0.0359 [0.6787, 0.7336] | -0.0548, 95% CI -0.0911 to -0.0198 |
+| A2C tuned, experience replay ADDED | A2C tuned | 0.7876 plus or minus 0.0405 [0.7558, 0.8174] | +0.0737, 95% CI +0.0152 to +0.1323 |
 
 ## Section S30. Why proximal policy optimization was not run as a third arm
 
@@ -927,3 +930,53 @@ These early values are NOT a calibration or random baseline and must not be read
 Every run begins from the same pretrained GRU prior, so a value at 500 molecules reflects
 that prior together with whatever the first updates have done, not an untrained generator.
 No run scores the prior alone; that absence is Limitations item 12 of the paper.
+
+## Section S32. Experience replay added to A2C on Albuterol_similarity
+
+Declared in Section 12.12 of `docs/experimental_design.md` on 30 December 2026 and executed
+on 1 and 2 January 2027, after the figures of this supplement were settled. It is the
+converse of the three removal ablations above: rather than taking the hill-climbing
+experience replay out of REINFORCE, it puts one into A2C, whose ACEGEN implementation has
+no such branch.
+
+**How it was built.** `src/mine/a2c_with_replay.py` patches the classes that ACEGEN's
+`scripts/a2c/a2c.py` imports and then runs that script unchanged through `runpy`, so no
+ACEGEN file is edited. It supplies the same three components REINFORCE's own script has: a
+`TensorDictMaxValueWriter` buffer ranked on each sequence's maximum reward, a
+score-proportional sampler drawing ten molecules per update, and concatenation of the
+replayed batch with the fresh one before the loss is averaged. Each replayed molecule's
+advantage is recomputed with the live critic rather than reused, since a stored advantage
+would be stale with respect to a value function that has since been updated. The wrapper
+counts the gradient steps a replayed batch entered and prints the count on exit, and
+`src/mine/run_experiment.py` records the run as `failed` when that count is absent or zero,
+because such a run is an ordinary A2C run and logging it under this condition would
+misdescribe the number.
+
+**What was run.** Six runs, five complete and one failed, all in `results/run_index.csv`.
+The five complete runs are `a2c_albuterol_addreplay_tuned_s101b` and `_s102` to `_s105`,
+with Top-10 AUC 0.741147, 0.840558, 0.753053, 0.801071 and 0.802366, a median of 0.801071
+and a range of 0.099411. Wall clock 4,097.3 to 5,653.0 s a run on the Apple M2 of Table S16, and
+7.97 hours for the block of six, the failed run included. The failure is `_s101`, which stopped at 5,567 of 10,000 molecules
+after 86 gradient steps the replayed batch did enter; its cause, a disagreement over
+dimension names between the fresh and replayed batches, and its fix are in
+`docs/lab_notebook.md` under 1 January. It supplies no value, and the retry carries a new
+run_id because `scripts/run_sweep.py` skips any run_id already in the index.
+
+**What it shows.** Adding the component raised tuned A2C from 0.7139 plus or minus 0.0633 to
+0.7876 plus or minus 0.0405, a difference of +0.0737 (95 per cent CI +0.0152 to +0.1323),
+and left it 0.1311 (0.0973 to 0.1647) below tuned REINFORCE. The interval on what replay
+contributes to A2C does not overlap the interval on what it contributes to REINFORCE at the
+same settings, +0.0152 to +0.1323 against +0.2177 to +0.3297, so the component is worth
+measurably less to A2C than to REINFORCE. About a third of the 0.2048 difference between the
+arms under matched tuning is closed by giving A2C the component, and the rest is not. The
+reading this supports is that the component and the algorithm interact: the credit for
+REINFORCE's lead does not belong to the buffer alone, which a transfer of the whole
+difference would have shown, nor to the algorithm alone, which no movement would have shown.
+
+**What it does not show.** One objective only. The five JNK3 configurations of the same
+condition, `a2c_jnk3_addreplay_tuned_s101` to `_s105`, exist and have no runs, for the
+reason given in Section 8.6 of the paper: the JNK3 scoring function cannot be installed on
+Apple silicon, so those runs need the cluster and were not submitted before compute closed.
+`docs/run_completeness_audit.md` records that cell as declared and empty. The difference
+between the two contributions is therefore established on Albuterol_similarity and untested
+on the control objective, and no claim here extends to it.
