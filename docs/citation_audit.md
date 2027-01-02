@@ -217,3 +217,53 @@ eight configurations, which is the effect, not the normalised sensitivity measur
 paper proposes. The sentence does not claim their method, so it is not inaccurate, and the
 page margin does not admit a rewrite. Flagged here so that a later reader sees it was
 considered.
+
+## 2 January 2027: the reverse sweep, claims that need a source and carried none
+
+Check 3 runs reference to sentence. It cannot find a claim that rests on outside
+authority and carries no marker at all, because such a claim belongs to no reference.
+This sweep runs the other direction: every sentence of the compiled paper that
+attributes something to someone, generalises about a field, or asserts a fact about an
+external artefact was pulled mechanically from `paper/build/paper_stripped.md` and
+checked for a `[n]` marker. 108 sentences matched the attribution patterns; 99 were
+claims about this study's own results, which trace to a run_id through
+`docs/claim_evidence_map.md` and need no citation. Nine were claims on outside
+authority. Six of those carry their marker in the sentence before them and name the same
+source. Three did not, and are below.
+
+| Where | Claim | Outcome |
+|---|---|---|
+| 7.1 | "We used the ACEGEN implementation of REINFORCE and A2C unchanged, at commit 1d3fb41..." | **FIXED.** The brief prescribes the form "we use the implementation of [ref] unchanged, except for X". The sentence followed that form with the reference missing. Now reads "the ACEGEN implementation [1, 2]". |
+| 10.3 | "the collapse in Section S19 is the behaviour that family is known to produce" | **FIXED.** "known to produce" generalises past the preceding sentence, whose [4] is the source for exactly this behaviour. Marker added to the sentence. |
+| 5 | "practitioners make it from published benchmark comparisons" | **FIXED by rewording.** This asserts what practitioners do and no source here says it. Gao [6] was searched for it and says nothing about practitioners. Now reads "published benchmark comparisons are what inform it", which is a statement about the evidence available and not about a practice. |
+
+Measured: 10,806 stripped words, twelve pages, zero overfull boxes, `verify.py` passing
+on 154 runs. The three fixes cost three words and were paid for by deleting "no file
+under the ACEGEN installation was modified" from 7.1's second paragraph, which restated
+"a wrapper that does not edit any ACEGEN file" from its first.
+
+### The abstract-only readings carry no Williams-style risk, and this is why
+
+Eight references were read in check 3 from an abstract or a registry record rather than
+from the body: [7], [8], [10], [12], [14], [15], [19] and [20]. The Williams error was
+possible because the paper's claim was about the body of the source while only its
+summary had been seen. Each of these eight was re-checked on that specific point, and
+for every one the claim the paper makes lives in the abstract itself, usually in the
+source's own words. There is no claim resting on a part of those eight that was not
+read.
+
+### The one external fact the paper states that no reachable source can settle
+
+Section 7.5 says the seeding call "was present at earlier commits and removed in a July
+2025 change". The absence itself was verified again on 2 January from the repository's
+current default branch: `scripts/reinforce/reinforce.py` imports `set_seed`, never calls
+it, and `acegen/script_helpers.py`'s `run_task` does not call it either, so the defect
+stands today and the description of it is exact. **The direction and date of the change
+are not verifiable from this session**: GitHub API access here is scoped to this
+repository alone, and the file reader returns file contents, not commit history. The
+claim decides whether the runs behind ACEGEN's published 2024 table applied their seed or
+not, so it matters. `docs/experimental_design.md` section 12.4 and
+`docs/reproduction_target.md` item 1 both word it ambiguously ("the missing call arrived
+in", "was introduced by"), which can be read in either direction. CS settles it from the
+ACEGEN clone on his own machine, with `git log -S 'set_seed(' --
+scripts/reinforce/reinforce.py`, or the four words come out of the paper.

@@ -1053,3 +1053,18 @@ longer one gave thirteen pages and was rejected.
 
 **No row of `docs/citation_audit.md` was ticked by the assistant, and no citation was added.
 The reading is the assistant's; confirming it, and signing for it, is Carl Sabbagh's.**
+
+### 2 January 2027, the reverse citation sweep
+
+Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code), model Claude Opus 5
+(Anthropic, https://claude.ai), was used to sweep the compiled paper in the direction
+check 3 cannot run: every sentence resting on outside authority, checked for whether it
+carries a citation marker. The sweep was mechanical (a regular-expression pass over
+`paper/build/paper_stripped.md`) and the nine hits were read by hand. Three sentences
+were changed as a result and are recorded in `docs/citation_audit.md`.
+
+The alphaXiv MCP server (alphaXiv, https://www.alphaxiv.org) was used in that session to
+read `scripts/reinforce/reinforce.py` and `acegen/script_helpers.py` from
+github.com/Acellera/acegen-open, which confirmed that the seeding defect described in
+Section 7.5 is still present on the repository's default branch. No citation was added
+and no box in `docs/citation_audit.md` was ticked; the ticks are mine.

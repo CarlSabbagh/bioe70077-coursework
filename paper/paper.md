@@ -95,7 +95,7 @@ enumerated, and most candidates entering clinical development do not reach appro
 reinforcement learning over a pretrained generator is an established means of steering it
 towards a property of interest [3], and is one of several families of methods benchmarked
 for that purpose [6]. The choice of learning algorithm is therefore a practical
-decision, and practitioners make it from published benchmark comparisons.
+decision, and published benchmark comparisons are what inform it.
 
 ACEGEN [1, 2] provides those comparisons for a library of algorithms over the 23
 objectives of the MolOpt benchmark, reporting a total Top-10 area under the curve of 13.67
@@ -273,7 +273,7 @@ difference and one carries none.
 
 ### 7.1 What is inherited and what is ours
 
-We used the ACEGEN implementation of REINFORCE and A2C unchanged, at commit
+We used the ACEGEN implementation [1, 2] of REINFORCE and A2C unchanged, at commit
 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5, except for two reproducibility fixes applied
 through a wrapper that does not edit any ACEGEN file. Both are described in Section 7.5
 and both are declared in the Limitations.
@@ -282,8 +282,7 @@ Our own contribution is the experimental apparatus and the protocol: the matched
 protocol, the configuration generator that writes one committed configuration file per run,
 the run index and lab notebook that record every run executed, the selection script, the
 repeatability check, and the analysis that produces the intervals reported here. Our code
-is confined to `src/mine/` and `scripts/`, no file under the ACEGEN installation was
-modified, and the harness refuses to start a run if `git status` reports that installation
+is confined to `src/mine/` and `scripts/`, and the harness refuses to start a run if `git status` reports that installation
 as dirty.
 
 ### 7.2 Problem formulation
@@ -889,7 +888,7 @@ Hill-Climb optimises a docking score more efficiently than REINVENT at every val
 regularisation weight tested but undergoes increased mode collapse through a drop in
 uniqueness, which applying a diversity filter rescues [4]. REINFORCE as shipped in this toolkit
 carries a hill-climbing replay over its hundred best molecules, so the collapse in
-Section S19 is the behaviour that family is known to produce, surfacing here only once the
+Section S19 is the behaviour that family is known to produce [4], surfacing here only once the
 learning rate is raised by tuning.
 
 <!-- CS JUDGEMENT REQUIRED. One paragraph belongs here and only CS can write it: what the
