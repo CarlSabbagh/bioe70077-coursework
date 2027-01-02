@@ -3231,3 +3231,45 @@ design section 12.12, which gives A2C the hill-climbing experience replay that A
   count is recorded with status `failed`, because such a run is an ordinary A2C run and
   logging it as `addreplay_tuned` would misdescribe the number.
 - No number from any of these five pilots enters the paper.
+
+### a2c_albuterol_addreplay_tuned_s101 - 2027-01-01
+- What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_addreplay_tuned_s101.yaml
+- Result: failed. Top-10 AUC: none. Wall clock: 3992.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_addreplay_tuned_s101b - 2027-01-01
+- What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 101, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_addreplay_tuned_s101b.yaml
+- Result: complete. Top-10 AUC: 0.741147. Wall clock: 4097.3 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_addreplay_tuned_s102 - 2027-01-01
+- What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 102, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_addreplay_tuned_s102.yaml
+- Result: complete. Top-10 AUC: 0.840558. Wall clock: 5528.2 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_addreplay_tuned_s103 - 2027-01-01
+- What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 103, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_addreplay_tuned_s103.yaml
+- Result: complete. Top-10 AUC: 0.753053. Wall clock: 4394.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_addreplay_tuned_s104 - 2027-01-02
+- What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 104, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_addreplay_tuned_s104.yaml
+- Result: complete. Top-10 AUC: 0.801071. Wall clock: 5653.0 s. <what you noticed>
+- Problems / what did not work: <fill in>
+
+### a2c_albuterol_addreplay_tuned_s105 - 2027-01-02
+- What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 105, 10000 molecules
+- Why: <fill in>
+- Config: configs/a2c_albuterol_addreplay_tuned_s105.yaml
+- Result: complete. Top-10 AUC: 0.802366. Wall clock: 5018.4 s. <what you noticed>
+- Problems / what did not work: <fill in>
