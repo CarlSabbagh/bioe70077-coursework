@@ -956,3 +956,30 @@ attribute before falling back to the tensordict's dimension names, so the wrappe
 that attribute and names nothing. It also wrote the retry configuration
 `a2c_albuterol_addreplay_tuned_s101b.yaml`. The failed run stays in the index. Carl
 Sabbagh launched every run.
+
+### 2 January 2027 - Claude Code, the added-replay write-up, the licence and the notebook notes
+
+Tool: Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code), model Claude Opus 5.
+
+What it did, at Carl Sabbagh's instruction and with every number taken from
+`results/run_index.csv` or from `scripts/make_figures.py`:
+
+- Computed the added-replay cell and its two differences, and wrote the result up as Table
+  S28's sixth row and Section S32 of `docs/supplementary_tables.md`, with the pointer to
+  S32 in Section 9.4 of the paper. The new cell draws from a generator of its own so that
+  no interval already in the paper moved; every one was checked to print unchanged.
+- Added the dated section for design 12.12 to `docs/run_completeness_audit.md`.
+- Wrote Limitations item 14 of the paper, the matching item of Section S25 and the
+  claim-map row, declaring that the critic's value estimates were never logged, and made
+  the two offsetting cuts that kept the paper at twelve pages.
+- Ran the strict marking pass of 2 January on the compiled PDF and the repository, and
+  fixed the two stale cross-references it found.
+- Wrote the `LICENSE` file, MIT, at Carl Sabbagh's decision to take the recommended
+  licence, and the note of it in `README.md` and `LICENCE_AND_ATTRIBUTION.md`.
+- Wrote `scripts/fill_notebook_notes.py` and ran it, which completed the `Why` and
+  `Problems` lines of the 148 per-run entries of `docs/lab_notebook.md` from the design
+  document and the logged status. The preamble of that file records how. The dated
+  narrative entries are Carl Sabbagh's own.
+
+No run was launched from this session and no number was produced outside the two scripts
+named above.

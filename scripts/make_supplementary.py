@@ -31,7 +31,7 @@ NAME = "Carl_Sabbagh_supplementary.zip"
 # supplementary folder is one of the ten mandatory items and a missing one drops
 # Criterion 5 to the lowest band.
 REQUIRED_DIRS = ["src", "configs", "scripts", "results/raw", "figures"]
-REQUIRED_FILES = ["README.md", "requirements.txt", "LICENCE_AND_ATTRIBUTION.md"]
+REQUIRED_FILES = ["README.md", "requirements.txt", "LICENCE_AND_ATTRIBUTION.md", "LICENSE"]
 
 # Carried as well, because they are what makes the results checkable rather than merely
 # present: the run index every number traces to, the design the runs were declared in, the

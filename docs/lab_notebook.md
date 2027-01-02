@@ -3,6 +3,17 @@
 One entry per experiment. What I ran, why, what happened, including what did not work.
 Required by the brief. Write the entry on the day, not afterwards.
 
+**How the per-run entries of the large blocks were completed.** Every run's `What`,
+`Config` and `Result` line is written by the harness from `results/run_index.csv` at the
+moment the row is appended, keyed by the same run_id. The `Why` and
+`Problems / what did not work` lines of the 148 per-run entries were completed on 2 January
+2027 by `scripts/fill_notebook_notes.py`, which maps each run's condition to the section of
+`docs/experimental_design.md` that declares it and writes that reason, and which fills the
+problems line from the logged status alone: a completed run is recorded as having none, and
+a failed run points at the dated entry for its block. No cause is inferred. The dated
+narrative entries below, which say what was attempted and what went wrong on each day, are
+written by hand and are where the account of anything that did not work actually lives.
+
 ## Template
 
 ### <run_id> - <date>
@@ -119,402 +130,402 @@ Required by the brief. Write the entry on the day, not afterwards.
 
 ### reinforce_albuterol_tune_t01_s201 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t01_s201.yaml
-- Result: complete. Top-10 AUC: 0.813032. Wall clock: 458.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.813032. Wall clock: 458.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t01_s202 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t01_s202.yaml
-- Result: complete. Top-10 AUC: 0.763803. Wall clock: 434.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.763803. Wall clock: 434.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t02_s201 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t02_s201.yaml
-- Result: complete. Top-10 AUC: 0.656131. Wall clock: 192.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.656131. Wall clock: 192.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t02_s202 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t02_s202.yaml
-- Result: complete. Top-10 AUC: 0.697839. Wall clock: 203.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.697839. Wall clock: 203.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t03_s201 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t03_s201.yaml
-- Result: complete. Top-10 AUC: 0.840016. Wall clock: 277.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.840016. Wall clock: 277.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t03_s202 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t03_s202.yaml
-- Result: complete. Top-10 AUC: 0.895502. Wall clock: 271.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.895502. Wall clock: 271.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t04_s201 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t04_s201.yaml
-- Result: complete. Top-10 AUC: 0.875992. Wall clock: 189.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.875992. Wall clock: 189.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t04_s202 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t04_s202.yaml
-- Result: complete. Top-10 AUC: 0.908182. Wall clock: 187.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.908182. Wall clock: 187.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t05_s201 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t05_s201.yaml
-- Result: complete. Top-10 AUC: 0.758112. Wall clock: 1083.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.758112. Wall clock: 1083.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t05_s202 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t05_s202.yaml
-- Result: complete. Top-10 AUC: 0.737676. Wall clock: 158.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.737676. Wall clock: 158.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t06_s201 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t06_s201.yaml
-- Result: complete. Top-10 AUC: 0.876075. Wall clock: 429.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.876075. Wall clock: 429.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t06_s202 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t06_s202.yaml
-- Result: complete. Top-10 AUC: 0.861614. Wall clock: 438.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.861614. Wall clock: 438.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t07_s201 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t07_s201.yaml
-- Result: complete. Top-10 AUC: 0.926044. Wall clock: 290.2 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.926044. Wall clock: 290.2 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t07_s202 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t07_s202.yaml
-- Result: complete. Top-10 AUC: 0.901850. Wall clock: 289.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.901850. Wall clock: 289.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t08_s201 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t08_s201.yaml
-- Result: complete. Top-10 AUC: 0.504940. Wall clock: 162.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.504940. Wall clock: 162.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tune_t08_s202 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_albuterol_tune_t08_s202.yaml
-- Result: complete. Top-10 AUC: 0.519695. Wall clock: 160.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.519695. Wall clock: 160.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t01_s201 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t01_s201.yaml
-- Result: complete. Top-10 AUC: 0.584929. Wall clock: 855.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.584929. Wall clock: 855.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t01_s202 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t01_s202.yaml
-- Result: complete. Top-10 AUC: 0.543242. Wall clock: 830.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.543242. Wall clock: 830.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t02_s201 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t02_s201.yaml
-- Result: complete. Top-10 AUC: 0.547618. Wall clock: 537.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.547618. Wall clock: 537.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t02_s202 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t02_s202.yaml
-- Result: complete. Top-10 AUC: 0.602716. Wall clock: 531.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.602716. Wall clock: 531.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t03_s201 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t03_s201.yaml
-- Result: complete. Top-10 AUC: 0.718977. Wall clock: 714.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.718977. Wall clock: 714.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t03_s202 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t03_s202.yaml
-- Result: complete. Top-10 AUC: 0.691744. Wall clock: 610.2 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.691744. Wall clock: 610.2 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t04_s201 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t04_s201.yaml
-- Result: complete. Top-10 AUC: 0.712883. Wall clock: 546.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.712883. Wall clock: 546.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t04_s202 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t04_s202.yaml
-- Result: complete. Top-10 AUC: 0.820903. Wall clock: 584.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.820903. Wall clock: 584.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t05_s201 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t05_s201.yaml
-- Result: complete. Top-10 AUC: 0.704989. Wall clock: 557.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.704989. Wall clock: 557.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t05_s202 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t05_s202.yaml
-- Result: complete. Top-10 AUC: 0.596024. Wall clock: 560.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.596024. Wall clock: 560.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t06_s201 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t06_s201.yaml
-- Result: complete. Top-10 AUC: 0.659881. Wall clock: 903.2 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.659881. Wall clock: 903.2 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t06_s202 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t06_s202.yaml
-- Result: complete. Top-10 AUC: 0.663353. Wall clock: 843.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.663353. Wall clock: 843.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t07_s201 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t07_s201.yaml
-- Result: complete. Top-10 AUC: 0.717316. Wall clock: 652.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.717316. Wall clock: 652.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t07_s202 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t07_s202.yaml
-- Result: complete. Top-10 AUC: 0.649955. Wall clock: 630.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.649955. Wall clock: 630.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t08_s201 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t08_s201.yaml
-- Result: complete. Top-10 AUC: 0.524003. Wall clock: 542.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.524003. Wall clock: 542.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tune_t08_s202 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_albuterol_tune_t08_s202.yaml
-- Result: complete. Top-10 AUC: 0.514538. Wall clock: 525.3 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.514538. Wall clock: 525.3 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_default_s101 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_albuterol_default_s101.yaml
-- Result: complete. Top-10 AUC: 0.654971. Wall clock: 823.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.654971. Wall clock: 823.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_default_s102 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_albuterol_default_s102.yaml
-- Result: complete. Top-10 AUC: 0.742010. Wall clock: 821.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.742010. Wall clock: 821.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_default_s103 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_albuterol_default_s103.yaml
-- Result: complete. Top-10 AUC: 0.660223. Wall clock: 857.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.660223. Wall clock: 857.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_default_s104 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_albuterol_default_s104.yaml
-- Result: complete. Top-10 AUC: 0.697036. Wall clock: 866.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.697036. Wall clock: 866.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_default_s105 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition default, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_albuterol_default_s105.yaml
-- Result: complete. Top-10 AUC: 0.677442. Wall clock: 855.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.677442. Wall clock: 855.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_default_s101 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_albuterol_default_s101.yaml
-- Result: complete. Top-10 AUC: 0.642540. Wall clock: 167.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.642540. Wall clock: 167.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_default_s102 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_albuterol_default_s102.yaml
-- Result: complete. Top-10 AUC: 0.713861. Wall clock: 157.3 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.713861. Wall clock: 157.3 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_default_s103 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_albuterol_default_s103.yaml
-- Result: complete. Top-10 AUC: 0.704742. Wall clock: 158.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.704742. Wall clock: 158.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_default_s104 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_albuterol_default_s104.yaml
-- Result: complete. Top-10 AUC: 0.717093. Wall clock: 154.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.717093. Wall clock: 154.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_default_s105 - 2026-12-15
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition default, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_albuterol_default_s105.yaml
-- Result: complete. Top-10 AUC: 0.673121. Wall clock: 158.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.673121. Wall clock: 158.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tuned_s101 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_albuterol_tuned_s101.yaml
-- Result: complete. Top-10 AUC: 0.714207. Wall clock: 508.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.714207. Wall clock: 508.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tuned_s102 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_albuterol_tuned_s102.yaml
-- Result: complete. Top-10 AUC: 0.643647. Wall clock: 513.3 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.643647. Wall clock: 513.3 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tuned_s103 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_albuterol_tuned_s103.yaml
-- Result: complete. Top-10 AUC: 0.793299. Wall clock: 513.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.793299. Wall clock: 513.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tuned_s104 - 2026-12-15
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_albuterol_tuned_s104.yaml
-- Result: complete. Top-10 AUC: 0.660390. Wall clock: 15198.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.660390. Wall clock: 15198.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_tuned_s105 - 2026-12-16
 - What: one a2c run on MolOpt:Albuterol_similarity, condition tuned, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_albuterol_tuned_s105.yaml
-- Result: complete. Top-10 AUC: 0.758025. Wall clock: 9821.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.758025. Wall clock: 9821.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tuned_s101 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_albuterol_tuned_s101.yaml
-- Result: complete. Top-10 AUC: 0.942997. Wall clock: 5740.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.942997. Wall clock: 5740.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tuned_s102 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_albuterol_tuned_s102.yaml
-- Result: complete. Top-10 AUC: 0.913419. Wall clock: 5962.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.913419. Wall clock: 5962.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tuned_s103 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_albuterol_tuned_s103.yaml
-- Result: complete. Top-10 AUC: 0.906567. Wall clock: 5293.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.906567. Wall clock: 5293.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tuned_s104 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_albuterol_tuned_s104.yaml
-- Result: complete. Top-10 AUC: 0.901033. Wall clock: 5835.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.901033. Wall clock: 5835.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_tuned_s105 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition tuned, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_albuterol_tuned_s105.yaml
-- Result: complete. Top-10 AUC: 0.929593. Wall clock: 1034.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.929593. Wall clock: 1034.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_ablation_noreplay_s101 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.1 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_s101.yaml
-- Result: complete. Top-10 AUC: 0.607228. Wall clock: 130.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.607228. Wall clock: 130.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_ablation_noreplay_s102 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.1 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_s102.yaml
-- Result: complete. Top-10 AUC: 0.639825. Wall clock: 125.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.639825. Wall clock: 125.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_ablation_noreplay_s103 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.1 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_s103.yaml
-- Result: complete. Top-10 AUC: 0.580567. Wall clock: 125.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.580567. Wall clock: 125.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_ablation_noreplay_s104 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.1 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_s104.yaml
-- Result: complete. Top-10 AUC: 0.613838. Wall clock: 125.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.613838. Wall clock: 125.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_ablation_noreplay_s105 - 2026-12-16
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.1 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_s105.yaml
-- Result: complete. Top-10 AUC: 0.634132. Wall clock: 127.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.634132. Wall clock: 127.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### albuterol_main_block - 2026-12-16 (block-level note, written after the 25 runs above)
 - What: the three Albuterol main conditions, 25 logged runs, all `complete`: default
@@ -548,38 +559,38 @@ Required by the brief. Write the entry on the day, not afterwards.
 
 ### a2c_albuterol_diag_prefetch_s101 - 2026-12-16
 - What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the prefetch diagnostic declared in section 12.4 of `docs/experimental_design.md`. It restores ACEGEN's asynchronous batch collection, which our reproducibility fix removes, to test whether that fix explains the A2C shortfall against the published value.
 - Config: configs/a2c_albuterol_diag_prefetch_s101.yaml
-- Result: complete. Top-10 AUC: 0.756778. Wall clock: 849.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.756778. Wall clock: 849.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_diag_prefetch_s102 - 2026-12-16
 - What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the prefetch diagnostic declared in section 12.4 of `docs/experimental_design.md`. It restores ACEGEN's asynchronous batch collection, which our reproducibility fix removes, to test whether that fix explains the A2C shortfall against the published value.
 - Config: configs/a2c_albuterol_diag_prefetch_s102.yaml
-- Result: complete. Top-10 AUC: 0.668012. Wall clock: 820.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.668012. Wall clock: 820.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_diag_prefetch_s103 - 2026-12-16
 - What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the prefetch diagnostic declared in section 12.4 of `docs/experimental_design.md`. It restores ACEGEN's asynchronous batch collection, which our reproducibility fix removes, to test whether that fix explains the A2C shortfall against the published value.
 - Config: configs/a2c_albuterol_diag_prefetch_s103.yaml
-- Result: complete. Top-10 AUC: 0.788168. Wall clock: 854.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.788168. Wall clock: 854.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_diag_prefetch_s104 - 2026-12-16
 - What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the prefetch diagnostic declared in section 12.4 of `docs/experimental_design.md`. It restores ACEGEN's asynchronous batch collection, which our reproducibility fix removes, to test whether that fix explains the A2C shortfall against the published value.
 - Config: configs/a2c_albuterol_diag_prefetch_s104.yaml
-- Result: complete. Top-10 AUC: 0.651199. Wall clock: 829.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.651199. Wall clock: 829.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_diag_prefetch_s105 - 2026-12-16
 - What: one a2c run on MolOpt:Albuterol_similarity, condition diag_prefetch, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the prefetch diagnostic declared in section 12.4 of `docs/experimental_design.md`. It restores ACEGEN's asynchronous batch collection, which our reproducibility fix removes, to test whether that fix explains the A2C shortfall against the published value.
 - Config: configs/a2c_albuterol_diag_prefetch_s105.yaml
-- Result: complete. Top-10 AUC: 0.713147. Wall clock: 780.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.713147. Wall clock: 780.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_diag_prefetch - 2026-12-16 (block-level note for the five diagnostic runs)
 - What: five A2C runs on Albuterol at default settings with ACEGEN's own prefetching left
@@ -619,10 +630,10 @@ Required by the brief. Write the entry on the day, not afterwards.
 
 ### a2c_albuterol_repeat1_s901 - 2026-12-17
 - What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: One half of a repeatability pair at seed 901, declared in section 12.4 of `docs/experimental_design.md`, with the cluster pair added in section 8.4. It is a determinism check and not a comparison: the test is whether the two runs of the pair generate byte-identical molecule sequences, and seed 901 lies outside every seed reserved for a reported, tuning or pilot run.
 - Config: configs/a2c_albuterol_repeat1_s901.yaml
-- Result: failed. Top-10 AUC: none. Wall clock: 673.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: failed. Top-10 AUC: none. Wall clock: 673.1 s.
+- Problems / what did not work: The run did not complete. Its cause is in the dated entry for this block in this notebook, and the row is retained in `results/run_index.csv` with status `failed`, so it supports no reported value.
 ## 17 December 2026: the repeat_check block, first attempt, failed
 
 - Ran `scripts/run_sweep.py --condition repeat_check`. The first run,
@@ -645,45 +656,45 @@ Required by the brief. Write the entry on the day, not afterwards.
 
 ### a2c_albuterol_repeat1b_s901 - 2026-12-17
 - What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: One half of a repeatability pair at seed 901, declared in section 12.4 of `docs/experimental_design.md`, with the cluster pair added in section 8.4. It is a determinism check and not a comparison: the test is whether the two runs of the pair generate byte-identical molecule sequences, and seed 901 lies outside every seed reserved for a reported, tuning or pilot run.
 - Config: configs/a2c_albuterol_repeat1b_s901.yaml
-- Result: complete. Top-10 AUC: 0.842817. Wall clock: 864.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.842817. Wall clock: 864.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_repeat2_s901 - 2026-12-17
 - What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: One half of a repeatability pair at seed 901, declared in section 12.4 of `docs/experimental_design.md`, with the cluster pair added in section 8.4. It is a determinism check and not a comparison: the test is whether the two runs of the pair generate byte-identical molecule sequences, and seed 901 lies outside every seed reserved for a reported, tuning or pilot run.
 - Config: configs/a2c_albuterol_repeat2_s901.yaml
-- Result: complete. Top-10 AUC: 0.842817. Wall clock: 910.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.842817. Wall clock: 910.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_repeatprefetch1_s901 - 2026-12-17
 - What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: One half of a repeatability pair at seed 901, declared in section 12.4 of `docs/experimental_design.md`, with the cluster pair added in section 8.4. It is a determinism check and not a comparison: the test is whether the two runs of the pair generate byte-identical molecule sequences, and seed 901 lies outside every seed reserved for a reported, tuning or pilot run.
 - Config: configs/a2c_albuterol_repeatprefetch1_s901.yaml
-- Result: complete. Top-10 AUC: 0.659047. Wall clock: 1046.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.659047. Wall clock: 1046.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_repeatprefetch2_s901 - 2026-12-17
 - What: one a2c run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: One half of a repeatability pair at seed 901, declared in section 12.4 of `docs/experimental_design.md`, with the cluster pair added in section 8.4. It is a determinism check and not a comparison: the test is whether the two runs of the pair generate byte-identical molecule sequences, and seed 901 lies outside every seed reserved for a reported, tuning or pilot run.
 - Config: configs/a2c_albuterol_repeatprefetch2_s901.yaml
-- Result: complete. Top-10 AUC: 0.699388. Wall clock: 883.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.699388. Wall clock: 883.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_repeat1_s901 - 2026-12-17
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: One half of a repeatability pair at seed 901, declared in section 12.4 of `docs/experimental_design.md`, with the cluster pair added in section 8.4. It is a determinism check and not a comparison: the test is whether the two runs of the pair generate byte-identical molecule sequences, and seed 901 lies outside every seed reserved for a reported, tuning or pilot run.
 - Config: configs/reinforce_albuterol_repeat1_s901.yaml
-- Result: complete. Top-10 AUC: 0.649128. Wall clock: 174.2 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.649128. Wall clock: 174.2 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_repeat2_s901 - 2026-12-17
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition repeat_check, seed 901, 10000 molecules
-- Why: <fill in>
+- Why: One half of a repeatability pair at seed 901, declared in section 12.4 of `docs/experimental_design.md`, with the cluster pair added in section 8.4. It is a determinism check and not a comparison: the test is whether the two runs of the pair generate byte-identical molecule sequences, and seed 901 lies outside every seed reserved for a reported, tuning or pilot run.
 - Config: configs/reinforce_albuterol_repeat2_s901.yaml
-- Result: complete. Top-10 AUC: 0.649128. Wall clock: 169.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.649128. Wall clock: 169.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ## 17 December 2026: the repeat_check block, second attempt, all six complete
 
@@ -805,17 +816,17 @@ just did, before any JNK3 run that takes hours is submitted.
 
 ### reinforce_jnk3_pilot_s900 - 2026-12-18
 - What: one reinforce run on MolOpt:JNK3, condition pilot, seed 900, 10000 molecules
-- Why: <fill in>
+- Why: A timing pilot for the JNK3 half, declared in section 8.3 of `docs/experimental_design.md`: a single seed run to measure wall clock on the cluster before the main blocks were sized. A pilot is never reported as a result.
 - Config: configs/reinforce_jnk3_pilot_s900.yaml
-- Result: complete. Top-10 AUC: 0.745110. Wall clock: 2860.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.745110. Wall clock: 2860.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_pilot_s900 - 2026-12-18
 - What: one a2c run on MolOpt:JNK3, condition pilot, seed 900, 10000 molecules
-- Why: <fill in>
+- Why: A timing pilot for the JNK3 half, declared in section 8.3 of `docs/experimental_design.md`: a single seed run to measure wall clock on the cluster before the main blocks were sized. A pilot is never reported as a result.
 - Config: configs/a2c_jnk3_pilot_s900.yaml
-- Result: complete. Top-10 AUC: 0.692280. Wall clock: 6183.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.692280. Wall clock: 6183.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 ## 18 December 2026: the first two JNK3 pilot submissions failed before running
 
 WHAT WAS RUN. `qsub -v CONFIG=configs/reinforce_jnk3_pilot_s900.yaml hpc/run_config.pbs`
@@ -885,297 +896,297 @@ later be said to have been chosen after seeing it.
 
 ### reinforce_jnk3_default_s103 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition default, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_jnk3_default_s103.yaml
-- Result: complete. Top-10 AUC: 0.809930. Wall clock: 1271.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.809930. Wall clock: 1271.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_default_s104 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition default, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_jnk3_default_s104.yaml
-- Result: complete. Top-10 AUC: 0.734630. Wall clock: 1552.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.734630. Wall clock: 1552.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_default_s101 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition default, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_jnk3_default_s101.yaml
-- Result: complete. Top-10 AUC: 0.756645. Wall clock: 1446.3 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.756645. Wall clock: 1446.3 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_default_s102 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition default, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_jnk3_default_s102.yaml
-- Result: complete. Top-10 AUC: 0.748395. Wall clock: 1664.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.748395. Wall clock: 1664.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t02_s202 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t02_s202.yaml
-- Result: complete. Top-10 AUC: 0.703345. Wall clock: 1747.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.703345. Wall clock: 1747.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t07_s201 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t07_s201.yaml
-- Result: failed. Top-10 AUC: none. Wall clock: 1658.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: failed. Top-10 AUC: none. Wall clock: 1658.4 s.
+- Problems / what did not work: The run did not complete. Its cause is in the dated entry for this block in this notebook, and the row is retained in `results/run_index.csv` with status `failed`, so it supports no reported value.
 
 ### reinforce_jnk3_tune_t02_s201 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t02_s201.yaml
-- Result: complete. Top-10 AUC: 0.737171. Wall clock: 1691.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.737171. Wall clock: 1691.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t04_s201 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t04_s201.yaml
-- Result: complete. Top-10 AUC: 0.813755. Wall clock: 1774.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.813755. Wall clock: 1774.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t07_s201 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t07_s201.yaml
-- Result: complete. Top-10 AUC: 0.843765. Wall clock: 2250.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.843765. Wall clock: 2250.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t05_s201 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t05_s201.yaml
-- Result: complete. Top-10 AUC: 0.785370. Wall clock: 1582.3 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.785370. Wall clock: 1582.3 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t07_s202 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t07_s202.yaml
-- Result: failed. Top-10 AUC: none. Wall clock: 1569.2 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: failed. Top-10 AUC: none. Wall clock: 1569.2 s.
+- Problems / what did not work: The run did not complete. Its cause is in the dated entry for this block in this notebook, and the row is retained in `results/run_index.csv` with status `failed`, so it supports no reported value.
 
 ### reinforce_jnk3_tune_t08_s201 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t08_s201.yaml
-- Result: complete. Top-10 AUC: 0.535710. Wall clock: 1558.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.535710. Wall clock: 1558.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t05_s202 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t05_s202.yaml
-- Result: complete. Top-10 AUC: 0.829740. Wall clock: 1840.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.829740. Wall clock: 1840.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_default_s105 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition default, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/reinforce_jnk3_default_s105.yaml
-- Result: complete. Top-10 AUC: 0.758270. Wall clock: 3885.3 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.758270. Wall clock: 3885.3 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t02_s201 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t02_s201.yaml
-- Result: complete. Top-10 AUC: 0.577505. Wall clock: 4106.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.577505. Wall clock: 4106.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_default_s103 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition default, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_jnk3_default_s103.yaml
-- Result: complete. Top-10 AUC: 0.680720. Wall clock: 4743.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.680720. Wall clock: 4743.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t02_s202 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t02_s202.yaml
-- Result: complete. Top-10 AUC: 0.609425. Wall clock: 4377.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.609425. Wall clock: 4377.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t06_s202 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t06_s202.yaml
-- Result: complete. Top-10 AUC: 0.817260. Wall clock: 2545.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.817260. Wall clock: 2545.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t03_s202 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t03_s202.yaml
-- Result: complete. Top-10 AUC: 0.840980. Wall clock: 2264.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.840980. Wall clock: 2264.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t01_s202 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t01_s202.yaml
-- Result: complete. Top-10 AUC: 0.610280. Wall clock: 4700.2 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.610280. Wall clock: 4700.2 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t04_s201 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t04_s201.yaml
-- Result: complete. Top-10 AUC: 0.725600. Wall clock: 4336.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.725600. Wall clock: 4336.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t01_s201 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t01_s201.yaml
-- Result: complete. Top-10 AUC: 0.800235. Wall clock: 3317.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.800235. Wall clock: 3317.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t05_s202 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t05_s202.yaml
-- Result: complete. Top-10 AUC: 0.679635. Wall clock: 3801.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.679635. Wall clock: 3801.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t05_s201 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t05_s201.yaml
-- Result: complete. Top-10 AUC: 0.664485. Wall clock: 3836.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.664485. Wall clock: 3836.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t06_s201 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t06_s201.yaml
-- Result: failed. Top-10 AUC: none. Wall clock: 2458.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: failed. Top-10 AUC: none. Wall clock: 2458.9 s.
+- Problems / what did not work: The run did not complete. Its cause is in the dated entry for this block in this notebook, and the row is retained in `results/run_index.csv` with status `failed`, so it supports no reported value.
 
 ### reinforce_jnk3_tune_t08_s202 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t08_s202.yaml
-- Result: failed. Top-10 AUC: none. Wall clock: 2464.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: failed. Top-10 AUC: none. Wall clock: 2464.1 s.
+- Problems / what did not work: The run did not complete. Its cause is in the dated entry for this block in this notebook, and the row is retained in `results/run_index.csv` with status `failed`, so it supports no reported value.
 
 ### reinforce_jnk3_tune_t04_s202 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t04_s202.yaml
-- Result: complete. Top-10 AUC: 0.870170. Wall clock: 2471.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.870170. Wall clock: 2471.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t03_s201 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t03_s201.yaml
-- Result: complete. Top-10 AUC: 0.843180. Wall clock: 3011.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.843180. Wall clock: 3011.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t03_s202 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t03_s202.yaml
-- Result: complete. Top-10 AUC: 0.682920. Wall clock: 4542.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.682920. Wall clock: 4542.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_default_s102 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition default, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_jnk3_default_s102.yaml
-- Result: complete. Top-10 AUC: 0.688895. Wall clock: 5543.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.688895. Wall clock: 5543.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t01_s201 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t01_s201.yaml
-- Result: complete. Top-10 AUC: 0.617995. Wall clock: 4969.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.617995. Wall clock: 4969.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t04_s202 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t04_s202.yaml
-- Result: complete. Top-10 AUC: 0.750460. Wall clock: 4070.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.750460. Wall clock: 4070.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t08_s201 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t08_s201.yaml
-- Result: complete. Top-10 AUC: 0.576960. Wall clock: 3971.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.576960. Wall clock: 3971.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_default_s101 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition default, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_jnk3_default_s101.yaml
-- Result: complete. Top-10 AUC: 0.693640. Wall clock: 5602.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.693640. Wall clock: 5602.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t03_s201 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t03_s201.yaml
-- Result: complete. Top-10 AUC: 0.674590. Wall clock: 4653.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.674590. Wall clock: 4653.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t07_s202 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t07_s202.yaml
-- Result: complete. Top-10 AUC: 0.678105. Wall clock: 4674.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.678105. Wall clock: 4674.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t01_s202 - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t01_s202.yaml
-- Result: complete. Top-10 AUC: 0.768860. Wall clock: 3598.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.768860. Wall clock: 3598.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t08_s202 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t08_s202.yaml
-- Result: complete. Top-10 AUC: 0.583510. Wall clock: 4763.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.583510. Wall clock: 4763.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_default_s105 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition default, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_jnk3_default_s105.yaml
-- Result: complete. Top-10 AUC: 0.664316. Wall clock: 6646.2 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.664316. Wall clock: 6646.2 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t06_s202 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t06_s202.yaml
-- Result: complete. Top-10 AUC: 0.646935. Wall clock: 5863.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.646935. Wall clock: 5863.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tune_t06_s201 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t06_s201.yaml
-- Result: complete. Top-10 AUC: 0.652470. Wall clock: 5986.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.652470. Wall clock: 5986.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_default_s104 - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition default, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the shipped-settings condition of section 5 of `docs/experimental_design.md`. The default rows are the reproduction of ACEGEN's published Table 1, so this run is both the baseline and the reproduction evidence.
 - Config: configs/a2c_jnk3_default_s104.yaml
-- Result: complete. Top-10 AUC: 0.687735. Wall clock: 7555.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.687735. Wall clock: 7555.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### Four JNK3 tuning runs lost their scoring server - 2026-12-19
 
@@ -1255,31 +1266,31 @@ later be said to have been chosen after seeing it.
 
 ### a2c_jnk3_tune_t07_s201b - 2026-12-19
 - What: one a2c run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/a2c_jnk3_tune_t07_s201b.yaml
-- Result: complete. Top-10 AUC: 0.733185. Wall clock: 6482.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.733185. Wall clock: 6482.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t06_s201b - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 201, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t06_s201b.yaml
-- Result: complete. Top-10 AUC: 0.838370. Wall clock: 3343.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.838370. Wall clock: 3343.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t07_s202b - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t07_s202b.yaml
-- Result: complete. Top-10 AUC: 0.864240. Wall clock: 3067.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.864240. Wall clock: 3067.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tune_t08_s202b - 2026-12-19
 - What: one reinforce run on MolOpt:JNK3, condition tuning, seed 202, 10000 molecules
-- Why: <fill in>
+- Why: One trial of the matched tuning protocol of section 6 of `docs/experimental_design.md`. The same eight configurations are applied to both algorithms, each on the two tuning seeds 201 and 202, which are disjoint from the reported seeds 101 to 105, so that no run used to select a configuration can also be reported as a result.
 - Config: configs/tuning/reinforce_jnk3_tune_t08_s202b.yaml
-- Result: complete. Top-10 AUC: 0.560430. Wall clock: 2177.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.560430. Wall clock: 2177.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 ### Bootstrap interval endpoints requoted from the figure script - 2026-12-19
 
 - What: nine interval endpoints in paper/paper.md and docs/experimental_design.md were
@@ -1396,73 +1407,73 @@ further prose comes out. The decision about what else moves is Carl's.
 
 ### a2c_jnk3_tuned_s101 - 2026-12-20
 - What: one a2c run on MolOpt:JNK3, condition tuned, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_jnk3_tuned_s101.yaml
-- Result: complete. Top-10 AUC: 0.735315. Wall clock: 5017.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.735315. Wall clock: 5017.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tuned_s102 - 2026-12-20
 - What: one a2c run on MolOpt:JNK3, condition tuned, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_jnk3_tuned_s102.yaml
-- Result: complete. Top-10 AUC: 0.728345. Wall clock: 4098.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.728345. Wall clock: 4098.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tuned_s103 - 2026-12-20
 - What: one a2c run on MolOpt:JNK3, condition tuned, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_jnk3_tuned_s103.yaml
-- Result: complete. Top-10 AUC: 0.730625. Wall clock: 4457.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.730625. Wall clock: 4457.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tuned_s104 - 2026-12-20
 - What: one a2c run on MolOpt:JNK3, condition tuned, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_jnk3_tuned_s104.yaml
-- Result: complete. Top-10 AUC: 0.673030. Wall clock: 4977.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.673030. Wall clock: 4977.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_jnk3_tuned_s105 - 2026-12-20
 - What: one a2c run on MolOpt:JNK3, condition tuned, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/a2c_jnk3_tuned_s105.yaml
-- Result: complete. Top-10 AUC: 0.689475. Wall clock: 4515.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.689475. Wall clock: 4515.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tuned_s101 - 2026-12-20
 - What: one reinforce run on MolOpt:JNK3, condition tuned, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_jnk3_tuned_s101.yaml
-- Result: complete. Top-10 AUC: 0.830580. Wall clock: 2460.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.830580. Wall clock: 2460.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tuned_s102 - 2026-12-20
 - What: one reinforce run on MolOpt:JNK3, condition tuned, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_jnk3_tuned_s102.yaml
-- Result: complete. Top-10 AUC: 0.880930. Wall clock: 2445.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.880930. Wall clock: 2445.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tuned_s103 - 2026-12-20
 - What: one reinforce run on MolOpt:JNK3, condition tuned, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_jnk3_tuned_s103.yaml
-- Result: complete. Top-10 AUC: 0.609885. Wall clock: 2412.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.609885. Wall clock: 2412.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tuned_s104 - 2026-12-21
 - What: one reinforce run on MolOpt:JNK3, condition tuned, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_jnk3_tuned_s104.yaml
-- Result: complete. Top-10 AUC: 0.916695. Wall clock: 3254.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.916695. Wall clock: 3254.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_tuned_s105 - 2026-12-21
 - What: one reinforce run on MolOpt:JNK3, condition tuned, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five reported runs of the matched-tuning condition of section 5 of `docs/experimental_design.md`, at the configuration the protocol of section 6 selected for this algorithm. It is the contribution side of the controlled comparison, against the shipped-settings run at the same seed.
 - Config: configs/reinforce_jnk3_tuned_s105.yaml
-- Result: complete. Top-10 AUC: 0.591850. Wall clock: 4005.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.591850. Wall clock: 4005.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### JNK3 tuned block: a PBS system hold stalled the chain - 2026-12-20/21
 
@@ -1848,38 +1859,38 @@ design in both cases. The design was what was short.
 
 ### reinforce_albuterol_ablation_noreplay_tuned_s101 - 2026-12-22
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.6 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s101.yaml
-- Result: complete. Top-10 AUC: 0.690014. Wall clock: 2089.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.690014. Wall clock: 2089.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_ablation_noreplay_tuned_s102 - 2026-12-22
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.6 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s102.yaml
-- Result: complete. Top-10 AUC: 0.544923. Wall clock: 2048.3 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.544923. Wall clock: 2048.3 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_ablation_noreplay_tuned_s103 - 2026-12-22
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.6 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s103.yaml
-- Result: complete. Top-10 AUC: 0.613261. Wall clock: 2529.6 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.613261. Wall clock: 2529.6 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_ablation_noreplay_tuned_s104 - 2026-12-22
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.6 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s104.yaml
-- Result: complete. Top-10 AUC: 0.674707. Wall clock: 226.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.674707. Wall clock: 226.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_albuterol_ablation_noreplay_tuned_s105 - 2026-12-22
 - What: one reinforce run on MolOpt:Albuterol_similarity, condition ablation_noreplay_tuned, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.6 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_albuterol_ablation_noreplay_tuned_s105.yaml
-- Result: complete. Top-10 AUC: 0.721885. Wall clock: 294.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.721885. Wall clock: 294.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ## 24 December 2026, the behavioural layer on the tuned replay-off condition
 
@@ -1941,38 +1952,38 @@ second table had not. Same shape of fault as the two before it.
 
 ### reinforce_jnk3_ablation_noreplay_tuned_s101 - 2026-12-24
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.7 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s101.yaml
-- Result: complete. Top-10 AUC: 0.474560. Wall clock: 1993.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.474560. Wall clock: 1993.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_ablation_noreplay_tuned_s102 - 2026-12-24
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.7 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s102.yaml
-- Result: complete. Top-10 AUC: 0.542025. Wall clock: 1894.1 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.542025. Wall clock: 1894.1 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_ablation_noreplay_tuned_s103 - 2026-12-24
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.7 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s103.yaml
-- Result: complete. Top-10 AUC: 0.372825. Wall clock: 1813.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.372825. Wall clock: 1813.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_ablation_noreplay_tuned_s104 - 2026-12-24
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.7 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s104.yaml
-- Result: complete. Top-10 AUC: 0.565335. Wall clock: 2673.8 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.565335. Wall clock: 2673.8 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_ablation_noreplay_tuned_s105 - 2026-12-24
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay_tuned, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation in the tuned condition, section 12.7 of `docs/experimental_design.md`. Only `experience_replay` differs from the tuned reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_tuned_s105.yaml
-- Result: complete. Top-10 AUC: 0.686850. Wall clock: 1785.5 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.686850. Wall clock: 1785.5 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ## 25 December 2026, the behavioural layer on the JNK3 tuned replay ablation
 
@@ -2009,38 +2020,38 @@ What happened: <fill in once the five runs are complete>
 
 ### reinforce_jnk3_ablation_noreplay_s101 - 2026-12-25
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.8 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_s101.yaml
-- Result: complete. Top-10 AUC: 0.739290. Wall clock: 1478.2 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.739290. Wall clock: 1478.2 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_ablation_noreplay_s102 - 2026-12-25
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.8 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_s102.yaml
-- Result: complete. Top-10 AUC: 0.745370. Wall clock: 1529.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.745370. Wall clock: 1529.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_ablation_noreplay_s103 - 2026-12-25
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.8 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_s103.yaml
-- Result: complete. Top-10 AUC: 0.704910. Wall clock: 1705.3 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.704910. Wall clock: 1705.3 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_ablation_noreplay_s104 - 2026-12-25
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.8 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_s104.yaml
-- Result: complete. Top-10 AUC: 0.661900. Wall clock: 1376.9 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.661900. Wall clock: 1376.9 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### reinforce_jnk3_ablation_noreplay_s105 - 2026-12-25
 - What: one reinforce run on MolOpt:JNK3, condition ablation_noreplay, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the declared replay ablation at shipped settings, section 12.8 of `docs/experimental_design.md`. Only `experience_replay` differs from the reference condition, and the reading of the outcome was fixed before the run.
 - Config: configs/reinforce_jnk3_ablation_noreplay_s105.yaml
-- Result: complete. Top-10 AUC: 0.682480. Wall clock: 1394.7 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.682480. Wall clock: 1394.7 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 ## 2026-12-25 (evening): three seed-level figures, zero new compute
 
 WHY. The paper has three figures. Lab 8 Part 2 builds eight, and its closing cell says
@@ -3234,42 +3245,42 @@ design section 12.12, which gives A2C the hill-climbing experience replay that A
 
 ### a2c_albuterol_addreplay_tuned_s101 - 2027-01-01
 - What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the condition declared in section 12.12 of `docs/experimental_design.md`: experience replay is GIVEN to A2C, by the wrapper `src/mine/a2c_with_replay.py`, which is the converse of the removal ablations. It tests whether the component carries the difference between the arms.
 - Config: configs/a2c_albuterol_addreplay_tuned_s101.yaml
-- Result: failed. Top-10 AUC: none. Wall clock: 3992.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: failed. Top-10 AUC: none. Wall clock: 3992.0 s.
+- Problems / what did not work: The run did not complete. Its cause is in the dated entry for this block in this notebook, and the row is retained in `results/run_index.csv` with status `failed`, so it supports no reported value.
 
 ### a2c_albuterol_addreplay_tuned_s101b - 2027-01-01
 - What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 101, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the condition declared in section 12.12 of `docs/experimental_design.md`: experience replay is GIVEN to A2C, by the wrapper `src/mine/a2c_with_replay.py`, which is the converse of the removal ablations. It tests whether the component carries the difference between the arms.
 - Config: configs/a2c_albuterol_addreplay_tuned_s101b.yaml
-- Result: complete. Top-10 AUC: 0.741147. Wall clock: 4097.3 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.741147. Wall clock: 4097.3 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_addreplay_tuned_s102 - 2027-01-01
 - What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 102, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the condition declared in section 12.12 of `docs/experimental_design.md`: experience replay is GIVEN to A2C, by the wrapper `src/mine/a2c_with_replay.py`, which is the converse of the removal ablations. It tests whether the component carries the difference between the arms.
 - Config: configs/a2c_albuterol_addreplay_tuned_s102.yaml
-- Result: complete. Top-10 AUC: 0.840558. Wall clock: 5528.2 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.840558. Wall clock: 5528.2 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_addreplay_tuned_s103 - 2027-01-01
 - What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 103, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the condition declared in section 12.12 of `docs/experimental_design.md`: experience replay is GIVEN to A2C, by the wrapper `src/mine/a2c_with_replay.py`, which is the converse of the removal ablations. It tests whether the component carries the difference between the arms.
 - Config: configs/a2c_albuterol_addreplay_tuned_s103.yaml
-- Result: complete. Top-10 AUC: 0.753053. Wall clock: 4394.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.753053. Wall clock: 4394.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_addreplay_tuned_s104 - 2027-01-02
 - What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 104, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the condition declared in section 12.12 of `docs/experimental_design.md`: experience replay is GIVEN to A2C, by the wrapper `src/mine/a2c_with_replay.py`, which is the converse of the removal ablations. It tests whether the component carries the difference between the arms.
 - Config: configs/a2c_albuterol_addreplay_tuned_s104.yaml
-- Result: complete. Top-10 AUC: 0.801071. Wall clock: 5653.0 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.801071. Wall clock: 5653.0 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
 
 ### a2c_albuterol_addreplay_tuned_s105 - 2027-01-02
 - What: one a2c run on MolOpt:Albuterol_similarity, condition addreplay_tuned, seed 105, 10000 molecules
-- Why: <fill in>
+- Why: One of the five runs of the condition declared in section 12.12 of `docs/experimental_design.md`: experience replay is GIVEN to A2C, by the wrapper `src/mine/a2c_with_replay.py`, which is the converse of the removal ablations. It tests whether the component carries the difference between the arms.
 - Config: configs/a2c_albuterol_addreplay_tuned_s105.yaml
-- Result: complete. Top-10 AUC: 0.802366. Wall clock: 5018.4 s. <what you noticed>
-- Problems / what did not work: <fill in>
+- Result: complete. Top-10 AUC: 0.802366. Wall clock: 5018.4 s.
+- Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.

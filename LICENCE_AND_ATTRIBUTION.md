@@ -41,19 +41,9 @@ theirs.
 
 ## Licence for our own code
 
-<!-- OUTSTANDING, AND THE ONE DECISION IN THIS FILE THAT IS CS'S.
+The code written for this study, which is everything in `src/mine/` and `scripts/`, is
+released under the **MIT licence**, in the `LICENSE` file at the root of this repository.
+MIT was chosen because ACEGEN is MIT licensed and this work wraps it without modifying it,
+so the two licences are compatible and a reader may reuse either on the same terms. The
+licence covers our own code alone; the inherited material keeps the licence recorded above.
 
-The repository has no licence of its own, so by default nobody may reuse the code in
-src/mine/ or scripts/ at all, whatever the repository's visibility. That is a defensible
-position and it is not a hard fail: the brief asks for a note of licence and attribution,
-and the attribution above is complete.
-
-If a licence is wanted, MIT is the natural choice, because ACEGEN is MIT and this work
-wraps it, so the two are compatible with no further thought. Add a LICENSE file with the
-MIT text and this year, and replace this comment with one sentence naming it.
-
-Either way, decide it before the submission tag, because the tag is what a marker checks
-out. -->
-
-The code in `src/mine/` and `scripts/` is submitted for assessment. No licence is granted
-for reuse beyond assessment at this time.

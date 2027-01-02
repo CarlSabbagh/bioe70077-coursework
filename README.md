@@ -375,9 +375,9 @@ This is individual coursework and there is no collaboration to declare.
   https://github.com/google-research/rliable.
 - The pretrained GRU prior ships with ACEGEN and is used unchanged.
 
-<!-- OUTSTANDING FOR CS: this repository has no LICENCE file of its own. One is needed
-for the "note of licence and attribution" the supplementary folder requires, and the
-choice of licence for your own code is yours. -->
+- Our own code, everything in `src/mine/` and `scripts/`, is released under the MIT
+  licence in `LICENSE`, chosen because ACEGEN is MIT and this work wraps it unchanged.
+  `LICENCE_AND_ATTRIBUTION.md` carries the full note.
 
 ## Repository layout
 
