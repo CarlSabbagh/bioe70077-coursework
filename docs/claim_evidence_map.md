@@ -119,6 +119,7 @@ none of them rests on a run of its own. The two that readers reach for first:
 |---|---|---|
 | A percentile bootstrap over five values cannot place an endpoint outside the observed range, so the intervals summarise five runs rather than being calibrated | Limit, item 11 | [18] |
 | No run establishes what Top-10 AUC an untrained generator reaches, so no calibration baseline is reported | Limit, item 12 | no run; every condition shares the same prior |
+| The critic's value estimates were not logged, so whether A2C's critic overestimated returns cannot be tested from these raw results | Limit, item 14 | no run; the estimate is absent from every logged tensor |
 
 ## What this map does not do
 

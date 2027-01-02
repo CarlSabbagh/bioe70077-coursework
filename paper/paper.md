@@ -647,10 +647,6 @@ Table S28 of `docs/supplementary_tables.md` gives the ablations, the addition an
 diagnostic with their intervals, drawn as Figures S10 and S3; Section S32 there reports the
 addition, replay given to A2C. Each changes one thing and none enters Table 1.
 
-With ACEGEN's prefetching restored for A2C, which raised its mean to 0.7155 plus or minus
-0.0578, and REINFORCE at its default settings, the difference between the arms is +0.0252
-(95 per cent CI -0.0258 to +0.0770).
-
 Removing experience replay from the tuned REINFORCE configuration lowered the mean from
 0.9187 to 0.6490 plus or minus 0.0703 [0.5940, 0.6997], a difference of 0.2698 (95 per cent
 CI 0.2177 to 0.3297), larger than the 0.2048 (0.1526 to 0.2548) difference between the arms
@@ -945,9 +941,8 @@ numbering, and no claim here depends on reading it.
 2. The two algorithms differ as shipped by more than a learned baseline. At least six
    differences separate them, including REINFORCE's experience replay, for which A2C has no
    branch at all, so no tuning-parity experiment can attribute the published difference to
-   the baseline alone. Section 9.4 measures that confound rather than leaving it
-   unquantified, and the value there is smaller than the published 0.14. One further difference, forced and not chosen, is in
-   `docs/experimental_design.md` sections 12.10 and 12.11.
+   the baseline alone. Section 9.4 measures that confound. One further difference, forced
+   and not chosen, is in `docs/experimental_design.md` sections 12.10 and 12.11.
 3. One of the two published cells did not reproduce and the reason is not established.
    Section 10.1 bounds the candidates, eliminates one of the four, and states why the
    remaining three were not tested.
@@ -992,6 +987,9 @@ numbering, and no claim here depends on reading it.
    unaffected, because all are between conditions sharing one prior.
 13. The four failed JNK3 runs of Section 8.7, and two that completed on a shared scoring
    server, affect no score but are excluded from timing claims.
+14. The critic's value estimates were not logged, so whether A2C's critic overestimated
+   returns cannot be tested from these raw results. That check bears on the shortfall of
+   Section 10.1, which this study therefore cannot close from its own logs.
 
 ## 12. Conclusion
 

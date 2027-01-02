@@ -829,6 +829,15 @@ page limit removed from each. Same numbering. Moved on 30 December; no value cha
    server with each other. No score is affected, for the reason given there, but the wall
    clock of a run that shared a server is not interpretable and is excluded from timing
    claims.
+14. The harness logs the score of every molecule, the configuration, the seed and the
+   timing of each run, but not the critic's own value estimates, which ACEGEN's A2C script
+   does not write out and which our wrapper around it does not add. The diagnostic this
+   forecloses is the comparison of the critic's predicted return against the return
+   actually obtained, which is the direct test of whether A2C's critic overestimated and
+   so pushed the advantage in the wrong direction. That test bears on the unexplained
+   shortfall of Section 10.1 of the paper, and no run logged here can answer it. Adding the
+   estimate to the logged tensors is a change to our own wrapper and not to ACEGEN, so it
+   is available to future work at the cost of re-running the A2C cells.
 
 ## Section S26. Sensitivity to the four shared hyperparameters, both objectives
 
