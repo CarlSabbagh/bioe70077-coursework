@@ -186,11 +186,11 @@ Where to look: Read the abstract.
 - [ ] I have checked this one
 
 Link: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9531503/  
-Where to look: Read the abstract and the Figure 4 caption.
+Where to look: Read the abstract and the Fig. 3 caption.
 
 **What the source says:**
 
-- Figure 4 caption: AHC is "more efficient at optimizing docking score at all levels of sigma but undergoes increased mode collapse via a drop in uniqueness", with "mode collapse rescued by applying a diversity filter"
+- Fig. 3 caption (corrected 2 Jan; it is Figure 3, not Figure 4): AHC is "more efficient at optimizing docking score at all levels of sigma but undergoes increased mode collapse via a drop in uniqueness", with "mode collapse rescued by applying a diversity filter"
 - The abstract lists the six strategies in the order Section 10.3 gives them
 
 **Your sentences that cite it:**

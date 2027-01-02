@@ -1093,3 +1093,14 @@ their claims were checked against the articles rather than against registry abst
   abstract-only because the publisher refuses this session. No quote was taken from memory.
   Article metadata from PubMed: Thomas et al., Augmented Hill-Climb,
   [DOI](https://doi.org/10.1186/s13321-022-00646-z).
+
+- 2 January 2027. Claude Opus 5 (Anthropic, https://claude.ai), via Claude Code 2.1.332,
+  recorded CS's confirmation of check 3 of the citation audit in `docs/citation_audit.md`,
+  filled `submission-v4` into Section 13 of the paper and row 13 of
+  `docs/compliance_audit.md`, and made three corrections found while re-reading the twenty
+  blocks a last time: the Augmented Hill-Climb caption quoted in Section 10.3 is the source's
+  Figure 3 and not Figure 4 (the check sheet and audit said Figure 4); row 9 of the audit
+  still described Williams as analysing the baseline, the wording corrected in the paper on
+  2 January; and row 13 of the audit table had carried only four of its six cells since
+  29 December, so the Opened and Checks columns were absent for Henderson. The confirmation
+  itself is CS's and is quoted in his own words in the audit.
