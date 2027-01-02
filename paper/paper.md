@@ -643,9 +643,9 @@ the performance profiles.
 
 ### 9.4 Ablation: experience replay
 
-Table S28 of `docs/supplementary_tables.md` gives the four ablations and the diagnostic
-with their intervals, drawn as Figures S10 and S3 there; every value is stated below. Each
-condition differs from its reference in exactly one respect, and none enters Table 1.
+Table S28 of `docs/supplementary_tables.md` gives the ablations, the addition and the
+diagnostic with their intervals, drawn as Figures S10 and S3; Section S32 there reports the
+addition, replay given to A2C. Each changes one thing and none enters Table 1.
 
 With ACEGEN's prefetching restored for A2C, which raised its mean to 0.7155 plus or minus
 0.0578, and REINFORCE at its default settings, the difference between the arms is +0.0252
