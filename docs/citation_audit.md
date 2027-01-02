@@ -113,3 +113,17 @@ One attribution detail, outside Section 15: the MIT licence in `Acellera/acegen-
 pinned commit carries `Copyright (c) 2024 www.compscience.org`, not Acellera, who own the
 repository. `LICENCE_AND_ATTRIBUTION.md` now names both, so a marker reading that file and
 then the licence finds the same name.
+
+## The worksheet for check 3
+
+`docs/citation_check_worksheet.md`, written 2 January, carries one block per reference with
+the link, where in the source to look, and **every sentence of the paper that cites it, read
+out of the compiled paper rather than typed from memory**, ordered by how much a mistake in
+each would cost. Work through that file and tick the rows here.
+
+**The "Where cited" column above is stale and the worksheet is not.** That column predates
+the consolidation of Section 6 from six subsections to four, so a section number in it can
+send a reader to the wrong place; the worksheet's section labels come from the paper as it
+stands. Three references are cited as combined markers, `[1, 2]`, `[16, 17]` and `[19, 20]`,
+so a search for `[17]` alone finds nothing in the body. That was checked on 2 January and
+all twenty are cited in the prose, not only listed.

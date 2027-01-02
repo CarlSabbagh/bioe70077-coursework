@@ -1004,3 +1004,20 @@ unconfirmed page range of entry 13.
 **This pass is check 1 and part of check 2 of the project's three checks. It does not read
 papers, so check 3, whether each source says what its sentence cites it for, is untouched and
 remains Carl Sabbagh's. No row of `docs/citation_audit.md` was ticked by the assistant.**
+
+### 2 January 2027 - Claude Code, the check 3 worksheet
+
+Tool: Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code), model Claude Opus 5.
+
+Wrote `docs/citation_check_worksheet.md`: one block per reference with its link, where in the
+source to look, and every sentence of the paper that cites it, extracted from the compiled
+paper by a short script rather than typed, ordered by how much an error in each would cost.
+The "where to look" lines restate what earlier sessions recorded in `docs/citation_audit.md`;
+they assert nothing new about any source. **It ticks nothing. Check 3 is Carl Sabbagh's and
+the worksheet only lays the work out.**
+
+The extraction found that three references are cited as combined markers, `[1, 2]`, `[16, 17]`
+and `[19, 20]`, which a search for a single marker does not find; all twenty are cited in the
+prose. It also found that the "Where cited" column of `docs/citation_audit.md` predates the
+consolidation of Section 6 from six subsections to four and so can send a reader to the wrong
+section. Both are recorded in that file.
