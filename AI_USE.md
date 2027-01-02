@@ -1145,3 +1145,26 @@ inside the Results; and the tag named in Section 13 and row 13 of `docs/complian
 
 Every reported number still comes from my own logged runs. No run was launched for this
 work, no number changed, and `scripts/verify.py` passes on all 154 logged runs.
+
+### 2 January 2027, late evening. Lab 8 figure compliance and the paper's third figure
+
+Claude Opus 5 (Anthropic, https://claude.ai/code), in Claude Code, at Carl Sabbagh's
+request: read Lab 8 Part 2 in full from the uploaded notebook, checked each of its twelve
+"How it is made" paragraphs against the script that produces the corresponding figure,
+reported the two clauses the scripts did not meet, and applied the fixes. Added the
+published means as dashed baselines to `scripts/make_learning_curves.py` (Lab 8 section
+2.1) and the per-configuration tuning seeds to `figure_sensitivity` in
+`scripts/make_figures.py` (Lab 8 section 2.8), in both cases reading the values from
+constants already in the repository. Placed `figures/fig7_learning.pdf` in the paper as
+Figure 2 with a caption, renumbered the JNK3 equivalence figure to Figure 3 and updated
+every pointer to it in the paper, `docs/supplementary_tables.md`,
+`docs/claim_evidence_map.md` and `README.md`. Wrote the 260 words of prose cuts that paid
+for the figure's page space, each measured by compiling and reading page 13 rather than
+estimated. Wrote the laboratory notebook entry for this work and this disclosure entry.
+A script for a figure of the replay
+experiments was also written and then removed unused, because Lab 8 asks for that
+comparison as a table and the repository already gives it as Table S28.
+
+Every number in the paper still comes from Carl Sabbagh's own logged runs. No figure or
+interval changed value in this work, and the printed output of `scripts/make_figures.py`
+was compared with the paper after each change to confirm it.

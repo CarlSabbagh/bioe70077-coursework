@@ -68,7 +68,7 @@ Nothing is asserted in the Abstract or the Introduction that is not measured bel
 | The four tuned hyperparameters were forced, not chosen: only four appear in both implementations | Table S16 | `configs/` |
 | The equivalence margin of 0.07 was fixed before any JNK3 run, from the published standard deviations | Declaration | `docs/experimental_design.md`, [1] |
 | Intervals are percentile stratified bootstrap intervals over seeds, 10,000 resamples, sampler seed 20261216, each difference resampling the two conditions independently | Section 8.4 | `scripts/make_figures.py` |
-| Two of 23 objectives were run, the reduction applies to every condition of both arms, and the reduced study still behaves meaningfully | Section 8.8, Section S31, Figures S27 and S11 | `results/learning_curve_albuterol.csv`, `results/learning_curve_jnk3.csv` |
+| Two of 23 objectives were run, the reduction applies to every condition of both arms, and the reduced study still behaves meaningfully | Section 8.8, Section S31, Figure 2, Figure S11 | `results/learning_curve_albuterol.csv`, `results/learning_curve_jnk3.csv` |
 | Four JNK3 tuning runs failed, are retained with status `failed`, and support no reported value | Section 8.7, Section 9.8 | JNK3 \| tuning \| both arms |
 
 ## Results (element 9)
@@ -86,10 +86,10 @@ Nothing is asserted in the Abstract or the Introduction that is not measured bel
 | REINFORCE reproduced on JNK3, +0.0116; A2C did not, -0.0569 | Table 1, Figure S12 | JNK3 \| default \| both arms |
 | The JNK3 difference at the shipped settings is -0.0785 (-0.1045 to -0.0580) against a published -0.01 | Section 9.8 | JNK3 \| default \| both arms; [1] |
 | Matched tuning moved REINFORCE by +0.0044 (-0.1178 to +0.1251) and A2C by +0.0283 (+0.0036 to +0.0509) on JNK3 | Section 9.9 | JNK3 \| default and tuned \| both arms |
-| The equivalence claim at 0.07 is not supported: the difference is -0.0546 (-0.1736 to +0.0692) | Section 9.9, Figure 2 | JNK3 \| tuned \| both arms |
+| The equivalence claim at 0.07 is not supported: the difference is -0.0546 (-0.1736 to +0.0692) | Section 9.9, Figure 3 | JNK3 \| tuned \| both arms |
 | The failure is a failure to demonstrate equivalence, not a demonstration of a difference | Limit, stated in Section 9.9 | the same interval, which contains zero and the published -0.01 |
-| One cell carries that width: standard deviation 0.1539, five times the cell beside it and thirteen times the tightest, 0.0115 | Table 1, Figure 2, Table S17 | JNK3 \| tuned \| reinforce; JNK3 \| default \| a2c |
-| Two low seeds carry it: the mean 0.7660 lies 0.0646 below the median 0.8306, where no other cell of Table 1 separates them by more than 0.0170 | Figure 2, Table S17 | all eight cells of Table 1 |
+| One cell carries that width: standard deviation 0.1539, five times the cell beside it and thirteen times the tightest, 0.0115 | Table 1, Figure 3, Table S17 | JNK3 \| tuned \| reinforce; JNK3 \| default \| a2c |
+| Two low seeds carry it: the mean 0.7660 lies 0.0646 below the median 0.8306, where no other cell of Table 1 separates them by more than 0.0170 | Figure 3, Table S17 | all eight cells of Table 1 |
 | On JNK3, removing replay from tuned REINFORCE is worth -0.2377 (-0.3821 to -0.0836), overlapping the Albuterol value | Section 9.9, Table S28, Figure S3 | JNK3 \| ablation_noreplay_tuned \| reinforce |
 | Probability of improvement is 0.000 for exactly the two conditions whose difference excludes zero | Section S22, Figures S6 and S7 | both tasks \| default and tuned \| both arms |
 | Every comparison recomputed under the repository's top-100 convention changed no conclusion | Section S21 | every reported run |

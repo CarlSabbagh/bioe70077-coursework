@@ -431,9 +431,10 @@ def figure_sensitivity(cells, runs, path):
         trials = sorted({r["trial_id"] for r in runs
                          if r["condition"] == "tuning" and r["algorithm"] == arm
                          and r["trial_id"]})
-        means, short = [], []
+        means, short, by_trial = [], [], {}
         for trial in trials:
             values, _ = pick(runs, "tuning", arm, trial)
+            by_trial[trial] = values
             # A trial with a missing seed is not comparable with one that has both,
             # and plotting its single run beside the others would show a spread that
             # the protocol did not produce. The figure is withheld until the sweep is
@@ -451,6 +452,16 @@ def figure_sensitivity(cells, runs, path):
             continue
         drawn = True
         means.sort()
+        # Lab 8 section 2.8 shows every seed behind the means, because a mean of two
+        # runs can hide a configuration whose two seeds disagree. Each configuration's
+        # own runs are drawn at its rank, from the same values the mean was taken
+        # over. No random draw is made here, so no interval in this script moves.
+        ranked = sorted(by_trial.values(), key=lambda v: v.mean())
+        for rank, values in enumerate(ranked, start=1):
+            ax.plot([rank] * len(values), values, linestyle="none", marker="o",
+                    markersize=3, markerfacecolor="none",
+                    markeredgecolor=ARM_COLOUR[arm], markeredgewidth=0.6,
+                    alpha=0.7, zorder=2)
         ax.plot(range(1, len(means) + 1), means, marker=ARM_MARKER[arm],
                 markersize=4, linewidth=1.2, color=ARM_COLOUR[arm],
                 label=ARM_LABEL[arm])
@@ -472,14 +483,23 @@ def figure_sensitivity(cells, runs, path):
     ax.set_ylabel(f"{METRIC} (dimensionless)")
     ax.set_title("Both arms are sensitive to the shared settings")
     ax.margins(x=0.22, y=0.12)
-    ax.text(0.02, 0.97, "higher = better", transform=ax.transAxes, ha="left",
+    ax.text(0.98, 0.32, "higher = better", transform=ax.transAxes, ha="right",
             va="top", color=META_GREY, fontsize=7)
-    ax.text(0.02, 0.81, "ringed: the selected configuration",
-            transform=ax.transAxes, ha="left", va="top", color=META_GREY,
+    ax.text(0.98, 0.16, "ringed: the selected configuration",
+            transform=ax.transAxes, ha="right", va="top", color=META_GREY,
             fontsize=7)
-    ax.text(0.02, 0.89, "n = 2 tuning seeds per configuration",
-            transform=ax.transAxes, ha="left", va="top", color=META_GREY,
+    ax.text(0.98, 0.24, "n = 2 tuning seeds per configuration",
+            transform=ax.transAxes, ha="right", va="top", color=META_GREY,
             fontsize=7)
+    # Lab 8 section 2.8 marks a seed that failed. A run that crashed carries no
+    # score, so it cannot be drawn at a position on this axis without inventing
+    # one; the count is stated instead, from the index and not from a figure.
+    failed = sum(1 for r in load_all()
+                 if r["condition"] == "tuning" and r["status"] != "complete")
+    if failed:
+        ax.text(0.98, 0.08, f"{failed} run(s) crashed and were repeated",
+                transform=ax.transAxes, ha="right", va="top", color=META_GREY,
+                fontsize=7)
     fig.savefig(path)
     plt.close(fig)
     return True

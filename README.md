@@ -269,7 +269,7 @@ cluster wall clock measures contention as much as work.
 
 ## 8. Regenerating every figure and table
 
-The paper's two figures come from two commands. Figure 1, the headline panel for
+The paper's three figures come from three commands. Figure 1, the headline panel for
 Albuterol_similarity, comes from the run index alone, together with its JNK3 counterpart,
 which is Figure S12 of the supplement:
 
@@ -295,7 +295,7 @@ command of their own:
     $PY scripts/make_learning_curves.py
     $PY scripts/make_learning_curves.py --task jnk3
 
-It writes `figures/fig7_learning.pdf`, which is Figure S27, and
+It writes `figures/fig7_learning.pdf`, which is Figure 2 of the paper, and
 `figures/fig7_learning_jnk3.pdf`, which is Figure S11. It prints each curve's endpoint,
 which must equal that cell's tabulated Top-10 AUC.
 
@@ -304,7 +304,7 @@ The remaining supplementary figures and tables:
     $PY scripts/make_seed_figures.py            # Figures S4, S6, S8, S29
     $PY scripts/make_seed_figures.py --task jnk3 # Figures S5, S7, S9 and
                                                                           # figures/fig8_equivalence_jnk3.pdf,
-                                                                          # Figure 2 of the paper
+                                                                          # Figure 3 of the paper
     $PY scripts/make_settings_table.py          # Table S16
     $PY scripts/make_cell_summary.py            # Table S17
 

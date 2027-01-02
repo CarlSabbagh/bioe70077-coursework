@@ -193,8 +193,12 @@ def draw(cells, path):
                if (c, "reinforce") in cells and (c, "a2c") in cells]
     if not present:
         sys.exit("neither headline condition has both arms in the cache")
-    fig, axes = plt.subplots(1, len(present), figsize=(3.5, 2.5), sharey=True)
-    fig.subplots_adjust(bottom=0.34, top=0.88, wspace=0.08)
+    # The legend and the axis label sat in a band below the panels that took a
+    # third of the figure's height, and a figure in this paper is as tall as its
+    # aspect ratio makes it at one column width. Both now sit in the whitespace
+    # under the curves, which costs the paper a quarter of a page less.
+    fig, axes = plt.subplots(1, len(present), figsize=(3.5, 1.95), sharey=True)
+    fig.subplots_adjust(bottom=0.20, top=0.86, wspace=0.08)
     axes = np.atleast_1d(axes)
     rng = np.random.default_rng(BOOTSTRAP_SEED)
     printed = []
@@ -213,6 +217,18 @@ def draw(cells, path):
                     label=mf.ARM_LABEL[arm])
             printed.append((label, mf.ARM_LABEL[arm], len(series), mean[0], mean[-1],
                             low[-1], high[-1]))
+        # Lab 8 section 2.1, verbatim: "Dashed lines show the baselines." The
+        # baseline of this study is ACEGEN's published mean for the arm, which the
+        # curve has to be read against, so each arm's published value is drawn as a
+        # dashed line in that arm's colour. PUBLISHED_BY_TASK is the only source of
+        # these values in this repository and main() sets it from --task, so no
+        # number is typed here. The lines carry no legend entry: two more entries
+        # would push the legend over a single column width, and the note below the
+        # curves names them instead.
+        for arm in ("reinforce", "a2c"):
+            published, _ = mf.PUBLISHED[arm]
+            ax.axhline(published, color=mf.ARM_COLOUR[arm], linewidth=0.9,
+                       linestyle=(0, (4, 2)), zorder=1)
         ax.set_title(label)
         ax.margins(x=0.03)
     # The whole range of the score, as Lab 8's fourth rule for a learning curve asks:
@@ -222,9 +238,16 @@ def draw(cells, path):
     axes[0].set_ylim(-0.03, 1.03)
     axes[0].set_ylabel(f"{mf.METRIC} (dimensionless)")  # units on every axis, as fig1 and fig3 carry them
     # One label under both panels: per-panel labels overlap at a single column width.
-    fig.supxlabel("Molecules generated (thousands)", y=0.12)
+    # The axis label takes the axis-label size of the style, not the figure
+    # default, which is larger than every other string in the figure and
+    # breaks the three-size ladder the other figures keep.
+    fig.supxlabel("Molecules generated (thousands)", y=0.01,
+                  fontsize=plt.rcParams["axes.labelsize"])
+    axes[0].text(0.03, 0.02, "dashed: published mean [1]", transform=axes[0].transAxes,
+                 ha="left", va="bottom", color=mf.META_GREY, fontsize=7)
     handles, names = axes[0].get_legend_handles_labels()
-    fig.legend(handles, names, loc="lower center", ncol=2, bbox_to_anchor=(0.5, 0.0))
+    axes[-1].legend(handles, names, loc="lower right", ncol=1, handlelength=1.4,
+                    borderpad=0.1, labelspacing=0.25, handletextpad=0.4)
     fig.savefig(path)
     plt.close(fig)
     print(f"\n{path.name}: Top-10 AUC against the molecules generated so far")
