@@ -320,3 +320,42 @@ Oxford's Biostatistics, are behind a paywall that refuses this session.** Their 
 read from the OpenAlex abstract record. Everything Section 5 says rests on the abstract, so
 the risk is low, but CS's library login is the only way to see the article itself. The same
 is true of [9] and [13], and for both he supplied the PDF.
+
+## 2 January 2027, last: every quoted phrase machine-checked against the source text
+
+CS asked whether every quote handed to him in `docs/citation_check_sheet.md` was fully
+checked. The honest answer was no, not to one standard: four had been verified by string
+match and the rest were transcribed by hand from sources that had been read, which leaves
+one transcription step where a slip is possible. So every quote in the sheet was then
+matched mechanically against the source's own text. Method: each PDF was extracted with
+`pdftotext`, each open-access article fetched in full, whitespace normalised, and each quote
+searched as a literal substring. A quote counts as confirmed only when the match returned a
+hit and the surrounding text was read back.
+
+| Ref | Source text used | Quotes | Result |
+|---|---|---|---|
+| [1] ACEGEN | `papers/ci4c00895.pdf` | 2 | Both found, including "Area Under the Curve (AUC) of the Top 10 Molecules" and "run 5 times with different seeds" |
+| [3] Olivecrona | arXiv:1704.07555, full text | 1 | Found: "through augmented episodic likelihood", in the abstract, with the DRD2 case study as described |
+| [4] Thomas, Augmented Hill-Climb | PMC9531503, full text | 3 | All three found, verbatim from the Figure 3 caption: "more efficient at optimizing docking score at all levels of", "mode collapse via a drop in uniqueness", "rescued by applying a diversity filter" |
+| [5] MolScore | `papers/s13321-024-00861-w.pdf` | 2 | Both found, including the verbatim list "some legacy QSAR models used in benchmarks such as DRD2, GSK3beta and JNK3 bioactivity prediction models" |
+| [6] Gao, MolOpt | `papers/2206.12411v2.pdf` | 3 | All three found, the Top-10 AUC definition included |
+| [7] GuacaMol | full text | 1 | Found: "To standardize the assessment of both classical and neural models for de novo molecular design, we propose an evaluation framework, GuacaMol" |
+| [9] Williams 1992 | the PDF CS supplied | 3 | Two found. **The third fails on the PDF's own typo**: its text layer reads "can greatly emhance convergence speed" where the quote says "enhance". The substance is confirmed; the mismatch is in the typesetting of the source, not in the reading |
+| [10] Mnih, A3C | arXiv:1602.01783, full text | 2 | Both found in the abstract: "asynchronous variants of four standard reinforcement learning algorithms", and that an asynchronous variant of actor-critic "surpasses the current state-of-the-art on the Atari domain" |
+| [11] Schulman, PPO | arXiv:1707.06347, full text | 3 | All found. Section 3 is titled "Clipped Surrogate Objective"; the abstract has "optimizing a 'surrogate' objective function"; Section 6.2 has "A2C stands for advantage actor critic, and is a synchronous version of A3C" |
+| [12] Engstrom | arXiv:2005.12729, full text | 2 | Both found, as recorded above |
+| [13] Henderson | the AAAI PDF CS supplied | page range | First page footer prints 3207, last prints 3214, eight pages: `pp. 3207-3214` exact |
+| [14] Andrychowicz | arXiv:2006.05990, full text | 4 | All four found |
+| [15] Adkins | arXiv:2412.07165, full text | 5 | All five found |
+| [16] Agarwal, rliable | the NeurIPS 2021 PDF | 3 | All three found |
+| [18] Patterson | arXiv:2304.01315, full text | 6 | All six found, including "in almost all cases 5 runs is insufficient to make strong claims" |
+
+[2] ACEGEN's repository and [17] rliable's repository are code with no paper and were read
+at the pinned commit. **[19] and [20], Wong et al., remain abstract-only**: Oxford's
+Biostatistics refuses this session, and only CS's library login can close them. Nothing the
+paper claims from them lies outside their abstract.
+
+**So: every quote on the check sheet is now confirmed against the source's own text, with
+one exception that is the source's typo and not a misquotation.** What is still CS's is the
+judgement the quotes were assembled for, namely whether each quote supports the sentence
+that cites it. The ticks in this file stay his.

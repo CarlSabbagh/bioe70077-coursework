@@ -1081,3 +1081,15 @@ Imperial College library, and Claude Code read its page footers to confirm the p
 Also on 2 January, the alphaXiv MCP server was used to read the full text of arXiv:2005.12729,
 arXiv:2006.05990 and arXiv:2412.07165, which are references [12], [14] and [15], so that
 their claims were checked against the articles rather than against registry abstracts.
+
+- 2 January 2027. Claude Opus 5 (Anthropic, https://claude.ai), via Claude Code 2.1.332,
+  machine-checked every quoted phrase in `docs/citation_check_sheet.md` against the source's
+  own text by literal string match, after extracting the supplied PDFs with `pdftotext` and
+  fetching the open-access articles in full (arXiv:1704.07555, 1602.01783, 1707.06347,
+  2005.12729, 2006.05990, 2412.07165, 2304.01315 through the alphaXiv connector;
+  PMC9531503 and the GuacaMol article through the PubMed connector). Outcome written into
+  `docs/citation_audit.md`: every quote confirmed except one that fails only on a typo in the
+  Williams 1992 PDF's text layer ("emhance" for "enhance"), and [19] and [20], which stay
+  abstract-only because the publisher refuses this session. No quote was taken from memory.
+  Article metadata from PubMed: Thomas et al., Augmented Hill-Climb,
+  [DOI](https://doi.org/10.1186/s13321-022-00646-z).
