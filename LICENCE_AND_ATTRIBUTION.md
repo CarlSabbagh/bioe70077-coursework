@@ -6,8 +6,9 @@ licence and attribution for any reused material". This is that note. It is also 
 
 ## Attribution for reused material
 
-- **ACEGEN**, Acellera, https://github.com/Acellera/acegen-open, **MIT licence**. Used at
-  commit `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5` and **not modified in place**. It is
+- **ACEGEN**, Acellera, https://github.com/Acellera/acegen-open, **MIT licence**, whose
+  copyright line at the pinned commit reads `Copyright (c) 2024 www.compscience.org`. Used
+  at commit `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5` and **not modified in place**. It is
   obtained separately rather than redistributed here, as Part 5 directs for large public
   material. Cited as Bou et al., "ACEGEN: Reinforcement Learning of Generative Chemical
   Agents for Drug Discovery", *Journal of Chemical Information and Modeling*, 2024.

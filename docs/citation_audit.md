@@ -52,3 +52,64 @@ None. Every citation point marked `[CITATION NEEDED]` in the draft has been clos
 No reference enters Section 15 without a row here, and no row is ticked by anyone but
 CS. The AI disclosure records that the retrieval was done through the OpenAlex connector
 and that the verification was not.
+
+## 2 January 2027: the mechanical registry pass
+
+Every identifier in Section 15 was resolved at its registry on 2 January 2027, which is
+check 1 and the venue, author and year half of check 2. **Check 3, whether each source says
+what its sentence cites it for, is not what this pass does and remains CS's**, and no row
+above is ticked by it.
+
+What was read, and where:
+
+- **Crossref (api.crossref.org), twelve DOIs**, entries 1, 3, 4, 5, 6, 7, 8, 9, 13, 15, 19
+  and 20. All twelve resolve. Title, first author's family name, venue, volume, issue and
+  page range agree with the entry in every case, except the two noted below.
+- **OpenAlex, five arXiv identifiers**, entries 10, 11, 12, 14 and 16. All five resolve,
+  and every author list agrees with the entry in full.
+- **jmlr.org, entry 18.** The publisher's own page for the paper gives the citation line
+  `Andrew Patterson, Samuel Neumann, Martha White, Adam White; 25(318):1-63, 2024`, which
+  is the entry exactly. JMLR registers no DOI, so no registry holds this paper; the
+  publisher of record is the higher authority and this closes the open item from 29
+  December.
+- **iclr.cc, entries 12 and 14.** The conference's own pages for forum `r1etN1rtPB` (ICLR
+  2020) and `nIAxjsniDzg` (ICLR 2021) carry the titles and author lists the entries give,
+  confirming the versions of record rather than the preprints.
+- **github.com, entries 2 and 17**, read through the alphaXiv repository reader because
+  github.com itself was rate-limited. `Acellera/acegen-open` resolves **at commit
+  `1d3fb4196252dc3ef9042ee73ac58c7c600a36b5`** and its `LICENSE` at that commit is the MIT
+  licence, so Criterion 2's mandatory item is confirmed at the version, not merely at the
+  repository. `google-research/rliable` resolves and carries the Apache licence, version
+  2.0; no code of it is copied into this work, as
+  `LICENCE_AND_ATTRIBUTION.md` states.
+
+**Retraction and correction status: no entry is retracted, withdrawn or removed, and none
+carries an expression of concern.** Crossref's `update-to` and `updated-by` fields were read
+for all twelve DOIs and are empty in every record, and no title marks a paper as retracted.
+The one correction in the bibliography is entry **20**, the corrigendum to entry 19, which
+this paper already cites and whose effect on the claim is recorded in row 19 above: the
+corrected tables are not quoted. Crossref does not link the two records to each other, so
+that link rests on the corrigendum's own title. Notices were read at Crossref only, for the
+DOI entries; a notice held at another registry alone would not show here, and entries 2, 10,
+11, 12, 14, 16, 17 and 18 have no Crossref record in which a notice could appear.
+
+Two things this pass found, neither of them an inaccurate citation:
+
+1. **Entries 19 and 20 are dated 2018 at both Crossref and OpenAlex, and 2019 in the
+   paper.** The registries give the advance-access date, 31 January 2018 for [19]; volume
+   20, issue 2 is the April 2019 issue, and the pages 273-286 and 366 that both entries
+   give belong to it. The entry follows the issue, which is the IEEE convention and is what
+   the 27 December correction settled. **No change**, and the disagreement is recorded here
+   so that a marker comparing the entry with doi.org sees why.
+2. **Entry 13's page range, pp. 3207-3214, is confirmed by no source reachable in this
+   pass.** Crossref and OpenAlex both hold the article with volume 32, issue 1 and **no
+   pages**, which is how AAAI's journal system records it, and dblp and the AAAI article
+   page both refused automated access. The range is the printed AAAI-18 proceedings
+   pagination and is almost certainly right, but it is CS's reading, not a registry's.
+   **Either confirm it from the PDF, or delete ", pp. 3207-3214" from the entry**, which
+   leaves a complete IEEE reference and costs four words.
+
+One attribution detail, outside Section 15: the MIT licence in `Acellera/acegen-open` at the
+pinned commit carries `Copyright (c) 2024 www.compscience.org`, not Acellera, who own the
+repository. `LICENCE_AND_ATTRIBUTION.md` now names both, so a marker reading that file and
+then the licence finds the same name.

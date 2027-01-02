@@ -983,3 +983,24 @@ What it did, at Carl Sabbagh's instruction and with every number taken from
 
 No run was launched from this session and no number was produced outside the two scripts
 named above.
+
+### 2 January 2027 - Claude Code, the mechanical registry pass on the references
+
+Tool: Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code), model Claude Opus 5,
+with the `claude-science:citation-check` skill (Anthropic, claude-science plugin), the
+Crossref REST API (Crossref, https://api.crossref.org), the OpenAlex connector (OurResearch,
+https://openalex.org), the alphaXiv connector (alphaXiv, https://www.alphaxiv.org) for
+reading files in a GitHub repository at a commit, and web search.
+
+Resolved every identifier in Section 15 at its registry and recorded the outcome in the new
+2 January section of `docs/citation_audit.md`: twelve DOIs at Crossref, five arXiv records at
+OpenAlex, entry 18 at jmlr.org, entries 12 and 14 at iclr.cc, and entries 2 and 17 at GitHub,
+with entry 2 confirmed at the pinned commit and its MIT licence read there. Crossref's
+`update-to` and `updated-by` fields were read for all twelve DOIs: no entry is retracted or
+under an expression of concern, and the one correction in the bibliography is the corrigendum
+the paper already cites as entry 20. Two open points are written up there, one of them the
+unconfirmed page range of entry 13.
+
+**This pass is check 1 and part of check 2 of the project's three checks. It does not read
+papers, so check 3, whether each source says what its sentence cites it for, is untouched and
+remains Carl Sabbagh's. No row of `docs/citation_audit.md` was ticked by the assistant.**
