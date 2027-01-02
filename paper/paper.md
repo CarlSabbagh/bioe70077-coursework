@@ -411,9 +411,9 @@ is forced rather than chosen, are given in Section 8.
 
 First, ACEGEN's `reinforce.py` imports a seeding helper at the commit we build from but
 never calls it, so a REINFORCE run could not be repeated from its recorded seed. Our
-wrapper applies the seed without editing ACEGEN. The call was present at earlier commits
-and removed in a July 2025 change, so it does not affect the 2024 published results and
-does not explain the published difference between the two algorithms.
+wrapper applies the seed without editing ACEGEN. Earlier commits seeded inline; the July
+2025 refactor 489bc64 removed those three lines and left the import, so it does not affect
+the 2024 published results and does not explain the published difference between the arms.
 
 Second, ACEGEN builds A2C's batch buffer with prefetching, which prepares training
 batches in background threads. Those threads and the molecule generation draw from the

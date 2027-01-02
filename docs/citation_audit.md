@@ -264,6 +264,26 @@ repository alone, and the file reader returns file contents, not commit history.
 claim decides whether the runs behind ACEGEN's published 2024 table applied their seed or
 not, so it matters. `docs/experimental_design.md` section 12.4 and
 `docs/reproduction_target.md` item 1 both word it ambiguously ("the missing call arrived
-in", "was introduced by"), which can be read in either direction. CS settles it from the
-ACEGEN clone on his own machine, with `git log -S 'set_seed(' --
-scripts/reinforce/reinforce.py`, or the four words come out of the paper.
+in", "was introduced by"), which can be read in either direction. **SETTLED THE SAME DAY from CS's own ACEGEN clone**, which is a full history of 1,143
+commits with HEAD at `1d3fb41` dated 2026-11-06. `git show 489bc64 --
+scripts/reinforce/reinforce.py` shows commit 489bc64 of 24 July 2025, "refactor shared
+logic; set seed per task for better reproducibility", **deleting** `random.seed(int(seed))`,
+`np.random.seed(int(seed))` and `torch.manual_seed(int(seed))` from that file and **adding**
+`from acegen.script_helpers import set_seed, run_task`. So the direction the paper states is
+right: the seeding was there before and the July 2025 refactor took it out.
+
+Two things in that evidence are worth keeping. First, a pickaxe search for `set_seed(`
+restricted to that file returns **nothing across all 1,143 commits**, because the earlier
+seeding was inline rather than a call to that helper, so a marker checking the paper's old
+wording against the history would have found no such call and concluded the sentence was
+wrong. Section 7.5 now says "Earlier commits seeded inline; the July 2025 refactor 489bc64
+removed those three lines and left the import", which names the commit and describes what
+actually changed. Second, **the commit's own message claims the opposite of its effect for
+this script**: it says seeds are now set per task, and for `reinforce.py` it removed the
+seeding and replaced it with an import that nothing calls. `run_task` in
+`acegen/script_helpers.py` sets `cfg.seed` and never calls `set_seed`, read on the default
+branch on 2 January. The defect is still live today.
+
+The two design documents worded this ambiguously in the other direction and now name the
+commit: `docs/experimental_design.md` section 12.4 and `docs/reproduction_target.md` item 1.
+Measured after the change: 10,808 stripped words, twelve pages, zero overfull boxes.

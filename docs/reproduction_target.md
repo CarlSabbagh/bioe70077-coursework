@@ -80,9 +80,9 @@ These are declared now so that a failure to reproduce is explained rather than
 discovered. Each is a candidate explanation for a difference in any cell.
 
   1. Seeding. ACEGEN's reinforce.py does not apply its configured random seed at the
-     commit used here. Our wrapper applies it without editing ACEGEN. The missing
-     call was introduced by a July 2025 commit, so it does not affect the 2024
-     published numbers.
+     commit used here. Our wrapper applies it without editing ACEGEN. Commit 489bc64 of
+     24 July 2025 removed the inline seeding and left an unused import, so it
+     does not affect the 2024 published numbers.
   2. A2C batch preparation. ACEGEN prepares A2C mini-batches in background threads,
      which made same-seed runs differ. With that disabled, our A2C trains once on the
      first batch where ACEGEN's version trains on it twice. This is a real deviation

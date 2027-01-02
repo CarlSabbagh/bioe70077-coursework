@@ -1068,3 +1068,8 @@ read `scripts/reinforce/reinforce.py` and `acegen/script_helpers.py` from
 github.com/Acellera/acegen-open, which confirmed that the seeding defect described in
 Section 7.5 is still present on the repository's default branch. No citation was added
 and no box in `docs/citation_audit.md` was ticked; the ticks are mine.
+
+Later the same day, Claude Code was used to settle the direction of that change from the
+ACEGEN clone's own history on my machine: commit 489bc64 of 24 July 2025 removed the inline
+seeding from `scripts/reinforce/reinforce.py`. I ran the git commands myself and pasted the
+output; the reading of it is Claude's and is recorded in `docs/citation_audit.md`.

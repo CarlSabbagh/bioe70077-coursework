@@ -552,8 +552,8 @@ paper.
 
 1. ACEGEN's reinforce.py does not apply its configured seed at the commit used here, so
    a REINFORCE run could not be repeated exactly from its recorded seed. A wrapper in
-   src/mine/ applies it without editing ACEGEN. The missing call arrived in a July 2025
-   commit and so does not affect the 2024 published results, and it does not explain
+   src/mine/ applies it without editing ACEGEN. Commit 489bc64 of 24 July 2025 removed the inline
+   seeding and left an unused import, so it does not affect the 2024 published results, and it does not explain
    the A2C minus REINFORCE gap.
 2. ACEGEN prepares A2C mini-batches in background threads, so same-seed A2C runs
    differed. With that disabled, repeats match exactly. Side effect that must be
