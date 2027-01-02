@@ -3,7 +3,8 @@
 One block per reference. On the left, every sentence of the compiled paper that cites it.
 On the right, the line from the source itself, read on 2 January. Your check is whether the
 quote supports the sentence. You do not need to read the paper to do that, because for
-nineteen of the twenty the claim lives in the abstract or a figure caption.
+nineteen of the twenty the claim lives in the abstract or a figure caption. [12], [14] and
+[15] were read in full on 2 January, so their quotes come from the article text.
 
 Ordered by cost of error: the references the paper leans on hardest come first. If you only
 have twenty minutes, do [1], [18], [9], [6] and [13] and stop; those five carry 27 of the 59

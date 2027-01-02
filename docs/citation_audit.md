@@ -301,3 +301,22 @@ unchanged, including the lower-case "that", which is the title as printed.
 **Every datum of every entry is now verified against a registry or the published article
 itself, and every citing sentence has been read against its source.** Crossref and
 OpenAlex never carried these pages and never will; the article did.
+
+## 2 January 2027, later: three references upgraded from abstract to full article
+
+CS asked why the sources could not all be read in full. The answer is that most can: the
+paper connectors reach arXiv and PubMed, and only publisher paywalls refuse this session.
+So three of the eight that had been read from a registry abstract were read in full, and
+every claim was checked against the article's own text rather than its summary.
+
+| Ref | Read in full from | Every citing sentence |
+|---|---|---|
+| [12] Engstrom | arXiv:2005.12729, the ICLR 2020 paper | **Verified.** The abstract has "code-level optimizations: algorithm augmentations found only in implementations or described as auxiliary details to the core algorithm" and that they "are responsible for most of PPO's gain in cumulative reward over TRPO". The body supports it a second way: its Table 2 gives an average code-level improvement of 557, 421 and 444 against an average algorithmic improvement of 242, 99 and 224 on the three tasks |
+| [14] Andrychowicz | arXiv:2006.05990 | **Verified, all four claims.** ">50 such 'choices'", "over 250'000 agents", "five continuous control environments of different complexity", and "leading to discrepancy between published descriptions of algorithms and their implementations". Note confirmed here: the preprint's title is "What Matters In On-Policy Reinforcement Learning? A Large-Scale Empirical Study" while the entry cites the ICLR 2021 published title with the OpenReview link, which is the right way round and is already flagged in the entry |
+| [15] Adkins | arXiv:2412.07165, the NeurIPS 37 paper | **Verified, all five quoted phrases found in the text**: "critically relies on tuning ever increasing numbers of hyperparameters", "small changes in a hyperparameter can lead to drastic changes in performance", "different environments require very different hyperparameter settings", "scalable and widely accepted approach to characterizing these complex interactions", "may, in fact, be a result of an increased reliance on hyperparameter tuning" |
+
+**What is left, and it is the only thing left on citations: [19] and [20], Wong et al. in
+Oxford's Biostatistics, are behind a paywall that refuses this session.** Their claims were
+read from the OpenAlex abstract record. Everything Section 5 says rests on the abstract, so
+the risk is low, but CS's library login is the only way to see the article itself. The same
+is true of [9] and [13], and for both he supplied the PDF.

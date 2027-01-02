@@ -1077,3 +1077,7 @@ output; the reading of it is Claude's and is recorded in `docs/citation_audit.md
 Also on 2 January, I supplied the published AAAI PDF of reference [13] through the
 Imperial College library, and Claude Code read its page footers to confirm the page range
 `3207-3214`. No registry holds that range.
+
+Also on 2 January, the alphaXiv MCP server was used to read the full text of arXiv:2005.12729,
+arXiv:2006.05990 and arXiv:2412.07165, which are references [12], [14] and [15], so that
+their claims were checked against the articles rather than against registry abstracts.
