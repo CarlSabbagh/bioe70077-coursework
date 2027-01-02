@@ -207,8 +207,9 @@ counted in the sense of Bemis and Murcko [8].
 
 ### 6.2 Policy gradients and the two remedies
 
-Williams introduced the class of algorithms from which REINFORCE takes its name and
-analysed the effect of subtracting a reinforcement baseline from the return [9]. Mnih et
+Williams introduced the class of algorithms from which REINFORCE takes its name, whose
+defining update subtracts a reinforcement baseline b, and found no analytical basis for
+choosing one [9]. Mnih et
 al. introduced asynchronous variants of four standard algorithms and reported that the
 asynchronous advantage actor-critic variant, A3C, surpassed the state of the art on Atari
 [10]. A2C, the synchronous variant, is the second arm compared here: its critic supplies the

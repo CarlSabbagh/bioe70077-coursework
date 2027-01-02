@@ -1039,9 +1039,12 @@ https://doi.org/10.1021/jm9602928.
 
 Purpose: to read each cited source and compare what it says against every sentence of the
 compiled paper that cites it, which is check 3 of the citation audit. The outcome is written
-up as a dated table in `docs/citation_audit.md`. Nineteen of the twenty are verified against
-the source; reference 9's body could not be read from here and is recorded as the one open
-item, with what to look for and what to delete if it is not there.
+up as a dated table in `docs/citation_audit.md`. Nineteen of the twenty were verified against
+the source in that pass. Reference 9's body could not be read from here, because Springer
+refuses both of its DOIs; Carl Sabbagh then supplied the PDF through the Imperial library
+on the same day, and reading it found the one inaccurate citation of the twenty, now
+corrected in Section 6.2. The correction is recorded in `docs/citation_audit.md` with the
+source's own words beside it.
 
 One change followed from the reading: Limitations item 11 now states that Patterson et al.
 judge five runs insufficient for strong claims in almost all cases, which that source says

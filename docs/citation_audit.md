@@ -158,18 +158,43 @@ are ordered for.
 | [18] | arXiv:2304.01315, read as excerpts | **Verified on all six claims.** The two-stage procedure "provides an unbiased, confident estimate of performance for that chosen hyperparameter configuration" (Section 8.3's sentence, word for word); its second drawback is that it "ignores uncertainty during hyperparameter selection" (Limitations item 10, and it is indeed the second of two); pairing "allows us to account for sources of variation due to the environment or initialization" (Section 8.4); "the percentile bootstrap fails when too few samples are used" (item 11); and the calibration-baseline section asks "are any of these algorithms doing well?" and answers that such baselines "make your results easier for the non-expert to interpret" (item 12) |
 | [19], [20] | OpenAlex records | **Verified qualitatively.** The aggregate success rates and the 3.4 per cent oncology figure are in the abstract, which is all Section 5 claims |
 
-### The one open item: reference [9], Williams 1992
+### Reference [9], Williams 1992: CLOSED THE SAME DAY, and it changed the sentence
 
-The half of the sentence that reads "introduced the class of algorithms from which REINFORCE
-takes its name" is **verified**: the abstract says "These algorithms, called REINFORCE
-algorithms". The half that reads "analysed the effect of subtracting a reinforcement
-baseline from the return" is **not verified here**, because the body is behind Springer's
-paywall under both of the paper's DOIs and no open copy carries it. It is almost certainly
-right, and CS can settle it in a minute through the Imperial library: open the PDF, look
-for the reinforcement baseline written b_ij, and check that the paper analyses what
-subtracting it does. If it is not there, the fix is to delete "and analysed the effect of
-subtracting a reinforcement baseline from the return", which costs eleven words and leaves
-a true sentence.
+CS supplied the PDF through the Imperial library at 11:19 on 2 January, which is the only
+way it could be read: Springer refuses both of the paper's DOIs from here. The sentence was
+half right and the wrong half was wrong in kind, not in fact.
+
+**Verified.** "Introduced the class of algorithms from which REINFORCE takes its name" is
+exact. The paper's own words: "Any learning algorithm having this particular form will be
+called a REINFORCE algorithm. The name is an acronym for 'REward Increment = Nonnegative
+Factor x Offset Reinforcement x Characteristic Eligibility'." The baseline is inside that
+defining form, as `Aw_ij = alpha_ij (r - b_ij) e_ij`, "where ... b_ij is a reinforcement
+baseline".
+
+**Corrected.** The sentence went on to say that Williams "analysed the effect of subtracting
+a reinforcement baseline from the return". **He states the opposite about his own analysis,
+twice.** Section 8.3, "Choice of reinforcement baseline", opens: "One important limitation
+of the analysis given here is that it offers no basis for choosing among various choices of
+reinforcement baseline in REINFORCE algorithms", and Section 4 says "the analytical results
+given here offer no basis for comparing various choices of reinforcement baseline". What he
+reports about the effect is empirical, not analytical: "extensive empirical investigation of
+such algorithms leads to the inescapable conclusion that use of an adaptive reinforcement
+baseline incorporating something like the reinforcement comparison strategy can greatly
+enhance convergence speed". Two smaller points fell out with it: the baseline is subtracted
+from the reinforcement r, not from a return, and Theorem 1 holds for any choice of baseline.
+
+The sentence now reads "whose defining update subtracts a reinforcement baseline b, and
+found no analytical basis for choosing one". **That is not only accurate, it is the
+authority Section 7.2 was already asserting without a citation**, where the paper says the
+theory motivating a baseline "says that a good one reduces variance, not which one is good,
+which is why the comparison this paper makes is empirical rather than analytic". Williams
+says exactly that, so the paper's methodological choice now rests on its own source.
+**Measured: 10,811 words, twelve pages, zero overfull boxes. The fuller wording saying "his
+analysis gives no basis" came to 10,814 and thirteen pages, and was rejected.**
+
+This is the one citation of the twenty that did not say what its sentence claimed, and it
+was caught only because the paywall forced CS to fetch the source rather than accept a
+registry record. Retrieval is not verification.
 
 ### One change this reading made to the paper
 

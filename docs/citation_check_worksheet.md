@@ -21,10 +21,14 @@ with twenty answers: they are your confirmation of a reading already done, which
 own rule reserves for you. Read the audit's table first, then spot-check the blocks you care
 most about rather than all twenty.
 
-**One reference is half open, [9] Williams 1992.** The REINFORCE half of its sentence is
-verified from the abstract; the reinforcement-baseline half is behind Springer's paywall
-from here and needs your library login. The audit says what to look for and what to delete if
-it is not there. That is the only reading left.
+**[9] Williams 1992 is now closed too, and it was the one that was wrong.** CS supplied the
+PDF through the Imperial library; Springer refuses both of the paper's DOIs from here. The
+sentence claimed Williams "analysed the effect of subtracting a reinforcement baseline",
+and his Section 8.3 says the opposite of that about his own analysis: "One important
+limitation of the analysis given here is that it offers no basis for choosing among various
+choices of reinforcement baseline". The sentence is corrected, and the correction now
+supports Section 7.2's own reasoning. **Twenty of twenty have been read. Nothing is left to
+read.**
 
 ## How to use this
 
