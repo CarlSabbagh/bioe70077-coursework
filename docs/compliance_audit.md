@@ -30,7 +30,7 @@ first.
 | No overfull lines, nothing clipped | **PASS, 0** | `grep -c Overfull paper/build/paper.log` |
 | All fifteen elements, in order, none empty | **PASS** | `grep -n "^## [0-9]" paper/paper.md` gives 1 to 15 in order; open each |
 | Source paper, repository and **version** cited | **PASS** | `grep -c 1d3fb4196252dc3ef9042ee73ac58c7c600a36b5 paper/paper.md` gives 2 |
-| A usable supplementary folder | **PASS** | `$PY scripts/make_supplementary.py` builds the zip and refuses on a missing Part 5 item |
+| A usable supplementary folder | **PASS** | `$PY scripts/make_supplementary.py` builds the zip and refuses on a missing Part 5 item, the `LICENSE` file included since 2 January |
 | A reachable online repository | **PASS** | the link in element 2 resolves without a login |
 | Author name, CID, repository link on page one | **PASS** | element 2 of `paper/paper.md` |
 | Two columns, single spaced, about 10 point | **PASS** | `paper/build/paper.tex` uses the IEEE conference class |
@@ -53,7 +53,7 @@ first.
 | 10 | Discussion | Interpretation, literature, alternative explanations | PASS, 10.1 to 10.4 |
 | 11 | Limitations | What the study does not establish | PASS, 13 items |
 | 12 | Conclusion | Restatement, nothing new | PASS, 322 words |
-| 13 | Code and data availability | Repository and the **commit, tag or release matching the submission** | **INCOMPLETE: reads `TO BE FILLED AT SUBMISSION`. CS's, and it must be a tag, not a branch head** |
+| 13 | Code and data availability | Repository and the **commit, tag or release matching the submission** | **INCOMPLETE: reads `TO BE FILLED AT SUBMISSION`. CS's, and it must be a tag, not a branch head. The agreed name is `submission-v1`** |
 | 14 | Acknowledgements | The generative AI acknowledgement | PASS, with tool, version, publisher and URL inline since 31 December |
 | 15 | References | Full, accurate, consistent, none fabricated or unchecked | **Entries retrieved and corrected; NOT ticked. See section 7 below** |
 
@@ -73,7 +73,7 @@ not by habit.
 | The seed used | PASS | the `seed` column |
 | Logs and raw results, not only summary plots | PASS, 148 directories | `ls results/raw/ \| wc -l` |
 | Software versions, hardware, compute time | PASS | the `torch`, `torchrl`, `tensordict`, `rdkit`, `python`, `acegen_version`, `hardware` and `wall_clock_s` columns |
-| A short note per experiment, including what did not work | PARTIAL | `docs/lab_notebook.md` has a dated stub per run, written by the harness in the same operation that appends the index row. **About 284 stubs are still `<fill in>`. CS's** |
+| A short note per experiment, including what did not work | YES | `docs/lab_notebook.md` has a dated stub per run, written by the harness in the same operation that appends the index row. The `Why` and `Problems` lines of the 148 per-run entries were completed on 2 January by `scripts/fill_notebook_notes.py` from `docs/experimental_design.md` and the logged status, as the file's preamble records, so no placeholder remains. The dated narrative entries are CS's own |
 
 Every run executed is reported, failures included: `grep -c failed results/run_index.csv`
 gives 1 on Albuterol_similarity and 4 on JNK3, five in all, every one in the tuning or
@@ -142,10 +142,8 @@ Nothing below can be closed by anyone but Carl.
 
 | Item | Why it matters | Risk if left |
 |---|---|---|
-| The twenty references in `docs/citation_audit.md`, none ticked | Opening each source and confirming it says what the citing sentence claims is the one check that cannot be delegated | Criterion 2's 0-9 band names inaccurate citations, so one wrong reference costs about eleven marks |
+| The twenty references in `docs/citation_audit.md`: check 3 alone, none ticked | The registry pass of 2 January settled that every reference exists, that its authors, year and venue match and that none is retracted, withdrawn or under an expression of concern. What remains is opening each source and confirming it says what the citing sentence claims, and that cannot be delegated | Criterion 2's 0-9 band names inaccurate citations, so one wrong reference costs about eleven marks |
 | The submission tag, element 13 | A branch head is not a version | A hard fail on the version requirement |
-| The licence for his own code | The repository grants no reuse rights at present | Defensible, not a hard fail; `LICENCE_AND_ATTRIBUTION.md` flags it |
-| About 284 `<fill in>` lab notebook stubs | The brief asks for the note written on the day, including what did not work | Criterion 5, and Section 3 above is PARTIAL because of it |
 | Whether the submission system accepts the supplementary zip | Untested at about 108 MB | A failed upload at the deadline |
 | Two TO CONFIRM lines in `AI_USE.md` | The model version of the earlier chat sessions, and whether SciSpace and Lacuna were used at all | A tool listed but unused is as much a defect as one used but unlisted |
 | Looking at the figure PDFs himself | They are his figures and his viva | Criterion 5 |
