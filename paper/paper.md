@@ -1027,7 +1027,7 @@ widening the pair of objectives beyond two, are the natural next steps.
 ## 13. Code and data availability
 
 The code, configuration files, raw results and logs for every run reported here are at
-https://github.com/CarlSabbagh/bioe70077-coursework, at tag TO BE FILLED AT SUBMISSION.
+https://github.com/CarlSabbagh/bioe70077-coursework, at tag `submission-v2`.
 
 The supplementary folder `Carl_Sabbagh_supplementary.zip` contains `README.md`, `src/`,
 `configs/` with one configuration file for every experiment reported, `scripts/`,
