@@ -53,7 +53,7 @@ first.
 | 10 | Discussion | Interpretation, literature, alternative explanations | PASS, 10.1 to 10.4 |
 | 11 | Limitations | What the study does not establish | PASS, 13 items |
 | 12 | Conclusion | Restatement, nothing new | PASS, 322 words |
-| 13 | Code and data availability | Repository and the **commit, tag or release matching the submission** | **PASS: the section names the annotated tag `submission-v2`.** `submission-v1` was pushed on 2 January at commit 78194b37, whose paper still held the placeholder, so the filled section names `submission-v2`, which CS pushes at the commit that carries the fill. A tag cannot be inside the snapshot it names unless it is made after the line is written, so any later change to the paper needs a further tag and a one-word edit here and in Section 13 |
+| 13 | Code and data availability | Repository and the **commit, tag or release matching the submission** | **PASS: the section names the annotated tag `submission-v3`.** `submission-v1` was pushed on 2 January at commit 78194b37, whose paper still held the placeholder, `submission-v2` then named the commit before the citation-audit work of 2 January, so the filled section names `submission-v3`, which CS pushes at the commit that carries this fill. A tag cannot be inside the snapshot it names unless it is made after the line is written, so any later change to the paper needs a further tag and a one-word edit here and in Section 13 |
 | 14 | Acknowledgements | The generative AI acknowledgement | PASS, with tool, version, publisher and URL inline since 31 December |
 | 15 | References | Full, accurate, consistent, none fabricated or unchecked | **Entries retrieved and corrected; NOT ticked. See section 7 below** |
 
