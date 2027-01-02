@@ -1021,3 +1021,32 @@ and `[19, 20]`, which a search for a single marker does not find; all twenty are
 prose. It also found that the "Where cited" column of `docs/citation_audit.md` predates the
 consolidation of Section 6 from six subsections to four and so can send a reader to the wrong
 section. Both are recorded in that file.
+
+### 2 January 2027 - check 3 read by the assistant, ticks left to Carl Sabbagh
+
+Tools: Claude Code 2.1.332 (Anthropic, https://claude.com/claude-code), model Claude Opus 5,
+with the PubMed MCP server (National Library of Medicine, https://pubmed.ncbi.nlm.nih.gov,
+for the full texts of references 3, 4 and 5 and the abstract of 8), the OpenAlex connector
+(OurResearch, https://openalex.org, for the records of 10, 12, 14, 15, 19 and 20), the
+alphaXiv connector (alphaXiv, https://www.alphaxiv.org, for the full texts of references 7
+and 11), the Lacuna Research connector (Tiptree Systems,
+https://lacuna.tiptreesystems.com, for excerpts of reference 18 from arXiv:2304.01315), and
+web search and fetch for the Williams 1992 record. References 1, 6, 13 and 16 were read from
+PDFs already in the project's files. Content retrieved through PubMed is attributed to
+PubMed; the DOIs of those articles are https://doi.org/10.1186/s13321-017-0235-x,
+https://doi.org/10.1186/s13321-022-00646-z, https://doi.org/10.1186/s13321-024-00861-w and
+https://doi.org/10.1021/jm9602928.
+
+Purpose: to read each cited source and compare what it says against every sentence of the
+compiled paper that cites it, which is check 3 of the citation audit. The outcome is written
+up as a dated table in `docs/citation_audit.md`. Nineteen of the twenty are verified against
+the source; reference 9's body could not be read from here and is recorded as the one open
+item, with what to look for and what to delete if it is not there.
+
+One change followed from the reading: Limitations item 11 now states that Patterson et al.
+judge five runs insufficient for strong claims in almost all cases, which that source says
+and the paper had not. The two candidate wordings were applied to a copy and compiled; the
+longer one gave thirteen pages and was rejected.
+
+**No row of `docs/citation_audit.md` was ticked by the assistant, and no citation was added.
+The reading is the assistant's; confirming it, and signing for it, is Carl Sabbagh's.**

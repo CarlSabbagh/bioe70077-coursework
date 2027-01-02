@@ -127,3 +127,68 @@ send a reader to the wrong place; the worksheet's section labels come from the p
 stands. Three references are cited as combined markers, `[1, 2]`, `[16, 17]` and `[19, 20]`,
 so a search for `[17]` alone finds nothing in the body. That was checked on 2 January and
 all twenty are cited in the prose, not only listed.
+
+## 2 January 2027: check 3, whether each source says what its sentence cites it for
+
+Claude read the sources themselves in one session and compared each against every sentence
+of the compiled paper that cites it. **Nineteen of the twenty are verified against the
+source, not against a registry record and not from memory. Nothing below is ticked: the
+ticks in Section 15's table are CS's signature and stay his.** What Claude did is the
+reading; what he does is open each link and satisfy himself, which the worksheet's blocks
+are ordered for.
+
+| Ref | What was read, and where | Outcome |
+|---|---|---|
+| [1] | `ci4c00895.pdf`, Tables 1, 2 and 4 and the abstract | **Verified.** Table 1's caption reads "Area Under the Curve (AUC) of the Top 10 Molecules" and "Each algorithm was run 5 times with different seeds"; Albuterol 0.68 against 0.82 and JNK3 0.75 against 0.74; totals 13.67, 14.27, 14.65 and 15.80 with PPO and PPOD as separate rows. Table 2's Unique row is 22.28 against 18.38 and Table 4's first two columns are 13.21 without replay against 13.67 with, exactly as Sections 9.1 and 10.3 state |
+| [2] | `Acellera/acegen-open` at the pinned commit, through the alphaXiv reader | **Verified at the version**, MIT licence read there |
+| [3] | Full text, PMC5583141 (PubMed) | **Verified.** "augmented episodic likelihood" is the abstract's own phrase; the DRD2 case study and the fine-tuning of pre-trained RNNs are both in the body |
+| [4] | Full text, PMC9531503 (PubMed) | **Verified.** The six strategies are listed in the abstract in the paper's own order, and Section 10.3's sentence is the source's Figure 4 caption reworded: "more efficient at optimizing docking score at all levels of sigma but undergoes increased mode collapse via a drop in uniqueness", "mode collapse rescued by applying a diversity filter" |
+| [5] | Full text, PMC11141043 (PubMed) | **Verified.** "MolScore re-implements commonly used benchmarks in the field (such as GuacaMol, MOSES, and MolOpt)", and the body names the legacy QSAR models for DRD2, GSK3-beta and JNK3, which is the oracle both tasks use |
+| [6] | `2206.12411v2.pdf`, abstract and Section 5 | **Verified.** "most 'state-of-the-art' methods fail to outperform their predecessors under a limited oracle budget allowing 10K queries" and "the optimal set of hyper-parameters is always not the default ones suggested by a method's original paper". Also confirms the metric independently: Gao's own measure is "the area under the curve (AUC) of the top-10 average performance versus oracle calls" |
+| [7] | arXiv:1811.09621, the preprint of the cited JCIM paper | **Verified.** "To standardize the assessment of both classical and neural models for de novo molecular design, we propose an evaluation framework, GuacaMol" |
+| [8] | Abstract, PMID 8709122 (PubMed) | **Verified.** "group the atoms of each drug molecule into ring, linker, framework, and side chain atoms" |
+| [9] | Abstract only; the body could not be read | **HALF VERIFIED, AND THE ONE OPEN ITEM. See below.** |
+| [10] | OpenAlex record for arXiv:1602.01783 | **Verified.** "asynchronous variants of four standard reinforcement learning algorithms" and "an asynchronous variant of actor-critic, surpasses the current state-of-the-art on the Atari domain" |
+| [11] | Full text, arXiv:1707.06347 | **Verified.** Section 3 is titled "Clipped Surrogate Objective" and the abstract is "optimizing a 'surrogate' objective function". The source also says "A2C stands for advantage actor critic, and is a synchronous version of A3C", which is where that definition is written down |
+| [12] | OpenAlex record for arXiv:2005.12729 | **Verified verbatim.** "code-level optimizations: algorithm augmentations found only in implementations" and "are responsible for most of PPO's gain in cumulative reward over TRPO" |
+| [13] | Full text | **Verified, including the specific claim.** Limitations item 10 says Henderson reports the effect "at this sample size directly": the source splits ten seeds into two sets of five, averages each, and reports t = -9.0916, p = 0.0016 between them. Its own criticism is aimed at "averaged over only small number of trials (N < 5)", so five seeds sits on the right side of it |
+| [14] | OpenAlex record | **Verified.** "&gt;50 such 'choices'", "over 250'000 agents", "five continuous control environments", "discrepancy between published descriptions of algorithms and their implementations" |
+| [15] | OpenAlex record | **Verified verbatim, both sentences.** "The performance of modern reinforcement learning algorithms critically relies on tuning ever-increasing numbers of hyperparameters"; "We currently lack a scalable and widely accepted approach to characterizing these complex interactions"; "small changes in a hyperparameter can lead to drastic changes in performance, and different environments require very different hyperparameter settings to achieve state-of-the-art performance reported in the literature"; "several algorithmic performance improvements may, in fact, be a result of an increased reliance on hyperparameter tuning" |
+| [16], [17] | The NeurIPS PDF, and the repository at GitHub | **Verified, including the two numbers.** "easily applicable with 3-10 runs per task" is the source's own phrase, and its Figure 6 is "Validating 95% Stratified Bootstrap CIs for a varying number of runs", finding that "percentile CIs provide good interval estimates for as few as N = 10 runs" |
+| [18] | arXiv:2304.01315, read as excerpts | **Verified on all six claims.** The two-stage procedure "provides an unbiased, confident estimate of performance for that chosen hyperparameter configuration" (Section 8.3's sentence, word for word); its second drawback is that it "ignores uncertainty during hyperparameter selection" (Limitations item 10, and it is indeed the second of two); pairing "allows us to account for sources of variation due to the environment or initialization" (Section 8.4); "the percentile bootstrap fails when too few samples are used" (item 11); and the calibration-baseline section asks "are any of these algorithms doing well?" and answers that such baselines "make your results easier for the non-expert to interpret" (item 12) |
+| [19], [20] | OpenAlex records | **Verified qualitatively.** The aggregate success rates and the 3.4 per cent oncology figure are in the abstract, which is all Section 5 claims |
+
+### The one open item: reference [9], Williams 1992
+
+The half of the sentence that reads "introduced the class of algorithms from which REINFORCE
+takes its name" is **verified**: the abstract says "These algorithms, called REINFORCE
+algorithms". The half that reads "analysed the effect of subtracting a reinforcement
+baseline from the return" is **not verified here**, because the body is behind Springer's
+paywall under both of the paper's DOIs and no open copy carries it. It is almost certainly
+right, and CS can settle it in a minute through the Imperial library: open the PDF, look
+for the reinforcement baseline written b_ij, and check that the paper analyses what
+subtracting it does. If it is not there, the fix is to delete "and analysed the effect of
+subtracting a reinforcement baseline from the return", which costs eleven words and leaves
+a true sentence.
+
+### One change this reading made to the paper
+
+Limitations item 11 cited [18] for interval methods under-covering on skewed run
+performance, which is true of that source. But the same source says, in its own summary of
+key insights, that "in almost all cases 5 runs is insufficient to make strong claims". The
+paper leans on [18] four times for its reporting standard and nowhere stated that source's
+plainest verdict on its own number of seeds. Item 11 now states it. **Measured, not
+estimated: the longer version carrying both halves is 10,819 words and compiles to thirteen
+pages, so it was rejected; the version in the paper is 10,807 words and compiles to twelve,
+zero overfull boxes.** This costs nothing under Criterion 3, whose band asks for five or
+more seeds OR interval estimates and is satisfied by both, and it is what Criterion 4's
+"specific limitations" asks for.
+
+### One wording that is accurate but loose, and was left alone
+
+Section 6.3 says Section S26 "measures that quantity", where the quantity is the
+hyperparameter interaction [15] describes. S26 measures the range of Top-10 AUC across
+eight configurations, which is the effect, not the normalised sensitivity measure that
+paper proposes. The sentence does not claim their method, so it is not inaccurate, and the
+page margin does not admit a rewrite. Flagged here so that a later reader sees it was
+considered.

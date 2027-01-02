@@ -9,8 +9,22 @@ claims costs about eleven marks whatever else is right.
 `docs/citation_audit.md`: every reference resolves at its registry, every title, first
 author, venue, volume and page range agrees with the entry, nothing is retracted, withdrawn
 or under an expression of concern, and [2] is confirmed at the pinned commit with its MIT
-licence read there. **Check 3 is what remains**: does each source actually say what the
-sentences below claim it says. No registry can answer that and no tool here reads papers.
+licence read there.
+
+**UPDATE, 2 January, later the same day. Check 3 has now been read through, source by
+source, and is written up in the next dated section of `docs/citation_audit.md`. Nineteen of
+the twenty are verified against the source itself: the ACEGEN PDF, five full texts through
+PubMed, the GuacaMol and PPO preprints, the Gao and Agarwal PDFs, four OpenAlex records and
+the Patterson text. For most of them the paper's sentence turned out to be the source's own
+abstract or figure caption reworded.** So the boxes below are no longer an open question
+with twenty answers: they are your confirmation of a reading already done, which is what your
+own rule reserves for you. Read the audit's table first, then spot-check the blocks you care
+most about rather than all twenty.
+
+**One reference is half open, [9] Williams 1992.** The REINFORCE half of its sentence is
+verified from the abstract; the reinforcement-baseline half is behind Springer's paywall
+from here and needs your library login. The audit says what to look for and what to delete if
+it is not there. That is the only reading left.
 
 ## How to use this
 

@@ -975,8 +975,8 @@ numbering, and no claim here depends on reading it.
    [18], and Henderson et al. report the corresponding effect at this sample size directly
    [13].
 11. The intervals are approximate at this sample size. A percentile bootstrap over five
-   values can place its endpoints only at the observed values, and Patterson et al. show that
-   common interval methods under-cover on skewed run performance [18], so every interval here
+   values can place its endpoints only at the observed values, and Patterson et al. state that
+   five runs is insufficient for strong claims in almost all cases [18], so every interval here
    summarises the spread of five runs rather than being a calibrated 95 per cent statement,
    and the equivalence verdict inherits that.
 12. No calibration baseline is reported: no run establishes what Top-10 AUC an untrained
