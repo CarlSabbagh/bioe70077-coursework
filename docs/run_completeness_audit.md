@@ -71,3 +71,37 @@ two-by-two the scaling argument of section 12.6 needs.
 Anything added after this date is declared in its own dated subsection of
 `docs/experimental_design.md`, as sections 12.6, 12.7 and 12.8 were, and this file is
 updated in the same commit.
+
+## 2 January 2027: design section 12.12, experience replay ADDED to A2C
+
+This section was absent from the enumeration above until this date, and that absence was the
+defect: `configs/` has carried ten `a2c_*_addreplay_tuned` files and `src/mine/` the wrapper
+that runs them since 31 December, for a condition no other submitted document named.
+
+**Declared** in `docs/experimental_design.md` section 12.12, before any run. It is the
+converse of the replay ablation: rather than removing the hill-climbing buffer from
+REINFORCE, it adds one to A2C, whose ACEGEN implementation has no such branch. The wrapper
+`src/mine/a2c_with_replay.py` patches the classes `a2c.py` imports and runs that script
+unchanged, so no ACEGEN file is edited; each replayed molecule's advantage is recomputed with
+the live critic. The run is recorded as `failed` when the wrapper contributed to no gradient
+step, which is checked from the console log by `src/mine/run_experiment.py`.
+
+**Albuterol_similarity: performed, and no longer an empty cell.** Six runs are logged, five
+complete, one failed. The five complete runs are `a2c_albuterol_addreplay_tuned_s101b` and
+`_s102` to `_s105`, Top-10 AUC 0.741147, 0.840558, 0.753053, 0.801071 and 0.802366; the
+failure is `_s101`, which stopped at 5,567 of 10,000 molecules on a tensordict dimension-name
+error after 86 gradient steps the replayed batch did enter, and whose cause and fix are in
+`docs/lab_notebook.md` under 1 January. The failed row is retained in `results/run_index.csv`
+and supplies no value. The retry carries a new run_id because `scripts/run_sweep.py` skips
+any run_id already in the index, which is the same precedent as `a2c_albuterol_repeat1b_s901`.
+
+**JNK3: declared and not performed.** Five configurations exist,
+`a2c_jnk3_addreplay_tuned_s101` to `_s105`, with no rows in the index. JNK3's scoring function
+cannot be installed on Apple silicon, which is stated in Section 8.6 of the paper, so these
+runs need the cluster, and they were not submitted before the closure of compute. This is the
+one cell of this section that is empty, and it is empty for the same reason as the other JNK3
+work performed on the cluster, not for want of a declaration.
+
+**Whether the Albuterol result is reported in the paper is a separate decision**, recorded in
+`docs/drafts/results_9_4_addreplay.md` with the measured page cost of reporting it. Every run
+is logged either way, which is what this file is for.

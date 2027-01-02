@@ -281,6 +281,35 @@ def report(runs):
         differences[label] = (mean, low, high)
         print(f"  {label:<30}{mean:>+9.4f}  [{low:>+.4f}, {high:>+.4f}]")
 
+    # THE A2C HILL-CLIMBING REPLAY EXTENSION, design section 12.12, runs of 1 and 2
+    # January 2027. Computed from a generator OF ITS OWN, not the advancing one above.
+    # That is deliberate and it is the only way to add a condition without moving every
+    # interval already in the paper: the warning above records that appending a condition
+    # to the cell loop shifted every difference below it on 22 December 2026, in the third
+    # and fourth decimal, with no data changed. A second generator seeded the same way is
+    # as reproducible as the first and keeps this script the single source of every
+    # interval in the paper. Nothing printed above this block moves.
+    extra = np.random.default_rng(BOOTSTRAP_SEED)
+    replay_values, replay_ids = pick(runs, "addreplay_tuned", "a2c")
+    if len(replay_values):
+        cells[("addreplay_tuned", "a2c")] = (replay_values, replay_ids)
+        mean, low, high = bootstrap(replay_values, extra)
+        sd = replay_values.std(ddof=1)
+        print("\nA2C GIVEN the hill-climbing replay (design 12.12), own generator:")
+        print(f"  {'addreplay_tuned':<24}{ARM_LABEL['a2c']:<11}{len(replay_values):>3}  "
+              f"{mean:>8.4f}{low:>9.4f}{high:>9.4f}{sd:>8.4f}")
+        for label, (left, right) in {
+            "replay added - not, A2C tuned": (("addreplay_tuned", "a2c"),
+                                              ("tuned", "a2c")),
+            "A2C tuned with replay - REINFORCE tuned": (("addreplay_tuned", "a2c"),
+                                                        ("tuned", "reinforce")),
+        }.items():
+            if left not in cells or right not in cells:
+                continue
+            mean, low, high = difference(cells[left][0], cells[right][0], extra)
+            differences[label] = (mean, low, high)
+            print(f"  {label:<40}{mean:>+9.4f}  [{low:>+.4f}, {high:>+.4f}]")
+
     # The control claim is an equivalence claim, so it is tested as one: the whole
     # interval must lie inside the declared margin. An interval that merely contains
     # zero is absence of evidence. See design sections 2.1 and 2.2.

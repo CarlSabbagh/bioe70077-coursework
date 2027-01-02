@@ -28,7 +28,7 @@ Nothing is asserted in the Abstract or the Introduction that is not measured bel
 |---|---|---|
 | A published benchmark ranks algorithms at each algorithm's own default settings, which differ | Section 8.2 and Table S16, built from the committed configs | `configs/`, [1] |
 | The two shipped configurations share four hyperparameters and differ in at least six respects | Table S16 | `configs/` |
-| 148 runs, five seeds per condition, a fixed budget of 10,000 scored molecules | Section 9 head, Table S8 | every row of `results/run_index.csv` |
+| 154 runs, five seeds per condition, a fixed budget of 10,000 scored molecules | Section 9 head, Table S8 | every row of `results/run_index.csv` |
 | REINFORCE reproduced on both objectives, A2C on neither, falling short by 0.1337 and 0.0569 | Table 1, Figure 1 | Albuterol_similarity and JNK3 \| default \| reinforce and a2c |
 | The published gap of 0.14 was absent, at -0.0039 (-0.0384 to 0.0354) | Table 1, Section 9.2 | Albuterol_similarity \| default \| both arms; [1] for 0.14 |
 | Matched tuning reversed rather than narrowed: REINFORCE ahead by 0.2048 (0.1526 to 0.2548) | Section 9.2, Figure 1 | Albuterol_similarity \| tuned \| both arms |

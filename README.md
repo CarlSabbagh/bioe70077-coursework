@@ -235,7 +235,8 @@ is counted in the run count and in the block total.
 | REINFORCE repeatability check, seed 901 | 2 | 172 s | 0.10 h |
 | A2C repeatability check, seed 901 | 5 | 897 s | 1.22 h |
 | Pilots | 2 | 498 s | 0.28 h |
-| Albuterol total, 76 logged runs, 75 complete | | | 24.66 h |
+| A2C given the hill-climbing replay, tuned | 6 | 4706 s | 7.97 h |
+| Albuterol total, 82 logged runs, 80 complete | | | 32.63 h |
 
 **JNK3: Imperial College London CX3, x86_64, four cores and 16 GB per job, CPU only.**
 

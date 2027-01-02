@@ -62,7 +62,7 @@ over the four hyperparameters their implementations share. Using ACEGEN unchange
 for two declared reproducibility fixes, we drew eight configurations once under a recorded
 sampler seed and applied the same eight to both arms, on two objectives of the MolOpt
 benchmark chosen so that one carries the largest published difference between the arms and
-the other none: 148 logged runs at a fixed budget of 10,000 scored molecules, five seeds per
+the other none: 154 logged runs at a fixed budget of 10,000 scored molecules, five seeds per
 condition, with 95 per cent stratified bootstrap intervals. REINFORCE reproduced its published value on both
 objectives and A2C reproduced neither, falling short by 0.1337 and 0.0569, so the published
 gap of 0.14 was absent at -0.0039 (-0.0384 to 0.0354). Matched tuning did not narrow a gap
@@ -540,7 +540,7 @@ unless it traces to a row in that index.
 
 ### 8.6 Compute
 
-All 76 logged Albuterol_similarity runs took 24.66 hours of processor time in total on one
+All 82 logged Albuterol_similarity runs took 32.63 hours of processor time in total on one
 Apple M4 CPU, of which 75 completed and one failed; the failed run is counted in the total.
 Median per-run times ranged from 125.6 s for the REINFORCE ablation block to 5740.8 s for
 the REINFORCE tuned block. A2C is slower than REINFORCE at the same molecule budget,
@@ -582,11 +582,11 @@ All values below are Top-10 AUC at a budget of 10,000 scored molecules, reported
 mean over five seeds plus or minus one standard deviation, with a 95 per cent stratified
 bootstrap confidence interval over seeds in brackets. Differences are reported with the
 bootstrap interval on the difference, and Table S17 adds the median and the worst and best
-run of every cell. Seventy-six runs
+run of every cell. Eighty-two runs
 were executed on Albuterol_similarity and all are logged in `results/run_index.csv`;
-seventy-five completed. Every run of every reported condition completed; the five failures
-belong to the tuning and repeatability conditions, are retained with status `failed` with
-their cause in the laboratory notebook, and supply no reported value.
+eighty completed. Every reported cell rests on five completed runs; the six failures
+belong to the tuning, repeatability and added-replay conditions, are retained with status
+`failed` with their cause in the laboratory notebook, and supply no reported value.
 
 Six further analyses are in `docs/supplementary_tables.md` for space, each cited
 below where its claim is used, among them repeatability (Section S18), the behavioural
@@ -969,7 +969,7 @@ numbering, and no claim here depends on reading it.
    Section 7.6. Within a task both arms ran on identical hardware, so no comparison between
    them is confounded by the machine, but a difference between the two tasks cannot be
    separated from the difference in machine.
-9. Wall clock for ten of the 76 Albuterol_similarity runs is anomalous by a factor of about
+9. Wall clock for ten of the 82 Albuterol_similarity runs is anomalous by a factor of about
    20 relative to the same configurations elsewhere and the cause is not established. Those
    runs are excluded from timing claims; their scores are retained, because they agree with
    the same configurations at other seeds.
@@ -1005,7 +1005,7 @@ benchmark, running both arms at their shipped settings and again under a tuning 
 matched over the four hyperparameters the two implementations share, on two objectives
 chosen so that one carries the largest published difference between them and the other none.
 Every condition used five seeds, every comparison carries a stratified bootstrap interval,
-and all 148 runs are logged.
+and all 154 runs are logged.
 
 The published advantage did not reproduce. A2C fell short of its published value on both
 objectives, by 0.1337 on Albuterol_similarity and 0.0569 on JNK3, while REINFORCE contained

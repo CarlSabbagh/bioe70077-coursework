@@ -134,7 +134,7 @@ generated sequence in each quarter of the 10,000-molecule budget.
 | Unique-generation rate, quarter 4 | 0.095 plus or minus 0.029 | 0.929 plus or minus 0.090 |
 
 
-**Table S7. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 76 logged
+**Table S7. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 82 logged
 runs, from `results/run_index.csv`, of which 75 completed and one failed. One block is
 excluded from per-run timing claims and the reason is given below the table. Medians
 are over the completed runs of a block; the failed run is counted in the run count and
@@ -154,7 +154,8 @@ in the block total.
 | A2C tuned | 5 | 513.5 s | 7.38 h |
 | REINFORCE repeatability check, seed 901 | 2 | 171.6 s | 0.10 h |
 | A2C repeatability check, seed 901 | 5 | 897.2 s | 1.22 h |
-| Total | 76 | | 24.66 h |
+| A2C given the hill-climbing replay, tuned | 6 | 4706.4 s | 7.97 h |
+| Total | 82 | | 32.63 h |
 
 
 **Table S8. Measured wall clock, JNK3, Imperial College London CX3, x86_64 CPU, four
@@ -416,8 +417,9 @@ only so that each row can be matched to its row there.
 Completed runs only. The mean and its 95 per cent interval for each row are in Tables 1 to 3 of the paper and are not repeated here, for the reason given at the head of `scripts/make_cell_summary.py`. `Excluded` counts runs of that cell with any other status; a zero throughout means no reported cell lost a run.
 
 Two things are visible here that a mean and an interval do not show. **No reported cell lost
-a run**: all five failures in the index are in the tuning and repeatability conditions, none
-of which supplies a reported value. And the spread of the widest cell is concrete rather than
+a run**: all six failures in the index are in the tuning, repeatability and added-replay
+conditions, and the added-replay failure was retried under a new run_id, so every reported
+cell still rests on five completed runs. And the spread of the widest cell is concrete rather than
 summarised: tuned REINFORCE on JNK3 runs from 0.5918 at seed 105 to 0.9167 at seed 104.
 
 ## Table S16. Every setting of every reported condition, with its provenance
