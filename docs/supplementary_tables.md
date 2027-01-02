@@ -522,7 +522,8 @@ the control pair's first disagreement.
 
 Every run reported in Sections 9.1 to 9.4 was produced with the seed applied and
 prefetching off, so each is repeatable from its recorded seed. The five runs of the
-diagnostic condition in Section 9.4 were produced with prefetching restored and are
+prefetch diagnostic, which is the second row of Table S28 and the candidate Section 10.1
+of the paper eliminates, were produced with prefetching restored and are
 therefore not repeatable from their seed, by construction, as their configuration files
 and Section 12.4 of the experimental design state.
 

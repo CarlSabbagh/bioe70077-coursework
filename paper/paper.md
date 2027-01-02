@@ -520,14 +520,13 @@ and five seeds would discard four of ten runs. Figures S4 and S5 of
 `docs/supplementary_tables.md` plot every reported run as a point beside its condition's
 mean and interval.
 
-Six conditions sit outside the headline comparison and are declared as such: an ablation
+Seven conditions sit outside the headline comparison and are declared as such: an ablation
 that removes REINFORCE's experience replay at otherwise default settings on each of the two
-objectives, the same ablation in the tuned condition on each, a diagnostic that restores
-ACEGEN's prefetching for A2C at otherwise default settings, and the repeatability check of
-Section 7.5. None appears in any score table. The two tuned ablations and the JNK3
-shipped-settings ablation were declared, with the reading of every outcome fixed, in
-sections 12.6, 12.7 and 12.8 of `docs/experimental_design.md`, and committed before their
-runs existed.
+objectives, the same ablation in the tuned condition on each, the addition of that replay to
+A2C in the tuned condition on Albuterol_similarity, a diagnostic that restores ACEGEN's
+prefetching for A2C, and the repeatability check of Section 7.5. None appears in any score table. The tuned ablations, the JNK3 shipped-settings
+ablation and the addition were declared, with every outcome's reading fixed, in sections
+12.6 to 12.8 and 12.12 of `docs/experimental_design.md`, before their runs existed.
 
 ### 8.5 Logging
 
@@ -652,8 +651,7 @@ Removing experience replay from the tuned REINFORCE configuration lowered the me
 CI 0.2177 to 0.3297), larger than the 0.2048 (0.1526 to 0.2548) difference between the arms
 it would have to carry. With replay removed the arms
 differ by -0.0650 (-0.1426 to +0.0066), which does not exclude zero, so the arms are not
-separable in the tuned condition once replay is removed, as they are not in the default
-condition of Section 9.1. The same component
+separable in the tuned condition once replay is removed. The same component
 contributed 0.0752 (0.0427 to 0.1058) at the shipped settings, where it lowered the mean to
 0.6151 plus or minus 0.0236, against 0.2698 at the tuned settings, a factor of 3.6 between two conditions whose only relevant change is the selected
 learning rate, 7.53e-4 against a shipped 1e-4.
