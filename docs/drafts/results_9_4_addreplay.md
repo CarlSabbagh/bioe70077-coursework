@@ -24,15 +24,39 @@ Table S28 of `docs/supplementary_tables.md` gives the ablations, the addition an
 diagnostic with their intervals, drawn as Figures S10 and S3. Each changes one thing, every
 value is stated below, and none enters Table 1.
 
-## Where the remaining words could come from, for Carl to choose
+## What was measured afterwards, 2 January
 
-1. Shrink `fig1_headline_jnk3.pdf` from 1.92 in to about 1.75 in. On 31 December a 12.8 pt
-   shrink of the same figure moved page 13 from 102 words to 40. It must be re-rendered and
-   looked at afterwards, because a shorter frame once put the seed-count note on the data.
-2. Compress the closing paragraph of 9.4, which states Section 12.6's reading at 90 words
-   and can say the same in about 60 without losing the pre-registration or the wording
-   discipline.
-3. Move the prefetch diagnostic paragraph of 9.4 to the supplement, where Table S28 already
-   carries its values and Section 10.1 already discusses it. About 45 words.
+Three cuts were applied on a copy and compiled, on top of the paragraph above:
 
-Options 2 and 3 together are about 75 words and need no figure re-rendering.
+1. The shortened navigation sentence (above).
+2. Section 12.6's reading compressed from 90 words to about 60, keeping the pre-registration
+   and the wording discipline.
+3. The prefetch diagnostic paragraph of 9.4 deleted. Its values are in Table S28, and Section
+   10.1 states the diagnostic itself with its interval (+0.0291, -0.0245 to +0.0829), so
+   nothing is orphaned.
+
+Result: 10,860 stripped words, still **13 pages**, with page 13 down from 102 words to 59,
+zero overfull boxes. The body ends mid-column and the bibliography reflows in whole entries,
+so 59 words of capacity is the gap that remains.
+
+Also measured and reverted: shrinking `fig1_headline` from 1.92 in to 1.80 in moved the page
+count and page 13's word count by nothing, unlike the 12.8 pt shrink of 30 December. A
+smaller figure does not always buy a page.
+
+## The last 60 words, which is Carl's call
+
+Every remaining candidate in 9.4 carries a number or a declaration. The two nearest to
+restatement are:
+
+1. **Section 10.2's opening, about 40 words.** It restates Section 9.2 verbatim: matched
+   tuning raised REINFORCE by 0.2285 (0.2015 to 0.2584) and A2C by 0.0276 (-0.0291 to
+   0.0844). A Discussion may point at the Results for the figures rather than repeat them,
+   but Janan's own papers restate the headline number in the discussion, so this is a
+   presentation judgement and not a free cut.
+2. **The factor-of-3.6 sentence in 9.4, about 20 words of its 55.** The sentence is
+   mechanism evidence and Section 10.2 rests on it, so only its restated means can go, not
+   the factor itself.
+
+Neither is free. The zero-cost alternative is that the condition and its runs are now named
+and explained in `docs/run_completeness_audit.md`, which is what Criterion 5's five lost
+marks were about, while the paper says nothing of the result.
