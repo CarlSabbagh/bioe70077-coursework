@@ -1168,3 +1168,15 @@ comparison as a table and the repository already gives it as Table S28.
 Every number in the paper still comes from Carl Sabbagh's own logged runs. No figure or
 interval changed value in this work, and the printed output of `scripts/make_figures.py`
 was compared with the paper after each change to confirm it.
+
+### 2 January 2027, night. Results renumbering and cross-reference repair
+
+Claude Opus 5, via Claude Code in the repository. Renumbered the paper's Results
+subsections to a contiguous sequence after the 30 December page cut (9.4 -> 9.3,
+9.8 -> 9.4, 9.9 -> 9.5), rewrote every pointer to them in `paper/paper.md`,
+`docs/claim_evidence_map.md`, `docs/supplementary_tables.md` and
+`docs/compliance_audit.md`, and repaired twelve pointers in `README.md`,
+`docs/hpc.md` and `docs/experimental_design.md` that named sections the page cut had
+deleted. No number, interval, claim or citation was changed. The paper was recompiled
+and `scripts/verify.py` re-run to confirm twelve pages, zero overfull boxes and 154
+logged runs. Dated working notes were left with their original numbers.

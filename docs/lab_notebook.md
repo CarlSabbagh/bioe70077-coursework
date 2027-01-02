@@ -3458,3 +3458,62 @@ concludes a section is missing. Renumbering costs no words, but "Section 9.5" an
 `docs/experimental_design.md`, where they now point at nothing; renumbering would make them
 point at the wrong thing instead. Both halves want fixing together, in one commit, and not
 hours before a tag.
+
+## 2 January 2027, night. Renumbering the Results, and repairing the pointers the
+## 30 December page cut left behind
+
+WHAT WAS RUN. No experiment. A documentation pass only.
+
+WHY. Reading the compiled PDF after the Lab 8 figure work showed the Results running
+9.1, 9.2, 9.4, 9.8, 9.9. The 30 December page cut deleted four subsections and the
+survivors kept their old numbers, so a marker reading page 7 sees 9.2 followed by 9.4
+and concludes a section is missing from the submission. Renumbering costs no words.
+
+WHAT HAPPENED. Two halves, in one commit, because doing either alone makes things
+worse. The live sections were renumbered 9.4 -> 9.3, 9.8 -> 9.4, 9.9 -> 9.5, through
+placeholder tokens so that 9.9 -> 9.5 could not collide with 9.4 -> 9.3. Every pointer
+was rewritten in paper/paper.md, docs/claim_evidence_map.md, docs/supplementary_tables.md
+and docs/compliance_audit.md. In those four files the substitution was anchored on the
+word Section or Sections, so that a bare value such as 9.4 could not be touched; the
+diff was read line by line afterwards and all seventeen changes in the paper were
+section references.
+
+The second half is the one that could not be done mechanically. Documents outside the
+paper still named sections the cut had deleted, and those pointers led nowhere before
+this change and would have led to the WRONG section after it. The content had moved:
+
+  old 9.5  repeatability       -> the paper's Section 7.5, detail in Section S18
+  old 9.6  Albuterol behaviour -> Section S19 of the supplement
+  old 9.11 JNK3 behaviour      -> Section S20 of the supplement
+
+Repaired in README.md (one pointer), docs/hpc.md (three) and
+docs/experimental_design.md (eight).
+
+WHAT DID NOT WORK, and it is the same trap as before. The first pass aborted on
+docs/hpc.md because one of my three search strings carried a leading "the" that the
+file breaks across a line, and the same pass silently skipped a pointer in
+docs/experimental_design.md because its text is a prefix of a longer pointer later in
+the file, so the uniqueness assertion saw two matches and the guard let it through.
+Both were caught by re-grepping afterwards, not by the script. A substitution script
+that asserts uniqueness is not enough on its own: grep for the old string again once
+the script says it succeeded.
+
+One replacement also broke a sentence. "Section 9.6 of the paper reports that..."
+became "Section S19 of the supplement is the paper reports that...", because the
+pointer and the noun after it were rewritten as one unit. Found by reading the four
+changed paragraphs rather than by any check.
+
+NOT CHANGED, deliberately. The dated working notes keep their old numbers, because they
+are a record of what was decided on the day and rewriting them would falsify it:
+docs/page_limit_cut_plan.md, docs/lab8_compliance_audit.md,
+docs/format_and_page_limit.md, this notebook's earlier entries, AI_USE.md and
+docs/drafts/. docs/format_and_page_limit.md line 47 names a Section 9.3 that meant the
+tuning sweep and now names the replay ablation, which is the one pointer in the
+repository that is actively misleading rather than merely stale. It is a working note
+and no submitted document points a reader at it.
+
+MEASURED, not estimated. 10,620 stripped words (unchanged: renumbering costs nothing),
+TWELVE pages, zero overfull boxes, verify.py passing on 154 logged runs. Pages 7 and 8
+of the compiled PDF were rendered and read: the Results now run 9.1, 9.2, 9.3, 9.4, 9.5
+and are followed by Section 10 Discussion and 10.1. No number, interval or claim was
+touched.

@@ -273,7 +273,7 @@ unique molecules confined to a single scaffold.
 tuned replay-off ablation.** The five measures of Table S3 for the same algorithm in
 three conditions: shipped settings with replay on, the tuned configuration t07 with
 replay on, and the tuned configuration with `experience_replay` set to False and nothing
-else changed (Section 9.4, design section 12.6). Five seeds, 101 to 105, in every
+else changed (Section 9.3, design section 12.6). Five seeds, 101 to 105, in every
 condition, computed from the molecules under `results/raw/` by
 `scripts/behavioural_overlap.py` with no additional runs. Overlap is a Jaccard index over
 the 10 seed pairs of the condition, by Bemis-Murcko scaffold over each run's top 100 by
@@ -299,7 +299,7 @@ scaffold counts behind the 3.2 are 1, 4, 1, 4 and 6.
 ablation.** The JNK3 counterpart of Table S12, defined in the same way: the five measures
 for the same algorithm in three conditions, shipped settings with replay on, the tuned
 configuration t07 with replay on, and the tuned configuration with `experience_replay`
-set to False and nothing else changed (Section 9.9, design section 12.7). Five seeds, 101
+set to False and nothing else changed (Section 9.5, design section 12.7). Five seeds, 101
 to 105, in every condition, computed from the molecules under `results/raw/` by
 `scripts/behavioural_overlap.py` with no additional runs. Each value is a mean plus or
 minus one standard deviation. Several standard deviations here are of the same order as
@@ -575,7 +575,7 @@ unique molecules is 3001 plus or minus 289, ranging from 2,645 to 3,349, against
 `results/behavioural_overlap[_tuned][_jnk3].csv`.
 
 The same five measures were computed on the tuned condition with experience replay
-removed (Section 9.4), from the molecules those five runs had already written. Removing
+removed (Section 9.3), from the molecules those five runs had already written. Removing
 replay raises the unique-generation rate in the last quarter of the budget from 0.095
 plus or minus 0.029 to 0.411 plus or minus 0.177, internal diversity from 0.516 plus or
 minus 0.068 to 0.684 plus or minus 0.038, and the count of valid unique molecules from
@@ -606,7 +606,7 @@ At shipped settings the separation between the arms is sharper than on
 Albuterol_similarity. The between-arm Jaccard index is 0.000 for the top 10 by molecule,
 0.000 for the top 100 by molecule and 0.001 for the top 100 by scaffold, against
 within-arm values of 0.005 and 0.016, 0.015 and 0.023, and 0.048 and 0.040. The two arms
-score within 0.0785 of each other (Section 9.8) and their highest-scoring sets do not
+score within 0.0785 of each other (Section 9.4) and their highest-scoring sets do not
 intersect.
 
 One measure runs the other way on this objective. In the top 100, REINFORCE produced 83.0
@@ -630,7 +630,7 @@ the scaffold count and +0.39 for internal diversity, over five runs. No claim is
 the degree of collapse determines the score.
 
 The same five measures were computed on the JNK3 tuned condition with experience replay
-removed (Section 9.9), from the molecules those runs had already written, and the result
+removed (Section 9.5), from the molecules those runs had already written, and the result
 differs from the Albuterol counterpart of Section S19 in the one measure that did not
 recover there. The per-run count of distinct scaffolds rises from 39.2 plus or minus 27.8
 to 69.8 plus or minus 30.5, against 83.0 plus or minus 5.2 for the same algorithm at the
@@ -744,7 +744,7 @@ page limit removed from each. Same numbering. Moved on 30 December; no value cha
 2. The two algorithms differ as shipped by more than a learned baseline: at least six
    differences separate them, including REINFORCE's experience replay, which A2C's
    implementation does not provide. No tuning-parity experiment can therefore
-   attribute the published difference to the baseline alone. Section 9.4 measures the
+   attribute the published difference to the baseline alone. Section 9.3 measures the
    replay confound rather than leaving it unquantified, from both directions: removing it
    from REINFORCE, and adding it to A2C through the wrapper of Section S32, which returns
    0.0737 (0.0152 to 0.1323) of the difference against the 0.2698 (0.2177 to 0.3297) the
@@ -797,7 +797,7 @@ page limit removed from each. Same numbering. Moved on 30 December; no value cha
    about 20 relative to the same configurations elsewhere, and the cause is not
    established. Those runs are excluded from timing claims but their scores are retained,
    because they agree with the same configurations at other seeds.
-10. The equivalence claim of Section 2 is not supported on JNK3, and Section 9.9 shows
+10. The equivalence claim of Section 2 is not supported on JNK3, and Section 9.5 shows
    why: the tuned half-width is 1.7 times the declared margin, so no position of the
    difference, zero included, could have satisfied the test in this condition. The tuned
    interval spans -0.1736 to +0.0692 and contains the declared margin, zero and the
@@ -818,7 +818,7 @@ page limit removed from each. Same numbering. Moved on 30 December; no value cha
    methods under-cover when the distribution of run performance is skewed or has a long
    tail [18]. Every interval reported here should therefore be read as a summary of the
    spread of five runs rather than as a calibrated 95 per cent statement, and the
-   equivalence verdict of Section 9.9, which turns on whether an interval lies inside a
+   equivalence verdict of Section 9.5, which turns on whether an interval lies inside a
    margin, inherits that approximation.
 12. No calibration baseline is reported. Every comparison here is between the two arms or
    against the published values, and no run establishes what Top-10 AUC an untrained or

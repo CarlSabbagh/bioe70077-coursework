@@ -317,7 +317,7 @@ Output is PDF, because this repository requires vector figures. If a raster copy
 wanted for a slide, change the file extensions in `main()`; do not redraw a figure by
 hand.
 
-The repeatability check of Section 9.5 of the paper is produced separately, because it
+The repeatability check of Section 7.5 of the paper is produced separately, because it
 reads the generated molecules rather than the index:
 
     $PY scripts/check_repeatability.py

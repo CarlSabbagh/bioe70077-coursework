@@ -32,8 +32,8 @@ Nothing is asserted in the Abstract or the Introduction that is not measured bel
 | REINFORCE reproduced on both objectives, A2C on neither, falling short by 0.1337 and 0.0569 | Table 1, Figure 1 | Albuterol_similarity and JNK3 \| default \| reinforce and a2c |
 | The published gap of 0.14 was absent, at -0.0039 (-0.0384 to 0.0354) | Table 1, Section 9.2 | Albuterol_similarity \| default \| both arms; [1] for 0.14 |
 | Matched tuning reversed rather than narrowed: REINFORCE ahead by 0.2048 (0.1526 to 0.2548) | Section 9.2, Figure 1 | Albuterol_similarity \| tuned \| both arms |
-| On the control objective tuning moved the arms by 0.0044 | Section 9.9 | JNK3 \| default and tuned \| reinforce |
-| Experience replay is worth 0.2698 (0.2177 to 0.3297) | Section 9.4, Table S28 | Albuterol_similarity \| ablation_noreplay_tuned \| reinforce |
+| On the control objective tuning moved the arms by 0.0044 | Section 9.5 | JNK3 \| default and tuned \| reinforce |
+| Experience replay is worth 0.2698 (0.2177 to 0.3297) | Section 9.3, Table S28 | Albuterol_similarity \| ablation_noreplay_tuned \| reinforce |
 | The tuning span within one arm exceeds the published between-arm difference by 1.8 to 2.9 | Section 10.2, Figure S1, Figure S2, Section S26 | Albuterol_similarity \| tuning \| both arms |
 
 ## Related work (element 6)
@@ -69,7 +69,7 @@ Nothing is asserted in the Abstract or the Introduction that is not measured bel
 | The equivalence margin of 0.07 was fixed before any JNK3 run, from the published standard deviations | Declaration | `docs/experimental_design.md`, [1] |
 | Intervals are percentile stratified bootstrap intervals over seeds, 10,000 resamples, sampler seed 20261216, each difference resampling the two conditions independently | Section 8.4 | `scripts/make_figures.py` |
 | Two of 23 objectives were run, the reduction applies to every condition of both arms, and the reduced study still behaves meaningfully | Section 8.8, Section S31, Figure 2, Figure S11 | `results/learning_curve_albuterol.csv`, `results/learning_curve_jnk3.csv` |
-| Four JNK3 tuning runs failed, are retained with status `failed`, and support no reported value | Section 8.7, Section 9.8 | JNK3 \| tuning \| both arms |
+| Four JNK3 tuning runs failed, are retained with status `failed`, and support no reported value | Section 8.7, Section 9.4 | JNK3 \| tuning \| both arms |
 
 ## Results (element 9)
 
@@ -79,18 +79,18 @@ Nothing is asserted in the Abstract or the Introduction that is not measured bel
 | A2C did not, -0.1337 against the published 0.82 | Table 1, Figure 1 | Albuterol_similarity \| default \| a2c |
 | Matched tuning raised REINFORCE by 0.2285 (+0.2015 to +0.2584) and A2C by 0.0276 (-0.0291 to +0.0844) | Section 9.2 | Albuterol_similarity \| default and tuned \| both arms |
 | After matched tuning REINFORCE leads by 0.2048 (0.1526 to 0.2548) | Section 9.2, Figure 1 | Albuterol_similarity \| tuned \| both arms |
-| Removing replay from tuned REINFORCE lowers it from 0.9187 to 0.6490, a difference of 0.2698 | Section 9.4, Table S28, Figure S10 | Albuterol_similarity \| tuned and ablation_noreplay_tuned \| reinforce |
-| With replay removed the arms differ by -0.0650 (-0.1426 to +0.0066) and are not separable | Section 9.4 | Albuterol_similarity \| ablation_noreplay_tuned \| reinforce; Albuterol_similarity \| tuned \| a2c |
-| The same component is worth 0.0752 (0.0427 to 0.1058) at the shipped settings, a factor of 3.6 | Section 9.4, Table S28 | Albuterol_similarity \| ablation_noreplay \| reinforce |
-| Restoring prefetching moved A2C by +0.0291 (-0.0245 to +0.0829), which does not exclude zero | Section 9.4, Section 10.1 | Albuterol_similarity \| diag_prefetch \| a2c |
+| Removing replay from tuned REINFORCE lowers it from 0.9187 to 0.6490, a difference of 0.2698 | Section 9.3, Table S28, Figure S10 | Albuterol_similarity \| tuned and ablation_noreplay_tuned \| reinforce |
+| With replay removed the arms differ by -0.0650 (-0.1426 to +0.0066) and are not separable | Section 9.3 | Albuterol_similarity \| ablation_noreplay_tuned \| reinforce; Albuterol_similarity \| tuned \| a2c |
+| The same component is worth 0.0752 (0.0427 to 0.1058) at the shipped settings, a factor of 3.6 | Section 9.3, Table S28 | Albuterol_similarity \| ablation_noreplay \| reinforce |
+| Restoring prefetching moved A2C by +0.0291 (-0.0245 to +0.0829), which does not exclude zero | Section 9.3, Section 10.1 | Albuterol_similarity \| diag_prefetch \| a2c |
 | REINFORCE reproduced on JNK3, +0.0116; A2C did not, -0.0569 | Table 1, Figure S12 | JNK3 \| default \| both arms |
-| The JNK3 difference at the shipped settings is -0.0785 (-0.1045 to -0.0580) against a published -0.01 | Section 9.8 | JNK3 \| default \| both arms; [1] |
-| Matched tuning moved REINFORCE by +0.0044 (-0.1178 to +0.1251) and A2C by +0.0283 (+0.0036 to +0.0509) on JNK3 | Section 9.9 | JNK3 \| default and tuned \| both arms |
-| The equivalence claim at 0.07 is not supported: the difference is -0.0546 (-0.1736 to +0.0692) | Section 9.9, Figure 3 | JNK3 \| tuned \| both arms |
-| The failure is a failure to demonstrate equivalence, not a demonstration of a difference | Limit, stated in Section 9.9 | the same interval, which contains zero and the published -0.01 |
+| The JNK3 difference at the shipped settings is -0.0785 (-0.1045 to -0.0580) against a published -0.01 | Section 9.4 | JNK3 \| default \| both arms; [1] |
+| Matched tuning moved REINFORCE by +0.0044 (-0.1178 to +0.1251) and A2C by +0.0283 (+0.0036 to +0.0509) on JNK3 | Section 9.5 | JNK3 \| default and tuned \| both arms |
+| The equivalence claim at 0.07 is not supported: the difference is -0.0546 (-0.1736 to +0.0692) | Section 9.5, Figure 3 | JNK3 \| tuned \| both arms |
+| The failure is a failure to demonstrate equivalence, not a demonstration of a difference | Limit, stated in Section 9.5 | the same interval, which contains zero and the published -0.01 |
 | One cell carries that width: standard deviation 0.1539, five times the cell beside it and thirteen times the tightest, 0.0115 | Table 1, Figure 3, Table S17 | JNK3 \| tuned \| reinforce; JNK3 \| default \| a2c |
 | Two low seeds carry it: the mean 0.7660 lies 0.0646 below the median 0.8306, where no other cell of Table 1 separates them by more than 0.0170 | Figure 3, Table S17 | all eight cells of Table 1 |
-| On JNK3, removing replay from tuned REINFORCE is worth -0.2377 (-0.3821 to -0.0836), overlapping the Albuterol value | Section 9.9, Table S28, Figure S3 | JNK3 \| ablation_noreplay_tuned \| reinforce |
+| On JNK3, removing replay from tuned REINFORCE is worth -0.2377 (-0.3821 to -0.0836), overlapping the Albuterol value | Section 9.5, Table S28, Figure S3 | JNK3 \| ablation_noreplay_tuned \| reinforce |
 | Probability of improvement is 0.000 for exactly the two conditions whose difference excludes zero | Section S22, Figures S6 and S7 | both tasks \| default and tuned \| both arms |
 | Every comparison recomputed under the repository's top-100 convention changed no conclusion | Section S21 | every reported run |
 
@@ -102,7 +102,7 @@ Nothing is asserted in the Abstract or the Introduction that is not measured bel
 | An explanation resting on the environment as a whole is excluded, because REINFORCE reproduced in the same environment | Section 10.1 | both tasks \| default \| reinforce |
 | Three candidate causes survive and none can be tested here | Limit, stated in Section 10.1 | no run; the commit behind [1] is not published |
 | We do not identify the cause of the A2C shortfall | Limit, stated in Section 10.1 and the Conclusion | no run |
-| The lead belongs to REINFORCE as ACEGEN ships it, not to the policy-gradient update | Section 9.4 ablation, read in Section 10.2 | Albuterol_similarity \| ablation_noreplay_tuned \| reinforce |
+| The lead belongs to REINFORCE as ACEGEN ships it, not to the policy-gradient update | Section 9.3 ablation, read in Section 10.2 | Albuterol_similarity \| ablation_noreplay_tuned \| reinforce |
 | Within one arm the eight configurations span 0.4016 for REINFORCE and 0.2476 for A2C | Section 10.2, Section S26 | Albuterol_similarity \| tuning \| both arms |
 | Our own parity is bounded: tuning each arm over its own full space might order them differently | Limit, Limitations item 1 | no run |
 | The prediction was committed before any JNK3 run and resolved toward the objective-independent class on its first limb only | Declaration and Section 10.4 | `docs/experimental_design.md` sections 12.6 to 12.11 |

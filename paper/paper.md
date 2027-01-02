@@ -367,7 +367,7 @@ so far rather than the most recent. Ten are drawn per update with probability pr
 to that score, their loss is concatenated with the batch's and the two are averaged, so a
 molecule already known to score well is pushed up again in the same gradient step. As
 Section 6.1 notes, that is a hill-climbing mechanism rather than a variance reduction, and
-Section 9.4 measures what it is worth. A2C has no such component, and its entropy bonus
+Section 9.3 measures what it is worth. A2C has no such component, and its entropy bonus
 works in the opposite direction.
 
 **Assumptions, and limitations known in advance.** Both updates assume the batch they are
@@ -435,7 +435,7 @@ processing unit was used for either task, which was a decision and not a constra
 Section S23 of `docs/supplementary_tables.md` gives the pilot evidence behind it. Within
 each task both algorithms ran on identical hardware, so no comparison between the arms is
 confounded by the machine, and no claim here compares wall clock across the two tasks.
-Sections 8.6 and 9.8 report each task's compute with its machine named.
+Sections 8.6 and 9.4 report each task's compute with its machine named.
 
 The software versions recorded for every run are identical on both machines: torch 2.11.0,
 torchrl 0.11.1, tensordict 0.11.0, rdkit 2026.9.1 and Python 3.11.15, with ACEGEN 1.1 at
@@ -553,9 +553,9 @@ The JNK3 half was executed after the Albuterol_similarity half, on the cluster d
 Section 7.6, because its scoring model requires package versions with no build for the
 processor used locally. Seventy-two JNK3 runs have been executed: two pilot runs at a seed
 outside every reported set, the five-seed default and tuned conditions for both algorithms,
-the tuning sweep, the two replay ablations of Section 9.4 and a repeatability pair. The
-default condition is reported in Section 9.8, the tuned condition and the equivalence test
-in Section 9.9, and the sweep in Section S26 and Figures S1 and S2 there. Four tuning runs failed for the reason given in Section S24 and were resubmitted under new run_ids, so every one of the eight sampled
+the tuning sweep, the two replay ablations of Section 9.3 and a repeatability pair. The
+default condition is reported in Section 9.4, the tuned condition and the equivalence test
+in Section 9.5, and the sweep in Section S26 and Figures S1 and S2 there. Four tuning runs failed for the reason given in Section S24 and were resubmitted under new run_ids, so every one of the eight sampled
 configurations has both of its tuning seeds and the selection rule of Section 8.3 admits a
 winner, and the ten runs of the tuned condition were chained one at a time on the scheduler.
 The JNK3 predictions committed in advance are reported in Section 10.4.
@@ -592,7 +592,7 @@ the two conditions whose difference excludes zero (Section S22).
 
 Table 1 gives the default and tuned conditions beside the published values on both
 objectives, and Figure 1 draws Albuterol_similarity. The JNK3 rows are discussed in
-Sections 9.8 and 9.9.
+Sections 9.4 and 9.5.
 
 ![](figures/fig1_headline.pdf)
 
@@ -645,7 +645,7 @@ this objective [1], 0.68 for REINFORCE and 0.82 for A2C. Both arms end at the pu
 REINFORCE value at the shipped settings; after matched tuning REINFORCE crosses the
 published A2C line at about 4,500 molecules and A2C does not reach it.
 
-### 9.4 Ablation: experience replay
+### 9.3 Ablation: experience replay
 
 Table S28 of `docs/supplementary_tables.md` gives the ablations, the addition and the
 diagnostic with their intervals, drawn as Figures S10 and S3, and Section S32 there reports
@@ -665,7 +665,7 @@ were executed, and the outcome falls between the first two readings it states: t
 on the contribution of replay excludes zero, while the mean with replay removed falls
 0.0155 below 0.6645, the lower bound of the tuned A2C interval, rather than inside it.
 
-### 9.8 JNK3: reproduction at the shipped settings
+### 9.4 JNK3: reproduction at the shipped settings
 
 <!-- The Results are currently ordered by finding, with Albuterol first, because the
 JNK3 half arrived later. Once the JNK3 tuned condition has been run, Section 9 is to be
@@ -687,7 +687,7 @@ down per block in Table S8 of `docs/supplementary_tables.md`. No comparison with
 Albuterol_similarity compute and no ratio of A2C to REINFORCE wall clock is drawn from it,
 for the reasons in Table S8.
 
-### 9.9 JNK3 under matched tuning, and the equivalence test
+### 9.5 JNK3 under matched tuning, and the equivalence test
 
 The selection rule of Section 8.3 chose configuration t07 for REINFORCE and t04 for A2C,
 the same two it chose on Albuterol_similarity. The JNK3 rows of Table 1 give the tuned condition beside the default. Matched tuning moved neither arm far on this objective:
@@ -724,10 +724,10 @@ from 0.7660 to 0.5283, a difference of -0.2377 (95 per cent CI -0.3821 to -0.083
 -0.2698 (-0.3297 to -0.2177) for the same single change on Albuterol_similarity; the two
 intervals overlap and neither contains zero. With replay removed, tuned REINFORCE on JNK3
 lies below tuned A2C by -0.1830 (-0.2750 to -0.0896), where the same comparison on
-Albuterol_similarity in Section 9.4 did not exclude zero. Removing replay at the shipped
+Albuterol_similarity in Section 9.3 did not exclude zero. Removing replay at the shipped
 settings lowered the JNK3 mean from 0.7616 to 0.7068, a difference of -0.0548 (-0.0911 to
 -0.0198), which excludes zero and is smaller in magnitude than the -0.2377 at the tuned
-settings; the ratio of the two JNK3 values is 4.3 against the 3.6 of Section 9.4,
+settings; the ratio of the two JNK3 values is 4.3 against the 3.6 of Section 9.3,
 from the same change of learning rate. This completes the two-by-two of objective against step size,
 and is outcome 1 of the three fixed in advance in section 12.8. As section 12.8 states, no interval is placed on
 either ratio, and none of these runs enters the equivalence test.
@@ -842,8 +842,8 @@ their motivation that such choices are usually not discussed, producing a discre
 between published descriptions of algorithms and their implementations [14]. Section 7.2
 and Section 11 item 2 record the differences between the two implementations, of which the
 experience replay buffer is the one this study measures, and
-Section 9.4 puts its contribution at 0.0752 (95 per cent confidence interval 0.0427 to
-0.1058) on Albuterol_similarity and Section 9.9 at 0.0548 (0.0198 to 0.0911) on JNK3,
+Section 9.3 puts its contribution at 0.0752 (95 per cent confidence interval 0.0427 to
+0.1058) on Albuterol_similarity and Section 9.5 at 0.0548 (0.0198 to 0.0911) on JNK3,
 both at shipped settings. Table 4 of [1] ablates the same component over all 23
 objectives, reporting a total Top-10 AUC of 13.21 plus or minus 0.07 without experience
 replay against 13.67 plus or minus 0.07 with it and with no reward shaping or sequence
@@ -895,9 +895,9 @@ A result in which both A2C cells fall short while both REINFORCE cells reproduce
 evidence for the environmental explanation; the reverse pattern is evidence for the
 task-specific one.
 
-Both limbs are now measured. The first is the pattern of Section 9.8, where both A2C cells
+Both limbs are now measured. The first is the pattern of Section 9.4, where both A2C cells
 fall short of their published values and both REINFORCE cells contain theirs. The second,
-the equivalence test at 0.07, is in Section 9.9 and is not decisive in either direction,
+the equivalence test at 0.07, is in Section 9.5 and is not decisive in either direction,
 because the interval on the tuned difference contains the margin, zero and the published
 value alike.
 
@@ -923,7 +923,7 @@ numbering, and no claim here depends on reading it.
 2. The two algorithms differ as shipped by more than a learned baseline. At least six
    differences separate them, including REINFORCE's experience replay, which A2C's
    implementation does not provide, so no tuning-parity experiment can attribute the
-   published difference to the baseline alone. Section 9.4 measures that confound from both
+   published difference to the baseline alone. Section 9.3 measures that confound from both
    directions, by removal and by addition through a wrapper. One further difference, forced
    and not chosen, is in `docs/experimental_design.md` sections 12.10 and 12.11.
 3. One of the two published cells did not reproduce and the reason is not established.
@@ -951,7 +951,7 @@ numbering, and no claim here depends on reading it.
    ten, the four failed JNK3 runs of Section 8.7 and two that completed on a shared scoring
    server are excluded from timing claims; no score is affected, and the ten are retained
    because they agree with the same configurations at other seeds.
-10. The equivalence claim of Section 2 is not supported on JNK3, and Section 9.9 shows why:
+10. The equivalence claim of Section 2 is not supported on JNK3, and Section 9.5 shows why:
    the tuned half-width is 1.7 times the declared margin, so no position of the difference,
    zero included, could have satisfied the test. The configuration was selected on two
    tuning seeds, as the protocol fixes, so the instability is a property of the selection

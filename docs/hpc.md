@@ -44,7 +44,7 @@ than assume:
    device class.
 3. Repeatability was verified on a CPU. CUDA kernels for recurrent networks are not
    deterministic by default, so a GPU run might not be repeatable from its seed, which
-   would qualify a claim the paper makes in Section 9.5.
+   would qualify a claim the paper makes in Section 7.5.
 4. CPU resources queue faster than the GPU queue.
 
 If the pilot runs show the policy network dominating, the decision is revisited, the
@@ -68,7 +68,7 @@ Nothing that takes hours is submitted until a short job has come back.
    gate on Section 8 of the experimental design, which still records JNK3 wall clock as
    missing. Albuterol rates must not be assumed to transfer, because JNK3 adds oracle
    scoring time.
-4. **A repeatability pair on the cluster.** Section 9.5's claim was established on the
+4. **A repeatability pair on the cluster.** Section 7.5's claim was established on the
    Mac and does not transfer to another machine. Two runs at the same seed on CX3,
    compared with `scripts/check_repeatability.py`, extend it or qualify it.
 5. **The tuning sweep**, 32 runs, then the default block, then the tuned block.
@@ -226,4 +226,4 @@ traceback and nowhere else.
 
 Exclusive nodes (`place=excl`) would also remove the race and were rejected. They hand
 each run a whole node's cores, which changes torch's CPU thread count, and the
-repeatability check in section 9.5 depends on that being constant.
+repeatability check in section 7.5 depends on that being constant.

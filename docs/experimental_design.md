@@ -689,7 +689,7 @@ DECIDED, before any JNK3 run, so it cannot be chosen after seeing a result.
    MolScore's LegacyQSAR environment on the login node, where the internet is known to
    work; one short JNK3 job through the PBS queue under `--smoke-dir`, which touches no
    index; the two logged pilot runs at seed 900, which supply the missing wall clock; and
-   a same-seed pair on the cluster, because Section 9.5's repeatability claim was
+   a same-seed pair on the cluster, because Section 7.5's repeatability claim was
    established on the Mac and does not transfer to another machine. Nothing that takes
    hours is submitted until the short job has returned.
 4. The fallback ladder in Section 8 is unchanged and is not invoked in advance: trials
@@ -753,7 +753,7 @@ hypothesis, was touched.
 An audit of `results/run_index.csv` against the conditions declared in Sections 5 and 8.2
 found that every declared run of the study has a logged run_id with one exception. Section
 8.2 names, as the fourth and last step of the JNK3 gate, "a same-seed pair on the cluster,
-because Section 9.5's repeatability claim was established on the Mac and does not transfer
+because Section 7.5's repeatability claim was established on the Mac and does not transfer
 to another machine." No such pair was ever run. The three pairs that exist are all on the
 Apple M4, so determinism is evidenced for the Albuterol_similarity half of the study and
 for no run of the JNK3 half, which includes the equivalence test the hypothesis rests on.
@@ -773,7 +773,7 @@ DECIDED AND FIXED BEFORE THE RUNS, so neither outcome can be chosen after seeing
 4. The measurement is agreement between the two molecule sequences of a pair, compared
    position by position in generation order with `scripts/check_repeatability.py`. Scores
    are not compared, for the reason given in Section 12.4.
-5. THE READING. Agreement at every position extends Section 9.5's claim to the cluster and
+5. THE READING. Agreement at every position extends Section 7.5's claim to the cluster and
    the paper says so. Any disagreement leaves the claim restricted to the Apple M4, the
    JNK3 runs are then reported as not demonstrated to be repeatable from their recorded
    seeds, and the position of the first disagreement is reported. Neither outcome changes
@@ -795,8 +795,8 @@ ablation that measures it. That ablation was specified at ACEGEN's shipped setti
 where the learning rate is 1e-4, and it measures the confound there as +0.0752 (95% CI
 +0.0427 to +0.1052). The headline comparison of this study is not in that condition. It is
 in the tuned condition, where the selected configuration t07 carries a learning rate of
-7.53e-4 and REINFORCE leads A2C by 0.2048 (95% CI 0.1526 to 0.2559). Section 9.6 of the
-paper reports that every tuned REINFORCE seed reaches that lead with exactly one distinct
+7.53e-4 and REINFORCE leads A2C by 0.2048 (95% CI 0.1526 to 0.2559). Section S19 of the
+supplement reports that every tuned REINFORCE seed reaches that lead with exactly one distinct
 Bemis-Murcko scaffold in its top 100 and 3,001 +- 289 valid unique molecules of a 10,000
 budget, against 9,402 to 9,522 for the same algorithm at the shipped settings. Scaffold
 collapse of that kind is what the replay mechanism of Section 12.1 does when its updates
@@ -840,8 +840,9 @@ REINFORCE mean, with a 95% stratified bootstrap interval over the five seeds, co
    paper reports the measured share and states plainly that the remainder is unexplained.
 3. If the interval on d contains zero, then replay does not account for the lead at the
    tuned settings even though it accounts for 0.0752 at the shipped settings, and the
-   behavioural explanation of Section 9.6 does not survive this test. The paper says so,
-   the Discussion is written accordingly, and Section 9.6's mechanism is reported as not
+   behavioural explanation of Section S19 of the supplement does not survive this
+   test. The paper says so,
+   the Discussion is written accordingly, and that section's mechanism is reported as not
    supported in the tuned condition.
 
 In every one of the three cases the ablation stays out of the headline table and supports
@@ -875,8 +876,8 @@ step size as Section 12.6 argues, it should do so on JNK3 as well, where the sam
 configuration t07 carries the same learning rate of 7.53e-4.
 
 There is a second reason specific to JNK3. Tuned REINFORCE on JNK3 is the widest cell in
-the study, with a standard deviation of 0.1539 across its five seeds, and Section 9.11
-reports that each of those seeds collapses onto a different scaffold where on Albuterol
+the study, with a standard deviation of 0.1539 across its five seeds, and Section S20 of
+the supplement reports that each of those seeds collapses onto a different scaffold where on Albuterol
 all five shared one. The paper currently names that spread as the reason the equivalence
 test at 0.07 is not satisfied, and offers the collapse as its description, without testing
 whether the collapse and the spread go away when the mechanism that produces them is
@@ -1009,7 +1010,8 @@ under `results/raw/` for runs already in `results/run_index.csv`.
 
 WHY. Limitations item 5 declares that Top-10 AUC at a fixed budget rewards reaching a
 high score early, not only reaching it. That declared property is load-bearing. The
-behavioural account of the tuned REINFORCE lead in Section 9.6 is that hill-climbing
+behavioural account of the tuned REINFORCE lead in Section S19 of the supplement is
+that hill-climbing
 replay at a large step size converges early and then stops exploring, which is precisely
 the behaviour a budget-integrated metric rewards. The paper states the property and does
 not test it. Criterion 4's top band asks for analysis that tests alternative explanations
