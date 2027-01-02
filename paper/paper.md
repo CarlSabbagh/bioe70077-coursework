@@ -1055,7 +1055,8 @@ direction, and to compute the summary statistics and confidence intervals report
 from my own logged runs.
 
 Every experimental result reported in this paper comes from a run I performed myself and
-is traceable to a raw result and a run identifier in `results/run_index.csv`.
+is traceable to a raw result and a run identifier in `results/run_index.csv`. I confirm
+that the submitted work is my own.
 
 ## 15. References
 
