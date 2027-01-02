@@ -54,21 +54,20 @@ do not support: every number below appears in Section 9 with a run_id behind it,
 closing claim is the one Section 10.2 defends and no stronger. -->
 
 Reinforcement learning steers generative models of molecules towards desirable properties,
-and published benchmarks rank the available algorithms at each algorithm's own default
-settings, which differ between algorithms, so a reported difference may reflect the settings
-rather than the algorithms. We asked whether the advantage that Advantage Actor-Critic (A2C)
+and published benchmarks rank algorithms at each one's own default
+settings, so a reported difference may reflect settings rather than algorithms. We asked whether the advantage that Advantage Actor-Critic (A2C)
 holds over REINFORCE in the published ACEGEN benchmark survives an identical tuning budget
 over the four hyperparameters their implementations share. Using ACEGEN unchanged except
 for two declared reproducibility fixes, we drew eight configurations once under a recorded
-sampler seed and applied the same eight to both arms, on two objectives of the MolOpt
-benchmark chosen so that one carries the largest published difference between the arms and
-the other none: 154 logged runs at a fixed budget of 10,000 scored molecules, five seeds per
+sampler seed and applied them to both arms, on two MolOpt objectives, one carrying the largest
+published difference between the arms and the other none: 154 logged runs at a budget of 10,000 scored molecules, five seeds per
 condition, with 95 per cent stratified bootstrap intervals. REINFORCE reproduced its published value on both
 objectives and A2C reproduced neither, falling short by 0.1337 and 0.0569, so the published
 gap of 0.14 was absent at -0.0039 (-0.0384 to 0.0354). Matched tuning did not narrow a gap
 but reversed one, leaving REINFORCE ahead by 0.2048 (0.1526 to 0.2548); on the control objective it moved REINFORCE by 0.0044
-(-0.1178 to +0.1251) and A2C by 0.0283 (+0.0036 to +0.0509). An ablation attributes that lead to REINFORCE's
-experience replay, worth 0.2698 (0.2177 to 0.3297), not to the algorithm. Within one arm
+(-0.1178 to +0.1251) and A2C by 0.0283 (+0.0036 to +0.0509). Ablation ties that lead to REINFORCE's
+experience replay, worth 0.2698 (0.2177 to 0.3297); the same component gives A2C
+only 0.0737 (0.0152 to 0.1323), so component and algorithm interact. Within one arm
 the tuning span exceeds the published between-arm difference by a factor of 1.8 to 2.9, so
 a single-setting ranking on this benchmark is not stable under equal budgets.
 
@@ -540,7 +539,7 @@ unless it traces to a row in that index.
 ### 8.6 Compute
 
 All 82 logged Albuterol_similarity runs took 32.63 hours of processor time in total on one
-Apple M4 CPU, of which 75 completed and one failed; the failed run is counted in the total.
+Apple M4 CPU, of which 80 completed and two failed; both failed runs are counted in the total.
 Median per-run times ranged from 125.6 s for the REINFORCE ablation block to 5740.8 s for
 the REINFORCE tuned block. A2C is slower than REINFORCE at the same molecule budget,
 because ACEGEN ships A2C at 16 molecules per batch against REINFORCE's 128, so an equal
@@ -794,7 +793,7 @@ favours REINFORCE as an algorithm is not supported, because removing its experie
 removes the lead and more: replay is worth 0.2698 (0.2177 to 0.3297) in the tuned
 condition, larger than the 0.2048 lead it would have to explain, and with it disabled the
 arms are not separable. The lead belongs to REINFORCE as ACEGEN ships it, including a
-hill-climbing buffer A2C has no counterpart to, rather than to the policy-gradient update
+hill-climbing buffer that transfers to A2C only in part (Section S32), rather than to the policy-gradient update
 the module contrasts with a learned baseline.
 
 The reading the evidence does support is weaker and more general. Within a single arm the
@@ -802,7 +801,6 @@ eight shared configurations span 0.4016 for REINFORCE and 0.2476 for A2C, which 
 1.8 and 2.9 times the 0.14 the published table reports between the arms. A comparison made
 at one setting of each is therefore sampling a space whose internal variation exceeds the
 difference it reports, and the ordering it produces is not stable under an equal budget.
-That is a statement about the comparison, not about either algorithm.
 
 Our own parity is bounded in the same way, as Section 11 item 1 states: a protocol that
 tuned each arm over its own full space might order them differently, and nothing here
@@ -1012,9 +1010,9 @@ control, tuning moved the arms by 0.0044 and the equivalence test at the pre-dec
 of 0.07 was not satisfied, because the interval widened rather than because the difference
 moved.
 
-We attribute the reversal to a component and not to the algorithm: removing REINFORCE's
-experience replay is worth 0.2698 (0.2177 to 0.3297) in the tuned condition, more than the
-lead it would have to explain, and without it the arms are not separable. The more general
+We attribute the reversal to an interaction between component and algorithm: removing REINFORCE's
+experience replay is worth 0.2698 (0.2177 to 0.3297) in the tuned condition, and without it
+the arms are not separable. The more general
 finding is that within one arm the eight shared configurations span 0.4016 and 0.2476,
 between 1.8 and 2.9 times the difference the published table reports between the arms, so a
 single-setting comparison on this benchmark is not stable under an equal budget.
@@ -1027,7 +1025,7 @@ widening the pair of objectives beyond two, are the natural next steps.
 ## 13. Code and data availability
 
 The code, configuration files, raw results and logs for every run reported here are at
-https://github.com/CarlSabbagh/bioe70077-coursework, at tag `submission-v4`.
+https://github.com/CarlSabbagh/bioe70077-coursework, at tag `submission-v5`.
 
 The supplementary folder `Carl_Sabbagh_supplementary.zip` contains `README.md`, `src/`,
 `configs/` with one configuration file for every experiment reported, `scripts/`,

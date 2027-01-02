@@ -1104,3 +1104,22 @@ their claims were checked against the articles rather than against registry abst
   2 January; and row 13 of the audit table had carried only four of its six cells since
   29 December, so the Opened and Checks columns were absent for Henderson. The confirmation
   itself is CS's and is quoted in his own words in the audit.
+
+### 2 January 2027, evening. Strict marking pass and the corrections it produced
+
+Tool: Claude Opus 5 (Anthropic, https://claude.ai), through Claude Code 2.1.332, with the
+`bioe70077-strict-marker` skill I wrote for this coursework.
+
+Purpose: to mark the tagged submission against the coursework brief, the verbatim band
+descriptors, the requirements reference, Lab 8 Part 2's twelve reporting items and six
+published papers of the same kind, and to apply the defects it found. The pass was run on a
+fresh clone at the tag `submission-v4`, where it compiled the paper, rebuilt the
+supplementary zip and ran `scripts/verify.py`.
+
+What it changed: the Albuterol completed and failed counts in Section 8.6 and Table S7; the
+attribution sentence in the Abstract, Section 10.2 and the Conclusion, so that they state the
+interaction the ablation and its converse support rather than an attribution to the component
+alone; the processor and cross-reference in Section S32; the figure and table list in README
+section 8; and `check_reported_counts` in `scripts/verify.py`, which could not see a count
+stated without the word "runs". Every reported number still comes from my own logged runs, and
+the counts above were re-derived from `results/run_index.csv`.

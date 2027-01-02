@@ -429,9 +429,14 @@ def check_reported_counts(rows):
             return tens[bits[0]] + (words.get(bits[1], 0) if len(bits) > 1 else 0)
         return None
 
+    # "of which 75 completed and one failed" carries no "runs" token, so the first two
+    # alternations never saw it and a wrong Albuterol breakdown reached the tagged paper
+    # on 2 January. The complete and failed counts per task are already in `legal`, so
+    # the third alternation only has to reach the words that state them.
     count_pat = re.compile(
         r"([A-Za-z-]+|[\d,]+)\s+(?:logged\s+)?runs?\b|"
-        r"([A-Za-z-]+|[\d,]+)\s+runs?\s+(?:were\s+executed|have\s+been\s+executed)",
+        r"([A-Za-z-]+|[\d,]+)\s+runs?\s+(?:were\s+executed|have\s+been\s+executed)|"
+        r"([A-Za-z-]+|[\d,]+)\s+(?:completed|failed)\b",
         re.I,
     )
     hour_pat = re.compile(r"([\d.]+)\s*h(?:ours)?\b")
@@ -440,8 +445,9 @@ def check_reported_counts(rows):
             continue
         text = path.read_text(errors="ignore")
         for m in count_pat.finditer(text):
-            token = m.group(1) or m.group(2)
-            if token is None:
+            token = m.group(1) or m.group(2) or m.group(3)
+            if token is None or not token.strip(", -"):
+                # "[\d,]+" matches a bare comma, which is punctuation, not a count.
                 continue
             value = None
             if re.fullmatch(r"[\d,]+", token):

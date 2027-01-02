@@ -135,10 +135,10 @@ generated sequence in each quarter of the 10,000-molecule budget.
 
 
 **Table S7. Measured wall clock, Albuterol_similarity, Apple M4 CPU.** All 82 logged
-runs, from `results/run_index.csv`, of which 75 completed and one failed. One block is
+runs, from `results/run_index.csv`, of which 80 completed and two failed. One block is
 excluded from per-run timing claims and the reason is given below the table. Medians
-are over the completed runs of a block; the failed run is counted in the run count and
-in the block total.
+are over the completed runs of a block; both failed runs are counted in the run count and
+in their block totals.
 
 | Block | Runs | Median per run | Block total |
 |---|---|---|---|
@@ -965,7 +965,7 @@ misdescribe the number.
 **What was run.** Six runs, five complete and one failed, all in `results/run_index.csv`.
 The five complete runs are `a2c_albuterol_addreplay_tuned_s101b` and `_s102` to `_s105`,
 with Top-10 AUC 0.741147, 0.840558, 0.753053, 0.801071 and 0.802366, a median of 0.801071
-and a range of 0.099411. Wall clock 4,097.3 to 5,653.0 s a run on the Apple M2 of Table S16, and
+and a range of 0.099411. Wall clock 4,097.3 to 5,653.0 s a run on the Apple M4 of Section 7.6, and
 7.97 hours for the block of six, the failed run included. The failure is `_s101`, which stopped at 5,567 of 10,000 molecules
 after 86 gradient steps the replayed batch did enter; its cause, a disagreement over
 dimension names between the fresh and replayed batches, and its fix are in

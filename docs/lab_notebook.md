@@ -3284,3 +3284,43 @@ design section 12.12, which gives A2C the hill-climbing experience replay that A
 - Config: configs/a2c_albuterol_addreplay_tuned_s105.yaml
 - Result: complete. Top-10 AUC: 0.802366. Wall clock: 5018.4 s.
 - Problems / what did not work: None recorded. The run completed and the Top-10 AUC above is its logged value in `results/run_index.csv`.
+
+## 2 January 2027, evening. Strict marking pass on `submission-v4`, and five defects it found
+
+What was run: no experiment. The submission was marked from a fresh clone of the repository
+at the tag `submission-v4`, not from the working tree: the PDF was compiled there (12 pages,
+0 overfull), the supplementary zip was rebuilt there (108 MB) and `verify.py` was run there
+(154 logged runs, all checks passed).
+
+What happened: five defects, four of them created by the addreplay block written earlier the
+same day.
+
+1. Section 8.6 said all 82 logged Albuterol_similarity runs were "75 completed and one
+   failed". The index gives 80 complete and 2 failed, and 75 + 1 does not reach 82 either.
+   The two failures are `a2c_albuterol_repeat1_s901` and
+   `a2c_albuterol_addreplay_tuned_s101`. Ninth recurrence of the stale-count class.
+2. `check_reported_counts` could not see it: its pattern matched only "<n> runs", and the
+   phrase "75 completed and one failed" carries no "runs" token. The check now also matches
+   "<n> completed" and "<n> failed" against the per-task counts it already derives. Tested in
+   both directions: with 79 in place of 80 it fails, with 80 it passes. Running it caught a
+   SECOND copy of the wrong breakdown, in Table S7 of the supplement, which the reading had
+   missed.
+3. The Abstract and the Conclusion attributed the reversal to experience replay "and not to
+   the algorithm", which Section S32 of the same supplement refutes: giving A2C the same
+   component recovers only 0.0737 (0.0152 to 0.1323) of the 0.2048 difference, against
+   0.2698 (0.2177 to 0.3297) to REINFORCE, intervals that do not overlap. Both now state the
+   interaction, and Section 10.2's claim that A2C has "no counterpart" to the buffer is now
+   the measured partial transfer.
+4. Section S32 credited the wall clock to "the Apple M2 of Table S16". Every Albuterol row of
+   the index records an Apple M4, and Table S16 is the settings table and carries no
+   hardware. Now "the Apple M4 of Section 7.6".
+5. README section 8 listed the figures that `make_figures.py --task jnk3` writes but not
+   `fig3_ablation_jnk3.pdf` (Figure S3), and named no table the printed output feeds, against
+   the brief's "every figure and table". Both added.
+
+Measured, not estimated, on a copy compiled three times: the package is 10,784 stripped words,
+twelve pages, zero overfull boxes, with the Abstract at 250 words. The wording added to the
+Abstract and the Conclusion had to be paid for: the first package measured 10,821 words and
+gave thirteen pages. What paid for it was the Abstract's opening sentence compressed, one
+restatement of the replay size deleted from the Conclusion (Section 10.2 states it with its
+interval) and one closing sentence deleted from 10.2.

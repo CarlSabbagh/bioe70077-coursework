@@ -278,12 +278,13 @@ which is Figure S12 of the supplement:
 
 It writes `figures/fig1_headline.pdf`, which is Figure 1 of the paper, and
 `figures/fig1_headline_jnk3.pdf`, which is Figure S12, and `figures/fig2_sensitivity.pdf`,
-`figures/fig2_sensitivity_jnk3.pdf` and `figures/fig3_ablation.pdf`, which are Figures S1,
-S2 and S10 of `docs/supplementary_tables.md`. It prints to the terminal every value it
+`figures/fig2_sensitivity_jnk3.pdf`, `figures/fig3_ablation.pdf` and
+`figures/fig3_ablation_jnk3.pdf`, which are Figures S1, S2, S10 and S3 of
+`docs/supplementary_tables.md`. It prints to the terminal every value it
 plotted: each cell's mean, its 95 per cent stratified bootstrap interval, its standard
 deviation, the differences between conditions with their intervals, and the run_ids behind
-every cell. That printed table is the source of the numbers in the paper's tables, so a
-figure and the text cannot drift apart. It is also the ONLY place a bootstrap interval is
+every cell. That printed table is the source of every value in Table 1 of the paper and in
+Table S28 of the supplement, so a figure and the text cannot drift apart. It is also the ONLY place a bootstrap interval is
 computed: every script here reads its intervals from this output rather than resampling
 again, because the resampling advances one generator and a different visiting order moves
 the endpoints in the third decimal.
