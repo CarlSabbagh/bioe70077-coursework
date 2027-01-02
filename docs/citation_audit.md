@@ -287,3 +287,17 @@ branch on 2 January. The defect is still live today.
 The two design documents worded this ambiguously in the other direction and now name the
 commit: `docs/experimental_design.md` section 12.4 and `docs/reproduction_target.md` item 1.
 Measured after the change: 10,808 stripped words, twelve pages, zero overfull boxes.
+
+## 2 January 2027: [13]'s page range, closed from the AAAI PDF
+
+The one entry-level datum no registry held. CS fetched the published PDF through the
+Imperial library (`16669-77443-1-PB.pdf`, AAAI article 16669) and supplied it. Read here:
+the banner is "The Thirty-Second AAAI Conference on Artificial Intelligence (AAAI-18)",
+the title is "Deep Reinforcement Learning that Matters" with six authors in the order the
+entry gives, the article is eight pages, **the footer of its first page prints 3207 and
+the footer of its last prints 3214**. So `pp. 3207-3214` is exact and the entry stands
+unchanged, including the lower-case "that", which is the title as printed.
+
+**Every datum of every entry is now verified against a registry or the published article
+itself, and every citing sentence has been read against its source.** Crossref and
+OpenAlex never carried these pages and never will; the article did.

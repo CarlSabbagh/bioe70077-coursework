@@ -1073,3 +1073,7 @@ Later the same day, Claude Code was used to settle the direction of that change 
 ACEGEN clone's own history on my machine: commit 489bc64 of 24 July 2025 removed the inline
 seeding from `scripts/reinforce/reinforce.py`. I ran the git commands myself and pasted the
 output; the reading of it is Claude's and is recorded in `docs/citation_audit.md`.
+
+Also on 2 January, I supplied the published AAAI PDF of reference [13] through the
+Imperial College library, and Claude Code read its page footers to confirm the page range
+`3207-3214`. No registry holds that range.
