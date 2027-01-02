@@ -328,9 +328,9 @@ reads the generated molecules rather than the index:
   share, not over the full space each exposes. Six of A2C's hyperparameters have no
   counterpart in REINFORCE's implementation and stay at their shipped values.
 - The two algorithms differ as shipped by more than a learned baseline, including
-  REINFORCE's experience replay, for which A2C's implementation has no branch at all.
-  The replay ablation measures the size of that confound rather than leaving it
-  unquantified.
+  REINFORCE's experience replay, which A2C's implementation does not provide. The replay
+  experiments measure that confound from both directions rather than leaving it
+  unquantified: removed from REINFORCE, and added to A2C through a wrapper.
 - The published A2C cell did not reproduce on either objective and the reason is not
   established. The candidates are bounded in `docs/experimental_design.md` section 12.5.
   Two have been tested and eliminated, the asynchronous batch collection by the

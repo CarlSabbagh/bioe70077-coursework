@@ -742,10 +742,13 @@ page limit removed from each. Same numbering. Moved on 30 December; no value cha
    hyperparameters have no counterpart in REINFORCE's implementation and remained at
    their shipped values.
 2. The two algorithms differ as shipped by more than a learned baseline: at least six
-   differences separate them, including REINFORCE's experience replay, for which A2C's
-   implementation has no branch at all. No tuning-parity experiment can therefore
+   differences separate them, including REINFORCE's experience replay, which A2C's
+   implementation does not provide. No tuning-parity experiment can therefore
    attribute the published difference to the baseline alone. Section 9.4 measures the
-   replay confound rather than leaving it unquantified, and the value there is smaller
+   replay confound rather than leaving it unquantified, from both directions: removing it
+   from REINFORCE, and adding it to A2C through the wrapper of Section S32, which returns
+   0.0737 (0.0152 to 0.1323) of the difference against the 0.2698 (0.2177 to 0.3297) the
+   same component is worth to REINFORCE. The value at the shipped settings is smaller
    than the published difference of 0.14. Reading the released code against the commit we
    ran found one further difference, in REINFORCE and not in A2C: the replay buffer's
    ranking priority is the reward tensor at the publication-era release and its

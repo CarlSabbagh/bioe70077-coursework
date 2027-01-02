@@ -1123,3 +1123,25 @@ alone; the processor and cross-reference in Section S32; the figure and table li
 section 8; and `check_reported_counts` in `scripts/verify.py`, which could not see a count
 stated without the word "runs". Every reported number still comes from my own logged runs, and
 the counts above were re-derived from `results/run_index.csv`.
+
+### 2 January 2027, late evening. The three presentation items inside bands
+
+Tool: Claude Opus 5 (Anthropic, https://claude.ai), through Claude Code 2.1.332.
+
+Purpose: to apply the three improvements the strict marking pass had priced as presentation
+judgements inside bands, each measured by compiling the paper rather than estimated.
+
+What it changed: `scripts/fix_texttt_for_ieee.py`, so that a break after a separator in a
+long monospace string costs nothing, a break inside a word is a last resort and no break
+leaves a two-character widow; Section 13's sentence naming the supplementary folder, which
+is what actually stopped the filename breaking inside a word; contribution 4 in Section 5,
+which named two candidate explanations and now names the three that were tested; the second
+paragraph of Section 10.2, so that the converse test rather than the removal separates the
+two readings; Limitations item 2, Section S25 item 2 of the supplement and the limitations
+list of README.md, each of which still said A2C's implementation has no experience-replay
+branch at all, which the wrapper of Section S32 made untrue; five cuts in Sections 9.4, 9.8,
+9.9 and 10.4 that paid for the additions, four of them sentences that interpreted a result
+inside the Results; and the tag named in Section 13 and row 13 of `docs/compliance_audit.md`.
+
+Every reported number still comes from my own logged runs. No run was launched for this
+work, no number changed, and `scripts/verify.py` passes on all 154 logged runs.

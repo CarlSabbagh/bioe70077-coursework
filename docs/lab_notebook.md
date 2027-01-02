@@ -3324,3 +3324,62 @@ Abstract and the Conclusion had to be paid for: the first package measured 10,82
 gave thirteen pages. What paid for it was the Abstract's opening sentence compressed, one
 restatement of the replay size deleted from the Conclusion (Section 10.2 states it with its
 interval) and one closing sentence deleted from 10.2.
+
+### 2 January 2027, late evening. Three presentation defects inside bands, and one more false claim
+
+No runs. CS asked for the marks above 89, which the 2 January report priced as three
+presentation judgements inside bands rather than failed clauses. All three were applied and
+each was measured by compiling, not estimated.
+
+1. **The two filenames that broke mid-token in the compiled PDF.** The report called this the
+   cheapest fix in the paper, one break point in `scripts/fix_texttt_for_ieee.py` at zero
+   word cost. **That was wrong, and the measurement is what showed it.** The script inserted
+   every break at the same zero cost with `\allowbreak`, so TeX took a break inside a word
+   where a separator a few characters earlier would have served. Two changes fixed half of
+   it: a break after a separator now costs nothing and a break inside a word costs 9000, and
+   no break is offered that would leave fewer than three characters on either side. That
+   alone stopped `docs/run_completeness_audit.md` putting a lone "md" on the next line, and
+   the path now breaks after `docs/`. **It did not stop `Carl_Sabbagh_supplementary.zip`
+   breaking as `suppleme / ntary.zip`, at any penalty up to 9000, because every alternative
+   line is too short to justify and TeX rejects it as infeasible before the penalty is
+   weighed.** Penalties cannot reach that one. What fixed it was six words of rewording that
+   put enough roman text before the filename for the line to break in front of it:
+   "The supplementary folder submitted with this paper is `Carl_Sabbagh_supplementary.zip`."
+   Both filenames now print whole. The new `soften` also finds every break position on the
+   original string before inserting anything, which removes the ordering trap the old
+   version carried: it split the word "allowbreak" inside the markers it had just written.
+   Tested on four strings in both directions before the paper was rebuilt.
+2. **Contribution 4 predated the converse experiment.** It named "the two candidate
+   explanations available on our hardware" and listed the removal ablation and the prefetch
+   diagnostic. The converse test has existed since 2 January and is the strongest of the
+   three, so the list now says three and names it with what it returns.
+3. **Section 10.2 resolved its two readings from the removal alone.** The converse test is
+   the better evidence and now does the work: removing replay from REINFORCE costs 0.2698
+   (0.2177 to 0.3297), giving the same buffer to A2C returns 0.0737 (0.0152 to 0.1323) and
+   leaves it 0.1311 (0.0973 to 0.1647) below tuned REINFORCE, and the two contributions'
+   intervals do not overlap. So neither reading survives alone and the lead belongs to the
+   component and the algorithm together.
+4. **A FOURTH defect found while fixing the third, and it is the same class as the one the
+   morning's pass caught.** Limitations item 2 still said experience replay is a component
+   "for which A2C has no branch at all". That stopped being true the day the wrapper ran.
+   Section 10.2 had already been corrected for exactly this wording on 2 January and item 2
+   was missed, as were Section S25 item 2 of the supplement and the limitations list of
+   README.md, which both carried it. All three now say that A2C's implementation does not
+   provide it and that Section 9.4 measures the confound from both directions.
+   **The lesson, and it is the recurring one: correcting a claim in the paper does not
+   correct its copies. Grep the phrase across every document in the same commit.**
+
+**What it cost, measured on the compiled PDF at each step and not estimated.** The three
+additions took the paper to 10,829 words and THIRTEEN pages. Paid for by four cuts, three of
+which are improvements in their own right because element 9 asks the Results to carry no
+interpretation: 9.4's "larger than the 0.2048 difference between the arms it would have to
+carry" (the old 10.2 used that comparison and no longer does), 9.4's closing "the claim
+supported is therefore" sentence (10.2 states it), 9.9's "the configuration selected on two
+tuning seeds is therefore not stable" (Limitations item 10 states it), and 9.8's pointer to
+Section 9.9, which is the subsection immediately below it. Section 10.4's recapitulation of
+four numbers that Sections 10.1 and 10.3 both give was compressed to the pattern itself.
+**Final package: 10,742 stripped words, twelve pages, zero overfull boxes, verify.py passing
+on 154 runs.** Two candidates were measured and REJECTED rather than kept: naming the
+converse number in the Conclusion gave thirteen pages at +14 words and again at +5, so the
+Conclusion still says "interaction" and points at 10.2, which carries both sides with their
+intervals. The margin at the foot of the paper is five words.

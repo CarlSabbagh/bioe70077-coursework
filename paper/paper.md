@@ -134,11 +134,12 @@ Our contributions are:
    showing that Top-10 AUC varies by 0.4016 across eight configurations for REINFORCE and
    0.2476 for A2C, so the span a single arm covers under tuning exceeds the published
    difference between the arms by a factor of between 1.8 and 2.9.
-4. Declared experiments that test, rather than speculate about, the two candidate
+4. Declared experiments that test, rather than speculate about, the three candidate
    explanations available on our hardware: an ablation removing REINFORCE's experience
    replay, performed at the shipped settings and again in the tuned condition on each
-   objective, and a diagnostic restoring the asynchronous batch collection our
-   reproducibility fix removed.
+   objective, a converse test giving A2C the same replay through a wrapper, which recovers
+   a third of the difference and no more, and a diagnostic restoring the asynchronous batch
+   collection our reproducibility fix removed.
 5. A pre-registered prediction, committed before any JNK3 run, distinguishing a
    task-specific cause of the A2C shortfall from one that is not specific to the
    objective, and its execution. The control task returned the pattern assigned in advance
@@ -647,8 +648,7 @@ addition, replay given to A2C. Each changes one thing and none enters Table 1.
 
 Removing experience replay from the tuned REINFORCE configuration lowered the mean from
 0.9187 to 0.6490 plus or minus 0.0703 [0.5940, 0.6997], a difference of 0.2698 (95 per cent
-CI 0.2177 to 0.3297), larger than the 0.2048 (0.1526 to 0.2548) difference between the arms
-it would have to carry. With replay removed the arms
+CI 0.2177 to 0.3297). With replay removed the arms
 differ by -0.0650 (-0.1426 to +0.0066), which does not exclude zero, so the arms are not
 separable in the tuned condition once replay is removed. The same component
 contributed 0.0752 (0.0427 to 0.1058) at the shipped settings, where it lowered the mean to
@@ -658,9 +658,7 @@ learning rate, 7.53e-4 against a shipped 1e-4.
 Section 12.6 of the experimental design fixed the reading of this condition before the runs
 were executed, and the outcome falls between the first two readings it states: the interval
 on the contribution of replay excludes zero, while the mean with replay removed falls
-0.0155 below 0.6645, the lower bound of the tuned A2C interval, rather than inside it. The claim
-supported is therefore that the REINFORCE lead under matched tuning does not survive the
-removal of experience replay, and not that A2C leads once it is removed.
+0.0155 below 0.6645, the lower bound of the tuned A2C interval, rather than inside it.
 
 ### 9.8 JNK3: reproduction at the shipped settings
 
@@ -676,8 +674,7 @@ depends on them.
 The lower half of Table 1 gives the default condition on JNK3 against the published values,
 and Figure S12 of `docs/supplementary_tables.md` draws it. The published difference between
 the two algorithms on this objective is -0.01; in our default condition it is -0.0785 (95
-per cent CI -0.1045 to -0.0580). Section 2 states the JNK3 equivalence claim under matched
-tuning, so the test of it is Section 9.9.
+per cent CI -0.1045 to -0.0580).
 
 The 72 logged JNK3 runs took 68.05 hours in total on CX3, with four cores and 16 GB per
 job and the four failures counted in, median per-run times from 1552.0 s to 7780.9 s broken
@@ -705,9 +702,7 @@ One cell carries the width of that interval, drawn in Figure 2. The tuned
 REINFORCE standard deviation of Table 1, 0.1539, is five times the A2C cell beside it and
 thirteen times the tightest cell, A2C at the shipped settings, 0.0115. Two low seeds carry
 it: that cell's mean of 0.7660 lies 0.0646 below its median of 0.8306, where no other cell
-of Table 1 separates its mean from its median by more than 0.0170. The configuration
-selected on two tuning seeds is therefore not stable across the five reported seeds on this
-objective.
+of Table 1 separates its mean from its median by more than 0.0170.
 
 ![](figures/fig8_equivalence_jnk3.pdf)
 
@@ -788,13 +783,14 @@ Albuterol_similarity the result is a reversal rather than a narrowing: REINFORCE
 0.2048 (0.1526 to 0.2548) where the published table puts A2C ahead by 0.14. On JNK3 tuning
 moved the arms by 0.0044 and separated nothing.
 
-Two readings are available and only one survives our own ablation. That matched tuning
-favours REINFORCE as an algorithm is not supported, because removing its experience replay
-removes the lead and more: replay is worth 0.2698 (0.2177 to 0.3297) in the tuned
-condition, larger than the 0.2048 lead it would have to explain, and with it disabled the
-arms are not separable. The lead belongs to REINFORCE as ACEGEN ships it, including a
-hill-climbing buffer that transfers to A2C only in part (Section S32), rather than to the policy-gradient update
-the module contrasts with a learned baseline.
+Two readings are available and the converse experiment, not the removal, separates them.
+That matched tuning favours REINFORCE as an algorithm is not supported: removing its
+experience replay costs 0.2698 (0.2177 to 0.3297) in the tuned condition and leaves the
+arms inseparable. That the component alone carries the lead is not supported either,
+because giving A2C the same buffer recovers 0.0737 (0.0152 to 0.1323) and leaves it 0.1311
+(0.0973 to 0.1647) below tuned REINFORCE, two contributions whose intervals do not overlap
+(Section S32). The lead belongs to the shipped component and the algorithm together, not to
+the policy-gradient update the module contrasts with a learned baseline.
 
 The reading the evidence does support is weaker and more general. Within a single arm the
 eight shared configurations span 0.4016 for REINFORCE and 0.2476 for A2C, which is between
@@ -907,9 +903,8 @@ A result in which both A2C cells fall short while both REINFORCE cells reproduce
 evidence for the environmental explanation; the reverse pattern is evidence for the
 task-specific one.
 
-Both limbs are now measured. The pattern across the two tasks is in Section 9.8: both A2C
-cells fall short of their published values, by -0.1337 on Albuterol_similarity and -0.0569
-on JNK3, and both REINFORCE cells contain theirs, by +0.0103 and +0.0116. The second limb,
+Both limbs are now measured. The first is the pattern of Section 9.8, where both A2C cells
+fall short of their published values and both REINFORCE cells contain theirs. The second,
 the equivalence test at 0.07, is in Section 9.9 and is not decisive in either direction,
 because the interval on the tuned difference contains the margin, zero and the published
 value alike.
@@ -935,9 +930,10 @@ numbering, and no claim here depends on reading it.
    full space each exposes: six of A2C's hyperparameters have no counterpart in REINFORCE's
    implementation and remained at their shipped values.
 2. The two algorithms differ as shipped by more than a learned baseline. At least six
-   differences separate them, including REINFORCE's experience replay, for which A2C has no
-   branch at all, so no tuning-parity experiment can attribute the published difference to
-   the baseline alone. Section 9.4 measures that confound. One further difference, forced
+   differences separate them, including REINFORCE's experience replay, which A2C's
+   implementation does not provide, so no tuning-parity experiment can attribute the
+   published difference to the baseline alone. Section 9.4 measures that confound from both
+   directions, by removal and by addition through a wrapper. One further difference, forced
    and not chosen, is in `docs/experimental_design.md` sections 12.10 and 12.11.
 3. One of the two published cells did not reproduce and the reason is not established.
    Section 10.1 bounds the candidates, eliminates one of the four, and states why the
@@ -1025,9 +1021,10 @@ widening the pair of objectives beyond two, are the natural next steps.
 ## 13. Code and data availability
 
 The code, configuration files, raw results and logs for every run reported here are at
-https://github.com/CarlSabbagh/bioe70077-coursework, at tag `submission-v5`.
+https://github.com/CarlSabbagh/bioe70077-coursework, at tag `submission-v6`.
 
-The supplementary folder `Carl_Sabbagh_supplementary.zip` contains `README.md`, `src/`,
+The supplementary folder submitted with this paper is `Carl_Sabbagh_supplementary.zip`.
+It contains `README.md`, `src/`,
 `configs/` with one configuration file for every experiment reported, `scripts/`,
 `results/raw/` with the raw results and full logs of every run, `figures/`,
 `requirements.txt` with exact package versions, a note of licence and attribution for reused
